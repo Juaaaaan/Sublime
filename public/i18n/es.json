@@ -1,9 +1,19 @@
 {
   "nav": {
-    "shop": "Tienda",
-    "about": "Nosotros",
+    "home": "Inicio",
+    "collections": "Colecciones",
+    "care": "Cuidados y Tiempos",
+    "stock": "Stock",
     "contact": "Contacto",
-    "cart": "Carrito"
+    "cart": {
+      "empty": "Carrito de compra",
+      "one": "Carrito, 1 pieza",
+      "many": "Carrito, {{count}} piezas"
+    },
+    "menu": {
+      "open": "Abrir menú",
+      "close": "Cerrar menú"
+    }
   },
   "hero": {
     "headline": "Arte en Resina Artesanal",

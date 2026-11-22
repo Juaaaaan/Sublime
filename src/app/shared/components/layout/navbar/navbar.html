@@ -1,10 +1,21 @@
+<!--
+  Fondo: el color lo manda el sistema (`bg-navbar`, ivory) y la forma el nodo `3:329`
+  (desenfoque 12 y `shadow-raised`). Figma pide blanco al 90%, pero una banda blanca
+  sobre una pagina ivory se percibe mas fria que el resto del sitio — decision D-7.
+-->
 <nav
-  class="fixed top-0 w-full z-50 bg-navbar/80 backdrop-blur-md border-b border-outline-variant/40 transition-all duration-300"
+  class="fixed top-0 w-full z-50 bg-navbar/80 backdrop-blur-[12px] shadow-raised transition-all duration-300"
 >
   <div class="flex justify-between items-center px-8 md:px-12 h-header max-w-content mx-auto">
-    <!-- Logo -->
-    <a routerLink="/" class="text-2xl italic text-on-surface tracking-tight" (click)="closeMenu()">
-      Sublime
+    <!--
+      Logo. Las dos lineas son el nombre de la marca, no texto de interfaz: no pasan por
+      i18n, igual que no se traduce el nombre de una persona.
+    -->
+    <a routerLink="/" class="flex flex-col" (click)="closeMenu()">
+      <span class="text-h3 tracking-h2 text-deep-moss">SUBLIME CRAFT ART</span>
+      <span class="text-label-sm font-extrabold tracking-eyebrow uppercase text-secondary">
+        ESTUDIO BOTÁNICO
+      </span>
     </a>
 
     <!-- Links desktop -->
@@ -12,20 +23,24 @@
       @for (link of links; track link.route) {
         <a
           [routerLink]="link.route"
-          routerLinkActive="border-b border-on-surface text-on-surface"
-          [routerLinkActiveOptions]="{ exact: false }"
-          class="text-label-sm font-semibold tracking-label uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px"
+          routerLinkActive="text-deep-moss underline underline-offset-4"
+          [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
+          ariaCurrentWhenActive="page"
+          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px"
         >
-          {{ link.label }}
+          {{ link.labelKey | transloco }}
         </a>
       }
     </div>
 
     <!-- Acciones -->
     <div class="flex items-center gap-4">
+      <app-language-switcher (langChange)="closeMenu()" />
+
       <button
-        class="text-on-surface hover:text-primary transition-colors duration-300"
-        aria-label="Carrito de compra"
+        type="button"
+        class="relative text-on-surface hover:text-primary transition-colors duration-300"
+        [attr.aria-label]="cartLabelKey() | transloco: { count: cartCount() }"
         (click)="cartClick.emit()"
       >
         <svg
@@ -35,6 +50,7 @@
           viewBox="0 0 24 24"
           stroke="currentColor"
           stroke-width="1.5"
+          aria-hidden="true"
         >
           <path
             stroke-linecap="round"
@@ -42,10 +58,27 @@
             d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
           />
         </svg>
+
+        <!--
+          Con el carrito vacio no se dibuja nada: un «0» permanente es ruido. El numero va
+          `aria-hidden` porque la cuenta ya esta en la etiqueta del boton (decision D-3).
+        -->
+        @if (cartCount() > 0) {
+          <span class="absolute -top-2 -right-2" aria-hidden="true">
+            <app-badge variant="primary" size="sm">{{ cartCount() }}</app-badge>
+          </span>
+        }
       </button>
 
       <!-- Hamburger mobile -->
-      <button class="md:hidden text-on-surface" aria-label="Abrir menú" (click)="toggleMenu()">
+      <button
+        type="button"
+        class="md:hidden text-on-surface"
+        [attr.aria-label]="menuLabelKey() | transloco"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-controls]="menuPanelId"
+        (click)="toggleMenu()"
+      >
         @if (menuOpen()) {
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -54,6 +87,7 @@
             viewBox="0 0 24 24"
             stroke="currentColor"
             stroke-width="1.5"
+            aria-hidden="true"
           >
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -65,6 +99,7 @@
             viewBox="0 0 24 24"
             stroke="currentColor"
             stroke-width="1.5"
+            aria-hidden="true"
           >
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -73,19 +108,26 @@
     </div>
   </div>
 
-  <!-- Menú mobile -->
+  <!--
+    Panel pequeno dentro de `@if` y no oculto por CSS (decision D-2): asi sus enlaces no
+    estan en el DOM cuando esta plegado, y un lector de pantalla no encuentra cada seccion
+    dos veces. Recorre la misma constante que el menu de escritorio.
+  -->
   @if (menuOpen()) {
     <div
+      [id]="menuPanelId"
       class="md:hidden bg-surface border-t border-outline-variant/40 px-8 py-md flex flex-col gap-md"
     >
       @for (link of links; track link.route) {
         <a
           [routerLink]="link.route"
-          routerLinkActive="text-on-surface"
-          class="text-label-sm font-semibold tracking-label uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 py-xs"
+          routerLinkActive="text-deep-moss underline underline-offset-4"
+          [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
+          ariaCurrentWhenActive="page"
+          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 py-xs"
           (click)="closeMenu()"
         >
-          {{ link.label }}
+          {{ link.labelKey | transloco }}
         </a>
       }
     </div>

@@ -1,25 +1,96 @@
 import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Route, Router, Routes } from '@angular/router';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+
+import { routes as appRoutes } from '../../../../app.routes';
+import { CartService } from '../../../../core/services/cart/cart.service';
 import { LINKS_NAVBAR } from '../../../consts/nav/navbar.const';
+import { LANG_STORAGE_KEY } from '../../../consts/translations/language.const';
+import { TRANSLOCO_CONST_CONFIG } from '../../../consts/translations/transloco.const';
+import { Product } from '../../../models/products/products.model';
 import { NavbarComponent } from './navbar';
 
 @Component({ template: '' })
 class StubComponent {}
 
+const mockProduct: Product = {
+  id: 'p1',
+  name: 'Ethereal Ring',
+  slug: 'ethereal-ring',
+  description: 'A resin ring',
+  price: 25,
+  is_customizable: false,
+  category: null,
+  collection: null,
+  images: [],
+};
+
+/** Rutas de prueba con las mismas URL que la constante, mas una subpagina cualquiera. */
+const testRoutes: Routes = [
+  ...LINKS_NAVBAR.map((link) => ({
+    path: link.route.replace(/^\//, ''),
+    component: StubComponent,
+  })),
+  { path: '**', component: StubComponent },
+];
+
+/** Todas las URL absolutas declaradas en `app.routes.ts`, sin el comodin. */
+function declaredUrls(children: Routes, parent = ''): string[] {
+  return children.flatMap((route: Route) => {
+    if (route.path === '**') {
+      return [];
+    }
+
+    const url = `${parent}/${route.path ?? ''}`.replace(/\/+$/, '') || '/';
+    return [url, ...declaredUrls(route.children ?? [], url === '/' ? '' : url)];
+  });
+}
+
 describe('NavbarComponent', () => {
   let component: NavbarComponent;
   let fixture: ComponentFixture<NavbarComponent>;
+  let cart: CartService;
+  let transloco: TranslocoService;
+  let router: Router;
+
+  const el = (): HTMLElement => fixture.nativeElement;
+  const anchors = (): HTMLAnchorElement[] =>
+    Array.from(el().querySelectorAll<HTMLAnchorElement>('nav a'));
+  const navLinks = (): HTMLAnchorElement[] =>
+    anchors().filter((a) => a.querySelector('span') === null);
+  const hamburger = (): HTMLButtonElement =>
+    el().querySelector<HTMLButtonElement>('button.md\\:hidden')!;
+  const cartButton = (): HTMLButtonElement =>
+    Array.from(el().querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+      b.querySelector('svg path[d^="M16 11"]'),
+    )!;
+
+  const settle = async (): Promise<void> => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+  };
 
   beforeEach(async () => {
+    localStorage.removeItem(LANG_STORAGE_KEY);
+
     await TestBed.configureTestingModule({
-      imports: [NavbarComponent],
-      providers: [provideZonelessChangeDetection(), provideRouter([{ path: '**', component: StubComponent }])],
+      imports: [NavbarComponent, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [provideZonelessChangeDetection(), provideRouter(testRoutes)],
     }).compileComponents();
+
+    cart = TestBed.inject(CartService);
+    transloco = TestBed.inject(TranslocoService);
+    router = TestBed.inject(Router);
 
     fixture = TestBed.createComponent(NavbarComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    localStorage.removeItem(LANG_STORAGE_KEY);
+    TestBed.resetTestingModule();
   });
 
   it('should create', () => {
@@ -28,6 +99,40 @@ describe('NavbarComponent', () => {
 
   it('should expose LINKS_NAVBAR as links', () => {
     expect(component.links).toEqual(LINKS_NAVBAR);
+  });
+
+  // Requirement: Navigation only offers pages that exist
+  // Scenario: Every navigation link resolves
+  it('should only link to routes declared in app.routes.ts', () => {
+    const urls = declaredUrls(appRoutes);
+
+    LINKS_NAVBAR.forEach((link) => expect(urls).toContain(link.route));
+  });
+
+  // Requirement: Navigation only offers pages that exist
+  // Scenario: Every navigation link resolves
+  it('should resolve every nav link to a real page component', async () => {
+    const children = appRoutes[0].children ?? [];
+
+    for (const link of LINKS_NAVBAR) {
+      const path = link.route.replace(/^\//, '');
+      const route = children.find((child) => child.path === path);
+
+      expect(route).withContext(link.route).toBeTruthy();
+      expect(await route!.loadComponent!())
+        .withContext(link.route)
+        .toBeTruthy();
+    }
+  });
+
+  // Requirement: Navigation only offers pages that exist
+  // Scenario: A section not yet built is absent
+  it('should not link to sections without a page', () => {
+    const routesInMenu = LINKS_NAVBAR.map((link) => link.route);
+
+    expect(routesInMenu).not.toContain('/personaliza');
+    expect(routesInMenu).not.toContain('/joyeria');
+    expect(routesInMenu).not.toContain('/talleres');
   });
 
   it('should initialize menuOpen to false', () => {
@@ -52,65 +157,205 @@ describe('NavbarComponent', () => {
   });
 
   it('should render a link for each nav item', () => {
-    const el: HTMLElement = fixture.nativeElement;
-    const hrefs = Array.from(el.querySelectorAll<HTMLAnchorElement>('nav a')).map((a) =>
-      a.getAttribute('href'),
-    );
+    const hrefs = anchors().map((a) => a.getAttribute('href'));
+
     LINKS_NAVBAR.forEach((link) => expect(hrefs).toContain(link.route));
   });
 
-  it('should render each nav link only once when the mobile menu is closed', () => {
-    const el: HTMLElement = fixture.nativeElement;
-    const firstLinkEls = el.querySelectorAll<HTMLAnchorElement>(
-      `a[href="${LINKS_NAVBAR[0].route}"]`,
-    );
-    expect(firstLinkEls.length).toBe(1);
+  it('should keep the small-screen panel out of the DOM while it is collapsed', () => {
+    expect(el().querySelector(`#${component.menuPanelId}`)).toBeNull();
+    expect(
+      el().querySelectorAll<HTMLAnchorElement>(`a[href="${LINKS_NAVBAR[1].route}"]`).length,
+    ).toBe(1);
   });
 
-  it('should render nav links twice when the mobile menu is open', async () => {
+  it('should render the small-screen panel from the same list when it is open', async () => {
     component.toggleMenu();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    const el: HTMLElement = fixture.nativeElement;
-    const firstLinkEls = el.querySelectorAll<HTMLAnchorElement>(
-      `a[href="${LINKS_NAVBAR[0].route}"]`,
+    await settle();
+
+    const panel = el().querySelector<HTMLElement>(`#${component.menuPanelId}`)!;
+    expect(panel).toBeTruthy();
+
+    const panelHrefs = Array.from(panel.querySelectorAll<HTMLAnchorElement>('a')).map((a) =>
+      a.getAttribute('href'),
     );
-    expect(firstLinkEls.length).toBe(2);
+    expect(panelHrefs).toEqual(LINKS_NAVBAR.map((link) => link.route));
   });
 
-  it('clicking the hamburger button should open the mobile menu', async () => {
-    const el: HTMLElement = fixture.nativeElement;
-    const hamburger = el.querySelector<HTMLButtonElement>('button[aria-label="Abrir menú"]');
-    hamburger!.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    expect(component.menuOpen()).toBe(true);
+  // Requirement: Navigation carries no hardcoded copy
+  // Scenario: Labels follow the active language
+  it('should render link labels from i18n and follow the active language', async () => {
+    const labels = () => navLinks().map((a) => a.textContent!.trim());
+
+    expect(labels()).toContain('Colecciones');
+
+    transloco.setActiveLang('en');
+    await settle();
+
+    expect(labels()).toContain('Collections');
+    expect(labels()).not.toContain('Colecciones');
   });
 
-  it('clicking the logo should close the mobile menu', async () => {
+  // Requirement: Navigation carries no hardcoded copy
+  // Scenario: No literal strings in the markup
+  it('should translate the accessible labels of the icon-only buttons', async () => {
+    expect(cartButton().getAttribute('aria-label')).toBe('Carrito de compra');
+    expect(hamburger().getAttribute('aria-label')).toBe('Abrir menú');
+
+    transloco.setActiveLang('en');
+    await settle();
+
+    expect(cartButton().getAttribute('aria-label')).toBe('Shopping cart');
+    expect(hamburger().getAttribute('aria-label')).toBe('Open menu');
+  });
+
+  it('should mount the language switcher next to the actions', () => {
+    expect(el().querySelector('app-language-switcher')).toBeTruthy();
+  });
+
+  it('should collapse the small-screen menu when a language is chosen', async () => {
     component.toggleMenu();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    const el: HTMLElement = fixture.nativeElement;
-    const logo = el.querySelector<HTMLAnchorElement>('a[href="/"]');
-    logo!.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
+    await settle();
+
+    // El segundo control es el idioma no activo: volver a pulsar el activo no emite nada.
+    const switcherButtons = Array.from(
+      el().querySelectorAll<HTMLButtonElement>('app-language-switcher button'),
+    );
+    switcherButtons[1].click();
+    await settle();
+
     expect(component.menuOpen()).toBe(false);
   });
 
-  it('clicking a mobile menu link should close the mobile menu', async () => {
+  // Requirement: The current section is identifiable
+  // Scenario: Active section
+  it('should mark the current section with aria-current and a visible underline', async () => {
+    await router.navigateByUrl('/stock');
+    await settle();
+
+    const stockLink = navLinks().find((a) => a.getAttribute('href') === '/stock')!;
+    expect(stockLink.getAttribute('aria-current')).toBe('page');
+    expect(stockLink.className).toContain('underline');
+  });
+
+  // Requirement: The current section is identifiable
+  // Scenario: Home is only active on home
+  it('should not mark home as the current page on a subpage', async () => {
+    await router.navigateByUrl('/stock');
+    await settle();
+
+    const homeLink = navLinks().find((a) => a.getAttribute('href') === '/')!;
+    expect(homeLink.getAttribute('aria-current')).toBeNull();
+
+    await router.navigateByUrl('/');
+    await settle();
+
+    expect(
+      navLinks()
+        .find((a) => a.getAttribute('href') === '/')!
+        .getAttribute('aria-current'),
+    ).toBe('page');
+  });
+
+  // Requirement: The cart shows how much it holds
+  // Scenario: Empty cart
+  it('should not render a counter when the cart is empty', () => {
+    expect(component.cartCount()).toBe(0);
+    expect(el().querySelector('app-badge')).toBeNull();
+    expect(cartButton().getAttribute('aria-label')).toBe('Carrito de compra');
+  });
+
+  // Requirement: The cart shows how much it holds
+  // Scenario: Cart with items
+  it('should show the number of pieces and announce it with the cart action', async () => {
+    cart.addItem(mockProduct);
+    await settle();
+
+    expect(el().querySelector('app-badge')!.textContent!.trim()).toBe('1');
+    expect(cartButton().getAttribute('aria-label')).toBe('Carrito, 1 pieza');
+
+    cart.addItem(mockProduct);
+    await settle();
+
+    expect(el().querySelector('app-badge')!.textContent!.trim()).toBe('2');
+    expect(cartButton().getAttribute('aria-label')).toBe('Carrito, 2 piezas');
+  });
+
+  // Requirement: The cart shows how much it holds
+  // Scenario: Count follows the cart
+  it('should follow the cart when a piece is added and removed', async () => {
+    cart.addItem(mockProduct);
+    await settle();
+    expect(el().querySelector('app-badge')!.textContent!.trim()).toBe('1');
+
+    cart.removeItem(mockProduct.id);
+    await settle();
+
+    expect(el().querySelector('app-badge')).toBeNull();
+    expect(cartButton().getAttribute('aria-label')).toBe('Carrito de compra');
+  });
+
+  it('clicking the cart button should emit cartClick', () => {
+    let emitted = 0;
+    component.cartClick.subscribe(() => (emitted += 1));
+
+    cartButton().click();
+
+    expect(emitted).toBe(1);
+  });
+
+  // Requirement: The small-screen menu is operable
+  // Scenario: Menu state is exposed
+  it('should expose the state of the menu control and the region it controls', async () => {
+    expect(hamburger().getAttribute('aria-expanded')).toBe('false');
+    expect(hamburger().getAttribute('aria-controls')).toBe(component.menuPanelId);
+
     component.toggleMenu();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    const el: HTMLElement = fixture.nativeElement;
-    // second occurrence of the link is the mobile one
-    const mobileLink = el.querySelectorAll<HTMLAnchorElement>(
-      `a[href="${LINKS_NAVBAR[0].route}"]`,
-    )[1];
-    mobileLink.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
+    await settle();
+
+    expect(hamburger().getAttribute('aria-expanded')).toBe('true');
+    expect(hamburger().getAttribute('aria-controls')).toBe(component.menuPanelId);
+    expect(el().querySelector(`#${component.menuPanelId}`)).toBeTruthy();
+  });
+
+  // Requirement: The small-screen menu is operable
+  // Scenario: Opening and closing
+  it('should open, close and relabel the menu control when activated', async () => {
+    expect(hamburger().getAttribute('aria-label')).toBe('Abrir menú');
+
+    hamburger().click();
+    await settle();
+
+    expect(component.menuOpen()).toBe(true);
+    expect(hamburger().getAttribute('aria-label')).toBe('Cerrar menú');
+
+    hamburger().click();
+    await settle();
+
+    expect(component.menuOpen()).toBe(false);
+    expect(hamburger().getAttribute('aria-label')).toBe('Abrir menú');
+  });
+
+  // Requirement: The small-screen menu is operable
+  // Scenario: Navigating closes it
+  it('clicking a link in the small-screen menu should collapse it', async () => {
+    component.toggleMenu();
+    await settle();
+
+    const panel = el().querySelector<HTMLElement>(`#${component.menuPanelId}`)!;
+    panel.querySelector<HTMLAnchorElement>('a')!.click();
+    await settle();
+
+    expect(component.menuOpen()).toBe(false);
+  });
+
+  it('clicking the logo should close the small-screen menu', async () => {
+    component.toggleMenu();
+    await settle();
+
+    el().querySelector<HTMLAnchorElement>('a[href="/"]')!.click();
+    await settle();
+
     expect(component.menuOpen()).toBe(false);
   });
 });

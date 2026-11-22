@@ -1,9 +1,19 @@
 {
   "nav": {
-    "shop": "Shop",
-    "about": "About",
+    "home": "Home",
+    "collections": "Collections",
+    "care": "Care & Times",
+    "stock": "Stock",
     "contact": "Contact",
-    "cart": "Cart"
+    "cart": {
+      "empty": "Shopping cart",
+      "one": "Cart, 1 piece",
+      "many": "Cart, {{count}} pieces"
+    },
+    "menu": {
+      "open": "Open menu",
+      "close": "Close menu"
+    }
   },
   "hero": {
     "headline": "Handcrafted Resin Art",

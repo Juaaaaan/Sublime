@@ -24,12 +24,12 @@ describe('Hero', () => {
 
   it('should render the hero texts in the active language', () => {
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelector('h1')!.textContent).toContain('Wearable');
-    expect(el.querySelector('h1 em')!.textContent).toBe('ethereal');
+    expect(el.querySelector('h1')!.textContent).toContain('Belleza');
+    expect(el.querySelector('h1 em')!.textContent).toBe('etérea');
     expect(el.querySelector('img')!.getAttribute('alt')).toBe(
-      'Handcrafted resin jewelry by Sublime',
+      'Joyería artesanal de resina de Sublime',
     );
-    expect(el.textContent).toContain('View collections');
+    expect(el.textContent).toContain('Ver colecciones');
   });
 
   it('should translate the hero texts when the language changes', async () => {

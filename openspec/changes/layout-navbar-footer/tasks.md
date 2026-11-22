@@ -2,9 +2,9 @@
 
 ## 1. Tokens e idioma por defecto
 
-- [ ] 1.1 Añadir a `@theme` en `src/tailwind.css`: `--spacing-header` (5rem = 80px, altura del nodo `3:329`) y `--shadow-raised` (`0 1px 8px rgba(44,53,40,0.04)`, la sombra del nodo, que no es `shadow-ambient`). Verificación: `h-header`, `pt-header` y `shadow-raised` emiten CSS en el build, y `npm run lint:tokens` pasa.
-- [ ] 1.2 Sustituir el `h-20` de `navbar.html:4` y el `pt-20` de `layout.html:2` por el token, para que el alto de la cabecera deje de estar escrito dos veces. Verificación: `grep -rn "pt-20\|h-20" src/app/shared/components/layout/` no devuelve nada.
-- [ ] 1.3 `defaultLang` a `es` en `app.config.ts:35` **y** en `consts/translations/transloco.const.ts:9`. Ojo: si solo se cambia uno, la aplicación y sus tests arrancan en idiomas distintos. Verificación: los dos ficheros dicen `es`, y `footer.spec.ts:53-59` —que hoy afirma textos en inglés porque ese es el defecto de los tests— se reescribe en consecuencia y pasa.
+- [x] 1.1 Añadir a `@theme` en `src/tailwind.css`: `--spacing-header` (5rem = 80px, altura del nodo `3:329`) y `--shadow-raised` (`0 1px 8px rgba(44,53,40,0.04)`, la sombra del nodo, que no es `shadow-ambient`). Verificación: `h-header`, `pt-header` y `shadow-raised` emiten CSS en el build, y `npm run lint:tokens` pasa.
+- [x] 1.2 Sustituir el `h-20` de `navbar.html:4` y el `pt-20` de `layout.html:2` por el token, para que el alto de la cabecera deje de estar escrito dos veces. Verificación: `grep -rn "pt-20\|h-20" src/app/shared/components/layout/` no devuelve nada.
+- [x] 1.3 `defaultLang` a `es` en `app.config.ts:35` **y** en `consts/translations/transloco.const.ts:9`. Ojo: si solo se cambia uno, la aplicación y sus tests arrancan en idiomas distintos. Verificación: los dos ficheros dicen `es`, y `footer.spec.ts:53-59` —que hoy afirma textos en inglés porque ese es el defecto de los tests— se reescribe en consecuencia y pasa.
 
 ## 2. Preferencia de idioma
 

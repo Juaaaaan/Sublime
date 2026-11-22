@@ -50,20 +50,24 @@ describe('FooterComponent', () => {
     expect(hrefs).not.toContain('/personaliza');
   });
 
+  // El idioma por defecto es `es` desde la decision D2; antes era `en`, y este caso
+  // afirmaba ingles solo porque ese era el defecto de los tests.
   it('should render the link labels in the active language', () => {
     const el: HTMLElement = fixture.nativeElement;
     const labels = Array.from(el.querySelectorAll('a')).map((a) => a.textContent!.trim());
-    expect(labels).toContain('Care and shipping');
-    expect(labels).toContain('Contact');
+    // Idioma por defecto `es` (D2). `Personaliza tu pieza` ya no esta: `develop` retiro
+    // el enlace a una pagina que no existe, igual que hizo este change.
+    expect(labels).toContain('Cuidados y envíos');
+    expect(labels).toContain('Contacto');
   });
 
   it('should translate the link labels and tagline when the language changes', async () => {
-    TestBed.inject(TranslocoService).setActiveLang('es');
+    TestBed.inject(TranslocoService).setActiveLang('en');
     await fixture.whenStable();
 
     const el: HTMLElement = fixture.nativeElement;
     const labels = Array.from(el.querySelectorAll('a')).map((a) => a.textContent!.trim());
-    expect(labels).toContain('Cuidados y envíos');
-    expect(el.textContent).toContain('Hecho a mano con intención.');
+    expect(labels).toContain('Care and shipping');
+    expect(el.textContent).toContain('Handmade with intention.');
   });
 });

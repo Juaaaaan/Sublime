@@ -155,6 +155,10 @@
   --spacing-margin-safe: 2rem; /* 32px — page safe area */
   --spacing-section-gap: 5rem; /* 80px — gap vertical entre secciones */
 
+  /* Alto de la cabecera (nodo 3:329). Era el numero 80 escrito a la vez en navbar.html
+     y en layout.html: si uno cambiaba, el contenido quedaba tapado o aparecia un hueco. */
+  --spacing-header: 5rem; /* 80px */
+
   /* Padding interno de controles, medido en Figma. No encaja en la escala de
      seccion (xs/sm/md/lg/xl) porque no es ritmo de pagina: son 2px y 14px que
      salen del diseno de los propios campos y botones (nodos 3:1550 y 3:1584). */
@@ -178,4 +182,7 @@
   /* ── Elevation ── */
 
   --shadow-ambient: 0 12px 32px rgba(44, 53, 40, 0.04); /* tinte Deep Moss, muy sutil */
+  /* Sombra sutil de cabecera y controles (nodo 3:329). NO es shadow-ambient
+     (0 12px 32px), que es elevacion de modal: 32 veces mas difusa. */
+  --shadow-raised: 0 1px 8px rgba(44, 53, 40, 0.04);
 }

@@ -112,7 +112,7 @@ describe('CartDrawerComponent', () => {
       fixture.detectChanges();
       await fixture.whenStable();
       const el: HTMLElement = fixture.nativeElement;
-      expect(el.textContent).toContain('Your cart is empty.');
+      expect(el.textContent).toContain('Tu carrito está vacío.');
     });
 
     it('should hide checkout button when cart is empty', async () => {
@@ -121,7 +121,7 @@ describe('CartDrawerComponent', () => {
       await fixture.whenStable();
       const el: HTMLElement = fixture.nativeElement;
       const buttons = Array.from(el.querySelectorAll('button'));
-      const checkoutBtn = buttons.find((b) => b.textContent?.includes('Proceed to Checkout'));
+      const checkoutBtn = buttons.find((b) => b.textContent?.includes('Proceder al Pago'));
       expect(checkoutBtn).toBeUndefined();
     });
   });
@@ -168,7 +168,7 @@ describe('CartDrawerComponent', () => {
       spyOn(cartService, 'removeItem');
       const el: HTMLElement = fixture.nativeElement;
       const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('.z-50 button'));
-      const removeBtn = buttons.find((b) => b.textContent?.includes('Remove'));
+      const removeBtn = buttons.find((b) => b.textContent?.includes('Eliminar'));
       removeBtn!.click();
       expect(cartService.removeItem).toHaveBeenCalledWith('p1');
     });
@@ -204,7 +204,7 @@ describe('CartDrawerComponent', () => {
       spyOn(component.checkout, 'emit');
       const el: HTMLElement = fixture.nativeElement;
       const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('button'));
-      const checkoutBtn = buttons.find((b) => b.textContent?.includes('Proceed to Checkout'));
+      const checkoutBtn = buttons.find((b) => b.textContent?.includes('Proceder al Pago'));
       checkoutBtn!.click();
       expect(component.checkout.emit).toHaveBeenCalled();
     });

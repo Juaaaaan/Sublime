@@ -3,7 +3,13 @@
   (desenfoque 12 y `shadow-raised`). Figma pide blanco al 90%, pero una banda blanca
   sobre una pagina ivory se percibe mas fria que el resto del sitio — decision D-7.
 -->
-<nav
+<!--
+  `<header>` y no solo `<nav>`: sin el, la pagina no tiene landmark de banner y quien
+  navega con lector de pantalla no puede saltar a la cabecera. El `<nav>` queda dentro,
+  envolviendo solo los enlaces, que es lo que de verdad es navegacion: el logo, el
+  selector de idioma y el carrito no lo son.
+-->
+<header
   class="fixed top-0 w-full z-50 bg-navbar/80 backdrop-blur-[12px] shadow-raised transition-all duration-300"
 >
   <div class="flex justify-between items-center px-8 md:px-12 h-header max-w-content mx-auto">
@@ -19,7 +25,7 @@
     </a>
 
     <!-- Links desktop -->
-    <div class="hidden md:flex items-center gap-8">
+    <nav class="hidden md:flex items-center gap-8" [attr.aria-label]="'nav.primary' | transloco">
       @for (link of links; track link.route) {
         <a
           [routerLink]="link.route"
@@ -31,7 +37,7 @@
           {{ link.labelKey | transloco }}
         </a>
       }
-    </div>
+    </nav>
 
     <!-- Acciones -->
     <div class="flex items-center gap-4">
@@ -132,4 +138,4 @@
       }
     </div>
   }
-</nav>
+</header>

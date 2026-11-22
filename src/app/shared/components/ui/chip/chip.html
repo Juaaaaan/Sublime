@@ -2,20 +2,28 @@
   `<ng-content>` va una sola vez, dentro de un `ng-template`: dos `<ng-content>` en ramas
   distintas de un `@if` no son equivalentes, Angular proyecta el contenido solo en el
   primero y la rama del `<span>` quedaria vacia.
+
+  El color se escribe con `[attr.class]` y no con `[class]`: al hidratar, `[class]` **anade**
+  sus clases a las que ya traia el HTML del servidor en lugar de sustituirlas. Si el estado
+  difiere entre servidor y cliente —y difiere: el prerender no sabe que idioma elegira la
+  visitante— el elemento acaba con los dos juegos de clases a la vez y gana el que este mas
+  abajo en la hoja, no el correcto. Asi salia el selector de idioma con texto blanco sobre
+  fondo claro. `[attr.class]` escribe el atributo entero, de modo que el DOM dice siempre
+  exactamente lo que calcula `classes()`.
 -->
 <ng-template #label><ng-content /></ng-template>
 
 @if (interactive()) {
   <button
     type="button"
-    [class]="classes()"
+    [attr.class]="classes()"
     [attr.aria-pressed]="selected()"
     (click)="onActivate()"
   >
     <ng-container [ngTemplateOutlet]="label" />
   </button>
 } @else {
-  <span [class]="classes()">
+  <span [attr.class]="classes()">
     <ng-container [ngTemplateOutlet]="label" />
   </span>
 }

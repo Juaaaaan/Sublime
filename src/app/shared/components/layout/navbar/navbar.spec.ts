@@ -48,6 +48,23 @@ function declaredUrls(children: Routes, parent = ''): string[] {
 }
 
 describe('NavbarComponent', () => {
+
+  // Lo encontro la primera pasada con navegador: la cabecera era un `<nav>` suelto, asi
+  // que la pagina no tenia landmark de banner y no se podia saltar a ella con un lector.
+  describe('landmarks', () => {
+    it('should expose the header as a banner landmark', () => {
+      expect(fixture.nativeElement.querySelector('header')).toBeTruthy();
+    });
+
+    it('should wrap only the links in a labelled navigation landmark', () => {
+      const nav: HTMLElement | null = fixture.nativeElement.querySelector('header nav');
+
+      expect(nav).toBeTruthy();
+      expect(nav!.getAttribute('aria-label')).toBeTruthy();
+      // El logo, el selector de idioma y el carrito no son navegacion.
+      expect(nav!.querySelector('app-language-switcher')).toBeNull();
+    });
+  });
   let component: NavbarComponent;
   let fixture: ComponentFixture<NavbarComponent>;
   let cart: CartService;

@@ -28,6 +28,34 @@ class ChipHost {
 }
 
 describe('Chip', () => {
+
+  /**
+   * El atributo `class` del DOM debe ser **exactamente** lo que calcula `classes()`.
+   *
+   * Con `[class]`, al hidratar Angular anade sus clases a las que ya traia el HTML del
+   * servidor en vez de sustituirlas. Si el estado difiere entre servidor y cliente, el
+   * elemento acaba con los dos juegos a la vez y gana el que este mas abajo en la hoja:
+   * asi el selector de idioma renderizaba texto blanco sobre fondo claro, 1.03:1, con los
+   * dos chips invisibles y ninguno marcado como activo. Se escribe con `[attr.class]`.
+   */
+  it('should write exactly the computed classes, with nothing left over', async () => {
+    fixture.componentRef.setInput('interactive', true);
+    fixture.componentRef.setInput('selected', true);
+    await fixture.whenStable();
+
+    const control: HTMLElement = fixture.nativeElement.querySelector('button');
+    const expected = component.classes().split(/\s+/).filter(Boolean).sort();
+    const rendered = control.getAttribute('class')!.split(/\s+/).filter(Boolean).sort();
+
+    expect(rendered).toEqual(expected);
+
+    fixture.componentRef.setInput('selected', false);
+    await fixture.whenStable();
+
+    const afterwards = control.getAttribute('class')!.split(/\s+/).filter(Boolean);
+    expect(afterwards).not.toContain('bg-deep-moss');
+    expect(afterwards).toContain('bg-surface-container-low');
+  });
   let component: Chip;
   let fixture: ComponentFixture<Chip>;
 

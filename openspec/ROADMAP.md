@@ -67,7 +67,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | Id  | Decisión                                                                                                                                         |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | D1  | Hay 2 Home, 2 Joyería y 3 Personalización. ¿Cuál es la definitiva de cada una? (sospecha: las "Updated" en inglés son de una iteración anterior) |
-| D2  | ¿Sitio bilingüe (es/en) o solo español? Hay títulos en inglés mezclados con cuerpo en español. Hoy Transloco tiene `defaultLang: 'en'`           |
+| ~~D2~~ | **RESUELTA 2026-11-22.** El sitio es **bilingüe es/en**. Queda por decidir el idioma por defecto: hoy Transloco arranca en `en` mientras el Figma está casi todo en español. Se propone en el change 2 `layout-navbar-footer`, que es donde vive el selector de idioma |
 | ~~D3~~ | **RESUELTA 2026-11-22.** Comprobado en Figma (nodos `3:15`, `3:71`, `3:1549`, `3:2941`): no hay ni un título serif, todo el archivo usa **Nunito Sans** variable, y el archivo no publica variables. Decisión: **tipografía y forma las manda Figma; el color lo manda `docs/DESIGN.md`** (paleta MD3 intacta). `--font-serif` se elimina. Se aplica en el change 1 `ui-primitives-sublime` |
 | D4  | Reglas de descuentos del carrito (qué tipos, cuándo aplican) y si el precio con descuento se calcula en cliente o en Supabase                    |
 | D5  | Talleres: precios, fechas, aforo y qué hace el formulario (¿email con Resend, WhatsApp o ambos?)                                                 |

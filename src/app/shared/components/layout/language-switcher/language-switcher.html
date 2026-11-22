@@ -1,0 +1,20 @@
+<!--
+  El grupo lleva su propia etiqueta accesible para que un lector anuncie de que van los
+  dos controles antes de leerlos. El texto visible de cada chip es el codigo de idioma,
+  marcado `aria-hidden` para que el nombre accesible del boton sea la frase traducida y
+  no «ES Cambiar a espanol».
+-->
+<div class="flex items-center gap-xs" role="group" [attr.aria-label]="'language.label' | transloco">
+  @for (option of options; track option.code) {
+    <app-chip
+      [interactive]="true"
+      [selected]="option.code === activeLang()"
+      (selectedChange)="choose(option.code)"
+    >
+      <span aria-hidden="true" class="text-label-sm tracking-eyebrow">{{
+        option.code | uppercase
+      }}</span>
+      <span class="sr-only">{{ option.labelKey | transloco }}</span>
+    </app-chip>
+  }
+</div>

@@ -117,6 +117,13 @@
     "open": "Abrir",
     "currency": "EUR"
   },
+  "language": {
+    "label": "Idioma",
+    "switchTo": {
+      "es": "Cambiar a español",
+      "en": "Cambiar a inglés"
+    }
+  },
   "footer": {
     "tagline": "Hecho a mano con intención.",
     "rights": "Todos los derechos reservados.",

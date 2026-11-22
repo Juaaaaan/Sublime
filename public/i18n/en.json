@@ -117,6 +117,13 @@
     "open": "Open",
     "currency": "EUR"
   },
+  "language": {
+    "label": "Language",
+    "switchTo": {
+      "es": "Switch to Spanish",
+      "en": "Switch to English"
+    }
+  },
   "footer": {
     "tagline": "Handmade with intention.",
     "rights": "All rights reserved.",

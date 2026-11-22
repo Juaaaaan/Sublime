@@ -8,14 +8,14 @@
 
 ## 2. Preferencia de idioma
 
-- [ ] 2.1 En `LangDetectorService`, implementar la precedencia **preferencia guardada → navegador o `accept-language` → `es`**, leyendo de `localStorage` tras `isPlatformBrowser` y dentro de `try/catch` (en modo privado leer puede lanzar; si falla, se cae a la detección actual). Verificación: tests de las tres ramas, incluido el caso en que el almacenamiento lanza.
-- [ ] 2.2 Guardar la elección al cambiar de idioma, con la misma guarda de plataforma. Verificación: un test afirma que tras elegir idioma el valor queda guardado, y que en plataforma servidor no se toca el almacenamiento.
-- [ ] 2.3 Comprobar SSR: `npm run build` prerenderiza las 5 rutas sin error y `npm run test:ssr` sigue en verde. Es la primera vez que se puede comprobar de verdad, gracias al change `ssr-allowed-hosts`. Verificación: salida de los dos comandos.
+- [x] 2.1 En `LangDetectorService`, implementar la precedencia **preferencia guardada → navegador o `accept-language` → `es`**, leyendo de `localStorage` tras `isPlatformBrowser` y dentro de `try/catch` (en modo privado leer puede lanzar; si falla, se cae a la detección actual). Verificación: tests de las tres ramas, incluido el caso en que el almacenamiento lanza.
+- [x] 2.2 Guardar la elección al cambiar de idioma, con la misma guarda de plataforma. Verificación: un test afirma que tras elegir idioma el valor queda guardado, y que en plataforma servidor no se toca el almacenamiento.
+- [x] 2.3 Comprobar SSR: `npm run build` prerenderiza las 5 rutas sin error y `npm run test:ssr` sigue en verde. Es la primera vez que se puede comprobar de verdad, gracias al change `ssr-allowed-hosts`. Verificación: salida de los dos comandos.
 
 ## 3. Selector de idioma
 
-- [ ] 3.1 Crear el componente del selector reutilizando `app-chip` en modo interactivo: dos controles `ES`/`EN`, el activo distinguido y expuesto con `aria-pressed`, etiquetas accesibles por Transloco. No está en el Figma: se diseña con los tokens existentes, en la línea tipográfica de los enlaces (12px, `tracking-eyebrow`). Verificación: su spec cubre elegir idioma, que el activo se expone, y que el texto no está escrito a mano; ≥80% de cobertura del fichero.
-- [ ] 3.2 Cubrir que al elegir idioma cambia el contenido traducido sin recargar, y que la elección sobrevive a una recarga simulada (segundo arranque del servicio). Verificación: ambos casos en verde.
+- [x] 3.1 Crear el componente del selector reutilizando `app-chip` en modo interactivo: dos controles `ES`/`EN`, el activo distinguido y expuesto con `aria-pressed`, etiquetas accesibles por Transloco. No está en el Figma: se diseña con los tokens existentes, en la línea tipográfica de los enlaces (12px, `tracking-eyebrow`). Verificación: su spec cubre elegir idioma, que el activo se expone, y que el texto no está escrito a mano; ≥80% de cobertura del fichero.
+- [x] 3.2 Cubrir que al elegir idioma cambia el contenido traducido sin recargar, y que la elección sobrevive a una recarga simulada (segundo arranque del servicio). Verificación: ambos casos en verde.
 
 ## 4. Cabecera
 

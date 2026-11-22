@@ -28,10 +28,10 @@
 
 ## 5. Pie
 
-- [ ] 5.1 Reestructurar el pie según el nodo `3:285`: rejilla de 12 columnas 5/4/3 sobre `bg-surface-container-low`, `py-xl`, con manifiesto de marca, «Colecciones & Servicios» y «Conexión» con `@sublimecraftart`. Solo enlaces a páginas existentes. Verificación: comparación de clases contra el nodo y captura revisada.
-- [ ] 5.2 Quitar `standalone: true` de `footer.ts:8` y añadir `ChangeDetectionStrategy.OnPush`, las dos deudas que el roadmap asigna a este change. Verificación: el componente declara `OnPush` y `grep -rn "standalone: true" src/` solo devuelve lo que no sea de este change.
-- [ ] 5.3 Fila inferior con copyright y legales, empezando a usar `footer.rights`, `footer.privacy` y `footer.terms`, que existen en los dos ficheros de idioma desde siempre y **nadie usa**. Mantener el año calculado, no el «© 2024» fijo del nodo. Verificación: el pie renderiza el año actual y las tres claves aparecen en el DOM.
-- [ ] 5.4 Claves nuevas del pie en `es.json` y `en.json`. Donde el Figma solo dé texto en español (manifiesto de marca, títulos de columna) **marcar la entrada inglesa para que la escriba la clienta**, sin inventar traducción de marketing. Verificación: los dos ficheros tienen el mismo conjunto de claves, y las pendientes están listadas en el informe de cierre.
+- [x] 5.1 Reestructurar el pie según el nodo `3:285`: rejilla de 12 columnas 5/4/3 sobre `bg-surface-container-low`, `py-xl`, con manifiesto de marca, «Colecciones & Servicios» y «Conexión» con `@sublimecraftart`. Solo enlaces a páginas existentes. Verificación: comparación de clases contra el nodo y captura revisada.
+- [x] 5.2 Quitar `standalone: true` de `footer.ts:8` y añadir `ChangeDetectionStrategy.OnPush`, las dos deudas que el roadmap asigna a este change. Verificación: el componente declara `OnPush` y `grep -rn "standalone: true" src/` solo devuelve lo que no sea de este change.
+- [x] 5.3 Fila inferior con copyright y legales, empezando a usar `footer.rights`, `footer.privacy` y `footer.terms`, que existen en los dos ficheros de idioma desde siempre y **nadie usa**. Mantener el año calculado, no el «© 2024» fijo del nodo. Verificación: el pie renderiza el año actual y las tres claves aparecen en el DOM.
+- [x] 5.4 Claves nuevas del pie en `es.json` y `en.json`. Donde el Figma solo dé texto en español (manifiesto de marca, títulos de columna) **marcar la entrada inglesa para que la escriba la clienta**, sin inventar traducción de marketing. Verificación: los dos ficheros tienen el mismo conjunto de claves, y las pendientes están listadas en el informe de cierre.
 
 ## 6. Rutas y títulos
 

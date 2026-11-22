@@ -139,9 +139,21 @@
     "rights": "Todos los derechos reservados.",
     "privacy": "Política de Privacidad",
     "terms": "Términos de Servicio",
+    "manifesto": "Celebración del arte botánico y los procesos artesanales lentos. Piezas elaboradas cuidadosamente a mano con texturas orgánicas, metales nobles y textiles naturales que honran la serenidad y la belleza atemporal.",
+    "studio": "Estudio & Taller · Piezas únicas",
+    "sections": {
+      "collections": "Colecciones & Servicios",
+      "connection": "Conexión"
+    },
+    "connection": {
+      "intro": "Sigue el proceso creativo diario, aperturas de taller y nuevas ediciones botánicas.",
+      "instagram": "Instagram: {{handle}} (se abre en una pestaña nueva)"
+    },
     "links": {
+      "collections": "Colecciones",
       "care": "Cuidados y envíos",
-      "contact": "Contacto"
+      "stock": "Stock",
+      "contact": "Contacto de Estudio"
     }
   },
   "seo": {

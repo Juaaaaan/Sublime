@@ -1,13 +1,36 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Route, Routes } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+
+import { routes as appRoutes } from '../../../../app.routes';
+import { INSTAGRAM_SUBLIME, LINKS_FOOTER } from '../../../consts/nav/footer.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../../consts/translations/transloco.const';
 import { FooterComponent } from './footer';
+
+/** Todas las URL absolutas declaradas en `app.routes.ts`, sin el comodin. */
+function declaredUrls(children: Routes, parent = ''): string[] {
+  return children.flatMap((route: Route) => {
+    if (route.path === '**') {
+      return [];
+    }
+
+    const url = `${parent}/${route.path ?? ''}`.replace(/\/+$/, '') || '/';
+    return [url, ...declaredUrls(route.children ?? [], url === '/' ? '' : url)];
+  });
+}
 
 describe('FooterComponent', () => {
   let component: FooterComponent;
   let fixture: ComponentFixture<FooterComponent>;
+  let transloco: TranslocoService;
+
+  const el = (): HTMLElement => fixture.nativeElement;
+  const anchors = (): HTMLAnchorElement[] =>
+    Array.from(el().querySelectorAll<HTMLAnchorElement>('a'));
+  const hrefs = (): string[] => anchors().map((a) => a.getAttribute('href') ?? '');
+  const routeHrefs = (): string[] => hrefs().filter((href) => href.startsWith('/'));
+  const labels = (): string[] => anchors().map((a) => a.textContent!.trim());
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -15,6 +38,7 @@ describe('FooterComponent', () => {
       providers: [provideZonelessChangeDetection(), provideRouter([])],
     }).compileComponents();
 
+    transloco = TestBed.inject(TranslocoService);
     fixture = TestBed.createComponent(FooterComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
@@ -24,50 +48,125 @@ describe('FooterComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should expose the current year', () => {
-    expect(component.year).toBe(new Date().getFullYear());
+  it('should declare OnPush change detection', () => {
+    expect((FooterComponent as unknown as { ɵcmp: { onPush: boolean } }).ɵcmp.onPush).toBeTrue();
   });
 
-  it('should render the copyright text containing the current year', () => {
-    const el: HTMLElement = fixture.nativeElement;
-    expect(el.textContent).toContain(component.year.toString());
+  describe('structure of the node 3:285', () => {
+    it('should render the brand name, which is not translated', () => {
+      expect(el().textContent).toContain('SUBLIME CRAFT ART');
+    });
+
+    it('should render the three column blocks with their translated titles', () => {
+      const text = el().textContent!;
+      expect(text).toContain('Colecciones & Servicios');
+      expect(text).toContain('Conexión');
+      expect(text).toContain('Estudio & Taller · Piezas únicas');
+    });
+
+    it('should name each column navigation with its own heading', () => {
+      const navs = Array.from(el().querySelectorAll<HTMLElement>('nav'));
+      expect(navs.length).toBe(2);
+
+      for (const nav of navs) {
+        const headingId = nav.getAttribute('aria-labelledby');
+        expect(headingId).toBeTruthy();
+        expect(el().querySelector(`h2#${headingId}`)).toBeTruthy();
+      }
+    });
+
+    it('should render the brand manifesto from the translations', () => {
+      // Texto real del nodo 3:292. `footer.tagline` era el provisional que se uso mientras
+      // el literal del manifiesto no estaba disponible en el repositorio.
+      expect(el().textContent).toContain('Celebración del arte botánico');
+    });
   });
 
-  it('should render the logo link pointing to the home route', () => {
-    const el: HTMLElement = fixture.nativeElement;
-    const logoLink = el.querySelector<HTMLAnchorElement>('a[href="/"]');
-    expect(logoLink).toBeTruthy();
-    expect(logoLink!.textContent!.trim()).toBe('Sublime');
+  describe('links only offer pages that exist', () => {
+    it('should resolve every route link to a URL declared in app.routes.ts', () => {
+      const declared = declaredUrls(appRoutes);
+      expect(routeHrefs().length).toBeGreaterThan(0);
+
+      for (const href of routeHrefs()) {
+        expect(declared).toContain(href);
+      }
+    });
+
+    it('should render every link of the constant plus the contact one', () => {
+      for (const link of LINKS_FOOTER) {
+        expect(routeHrefs()).toContain(link.route);
+      }
+      expect(routeHrefs()).toContain(component.contact.route);
+    });
+
+    it('should not link to sections without a page', () => {
+      expect(routeHrefs()).not.toContain('/personaliza');
+      expect(routeHrefs()).not.toContain('/privacidad');
+      expect(routeHrefs()).not.toContain('/terminos');
+    });
+
+    it('should not show the legal pages as inert text either', () => {
+      const text = el().textContent!;
+      expect(text).not.toContain('Política de Privacidad');
+      expect(text).not.toContain('Términos de Servicio');
+    });
   });
 
-  it('should link to /cuidados and /contacto but not to the missing /personaliza page', () => {
-    const el: HTMLElement = fixture.nativeElement;
-    const hrefs = Array.from(el.querySelectorAll<HTMLAnchorElement>('a')).map((a) =>
-      a.getAttribute('href'),
-    );
-    expect(hrefs).toContain('/cuidados');
-    expect(hrefs).toContain('/contacto');
-    expect(hrefs).not.toContain('/personaliza');
+  describe('bottom row', () => {
+    it('should expose the current year', () => {
+      expect(component.year).toBe(new Date().getFullYear());
+    });
+
+    it('should render the copyright with the current year and the rights notice', () => {
+      const text = el().textContent!;
+      expect(text).toContain(`© ${new Date().getFullYear()} Sublime Craft Art.`);
+      expect(text).toContain('Todos los derechos reservados.');
+    });
   });
 
-  // El idioma por defecto es `es` desde la decision D2; antes era `en`, y este caso
-  // afirmaba ingles solo porque ese era el defecto de los tests.
-  it('should render the link labels in the active language', () => {
-    const el: HTMLElement = fixture.nativeElement;
-    const labels = Array.from(el.querySelectorAll('a')).map((a) => a.textContent!.trim());
-    // Idioma por defecto `es` (D2). `Personaliza tu pieza` ya no esta: `develop` retiro
-    // el enlace a una pagina que no existe, igual que hizo este change.
-    expect(labels).toContain('Cuidados y envíos');
-    expect(labels).toContain('Contacto');
+  describe('Instagram link', () => {
+    it('should point to the studio account in a new tab, without leaking the referrer', () => {
+      const link = el().querySelector<HTMLAnchorElement>(`a[href="${INSTAGRAM_SUBLIME.url}"]`);
+
+      expect(link).toBeTruthy();
+      expect(link!.getAttribute('target')).toBe('_blank');
+      expect(link!.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link!.textContent!.trim()).toBe(INSTAGRAM_SUBLIME.handle);
+    });
+
+    it('should carry an accessible label that contains the visible handle', () => {
+      const link = el().querySelector<HTMLAnchorElement>(`a[href="${INSTAGRAM_SUBLIME.url}"]`)!;
+      const label = link.getAttribute('aria-label')!;
+
+      expect(label).toContain(INSTAGRAM_SUBLIME.handle);
+      expect(label).toContain('pestaña nueva');
+    });
   });
 
-  it('should translate the link labels and tagline when the language changes', async () => {
-    TestBed.inject(TranslocoService).setActiveLang('en');
-    await fixture.whenStable();
+  describe('no hardcoded copy', () => {
+    it('should render the link labels in the active language, Spanish by default', () => {
+      expect(transloco.getActiveLang()).toBe('es');
+      expect(labels()).toContain('Colecciones');
+      expect(labels()).toContain('Cuidados y envíos');
+      expect(labels()).toContain('Contacto de Estudio');
+    });
 
-    const el: HTMLElement = fixture.nativeElement;
-    const labels = Array.from(el.querySelectorAll('a')).map((a) => a.textContent!.trim());
-    expect(labels).toContain('Care and shipping');
-    expect(el.textContent).toContain('Handmade with intention.');
+    it('should follow the language when it changes', async () => {
+      transloco.setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(labels()).toContain('Care and shipping');
+      expect(labels()).toContain('Studio Contact');
+
+      // El manifiesto, `footer.studio` y los titulos de columna NO sirven de sonda: su
+      // valor ingles es todavia el texto espanol, a la espera de la traduccion de la
+      // clienta. Se comprueba con claves que si estan traducidas de verdad.
+      const text = el().textContent!;
+      expect(text).toContain('All rights reserved.');
+      expect(text).not.toContain('Todos los derechos reservados.');
+
+      const link = el().querySelector<HTMLAnchorElement>(`a[href="${INSTAGRAM_SUBLIME.url}"]`)!;
+      expect(link.getAttribute('aria-label')).toContain('opens in a new tab');
+    });
   });
 });

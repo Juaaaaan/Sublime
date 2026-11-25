@@ -162,4 +162,29 @@ describe('LangDetectorService', () => {
       expect(write).not.toHaveBeenCalled();
     });
   });
+
+  /**
+   * B-1 de la revision de QA: las 5 paginas prerenderizadas declaraban `lang="en"` y
+   * servian espanol. Un lector de pantalla elige la voz por ese atributo, asi que
+   * pronunciaba el castellano con fonetica inglesa. WCAG 3.1.1, nivel A.
+   */
+  describe('document language', () => {
+    it('should declare the resolved language on the document', () => {
+      configure('browser');
+      const service = TestBed.inject(LangDetectorService);
+      service.detect();
+
+      expect(document.documentElement.lang).toBe(TestBed.inject(TranslocoService).getActiveLang());
+    });
+
+    it('should follow an explicit choice', () => {
+      configure('browser');
+      const service = TestBed.inject(LangDetectorService);
+      service.setLang('en');
+      expect(document.documentElement.lang).toBe('en');
+
+      service.setLang('es');
+      expect(document.documentElement.lang).toBe('es');
+    });
+  });
 });

@@ -28,6 +28,27 @@ class ChipHost {
 }
 
 describe('Chip', () => {
+  let component: Chip;
+  let fixture: ComponentFixture<Chip>;
+
+  const span = () => fixture.nativeElement.querySelector('span') as HTMLElement | null;
+  const button = () => fixture.nativeElement.querySelector('button') as HTMLButtonElement | null;
+  const chip = () => (button() ?? span()) as HTMLElement;
+  const classList = () => chip().className.split(/\s+/);
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Chip, ChipHost],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Chip);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
 
   /**
    * El atributo `class` del DOM debe ser **exactamente** lo que calcula `classes()`.
@@ -56,26 +77,40 @@ describe('Chip', () => {
     expect(afterwards).not.toContain('bg-deep-moss');
     expect(afterwards).toContain('bg-surface-container-low');
   });
-  let component: Chip;
-  let fixture: ComponentFixture<Chip>;
 
-  const span = () => fixture.nativeElement.querySelector('span') as HTMLElement | null;
-  const button = () => fixture.nativeElement.querySelector('button') as HTMLButtonElement | null;
-  const chip = () => (button() ?? span()) as HTMLElement;
-  const classList = () => chip().className.split(/\s+/);
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Chip, ChipHost],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(Chip);
-    component = fixture.componentInstance;
+  /**
+   * Lo anterior pasa igual con `[class]`, porque en un test de cliente Angular tambien
+   * retira las clases que el mismo puso: no distingue el arreglo del fallo. Lo que de
+   * verdad caracteriza al bug es que el elemento llegue con tokens que el componente **no**
+   * ha calculado —los del HTML del servidor, con otro estado— y que el siguiente ciclo no
+   * los quite, porque `[class]` solo retira lo que es suyo.
+   *
+   * Aqui se siembra ese resto en el DOM y se provoca un cambio de estado: con
+   * `[attr.class]` el atributo se reescribe entero y el resto desaparece; con `[class]`
+   * sobrevive y el chip queda con dos juegos de color a la vez, que es el fallo de 1,03:1.
+   */
+  it('should drop classes it did not compute when the state changes', async () => {
+    fixture.componentRef.setInput('interactive', true);
+    fixture.componentRef.setInput('selected', false);
     await fixture.whenStable();
-  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    const control: HTMLElement = fixture.nativeElement.querySelector('button');
+
+    // Lo que dejaria el marcado del servidor renderizado con el estado contrario.
+    control.classList.add('bg-deep-moss', 'text-on-primary');
+
+    fixture.componentRef.setInput('selected', true);
+    await fixture.whenStable();
+
+    expect(control.getAttribute('class')).toBe(component.classes());
+
+    fixture.componentRef.setInput('selected', false);
+    await fixture.whenStable();
+
+    const tokens = control.getAttribute('class')!.split(/\s+/).filter(Boolean);
+    expect(tokens).not.toContain('bg-deep-moss');
+    expect(tokens).not.toContain('text-on-primary');
+    expect(control.getAttribute('class')).toBe(component.classes());
   });
 
   it('should declare OnPush change detection', () => {

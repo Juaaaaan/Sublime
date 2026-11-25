@@ -14,13 +14,15 @@
 >
   <div class="flex justify-between items-center px-8 md:px-12 h-header max-w-content mx-auto">
     <!--
-      Logo. Las dos lineas son el nombre de la marca, no texto de interfaz: no pasan por
-      i18n, igual que no se traduce el nombre de una persona.
+      «SUBLIME CRAFT ART» es el nombre de la marca y no pasa por i18n, igual que no se
+      traduce el nombre de una persona. La segunda linea si es descripcion, no nombre, y
+      el pie ya trata su equivalente (`footer.studio`) como texto traducible: dejar una en
+      el marcado y la otra en i18n seria incoherente.
     -->
     <a routerLink="/" class="flex flex-col" (click)="closeMenu()">
       <span class="text-h3 tracking-h2 text-deep-moss">SUBLIME CRAFT ART</span>
       <span class="text-label-sm font-extrabold tracking-eyebrow uppercase text-secondary">
-        ESTUDIO BOTÁNICO
+        {{ 'nav.studioTagline' | transloco }}
       </span>
     </a>
 

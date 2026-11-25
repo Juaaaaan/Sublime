@@ -32,11 +32,33 @@ describe('Hero', () => {
     expect(el.textContent).toContain('Ver colecciones');
   });
 
+  /**
+   * Prueba el cambio de idioma en las **dos direcciones**. Al pasar `defaultLang` a `es`
+   * este caso quedo pidiendo `setActiveLang('es')`, que es el idioma que ya estaba activo:
+   * el test seguia verde sin que nada cambiase de idioma, y habria pasado igual con el
+   * fichero `en` roto. La sonda tiene que ser el idioma que **no** es el de arranque.
+   */
   it('should translate the hero texts when the language changes', async () => {
-    TestBed.inject(TranslocoService).setActiveLang('es');
+    const transloco = TestBed.inject(TranslocoService);
+    const el: HTMLElement = fixture.nativeElement;
+
+    expect(transloco.getActiveLang()).toBe('es');
+
+    transloco.setActiveLang('en');
     await fixture.whenStable();
 
-    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('h1')!.textContent).toContain('Wearable');
+    expect(el.querySelector('h1')!.textContent).not.toContain('Belleza');
+    expect(el.querySelector('h1 em')!.textContent).toBe('ethereal');
+    expect(el.querySelector('img')!.getAttribute('alt')).toBe(
+      'Handcrafted resin jewelry by Sublime',
+    );
+    expect(el.textContent).toContain('View collections');
+    expect(el.textContent).toContain('Our story');
+
+    transloco.setActiveLang('es');
+    await fixture.whenStable();
+
     expect(el.querySelector('h1')!.textContent).toContain('Belleza');
     expect(el.querySelector('img')!.getAttribute('alt')).toBe(
       'Joyería artesanal de resina de Sublime',

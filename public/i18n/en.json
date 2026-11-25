@@ -1,6 +1,16 @@
 {
+  "_pendingTranslation": [
+    "Estas claves llevan el texto español como provisional, a la espera de la traducción de la clienta.",
+    "footer.manifesto",
+    "footer.studio",
+    "footer.sections.collections",
+    "footer.sections.connection",
+    "footer.connection.intro",
+    "nav.studioTagline"
+  ],
   "nav": {
     "primary": "Main navigation",
+    "studioTagline": "Estudio botánico",
     "home": "Home",
     "collections": "Collections",
     "care": "Care & Times",

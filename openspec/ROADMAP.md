@@ -93,6 +93,41 @@ Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 | Áreas táctiles por debajo de 44px: botón `sm` (28px) y fila de opción de radio (~20px) | Change 15 (móvil) |
 | `/contacto` mezcla idiomas: H1 «Let's connect» sobre formulario en español | Decisión D2 |
 
+## Decidido el 2026-11-25: barrido del lenguaje «botánico»
+
+El usuario confirma que Sublime es una **tienda de joyería artesanal en resina**, no un estudio
+botánico. Lo botánico no lo introdujo ningún change: viene del Figma (`ESTUDIO BOTÁNICO` en el
+nodo `3:333`, «The Botanical Elements» en el `3:71`) y del propio sistema de diseño, que se llama
+«Botanical Minimalism». Hay que decidir si cae la palabra, el concepto, o los dos — las piezas del
+diseño **sí** son flores prensadas en resina.
+
+Va como **change propio** (`brand-language-sweep`), no dentro de uno de página, porque cambia
+identidad de marca y debe verlo Ester. Alcance:
+
+| Qué | Dónde |
+| --- | --- |
+| `footer.manifesto`, `footer.connection.intro` | `public/i18n/*.json`, escritas en el change 2 a partir de los nodos `3:292` y `3:316` |
+| `collections.hero.chapters.first.types.ingredients`, `collections.info_cards.second.description` | `public/i18n/*.json`, preexistentes |
+| Nombre del sistema de diseño | `docs/DESIGN.md`, `.claude/rules/design-system.md`, `CLAUDE.md` |
+| Títulos de sección del home y de colecciones | Changes 3 y 11, que deben revisar los suyos |
+
+Ya hecho en el change 2: el subtítulo de la cabecera pasó de «Estudio botánico» a
+«Joyería artesanal en resina» / «Handmade resin jewellery».
+
+## Texto de marca escrito por máquina, pendiente de revisión de Ester
+
+Estas cadenas **no las escribió una persona**. Funcionan, están traducidas y pasan las puertas,
+pero son voz de marca y deberían leerse antes de publicarse:
+
+| Clave | Quién |
+| --- | --- |
+| `nav.studioTagline` (es y en) | Redactada en el change 2 |
+| `footer.manifesto` (en) | Traducción del español del nodo `3:292` |
+| `footer.connection.intro` (en) | Traducción del nodo `3:316` |
+| `footer.studio`, `footer.sections.*` (en) | Traducciones del change 2 |
+
+No bloquean ninguna PR. Se cierran cuando Ester las revise, o en el `brand-language-sweep`.
+
 ## Definición de terminado (cada change)
 
 - Todas las tareas de `tasks.md` marcadas con prueba.

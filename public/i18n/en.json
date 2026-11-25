@@ -1,16 +1,7 @@
 {
-  "_pendingTranslation": [
-    "Estas claves llevan el texto español como provisional, a la espera de la traducción de la clienta.",
-    "footer.manifesto",
-    "footer.studio",
-    "footer.sections.collections",
-    "footer.sections.connection",
-    "footer.connection.intro",
-    "nav.studioTagline"
-  ],
   "nav": {
     "primary": "Main navigation",
-    "studioTagline": "Estudio botánico",
+    "studioTagline": "Handmade botanical art",
     "home": "Home",
     "collections": "Collections",
     "care": "Care & Times",
@@ -150,14 +141,14 @@
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "manifesto": "Celebración del arte botánico y los procesos artesanales lentos. Piezas elaboradas cuidadosamente a mano con texturas orgánicas, metales nobles y textiles naturales que honran la serenidad y la belleza atemporal.",
-    "studio": "Estudio & Taller · Piezas únicas",
+    "manifesto": "A celebration of botanical art and the slow pace of making by hand. Pieces shaped with care from organic textures, fine metals and natural textiles, in honour of stillness and of beauty that does not date.",
+    "studio": "Studio & workshop · One-of-a-kind pieces",
     "sections": {
-      "collections": "Colecciones & Servicios",
-      "connection": "Conexión"
+      "collections": "Collections & services",
+      "connection": "Connection"
     },
     "connection": {
-      "intro": "Sigue el proceso creativo diario, aperturas de taller y nuevas ediciones botánicas.",
+      "intro": "Follow the daily making, workshop openings and new botanical editions.",
       "instagram": "Instagram: {{handle}} (opens in a new tab)"
     },
     "links": {

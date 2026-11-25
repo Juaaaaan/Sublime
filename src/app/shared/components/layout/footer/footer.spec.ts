@@ -158,11 +158,13 @@ describe('FooterComponent', () => {
       expect(labels()).toContain('Care and shipping');
       expect(labels()).toContain('Studio Contact');
 
-      // El manifiesto, `footer.studio` y los titulos de columna NO sirven de sonda: su
-      // valor ingles es todavia el texto espanol, a la espera de la traduccion de la
-      // clienta. Se comprueba con claves que si estan traducidas de verdad.
+      // Todo el pie esta traducido, incluidos el manifiesto y los titulos de columna, que
+      // durante un tiempo llevaron el texto espanol como provisional.
       const text = el().textContent!;
       expect(text).toContain('All rights reserved.');
+      expect(text).toContain('Collections & services');
+      expect(text).toContain('A celebration of botanical art');
+      expect(text).not.toContain('Celebración del arte botánico');
       expect(text).not.toContain('Todos los derechos reservados.');
 
       const link = el().querySelector<HTMLAnchorElement>(`a[href="${INSTAGRAM_SUBLIME.url}"]`)!;

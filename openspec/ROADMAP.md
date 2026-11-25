@@ -93,26 +93,28 @@ Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 | Áreas táctiles por debajo de 44px: botón `sm` (28px) y fila de opción de radio (~20px) | Change 15 (móvil) |
 | `/contacto` mezcla idiomas: H1 «Let's connect» sobre formulario en español | Decisión D2 |
 
-## Decidido el 2026-11-25: barrido del lenguaje «botánico»
+## Decidido el 2026-11-25: qué autoridad tiene el texto del Figma
 
-El usuario confirma que Sublime es una **tienda de joyería artesanal en resina**, no un estudio
-botánico. Lo botánico no lo introdujo ningún change: viene del Figma (`ESTUDIO BOTÁNICO` en el
-nodo `3:333`, «The Botanical Elements» en el `3:71`) y del propio sistema de diseño, que se llama
-«Botanical Minimalism». Hay que decidir si cae la palabra, el concepto, o los dos — las piezas del
-diseño **sí** son flores prensadas en resina.
+Hablado con Ester. **Sublime vende joyas de resina.** La temática botánica actual se queda como
+estética, pero el negocio es la venta de joyería, no un estudio botánico.
 
-Va como **change propio** (`brand-language-sweep`), no dentro de uno de página, porque cambia
-identidad de marca y debe verlo Ester. Alcance:
+Y el dato que más cambia cómo se trabaja de aquí en adelante: **el texto del Figma lo generó la
+IA de Stitch, no Ester**. Puede ser impreciso y en algunos sitios lo es. Consecuencia práctica
+para los changes 3 a 16:
 
-| Qué | Dónde |
-| --- | --- |
-| `footer.manifesto`, `footer.connection.intro` | `public/i18n/*.json`, escritas en el change 2 a partir de los nodos `3:292` y `3:316` |
-| `collections.hero.chapters.first.types.ingredients`, `collections.info_cards.second.description` | `public/i18n/*.json`, preexistentes |
-| Nombre del sistema de diseño | `docs/DESIGN.md`, `.claude/rules/design-system.md`, `CLAUDE.md` |
-| Títulos de sección del home y de colecciones | Changes 3 y 11, que deben revisar los suyos |
+- Del Figma se implementa la **estructura**: maquetación, tipografía, color, espaciado, jerarquía.
+- El **texto** es relleno, no voz de marca. Se copia porque hace falta algo, pero no se defiende
+  como si fuera decisión de la clienta, y toda cadena nueva o copiada del Figma entra en la tabla
+  de «texto pendiente de revisión» de abajo.
+- Si un texto del Figma **contradice el negocio** —describe algo que la tienda no vende, o nombra
+  mal lo que hace— se corrige al implementarlo y se anota. No se arrastra por fidelidad.
 
-Ya hecho en el change 2: el subtítulo de la cabecera pasó de «Estudio botánico» a
-«Joyería artesanal en resina» / «Handmade resin jewellery».
+Ya corregido así: el subtítulo de la cabecera pasó de «Estudio botánico» a «Joyería artesanal en
+resina» / «Handmade resin jewellery» en el change 2.
+
+**No hace falta un `brand-language-sweep`**: la palabra «botánico» describe bien las piezas del
+diseño (flores prensadas en resina) y la estética se mantiene. Lo que sí queda pendiente es que
+alguien lea el texto, y eso es la tabla siguiente.
 
 ## Texto de marca escrito por máquina, pendiente de revisión de Ester
 

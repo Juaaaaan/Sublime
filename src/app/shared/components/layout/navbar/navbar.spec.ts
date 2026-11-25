@@ -48,7 +48,6 @@ function declaredUrls(children: Routes, parent = ''): string[] {
 }
 
 describe('NavbarComponent', () => {
-
   // Lo encontro la primera pasada con navegador: la cabecera era un `<nav>` suelto, asi
   // que la pagina no tenia landmark de banner y no se podia saltar a ella con un lector.
   describe('landmarks', () => {
@@ -374,5 +373,143 @@ describe('NavbarComponent', () => {
     await settle();
 
     expect(component.menuOpen()).toBe(false);
+  });
+
+  /**
+   * Hallazgos de la revision de diseno y accesibilidad de la segunda pasada. El pie ya
+   * ponia el anillo de foco del sitio en sus tres enlaces; la cabecera no lo llevaba en
+   * ninguno de sus cinco controles, asi que el foco se veia con el contorno por defecto
+   * del navegador, que no es el del sistema de diseno.
+   */
+  describe('focus and target size', () => {
+    const focusRing = [
+      'focus-visible:outline-2',
+      'focus-visible:outline-offset-2',
+      'focus-visible:outline-primary',
+    ];
+
+    it('should give every control in the header the focus ring of the site', async () => {
+      component.toggleMenu();
+      await settle();
+
+      const panel = el().querySelector<HTMLElement>(`#${component.menuPanelId}`)!;
+      const controls: HTMLElement[] = [
+        el().querySelector<HTMLAnchorElement>('a[href="/"]')!,
+        ...navLinks(),
+        cartButton(),
+        hamburger(),
+        ...Array.from(panel.querySelectorAll<HTMLAnchorElement>('a')),
+      ];
+
+      expect(controls.length).toBeGreaterThan(5);
+
+      for (const control of controls) {
+        const classes = control.className.split(/\s+/);
+        for (const token of focusRing) {
+          expect(classes).withContext(`${control.tagName}: ${control.className}`).toContain(token);
+        }
+      }
+    });
+
+    // La regla del proyecto pide 44px de area accionable en movil; los dos botones de solo
+    // icono eran un SVG de 24x24 sin padding.
+    it('should give the icon-only buttons a 44px target', () => {
+      for (const button of [cartButton(), hamburger()]) {
+        const classes = button.className.split(/\s+/);
+        expect(classes).toContain('min-h-11');
+        expect(classes).toContain('min-w-11');
+        expect(classes).toContain('inline-flex');
+      }
+    });
+  });
+
+  describe('alignment and tokens', () => {
+    const header = (): HTMLElement => el().querySelector('header')!;
+    const row = (): HTMLElement => header().querySelector('div')!;
+
+    // La cabecera usaba `px-8 md:px-12` (88px a 1280px) y el pie `px-margin-safe` (72px):
+    // los dos rotulos «SUBLIME CRAFT ART» se desplazaban 16px entre si.
+    it('should use the same safe margin as the footer', () => {
+      const classes = row().className.split(/\s+/);
+
+      expect(classes).toContain('px-margin-safe');
+      expect(classes).not.toContain('px-8');
+      expect(classes).not.toContain('md:px-12');
+    });
+
+    // `backdrop-blur-[12px]` era un valor arbitrario innecesario: `--blur-md` ya es 12px.
+    it('should take the blur and the opacity from tokens, not arbitrary values', () => {
+      const classes = header().className.split(/\s+/);
+
+      expect(classes).toContain('backdrop-blur-md');
+      expect(classes).not.toContain('backdrop-blur-[12px]');
+      // Al 80% el subtitulo sobre una foto negra daba 3.80:1; el nodo pide 90%.
+      expect(classes).toContain('bg-navbar/90');
+    });
+
+    it('should separate the desktop links by the grid gutter', () => {
+      expect(el().querySelector('header > div > nav')!.className.split(/\s+/)).toContain(
+        'gap-gutter',
+      );
+    });
+
+    // El nodo pide -0.6px de tracking en el rotulo, que es `tracking-h1`, no `tracking-h2`.
+    it('should set the wordmark tracking from the node', () => {
+      const wordmark = el().querySelector<HTMLElement>('a[href="/"] span')!;
+
+      expect(wordmark.textContent!.trim()).toBe('SUBLIME CRAFT ART');
+      expect(wordmark.className.split(/\s+/)).toContain('tracking-h1');
+    });
+
+    /**
+     * La barra es translucida y fija: al desplazar deja pasar lo que haya debajo. Con una
+     * foto casi negra, `text-secondary` se queda en 3.80:1 y falla el 4.5:1 de SC 1.4.3;
+     * `text-on-surface-variant` da 7.07:1 sobre el peor fondo efectivo al 90% (#dfe1d8).
+     */
+    it('should write the tagline in a colour that survives a dark photo behind the bar', () => {
+      const tagline = el().querySelectorAll<HTMLElement>('a[href="/"] span')[1];
+      const classes = tagline.className.split(/\s+/);
+
+      expect(classes).toContain('text-on-surface-variant');
+      expect(classes).not.toContain('text-secondary');
+    });
+
+    // El contador: blanco a 12px, y separado del trazo del icono con un anillo del color
+    // de la barra. Con `variant="primary" size="sm"` era #949e8d a 10px sobre el carrito.
+    it('should render the cart counter as a legible disc over the icon', async () => {
+      cart.addItem(mockProduct);
+      await settle();
+
+      const badge = el().querySelector<HTMLElement>('app-badge span')!;
+      const badgeClasses = badge.className.split(/\s+/);
+
+      expect(badgeClasses).toContain('text-on-primary');
+      expect(badgeClasses).toContain('text-label-sm');
+      expect(badgeClasses).not.toContain('text-label-xs');
+
+      const ring = el()
+        .querySelector<HTMLElement>('app-badge')!
+        .parentElement!.className.split(/\s+/);
+      expect(ring).toContain('ring-2');
+      expect(ring).toContain('ring-navbar');
+    });
+  });
+
+  // El panel pequeno era un `<div>`: en movil, donde el `<nav>` de escritorio esta oculto,
+  // la pagina se quedaba sin landmark de navegacion.
+  it('should expose the small-screen panel as a labelled navigation landmark', async () => {
+    component.toggleMenu();
+    await settle();
+
+    const panel = el().querySelector<HTMLElement>(`#${component.menuPanelId}`)!;
+
+    expect(panel.tagName).toBe('NAV');
+    expect(panel.getAttribute('aria-label')).toBeTruthy();
+  });
+
+  it('should not declare a stylesheet it does not have', () => {
+    const def = NavbarComponent as unknown as { ɵcmp: { styles: string[] } };
+
+    expect(def.ɵcmp.styles ?? []).toEqual([]);
   });
 });

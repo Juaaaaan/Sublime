@@ -132,8 +132,12 @@
   "language": {
     "label": "Language",
     "switchTo": {
-      "es": "Switch to Spanish",
-      "en": "Switch to English"
+      "es": "switch to Spanish",
+      "en": "switch to English"
+    },
+    "selected": {
+      "es": "Spanish, selected",
+      "en": "English, selected"
     }
   },
   "footer": {

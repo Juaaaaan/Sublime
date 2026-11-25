@@ -26,7 +26,7 @@ Y hay una decisión nueva que aterriza aquí: el sitio es **bilingüe es/en** (D
 **Pie** (nodo `3:285`)
 
 - Rejilla de 12 columnas repartida 5/4/3: manifiesto de marca, «Colecciones & Servicios» y «Conexión» con el enlace a Instagram `@sublimecraftart`.
-- Fila inferior con copyright y enlaces legales. Se aprovechan las claves `footer.rights`, `footer.privacy` y `footer.terms`, que **existen desde siempre y nadie usa**.
+- Fila inferior con copyright y aviso de derechos, usando `footer.rights`, que **existía desde siempre y no usaba nadie**. `footer.privacy` y `footer.terms` **se quedan sin usar a propósito**: apuntan a la política de envíos, que es el change 14, y el requisito de este change dice que una sección sin página no aparece «ni como enlace inactivo ni como texto que lo aparente». Se corrigió durante la implementación; esta frase prometía lo contrario.
 - Igual que en la cabecera, solo se enlaza a páginas existentes.
 - `footer.ts` pasa a `OnPush` y pierde el `standalone: true` redundante, las dos deudas que el roadmap tenía asignadas a este change.
 

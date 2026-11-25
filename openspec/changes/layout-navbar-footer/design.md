@@ -62,7 +62,9 @@ Orden: **preferencia guardada → navegador o `accept-language` → `es`**.
 
 `localStorage` y no cookie: la cookie permitiría al servidor renderizar ya en el idioma elegido y evitar el parpadeo de la primera pintura, pero obliga a tocar `server.ts`, a decidir sobre consentimiento y a propagar el valor por la petición. Para un sitio de dos idiomas donde la detección acierta la mayoría de las veces, el coste no compensa. Queda escrito aquí por si el parpadeo molesta: migrar a cookie es un change propio.
 
-Riesgo conocido y aceptado: en la primera carga, el servidor renderiza en el idioma detectado por `accept-language` y el cliente puede cambiarlo al idioma guardado justo después de hidratar. Se nota como un cambio de textos. Solo afecta a quien haya elegido un idioma distinto al de su navegador.
+**Corrección tras la revisión**: lo anterior describe un servidor que atiende peticiones, y este sitio **prerenderiza todas las rutas** (`app.routes.server.ts`, `RenderMode.Prerender` sobre `**`). No hay petición, luego no hay `accept-language`: `fromRequest()` solo se ejercita en su propio spec y **todo el HTML servido está en español**. La precedencia efectiva hoy es *guardado → navegador, ya en cliente → `es`*.
+
+El riesgo real es por tanto más amplio que el que este documento aceptaba: **cualquier visitante con el navegador en inglés** recibe HTML en español y ve los textos cambiar al hidratar, no solo quien haya elegido un idioma distinto al suyo. La rama de `accept-language` se conserva porque deja de ser código muerto en cuanto alguna ruta pase a `RenderMode.Server`, que es lo que haría falta para servir el idioma correcto desde el principio.
 
 Todo acceso a `localStorage` va tras `isPlatformBrowser` y dentro de `try/catch`: en modo privado o con el almacenamiento bloqueado, leer puede lanzar. Si falla, se cae a la detección, que es el comportamiento de hoy.
 
@@ -85,6 +87,16 @@ Hoy `h-20` en `navbar.html:4` y `pt-20` en `layout.html:2` son el mismo número 
 ### D-9. Los `title` de ruta se resuelven con las claves de navegación
 
 `app.routes.ts` no tiene ningún `title`. Como el menú ya tendrá una clave por sección, el título usa la misma clave mediante un resolver, en lugar de duplicar los textos. Un sitio bilingüe con títulos fijos en un idioma sería una regresión respecto a lo que este change arregla.
+
+### D-10. El botón de cuenta del nodo no se implementa
+
+El nodo `3:329` lleva, a la derecha, un botón de cuenta (`3:353`) además del carrito. No se
+implementa: no hay área de cuenta, ni ruta, ni autenticación, así que sería un control que no
+lleva a ninguna parte — la misma regla que deja fuera a Joyería, Tote Bags y Talleres.
+
+Se escribe aquí porque la revisión lo señaló como omisión silenciosa, y con razón: el bloque
+derecho del nodo era *cuenta + carrito* y lo implementado es *idioma + carrito*. Sustituir un
+control por otro sin dejar rastro es distinto de omitir uno.
 
 ## Risks / Trade-offs
 

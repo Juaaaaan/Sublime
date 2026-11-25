@@ -1,7 +1,16 @@
 <!--
   Fondo: el color lo manda el sistema (`bg-navbar`, ivory) y la forma el nodo `3:329`
-  (desenfoque 12 y `shadow-raised`). Figma pide blanco al 90%, pero una banda blanca
-  sobre una pagina ivory se percibe mas fria que el resto del sitio — decision D-7.
+  (desenfoque 12 —`backdrop-blur-md`, que es exactamente `--blur-md: 12px`— y
+  `shadow-raised`). Figma pide blanco al 90%, pero una banda blanca sobre una pagina
+  ivory se percibe mas fria que el resto del sitio — decision D-7: se conserva el ivory
+  y se adopta del nodo la opacidad, 90%.
+
+  La opacidad no es cosmetica: la barra es translucida y fija, asi que al desplazar deja
+  pasar lo que haya debajo. Con una foto casi negra el fondo efectivo era `#c6c8c0` al
+  80%, y ahi el subtitulo en `text-secondary` daba 3.80:1 (falla 4.5:1) y el borde del
+  chip de idioma no seleccionado 2.65:1 (falla el 3:1 de SC 1.4.11). Al 90% el peor caso
+  es `#dfe1d8`: `text-on-surface-variant` da 7.07:1 y `border-outline` 3.40:1, los dos
+  por encima del minimo.
 -->
 <!--
   `<header>` y no solo `<nav>`: sin el, la pagina no tiene landmark de banner y quien
@@ -10,31 +19,48 @@
   selector de idioma y el carrito no lo son.
 -->
 <header
-  class="fixed top-0 w-full z-50 bg-navbar/80 backdrop-blur-[12px] shadow-raised transition-all duration-300"
+  class="fixed top-0 w-full z-50 bg-navbar/90 backdrop-blur-md shadow-raised transition-all duration-300"
 >
-  <div class="flex justify-between items-center px-8 md:px-12 h-header max-w-content mx-auto">
+  <!--
+    `px-margin-safe` (32px) en los dos breakpoints, el mismo que el pie: el nodo `3:329`
+    pone el contenedor en x=40 y el primer enlace en x=32, y el pie ya usaba ese token.
+    Con `px-8 md:px-12` el rotulo «SUBLIME CRAFT ART» de la cabecera caia 16px mas
+    adentro que el del pie y las dos marcas no alineaban.
+  -->
+  <div class="flex justify-between items-center px-margin-safe h-header max-w-content mx-auto">
     <!--
       «SUBLIME CRAFT ART» es el nombre de la marca y no pasa por i18n, igual que no se
       traduce el nombre de una persona. La segunda linea si es descripcion, no nombre, y
       el pie ya trata su equivalente (`footer.studio`) como texto traducible: dejar una en
       el marcado y la otra en i18n seria incoherente.
     -->
-    <a routerLink="/" class="flex flex-col" (click)="closeMenu()">
-      <span class="text-h3 tracking-h2 text-deep-moss">SUBLIME CRAFT ART</span>
-      <span class="text-label-sm font-extrabold tracking-eyebrow uppercase text-secondary">
+    <a
+      routerLink="/"
+      class="flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      (click)="closeMenu()"
+    >
+      <span class="text-h3 tracking-h1 text-deep-moss">SUBLIME CRAFT ART</span>
+      <!--
+        `text-on-surface-variant` y no `text-secondary`: con la barra translucida sobre una
+        foto oscura, el salvia oscuro se queda en 3.80:1 y no llega al 4.5:1 de SC 1.4.3.
+      -->
+      <span class="text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant">
         {{ 'nav.studioTagline' | transloco }}
       </span>
     </a>
 
     <!-- Links desktop -->
-    <nav class="hidden md:flex items-center gap-8" [attr.aria-label]="'nav.primary' | transloco">
+    <nav
+      class="hidden md:flex items-center gap-gutter"
+      [attr.aria-label]="'nav.primary' | transloco"
+    >
       @for (link of links; track link.route) {
         <a
           [routerLink]="link.route"
           routerLinkActive="text-deep-moss underline underline-offset-4"
           [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
           ariaCurrentWhenActive="page"
-          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px"
+          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {{ link.labelKey | transloco }}
         </a>
@@ -45,9 +71,14 @@
     <div class="flex items-center gap-4">
       <app-language-switcher (langChange)="closeMenu()" />
 
+      <!--
+        El icono mide 24px, que es el tamano del nodo, pero el area accionable se lleva a
+        44px con `min-h-11 min-w-11`, como el boton de cierre del modal: por debajo de eso
+        un pulgar falla el objetivo en movil.
+      -->
       <button
         type="button"
-        class="relative text-on-surface hover:text-primary transition-colors duration-300"
+        class="relative inline-flex min-h-11 min-w-11 items-center justify-center text-on-surface hover:text-primary transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         [attr.aria-label]="cartLabelKey() | transloco: { count: cartCount() }"
         (click)="cartClick.emit()"
       >
@@ -70,10 +101,20 @@
         <!--
           Con el carrito vacio no se dibuja nada: un «0» permanente es ruido. El numero va
           `aria-hidden` porque la cuenta ya esta en la etiqueta del boton (decision D-3).
+
+          El contador usa la variante `counter` del badge: con `variant="primary"` el
+          numero salia en `on-primary-container` (#949e8d, 4.57:1, al limite) y con
+          `size="sm"` en 10px. Ahora es blanco sobre deep-moss (12.75:1) a 12px. El
+          anillo del color de la barra va aqui, en el envoltorio posicionado, y no dentro
+          del primitivo: el disco se superponia al trazo del icono con 1.34:1 y el numero
+          se fundia con el carrito. El color de la cabecera no es asunto de `Badge`.
         -->
         @if (cartCount() > 0) {
-          <span class="absolute -top-2 -right-2" aria-hidden="true">
-            <app-badge variant="primary" size="sm">{{ cartCount() }}</app-badge>
+          <span
+            class="absolute top-1 right-1 inline-flex rounded-full ring-2 ring-navbar"
+            aria-hidden="true"
+          >
+            <app-badge variant="counter" size="counter">{{ cartCount() }}</app-badge>
           </span>
         }
       </button>
@@ -81,7 +122,7 @@
       <!-- Hamburger mobile -->
       <button
         type="button"
-        class="md:hidden text-on-surface"
+        class="md:hidden inline-flex min-h-11 min-w-11 items-center justify-center text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         [attr.aria-label]="menuLabelKey() | transloco"
         [attr.aria-expanded]="menuOpen()"
         [attr.aria-controls]="menuPanelId"
@@ -120,11 +161,16 @@
     Panel pequeno dentro de `@if` y no oculto por CSS (decision D-2): asi sus enlaces no
     estan en el DOM cuando esta plegado, y un lector de pantalla no encuentra cada seccion
     dos veces. Recorre la misma constante que el menu de escritorio.
+
+    Es un `<nav>` con nombre, como el de escritorio: era un `<div>`, asi que en movil
+    —donde el `<nav>` de escritorio esta oculto— la pagina se quedaba sin landmark de
+    navegacion.
   -->
   @if (menuOpen()) {
-    <div
+    <nav
       [id]="menuPanelId"
-      class="md:hidden bg-surface border-t border-outline-variant/40 px-8 py-md flex flex-col gap-md"
+      [attr.aria-label]="'nav.primary' | transloco"
+      class="md:hidden bg-surface border-t border-outline-variant/40 px-margin-safe py-md flex flex-col gap-md"
     >
       @for (link of links; track link.route) {
         <a
@@ -132,12 +178,12 @@
           routerLinkActive="text-deep-moss underline underline-offset-4"
           [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
           ariaCurrentWhenActive="page"
-          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 py-xs"
+          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 py-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           (click)="closeMenu()"
         >
           {{ link.labelKey | transloco }}
         </a>
       }
-    </div>
+    </nav>
   }
 </header>

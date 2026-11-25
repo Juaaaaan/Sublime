@@ -31,10 +31,28 @@ export function isSupportedLang(value: string | null | undefined): value is Supp
  * contenido original.
  *
  * `code` es el texto visible —un codigo de idioma, no texto de interfaz, asi que no pasa
- * por i18n— y `labelKey` es la clave de la etiqueta accesible, que si es texto de interfaz
- * y sale de Transloco.
+ * por i18n—. Las dos claves son el **resto** del nombre accesible, que se lee despues del
+ * codigo visible: el criterio 2.5.3 de WCAG pide que el nombre accesible empiece por el
+ * texto visible, porque quien usa control por voz dice «pulsa ES». Con el codigo
+ * `aria-hidden` y el nombre «Cambiar a español» no habia forma de accionarlo por voz.
+ *
+ * Son dos y no una porque el control del idioma activo no ofrece un cambio: anunciar
+ * «Cambiar a español» con `aria-pressed="true"` se contradice. El activo dice su idioma y
+ * su estado; el otro, la accion.
  */
 export const LANGUAGE_OPTIONS = [
-  { code: 'es', labelKey: 'language.switchTo.es' },
-  { code: 'en', labelKey: 'language.switchTo.en' },
-] as const satisfies readonly { code: SupportedLang; labelKey: string }[];
+  {
+    code: 'es',
+    switchToKey: 'language.switchTo.es',
+    selectedKey: 'language.selected.es',
+  },
+  {
+    code: 'en',
+    switchToKey: 'language.switchTo.en',
+    selectedKey: 'language.selected.en',
+  },
+] as const satisfies readonly {
+  code: SupportedLang;
+  switchToKey: string;
+  selectedKey: string;
+}[];

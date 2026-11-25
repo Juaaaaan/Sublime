@@ -186,5 +186,41 @@ describe('LangDetectorService', () => {
       service.setLang('es');
       expect(document.documentElement.lang).toBe('es');
     });
+
+    /**
+     * Una sola puerta: el selector de la cabecera leia el idioma activo de
+     * `transloco.langChanges$` y lo escribia por este servicio, asi que un
+     * `setActiveLang()` hecho en cualquier otro sitio —un test, una ruta, un futuro
+     * selector— dejaba `<html lang>` apuntando al idioma anterior. El servicio se suscribe
+     * una vez a `langChanges$`, de modo que el atributo sigue al idioma activo venga de
+     * donde venga.
+     */
+    it('should follow a setActiveLang() made outside the service', () => {
+      configure('browser');
+      const service = TestBed.inject(LangDetectorService);
+      service.setLang('es');
+
+      TestBed.inject(TranslocoService).setActiveLang('en');
+
+      expect(document.documentElement.lang).toBe('en');
+      expect(service.activeLang()).toBe('en');
+    });
+  });
+
+  /** `activeLang` es lo que consume el selector: no tiene estado propio del idioma. */
+  describe('active language signal', () => {
+    it('should expose the resolved language and follow every later change', () => {
+      configure('browser');
+      const service = TestBed.inject(LangDetectorService);
+      service.detect();
+
+      expect(service.activeLang()).toBe(TestBed.inject(TranslocoService).getActiveLang());
+
+      service.setLang('en');
+      expect(service.activeLang()).toBe('en');
+
+      service.setLang('es');
+      expect(service.activeLang()).toBe('es');
+    });
   });
 });

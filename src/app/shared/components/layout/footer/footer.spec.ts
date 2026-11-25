@@ -171,4 +171,40 @@ describe('FooterComponent', () => {
       expect(link.getAttribute('aria-label')).toContain('opens in a new tab');
     });
   });
+
+  describe('tokens of the node 3:285', () => {
+    /**
+     * El rotulo del pie y el de la cabecera tienen que coincidir: los dos cuelgan de
+     * `px-margin-safe` (32px) y los dos llevan el tracking del nodo, -0.6px, que es
+     * `tracking-h1`. Con `tracking-h2` (-0.48px) las dos marcas no cuadraban.
+     */
+    it('should set the wordmark tracking from the node', () => {
+      const wordmark = Array.from(el().querySelectorAll<HTMLElement>('span')).find(
+        (span) => span.textContent!.trim() === 'SUBLIME CRAFT ART',
+      )!;
+
+      expect(wordmark.className.split(/\s+/)).toContain('tracking-h1');
+    });
+
+    it('should hang the content from the same safe margin as the header', () => {
+      expect(el().querySelector('footer > div')!.className.split(/\s+/)).toContain(
+        'px-margin-safe',
+      );
+    });
+
+    // El punto decorativo mide 8px y es un circulo: `rounded-chip` son 12px, mas que su
+    // propio radio, asi que el resultado no era redondo del todo.
+    it('should round the decorative dot as a circle', () => {
+      const dot = el().querySelector<HTMLElement>('span[aria-hidden="true"].w-2')!;
+
+      expect(dot.className.split(/\s+/)).toContain('rounded-full');
+      expect(dot.className.split(/\s+/)).not.toContain('rounded-chip');
+    });
+
+    it('should not declare a stylesheet it does not have', () => {
+      const def = FooterComponent as unknown as { ɵcmp: { styles: string[] } };
+
+      expect(def.ɵcmp.styles ?? []).toEqual([]);
+    });
+  });
 });

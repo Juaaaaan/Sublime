@@ -26,7 +26,6 @@ import { LanguageSwitcher } from '../language-switcher/language-switcher';
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive, TranslocoPipe, Badge, LanguageSwitcher],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarComponent {

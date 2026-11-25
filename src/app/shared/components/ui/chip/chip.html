@@ -10,6 +10,14 @@
   abajo en la hoja, no el correcto. Asi salia el selector de idioma con texto blanco sobre
   fondo claro. `[attr.class]` escribe el atributo entero, de modo que el DOM dice siempre
   exactamente lo que calcula `classes()`.
+
+  AVISO, y es la contrapartida de lo anterior: **no anadas al `<button>` ni al `<span>` de
+  abajo una clase estatica (`class="relative"`) ni un `[class.x]`**. `[attr.class]` escribe
+  el atributo `class` **entero** en cada ciclo, asi que una clase estatica desaparece sin
+  error ni aviso, y mezclarlo con `[class.x]` deja el resultado a merced del orden en que
+  Angular aplique las dos cosas. Todo lo que tenga que estar en el atributo pasa por
+  `classes()`, que es la unica fuente. Si algun dia hace falta una clase ajena, va en un
+  elemento envoltorio, no en este.
 -->
 <ng-template #label><ng-content /></ng-template>
 

@@ -1,20 +1,23 @@
 <!--
   El grupo lleva su propia etiqueta accesible para que un lector anuncie de que van los
-  dos controles antes de leerlos. El texto visible de cada chip es el codigo de idioma,
-  marcado `aria-hidden` para que el nombre accesible del boton sea la frase traducida y
-  no «ES Cambiar a espanol».
+  dos controles antes de leerlos.
+
+  El codigo de idioma **no** va `aria-hidden`: el nombre accesible del control tiene que
+  empezar por el texto visible (criterio 2.5.3, «Label in Name»), porque quien maneja el
+  sitio por voz dice «pulsa ES». Con el codigo oculto y el nombre «Cambiar a español», ese
+  control no se podia accionar por voz. Ahora el nombre se compone del codigo visible mas
+  el resto en `.sr-only`: «ES cambiar a español», o «ES español, seleccionado» cuando es
+  el idioma activo —que es lo coherente con su `aria-pressed="true"`.
 -->
 <div class="flex items-center gap-xs" role="group" [attr.aria-label]="'language.label' | transloco">
-  @for (option of options; track option.code) {
+  @for (control of controls(); track control.code) {
     <app-chip
       [interactive]="true"
-      [selected]="option.code === activeLang()"
-      (selectedChange)="choose(option.code)"
+      [selected]="control.selected"
+      (selectedChange)="choose(control.code)"
     >
-      <span aria-hidden="true" class="text-label-sm tracking-eyebrow">{{
-        option.code | uppercase
-      }}</span>
-      <span class="sr-only">{{ option.labelKey | transloco }}</span>
+      {{ control.code | uppercase }}
+      <span class="sr-only">{{ control.labelKey | transloco }}</span>
     </app-chip>
   }
 </div>

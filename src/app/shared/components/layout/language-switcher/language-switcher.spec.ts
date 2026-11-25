@@ -44,6 +44,13 @@ describe('LanguageSwitcher', () => {
     Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[];
   const byCode = (code: string) =>
     buttons().find((b) => b.textContent!.trim().startsWith(code.toUpperCase()))!;
+  /** El codigo visible: el texto propio del boton, sin el resto en `.sr-only`. */
+  const visibleCodes = () =>
+    buttons().map((b) => {
+      const clone = b.cloneNode(true) as HTMLElement;
+      clone.querySelector('.sr-only')!.remove();
+      return clone.textContent!.trim();
+    });
 
   beforeEach(async () => {
     localStorage.removeItem(LANG_STORAGE_KEY);
@@ -119,19 +126,73 @@ describe('LanguageSwitcher', () => {
     const accessibleLabels = () =>
       buttons().map((b) => b.querySelector('.sr-only')!.textContent!.trim());
 
-    expect(accessibleLabels()).toEqual(['Cambiar a español', 'Cambiar a inglés']);
+    // Con «es» activo, el control de «es» anuncia su estado y el otro, la accion.
+    expect(accessibleLabels()).toEqual(['español, seleccionado', 'cambiar a inglés']);
 
     TestBed.inject(TranslocoService).setActiveLang('en');
     await fixture.whenStable();
 
-    expect(accessibleLabels()).toEqual(['Switch to Spanish', 'Switch to English']);
+    expect(accessibleLabels()).toEqual(['switch to Spanish', 'English, selected']);
     const group = fixture.nativeElement.querySelector('[role="group"]') as HTMLElement;
     expect(group.getAttribute('aria-label')).toBe('Language');
     // El codigo visible no pasa por i18n y no cambia con el idioma.
-    expect(buttons().map((b) => b.querySelector('[aria-hidden="true"]')!.textContent)).toEqual([
-      'ES',
-      'EN',
-    ]);
+    expect(visibleCodes()).toEqual(['ES', 'EN']);
+  });
+
+  /**
+   * SC 2.5.3 «Label in Name»: el nombre accesible tiene que **empezar** por el texto
+   * visible, porque quien maneja el sitio por voz dice «pulsa ES». El codigo iba
+   * `aria-hidden` y el nombre era «Cambiar a español», que no lo contiene: ese control no
+   * se podia accionar por voz.
+   */
+  it('should start the accessible name of each control with its visible code', async () => {
+    const names = () => buttons().map((b) => b.textContent!.replace(/\s+/g, ' ').trim());
+
+    expect(names()[0].startsWith('ES')).withContext(names()[0]).toBeTrue();
+    expect(names()[1].startsWith('EN')).withContext(names()[1]).toBeTrue();
+    // Ningun codigo visible queda oculto a las tecnologias de asistencia.
+    expect(buttons().some((b) => b.querySelector('[aria-hidden="true"]'))).toBeFalse();
+
+    byCode('en').click();
+    await fixture.whenStable();
+
+    expect(names()[0].startsWith('ES')).withContext(names()[0]).toBeTrue();
+    expect(names()[1].startsWith('EN')).withContext(names()[1]).toBeTrue();
+  });
+
+  /**
+   * El control del idioma activo no ofrece un cambio: anunciar «cambiar a español» con
+   * `aria-pressed="true"` se contradice. Dice su idioma y su estado.
+   */
+  it('should announce the active control as selected instead of as an action', async () => {
+    expect(byCode('es').querySelector('.sr-only')!.textContent!.trim()).toBe(
+      'español, seleccionado',
+    );
+    expect(byCode('en').querySelector('.sr-only')!.textContent!.trim()).toBe('cambiar a inglés');
+
+    byCode('en').click();
+    await fixture.whenStable();
+
+    // Elegir «en» cambia tambien el idioma de las propias etiquetas.
+    expect(byCode('en').querySelector('.sr-only')!.textContent!.trim()).toBe('English, selected');
+    expect(byCode('es').querySelector('.sr-only')!.textContent!.trim()).toBe('switch to Spanish');
+  });
+
+  /**
+   * El codigo visible no repite `text-label-sm` —ya viene de `CHIP_BASE_CLASSES`— ni
+   * sobrescribe el `tracking-label` del chip con `tracking-eyebrow`, que dejaba a estos
+   * dos como los unicos chips del sitio con otro tracking.
+   */
+  it('should not override the typography the chip already brings', () => {
+    for (const control of buttons()) {
+      const wrappers = Array.from(control.querySelectorAll('span')).filter(
+        (span) => !span.classList.contains('sr-only'),
+      );
+
+      expect(wrappers).toEqual([]);
+      expect(control.className).toContain('tracking-label');
+      expect(control.className).not.toContain('tracking-eyebrow');
+    }
   });
 
   it('should keep the active language when its own control is pressed again', async () => {

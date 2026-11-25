@@ -51,15 +51,19 @@ describe('Chip', () => {
   });
 
   /**
-   * El atributo `class` del DOM debe ser **exactamente** lo que calcula `classes()`.
+   * Lo que este test cubre, y nada mas: que el atributo `class` que acaba en el DOM es
+   * exactamente lo que calcula `classes()`, y que al cambiar de estado no queda colgado
+   * el color del estado anterior.
    *
-   * Con `[class]`, al hidratar Angular anade sus clases a las que ya traia el HTML del
-   * servidor en vez de sustituirlas. Si el estado difiere entre servidor y cliente, el
-   * elemento acaba con los dos juegos a la vez y gana el que este mas abajo en la hoja:
-   * asi el selector de idioma renderizaba texto blanco sobre fondo claro, 1.03:1, con los
-   * dos chips invisibles y ninguno marcado como activo. Se escribe con `[attr.class]`.
+   * Lo que **no** cubre: el fallo que motivo `[attr.class]`. En un test de cliente esto
+   * pasa igual con `[class]`, porque fuera de hidratacion Angular tambien retira el valor
+   * que el mismo puso. El fallo real era el primer ciclo tras hidratar, con las clases que
+   * venian del HTML del servidor —calculadas con otro idioma— y que `[class]` no retira
+   * porque no son suyas: los dos chips invisibles, 1.03:1, y ninguno marcado como activo.
+   * Reproducirlo pide un navegador que hidrate HTML de servidor, asi que vive en la suite
+   * de navegador (`npm run test:e2e`, rama `e2e-playwright`), no aqui.
    */
-  it('should write exactly the computed classes, with nothing left over', async () => {
+  it('should write the computed classes and drop the previous state', async () => {
     fixture.componentRef.setInput('interactive', true);
     fixture.componentRef.setInput('selected', true);
     await fixture.whenStable();
@@ -79,15 +83,22 @@ describe('Chip', () => {
   });
 
   /**
-   * Lo anterior pasa igual con `[class]`, porque en un test de cliente Angular tambien
-   * retira las clases que el mismo puso: no distingue el arreglo del fallo. Lo que de
-   * verdad caracteriza al bug es que el elemento llegue con tokens que el componente **no**
-   * ha calculado —los del HTML del servidor, con otro estado— y que el siguiente ciclo no
-   * los quite, porque `[class]` solo retira lo que es suyo.
+   * Esta es la aproximacion mas cercana al fallo que cabe en un test de TestBed: se
+   * siembra a mano, con `classList.add`, el resto que dejaria el HTML del servidor
+   * renderizado con el estado contrario, y se provoca un cambio de estado.
    *
-   * Aqui se siembra ese resto en el DOM y se provoca un cambio de estado: con
-   * `[attr.class]` el atributo se reescribe entero y el resto desaparece; con `[class]`
-   * sobrevive y el chip queda con dos juegos de color a la vez, que es el fallo de 1,03:1.
+   * Verificado invirtiendo el binding a `[class]`: este test falla y el de arriba no. Pero
+   * hay que decir por que falla, porque no es exactamente lo que se buscaba: lo que rompe
+   * es la comparacion literal `getAttribute('class') === classes()`, ya que `[class]`
+   * reconstruye el atributo en su propio orden. Las dos aserciones de `not.toContain`
+   * —el resto sembrado— pasan igual con los dos bindings, porque las clases sembradas
+   * coinciden con las del estado al que se pasa. Asi que lo que esto defiende es «el
+   * atributo es, literalmente, la cadena que calcula el componente», que es la propiedad
+   * que `[attr.class]` da y `[class]` no.
+   *
+   * Y sigue siendo una simulacion: aqui el resto lo pone el test, no la hidratacion, y el
+   * elemento no esta marcado como hidratado. El caso completo lo cubre la suite de
+   * navegador (`npm run test:e2e`, rama `e2e-playwright`).
    */
   it('should drop classes it did not compute when the state changes', async () => {
     fixture.componentRef.setInput('interactive', true);

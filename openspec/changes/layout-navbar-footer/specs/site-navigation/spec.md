@@ -42,6 +42,10 @@ Todo el texto visible de la cabecera y del pie, y toda etiqueta accesible de sus
 - **WHEN** se inspecciona el marcado de la cabecera y del pie
 - **THEN** no contiene cadenas de interfaz escritas directamente, incluidas las etiquetas accesibles de los botones de solo icono
 
+#### Scenario: A brand name is not interface copy
+- **WHEN** el marcado contiene el nombre de la marca o un identificador de una cuenta
+- **THEN** puede escribirse directamente y NO SHALL pasar por el sistema de traducciones, porque no se traduce el nombre de una marca ni un identificador
+
 ### Requirement: The cart shows how much it holds
 
 La cabecera SHALL mostrar el número de piezas del carrito cuando haya alguna, y SHALL mantenerlo al día cuando el carrito cambie.

@@ -1,6 +1,8 @@
-import { inject, Injectable, PLATFORM_ID, REQUEST } from '@angular/core';
+import { computed, inject, Injectable, PLATFORM_ID, REQUEST } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
+import { tap } from 'rxjs';
 import {
   FALLBACK_LANG,
   isSupportedLang,
@@ -24,6 +26,13 @@ function extractLang(raw: string): SupportedLang {
  * La preferencia manda sobre el navegador a proposito: si alguien ha elegido un idioma
  * distinto al de su navegador, la eleccion explicita gana.
  *
+ * Es la **unica puerta** del idioma: quien lo activa, quien lo persiste y quien expone
+ * cual esta activo (`activeLang`). El selector de la cabecera leia de
+ * `transloco.langChanges$` y escribia por aqui, con lo que un `setActiveLang()` directo
+ * en cualquier otro sitio dejaba `<html lang>` y `localStorage` desincronizados. Ahora el
+ * servicio se suscribe una vez a `langChanges$`, de modo que el atributo del documento
+ * sigue al idioma activo pase lo que pase y venga de donde venga.
+ *
  * Ademas mantiene `<html lang>` en sincronia con el idioma activo. No es cosmetico: un
  * lector de pantalla elige la voz por ese atributo, asi que servir espanol declarando
  * `lang="en"` hace que «Cuidados y Tiempos» se pronuncie con fonetica inglesa. Es el
@@ -43,9 +52,31 @@ export class LangDetectorService {
   private request = inject(REQUEST, { optional: true });
   private document = inject(DOCUMENT);
 
+  /**
+   * Unica suscripcion a `langChanges$`. `langChanges$` emite el idioma activo al
+   * suscribirse, asi que el documento queda declarado desde la construccion del servicio
+   * y vuelve a quedarlo en cada cambio, venga de `detect()`, de `setLang()` o de un
+   * `setActiveLang()` ajeno.
+   */
+  private readonly activeLangSource = toSignal(
+    this.transloco.langChanges$.pipe(tap((lang) => (this.document.documentElement.lang = lang))),
+    { initialValue: this.transloco.getActiveLang() },
+  );
+
+  /**
+   * Idioma activo, de solo lectura. Es la senal que consume el selector de la cabecera:
+   * asi refleja tambien el idioma que resolvio la deteccion al arrancar, sin que el
+   * componente tenga que hablar con Transloco por su cuenta.
+   *
+   * El efecto secundario —declarar el idioma en el documento— va en el `tap` de la
+   * suscripcion y no en un `effect()`: un `effect()` no se vacia durante el renderizado en
+   * servidor, asi que el HTML prerenderizado saldria con el `lang` del cascaron.
+   */
+  readonly activeLang = computed<SupportedLang>(() => this.activeLangSource() as SupportedLang);
+
   /** Activa el idioma que manda la precedencia. Lo llama el `APP_INITIALIZER`. */
   detect(): void {
-    this.apply(this.resolve());
+    this.transloco.setActiveLang(this.resolve());
   }
 
   /**
@@ -53,14 +84,8 @@ export class LangDetectorService {
    * recarga. Es el punto de entrada del selector de la cabecera.
    */
   setLang(lang: SupportedLang): void {
-    this.apply(lang);
-    this.persist(lang);
-  }
-
-  /** Activa el idioma y lo declara en el documento, que es lo que lee un lector. */
-  private apply(lang: SupportedLang): void {
     this.transloco.setActiveLang(lang);
-    this.document.documentElement.lang = lang;
+    this.persist(lang);
   }
 
   private resolve(): SupportedLang {

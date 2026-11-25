@@ -20,7 +20,6 @@ import {
   selector: 'app-footer',
   imports: [RouterLink, TranslocoPipe],
   templateUrl: './footer.html',
-  styleUrl: './footer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterComponent {

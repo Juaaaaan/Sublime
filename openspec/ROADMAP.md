@@ -26,7 +26,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | --- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------ |
 | ~~1~~ | ~~`ui-primitives-sublime`~~ | **HECHO 2026-11-22**, archivado como `2026-11-22-ui-primitives-sublime`. Spec publicado en `openspec/specs/ui-primitives/` (10 requisitos). Pendiente: comparación visual en navegador (tarea 7.3) | todos (referencia) | no |
 | ~~1b~~ | ~~`ssr-allowed-hosts`~~ | **HECHO 2026-11-22**, archivado. Spec en `openspec/specs/ssr-server/`. Pendiente de despliegue: `NG_ALLOWED_HOSTS` con el dominio real en Vercel, **sin ella producción devuelve 400** | — | no |
-| 2   | `layout-navbar-footer`   | Navbar y footer nuevos; enlaces y rutas del menú                                                                                      | `3:2` (cabecera/pie)                 | no           |
+| ~~2~~ | ~~`layout-navbar-footer`~~ | **HECHO 2026-11-25**, archivado. Spec en `openspec/specs/site-navigation/` (7 requisitos). Incluye el selector de idioma ES/EN, `defaultLang: es` con preferencia persistida y `title` por ruta | `3:329`, `3:285` | no |
 | 3   | `home-redesign`          | Home: hero con cifras, series, "Latest Release", manifiesto                                                                           | `3:2` y/o `3:2905` (ver decisión D1) | sí (con 5-8) |
 | 4   | `catalog-data-model`     | Revisar tablas `products`, `stock_items`, `product_images` frente al catálogo del diseño. Solo propuesta SQL                          | `3:750`, `3:3361`                    | no           |
 | 5   | `jewelry-page`           | Página `/joyeria`: categorías (pendientes, colgantes, pulseras, earcuff, chokers)                                                     | `3:750`, `3:3361`                    | sí           |
@@ -129,6 +129,26 @@ pero son voz de marca y deberían leerse antes de publicarse:
 | `footer.studio`, `footer.sections.*` (en) | Traducciones del change 2 |
 
 No bloquean ninguna PR. Se cierran cuando Ester las revise, o en el `brand-language-sweep`.
+
+## Seguimiento abierto tras el change 2
+
+Hallazgos reales que no se arreglaron en su change, con su destino. No son deuda difusa: cada uno
+tiene fichero y causa.
+
+| Hallazgo | Dónde | Destino |
+| --- | --- | --- |
+| **Error de hidratación `NG0500` en `/contacto`**, en el `<textarea>` del mensaje. Las otras 4 rutas limpias. Reproducido en los dos idiomas, así que no lo causa el cambio de idioma | Primitivo `app-text-area` del change 1 | Change propio |
+| **La tarjeta bento del home se enfoca pero Enter no hace nada**: es un `<div [routerLink]>`, que `RouterLink` hace enfocable sin darle rol de enlace. Con ratón sí navega. Incumple WCAG 2.1.1 | `category-tabs.html:32` | Change 3 |
+| **Fotos de producto de relleno y una rota**: picsum devuelve montañas y un reloj; una URL firmada de Supabase caducada sale como recuadro vacío | Portada | Decisión D8 y change 4 |
+| **`TranslatedTitleStrategy` se suscribe en el constructor sin `takeUntilDestroyed`** y mantiene la clave en un campo mutable. No hay fuga real —servicio y estrategia mueren juntos— pero el patrón correcto es `switchMap` sobre señal, que eliminaría guarda, campo mutable y suscripciones múltiples | `core/services/title/` | Change de limpieza |
+| **Los otros 8 primitivos siguen con `[class]="classes()"`**. Ninguno es sintomático hoy: su cadena depende de entradas estáticas. La regla de cuándo usar `[attr.class]` está en `.claude/rules/design-system.md` | `shared/components/ui/**` | Vigilar; unificar si aparece un segundo caso |
+| **El pie no marca la sección activa** mientras la cabecera sí; y el hover difiere entre ambos (`text-on-surface` vs `text-deep-moss`) | `footer.html`, `navbar.html` | Change 16 o de limpieza |
+| **El menú pequeño no se cierra con Esc ni al pulsar fuera**, y `menuOpen` se queda en `true` al pasar a escritorio | `navbar.ts`, `navbar.html` | Change 15 (móvil) |
+| **`aria-controls` apunta a un id que no existe** con el panel plegado, consecuencia de mantenerlo en `@if` (decisión D-2) | `navbar.html` | Anotado; revisar si molesta a una AT real |
+| **Jerarquía de encabezados rota en las páginas**: `/cuidados` y `/contacto` tienen 0 `<h1>`, `/colecciones` tiene 2. El pie aporta dos `<h2>` a todas | Páginas | Changes 5+ y 16 |
+| **Claves de i18n muertas preexistentes**: `hero.headline`, `hero.subheadline`, `products.*`, `about.*`, `cart.close`, `cart.continueShopping`, `common.loading/backToTop/learnMore/open/currency`, y `footer.tagline`, que solo sobrevive en un host de test | `public/i18n/*.json` | Change de limpieza |
+| **El contador del carrito es una píldora, no un círculo**, con una cifra | `navbar.html` | Decisión de diseño |
+| **`badge.scss` sigue vacío** (0 bytes) con su `styleUrl` | `ui/badge/` | Trivial |
 
 ## Definición de terminado (cada change)
 

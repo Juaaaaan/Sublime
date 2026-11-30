@@ -150,6 +150,7 @@ tiene fichero y causa.
 | **Jerarquía de encabezados rota en las páginas**: `/cuidados` y `/contacto` tienen 0 `<h1>`, `/colecciones` tiene 2. El pie aporta dos `<h2>` a todas | Páginas | Changes 5+ y 16 |
 | **Claves de i18n muertas preexistentes**: `hero.headline`, `hero.subheadline`, `products.*`, `about.*`, `cart.close`, `cart.continueShopping`, `common.loading/backToTop/learnMore/open/currency`, y `footer.tagline`, que solo sobrevive en un host de test | `public/i18n/*.json` | Change de limpieza |
 | **El contador del carrito es una píldora, no un círculo**, con una cifra | `navbar.html` | Decisión de diseño |
+| **`app-button` no sabe ser un enlace** | `shared/components/ui/button/` | Renderiza un `<button>`, que no puede llevar `href`. Los CTA del hero son anclas a mano por eso. «Nuestras Creaciones» y la rejilla de proceso traen al menos dos CTA navegables más: sin un modo ancla en el primitivo, acabarán en una tercera copia de la cadena de clases |
 | **`badge.scss` sigue vacío** (0 bytes) con su `styleUrl` | `ui/badge/` | Trivial |
 
 ## Definición de terminado (cada change)

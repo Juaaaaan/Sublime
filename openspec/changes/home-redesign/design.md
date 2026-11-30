@@ -48,7 +48,7 @@ píldora**. Solo `rounded-2xl` conserva el valor por defecto, 16px.
 | `rounded-lg` | 4px | `rounded` (4px) ✅ |
 | `rounded-xl` | 8px | `rounded-lg` ✅ |
 | `rounded-full` | 12px | `rounded-chip` ✅ |
-| `rounded-2xl` | 16px | **no existe** → D-4 |
+| `rounded-2xl` | 16px | **no existe** → D-7 |
 
 Espaciado del diseño: `gutter` 24px, `margin-safe` 32px, `container-max` 1200px,
 `section-gap` 80px, `unit` 4px. Los tres primeros y `section-gap` son los nuestros. Lo que el
@@ -121,7 +121,7 @@ habría metido clases que `npm run lint:tokens` o la revisión rechazan:
 | --- | --- | --- |
 | `shadow-lg`, `shadow-xl`, `shadow-md` | sombras pesadas, prohibidas | `shadow-ambient` donde haga falta elevación; en el resto, nada |
 | `shadow-sm` | no es token nuestro | `shadow-raised` (`0 1px 8px`), que es el de cabecera y controles |
-| `rounded-2xl` (16px) | no hay token de 16px | **D-4** |
+| `rounded-2xl` (16px) | no hay token de 16px | **D-7** |
 | `hover:bg-sage-leaf` en CTA primario | `sage-leaf` da 2.77:1; texto marfil encima **no cumple AA** | mantener `bg-deep-moss` y bajar opacidad, como el primitivo `app-button` |
 | `border-deep-moss/30` en CTA secundario | 30% de opacidad deja el borde por debajo de 3:1 (SC 1.4.11) | `border-deep-moss` entero, como manda el sistema |
 | `text-[11px]`, `text-[12px]`, `text-[13px]` | fuera de la escala | `text-label-xs` (10px) o `text-label-sm` (12px) |
@@ -179,7 +179,7 @@ Lo que sí entra aquí: `product-card` no tiene manejador de `(error)`, de modo 
 
 Los redactó la IA de Stitch, no Ester (anotado en el roadmap el 2026-11-25). Se implementan porque hace falta algo, van a los dos ficheros de idioma, y entran en la tabla de texto pendiente de revisión. Si alguno **contradice el negocio** —describe algo que la tienda no vende—, se corrige al implementarlo y se anota, en lugar de arrastrarlo por fidelidad.
 
-### D-4. El radio de 16px entra como token propio, `rounded-card`
+### D-7. El radio de 16px entra como token propio, `rounded-card`
 
 Las tarjetas editoriales del hero y del bento llevan 16px. Nuestra escala llega a 12px
 (`rounded-chip`, y `--radius-xl` que vale lo mismo), así que falta un peldaño.
@@ -191,7 +191,7 @@ justamente el tipo de redondeo a la baja que convierte un diseño en «parecido 
 *Alternativa descartada:* `rounded-[16px]`. El valor arbitrario esquiva `lint:tokens` y
 reaparecería en las páginas de joyería y tote bags, que usan las mismas tarjetas.
 
-### D-5. El peso 300 de las entradillas se pone con `font-light`, sin token nuevo
+### D-8. El peso 300 de las entradillas se pone con `font-light`, sin token nuevo
 
 El hero y la tarjeta de talleres piden `body-lg` en peso 300. No hace falta token: `font-light`
 emite CSS de Tailwind, pasa `lint:tokens`, y el sistema ya admite que una clase `font-*`
@@ -199,7 +199,6 @@ explícita pise el peso del token tipográfico.
 
 Un `--text-body-lg-light` sería un segundo nombre para el mismo tamaño distinguido solo por el
 peso, y la escala tipográfica se duplicaría en cuanto apareciera la siguiente variante.
-
 
 ## Risks / Trade-offs
 

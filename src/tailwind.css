@@ -149,7 +149,7 @@
   --radius-lg: 0.5rem; /* 8px — product cards */
   --radius-xl: 0.75rem; /* 12px */
   --radius-chip: 0.75rem; /* 12px — chips de filtro (Figma) */
-  /* 16px — tarjetas editoriales del hero y del bento (D-4 de home-redesign).
+  /* 16px — tarjetas editoriales del hero y del bento (D-7 de home-redesign).
      La escala se quedaba en 12px y redondear 16 a 8 se ve en una tarjeta de 320px
      de alto. Ojo: el diseno lo escribe `rounded-2xl`, y su `rounded-full` son 12px,
      no una pildora: redefine la escala de Tailwind. */
@@ -193,6 +193,10 @@
   /* Anchos de panel propios. NO reutilizar `max-w-sm/md/lg`: Tailwind v4 resuelve
      `max-w-*` contra --spacing-* ANTES que contra --container-*, y este tema declara
      --spacing-sm/md/lg/xl, asi que `max-w-lg` compilaba a 48px. */
+  /* 36rem — ancho de la entradilla del hero (3:2905, seccion 1). El frame escribe
+     `max-w-xl`, que aqui es imposible: --spacing-xl (80px) ensombrece a --container-xl y
+     el parrafo saldria de 80px de ancho. Misma trampa que --spacing-lg con max-w-lg. */
+  --container-lead: 36rem; /* 576px */
   --container-modal-sm: 24rem; /* 384px */
   --container-modal-md: 32rem; /* 512px */
   --container-modal-lg: 42rem; /* 672px */

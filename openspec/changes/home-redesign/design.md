@@ -57,7 +57,7 @@ Espaciado: `gutter` 24px, `margin-safe` 32px, `container-max` 1200px, `section-g
 | Entradilla | `body-lg` 18px, `text-on-surface-variant`, ancho **448px** con `max-w-lead` (el frame escribe `max-w-lg`, que aquí compila a 48px) |
 | CTA | 8px arriba, gap 16px; los dos `px-8 py-3.5` (**32/14px**), radio 4px, `label-md` mayúsculas. Primario `bg-deep-moss`; secundario transparente con **borde fingido con `shadow-[0_0_0_1px_#2c3528]`** |
 | Cifras | 24px arriba, **3 columnas** gap 16px; valor `headline-md` 24px bold, etiqueta `label-sm` 4px debajo |
-| Columna de imagen | radio 8px, **`aspect-[4/5]`** (= `aspect-reel`), sombra difusa, zoom al pasar por encima |
+| Columna de imagen | radio 8px, **`aspect-4/5`** (= `aspect-reel`), sombra difusa, zoom al pasar por encima |
 | Ficha superpuesta | `bottom/left/right-6` (24px), `bg-surface-container-lowest/90` con desenfoque, `p-4` (16px), radio 4px; `label-sm` + `body-md` semibold itálica |
 
 ### 2. Banda de cita
@@ -79,7 +79,7 @@ Espaciado: `gutter` 24px, `margin-safe` 32px, `container-max` 1200px, `section-g
 | Cabecera | 32px abajo; antecabeza `label-sm` peso 700; h2 **`headline-lg` 32px**, 4px debajo |
 | Píldoras de filtro | `px-4 py-1.5` (16/6px), radio **12px**, `label-sm` mayúsculas. Activa `bg-deep-moss` sobre blanco; el resto `bg-surface-container-low` |
 | Mosaico | 12 columnas, gap **24px**: tarjeta 1 **7 col**, tarjeta 2 **5 col** |
-| Tarjetas | radio 8px, **`aspect-[16/10]`**, sombra suave, zoom al pasar |
+| Tarjetas | radio 8px, **`aspect-16/10`**, sombra suave, zoom al pasar |
 | Velo | degradado `from-deep-moss/75` hacia arriba; contenido abajo con `p-8` (32px) |
 | Dentro | antecabeza `label-sm` en `primary-fixed-dim`; h3 `headline-lg` **32px** peso 500 en blanco; texto `body-md`; enlace 16px abajo, `label-md` mayúsculas |
 
@@ -120,7 +120,7 @@ Espaciado: `gutter` 24px, `margin-safe` 32px, `container-max` 1200px, `section-g
 | Cuerpo | `body-lg`, interlineado holgado |
 | Proceso | lista separada **16px**: número `label-md` bold + título **16px peso 600** + texto **14px** |
 | Enlace | `label-md` mayúsculas |
-| Imagen | radio 8px, **`aspect-[4/3]`**, sombra difusa |
+| Imagen | radio 8px, **`aspect-4/3`**, sombra difusa |
 
 ### 7. Banda de garantías
 
@@ -141,6 +141,7 @@ Espaciado: `gutter` 24px, `margin-safe` 32px, `container-max` 1200px, `section-g
 | **`shadow-[0_0_0_1px_#2c3528]` y `shadow-[0_0_0_1px_#8C9C82]`** | un borde fingido con una sombra, y además **con el hex escrito a mano** | `border border-deep-moss`. El de `sage-leaf` **no puede quedarse**: 2,77:1 como límite de control, por debajo del 3:1 de la SC 1.4.11 |
 | **`text-sage-leaf` como texto** en tres sitios (subtítulo del hero, entradilla de «En el taller», cita de la filosofía) | **2,77:1 sobre marfil: incumple la SC 1.4.3** | `text-secondary` (#54634c, 6,1:1), que conserva el verde |
 | `bg-[#E5D3B3]`, `bg-[#D1D5DB]`, `bg-[#C2825E]` en las muestras de acabado | hex en línea, y no están en la paleta | tokens propios de acabado, o se resuelve con el dato del producto |
+| Proporciones escritas con corchetes al copiarlas del frame | **no hacen falta**: Tailwind v4 emite `aspect-4/3`, `aspect-16/10` y `aspect-4/5` sin corchetes, comprobado compilando. Con corchetes chocan con la regla que los prohíbe | la forma con barra, o `aspect-reel` para 4/5 |
 | `text-base`, `text-sm`, `text-lg` pisando la clase de escala | tamaños fuera de la escala | `text-body-md`, `text-body-sm`, `text-title-sm` |
 | `rounded-full` (12px) | no es una píldora pese al nombre | `rounded-chip` |
 | Avatar de persona en la cabecera | no hay sesión de usuario | no se implementa |

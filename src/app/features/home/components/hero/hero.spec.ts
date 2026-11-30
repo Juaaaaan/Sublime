@@ -464,17 +464,29 @@ describe('Hero', () => {
       expect(contrast(color, canvas)).toBeGreaterThan(4.5);
     });
 
-    it('should draw the secondary CTA border with a border, not with a shadow', () => {
-      const secondary = ctas()[1];
-      const styles = getComputedStyle(secondary);
+    /**
+     * En el iframe por la misma razon que el caso de la forma de los CTA: midiendo sobre el
+     * documento vivo fallaba una de cada tres pasadas completas, leyendo los valores que Chrome
+     * da a un elemento desanclado. Lo encontro el grupo 3 cuando su commit se cayo por este
+     * caso, no por el suyo.
+     */
+    it('should draw the secondary CTA border with a border, not with a shadow', async () => {
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
 
-      // Un `shadow-[0_0_0_1px_#2c3528]` dejaria `borderWidth` en 0 y `boxShadow` con valor.
-      expect(styles.boxShadow).toBe('none');
-      expect(styles.borderStyle).toBe('solid');
-      expect(styles.borderTopWidth).toBe('1px');
-      expect(channels(styles.borderTopColor)).toEqual([44, 53, 40]);
-      // 10,6:1 sobre marfil, muy por encima del 3:1 que la SC 1.4.11 pide a un control.
-      expect(contrast(styles.borderTopColor, tokenColor('bg-surface'))).toBeGreaterThan(3);
+      try {
+        const secondary = doc.querySelectorAll('a')[1];
+        const styles = doc.defaultView!.getComputedStyle(secondary);
+
+        // Un `shadow-[0_0_0_1px_#2c3528]` dejaria `borderWidth` en 0 y `boxShadow` con valor.
+        expect(styles.boxShadow).toBe('none');
+        expect(styles.borderStyle).toBe('solid');
+        expect(styles.borderTopWidth).toBe('1px');
+        expect(channels(styles.borderTopColor)).toEqual([44, 53, 40]);
+        // 10,6:1 sobre marfil, muy por encima del 3:1 que la SC 1.4.11 pide a un control.
+        expect(contrast(styles.borderTopColor, tokenColor('bg-surface'))).toBeGreaterThan(3);
+      } finally {
+        dispose();
+      }
     });
 
     it('should never use sage-leaf as a text colour, nor arbitrary or heavy shadows', () => {

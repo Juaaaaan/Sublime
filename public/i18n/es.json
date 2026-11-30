@@ -18,9 +18,6 @@
     }
   },
   "hero": {
-    "headline": "Arte en Resina Artesanal",
-    "subheadline": "Cada pieza es una expresión única — moldeada a mano, sellada en el tiempo.",
-    "cta": "Explorar la Colección",
     "eyebrow": "Intención hecha a mano",
     "title_before": "Belleza",
     "title_emphasis": "etérea",
@@ -28,7 +25,22 @@
     "intro": "Soy una artesana autodidacta que encontró la paz en el ritmo fluido del trabajo con resina. Cada pieza es una meditación, capturando la quieta elegancia de las imperfecciones de la naturaleza dentro de formas cristalinas y pulidas.",
     "image_alt": "Joyería artesanal de resina de Sublime",
     "cta_collections": "Ver colecciones",
-    "cta_story": "Nuestra historia"
+    "cta_story": "Nuestra historia",
+    "tote_image_alt": "Tote bag de algodón ilustrada a mano por Sublime",
+    "stats": {
+      "flowers": {
+        "value": "100%",
+        "label": "Flores reales"
+      },
+      "unique": {
+        "value": "01/01",
+        "label": "Piezas irrepetibles"
+      },
+      "studio": {
+        "value": "Madrid",
+        "label": "Taller propio"
+      }
+    }
   },
   "products": {
     "title": "La Colección",

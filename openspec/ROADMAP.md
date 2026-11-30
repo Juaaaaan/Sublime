@@ -127,6 +127,8 @@ pero son voz de marca y deberían leerse antes de publicarse:
 | `footer.manifesto` (en) | Traducción del español del nodo `3:292` |
 | `footer.connection.intro` (en) | Traducción del nodo `3:316` |
 | `footer.studio`, `footer.sections.*` (en) | Traducciones del change 2 |
+| `hero.stats.flowers.*`, `hero.stats.unique.*`, `hero.stats.studio.*` (es y en) | **Afirmaciones sin verificar**, escritas por Stitch: «100% Flores reales», «01/01 Piezas irrepetibles», «Madrid / Taller propio». Nadie ha confirmado que todas las piezas lleven flores reales, que ninguna se repita ni donde esta el taller. Implementadas en el change 3 porque la estructura de tres cifras es la del frame; **ninguna debe publicarse sin que Ester las confirme**. Si una es falsa, se cambia la cadena, no la maqueta |
+| `hero.tote_image_alt` (es y en) | Texto alternativo redactado en el change 3 para la foto de relleno de la tarjeta de tote (decision D8) |
 
 No bloquean ninguna PR. Se cierran cuando Ester las revise, o en el `brand-language-sweep`.
 

@@ -1,8 +1,9 @@
 <div id="rc-home">
-  <app-hero
-    (shopCollections)="router.navigate(['/colecciones'])"
-    (ourStory)="router.navigate(['/contacto'])"
-  />
+  <!--
+    El hero ya no emite nada: sus dos CTA son anclas con `routerLink`, asi que navegan solas
+    (tarea 2.2 del change `home-redesign`). Antes `ourStory` no lo disparaba nadie.
+  -->
+  <app-hero />
   <app-category-tabs />
   <!-- <app-featured-products (addToBag)="onAddToBag($event)" /> -->
   <app-featured-products />

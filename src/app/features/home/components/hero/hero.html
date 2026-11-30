@@ -1,38 +1,113 @@
-<section class="relative h-dvh flex flex-col md:flex-row overflow-hidden">
-  <!-- Imagen -->
-  <div class="w-full md:w-1/2 md:h-dvh relative bg-surface-container-low">
-    <img
-      src="images/home/rc-hero-background.png"
-      [alt]="'hero.image_alt' | transloco"
-      class="w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-linear-to-r from-surface/20 to-transparent"></div>
-  </div>
+<!--
+  Seccion 1 del frame `3:2905`. Cada medida sale de la tabla «1. Hero» de design.md:
+  seccion de 1200px con `px-gutter` y 32/64px de padding vertical, rejilla de 12 columnas con
+  gap de 32px (48px en `lg`), texto en 7 columnas y mosaico visual en 5.
 
-  <!-- Texto -->
-  <div class="w-full md:w-1/2 px-8 md:px-xl py-lg bg-surface flex flex-col justify-center">
-    <div class="">
-      <span class="text-label-sm font-semibold text-primary mb-sm block uppercase tracking-widest">
+  Los dos CTA son anclas con `routerLink`, no `app-button`: el primitivo renderiza un
+  `<button>`, que no tiene `href`, no se abre en otra pestana y no se puede copiar como
+  enlace. El porque completo y las clases estan en `consts/hero.const.ts`.
+-->
+<section class="mx-auto max-w-content px-gutter py-8 lg:py-16">
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-lg">
+    <!-- Columna de texto: 7 de 12 -->
+    <div class="lg:col-span-7">
+      <!-- Antecabeza en pildora: 12/6px de padding, radio de 12px y punto de 6px decorativo -->
+      <p
+        class="mb-md inline-flex items-center gap-xs rounded-chip bg-forest-mist/50 px-3 py-1.5 text-label-sm font-extrabold uppercase tracking-eyebrow text-deep-moss"
+      >
+        <span class="size-1.5 rounded-full bg-sage-leaf" aria-hidden="true"></span>
         {{ 'hero.eyebrow' | transloco }}
-      </span>
+      </p>
 
-      <h1 class="text-h1 text-on-surface mb-md">
+      <h1 class="max-w-2xl text-h1 tracking-h1 text-deep-moss">
         {{ 'hero.title_before' | transloco }}
         <em class="italic">{{ 'hero.title_emphasis' | transloco }}</em>
         {{ 'hero.title_after' | transloco }}
       </h1>
 
-      <p class="text-body-lg text-on-surface-variant mb-lg leading-relaxed">
+      <!-- Entradilla: `body-lg` en peso 300 con `font-light`, sin token nuevo (decision D-5) -->
+      <p class="mt-md max-w-prose text-body-lg font-light text-on-surface-variant">
         {{ 'hero.intro' | transloco }}
       </p>
 
-      <div class="flex flex-col sm:flex-row gap-md">
-        <app-button (clicked)="shopCollections.emit()" routerLink="/colecciones">
+      <div class="mt-8 flex flex-col gap-sm sm:flex-row">
+        <a routerLink="/colecciones" [class]="primaryCtaClasses">
           {{ 'hero.cta_collections' | transloco }}
-        </app-button>
-        <app-button variant="secondary" routerLink="/contacto">
+        </a>
+        <a routerLink="/contacto" [class]="secondaryCtaClasses">
           {{ 'hero.cta_story' | transloco }}
-        </app-button>
+        </a>
+      </div>
+
+      <!--
+        Tres cifras sobre filete. No es un `<dl>`: dentro de un `div` de agrupacion el HTML
+        exige `<dt>` antes de `<dd>`, y aqui la cifra se lee antes que su etiqueta.
+      -->
+      <div class="mt-lg grid grid-cols-3 gap-8 border-t border-forest-mist/60 pt-md">
+        @for (stat of stats; track stat.labelKey) {
+          <div>
+            <p class="text-h3 font-bold text-deep-moss">{{ stat.valueKey | transloco }}</p>
+            <p
+              class="mt-xs text-label-sm font-semibold uppercase tracking-eyebrow text-on-surface-variant"
+            >
+              {{ stat.labelKey | transloco }}
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Mosaico visual: 5 de 12, con su propia rejilla de 12 para las tres piezas -->
+    <div class="lg:col-span-5">
+      <div class="grid grid-cols-12">
+        <!-- Imagen principal: 9 columnas, 400px de alto, radio de 16px -->
+        <div class="relative col-span-9">
+          <div class="h-100 overflow-hidden rounded-card bg-surface-container-low">
+            <img
+              ngSrc="images/home/rc-hero-background.png"
+              fill
+              priority
+              class="object-cover"
+              [alt]="'hero.image_alt' | transloco"
+            />
+          </div>
+
+          <!--
+            Sello de 96x96: decorativo, sin texto y oculto a las ayudas tecnicas. El logo
+            real esta pendiente (decision D8 del roadmap), asi que no se pinta una imagen de
+            relleno con texto alternativo inventado.
+          -->
+          <div
+            class="absolute -bottom-4 -left-6 z-10 grid size-24 place-items-center rounded-lg bg-deep-moss"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="size-10 fill-ivory-surface"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <circle cx="12" cy="5" r="2.6" />
+              <circle cx="12" cy="19" r="2.6" />
+              <circle cx="5" cy="12" r="2.6" />
+              <circle cx="19" cy="12" r="2.6" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tarjeta de tote: 7 columnas desde la 6, solapada -96px, girada 1 grado -->
+        <div
+          class="col-span-7 col-start-6 -mt-24 rotate-1 rounded-lg bg-surface-container-lowest p-xs shadow-ambient"
+        >
+          <div class="relative h-55 overflow-hidden rounded-lg">
+            <img
+              ngSrc="images/home/rc-relax.png"
+              fill
+              class="object-cover"
+              [alt]="'hero.tote_image_alt' | transloco"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </div>

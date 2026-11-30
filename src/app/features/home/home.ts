@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Hero } from './components/hero/hero';
-import { Router } from '@angular/router';
 import { CategoryTabs } from './components/category-tabs/category-tabs';
 import { FeaturedProducts } from './components/featured-products/featured-products';
 import { BrandStory } from './components/brand-story/brand-story';
@@ -14,8 +13,6 @@ import { BrandStory } from './components/brand-story/brand-story';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
-  router = inject(Router);
-
   // onAddToBag(product: Product): void {
   //   // CartService — se implementa en Fase 4
   //   console.warn('Add to bag:', product.name);

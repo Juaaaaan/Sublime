@@ -6,7 +6,9 @@ export const TRANSLOCO_CONST_CONFIG: TranslocoTestingOptions = {
   langs: { en, es },
   translocoConfig: {
     availableLangs: ['en', 'es'],
-    defaultLang: 'en',
+    // Debe coincidir con app.config.ts: con defectos distintos, los tests arrancarian
+    // en un idioma y la aplicacion en otro.
+    defaultLang: 'es',
     reRenderOnLangChange: true,
   },
   preloadLangs: true,

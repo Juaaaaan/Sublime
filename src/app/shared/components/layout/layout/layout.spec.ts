@@ -72,6 +72,31 @@ describe('LayoutComponent', () => {
     expect(drawerCmp.isOpen()).toBeFalse();
   });
 
+  /**
+   * La cadena completa con un click real, sin espias ni llamadas al metodo: el boton del
+   * carrito de la cabecera —localizado por su icono, no por su etiqueta, que es traducida—
+   * abre el cajon. Los otros casos emiten el `output` o llaman a `toggleCart()` a mano, asi
+   * que ninguno comprueba que el boton del marcado sigue conectado a la salida.
+   */
+  it('clicking the cart button in the real navbar opens the drawer', async () => {
+    const el: HTMLElement = fixture.nativeElement;
+    const cartButton = Array.from(el.querySelectorAll<HTMLButtonElement>('app-navbar button')).find(
+      (b) => b.querySelector('svg path[d^="M16 11"]'),
+    );
+
+    expect(cartButton).withContext('el boton del carrito de la cabecera').toBeTruthy();
+    expect(component.cartOpen()).toBeFalse();
+
+    cartButton!.click();
+    await fixture.whenStable();
+
+    expect(component.cartOpen()).toBeTrue();
+
+    const drawerCmp = fixture.debugElement.query(By.directive(CartDrawerComponent))
+      .componentInstance as CartDrawerComponent;
+    expect(drawerCmp.isOpen()).toBeTrue();
+  });
+
   it('navbar cartClick output triggers toggleCart', () => {
     const spy = spyOn(component, 'toggleCart');
     const navDebug = fixture.debugElement.query(By.directive(NavbarComponent));

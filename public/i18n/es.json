@@ -1,9 +1,21 @@
 {
   "nav": {
-    "shop": "Tienda",
-    "about": "Nosotros",
+    "primary": "Navegación principal",
+    "studioTagline": "Joyería artesanal en resina",
+    "home": "Inicio",
+    "collections": "Colecciones",
+    "care": "Cuidados y Tiempos",
+    "stock": "Stock",
     "contact": "Contacto",
-    "cart": "Carrito"
+    "cart": {
+      "empty": "Carrito de compra",
+      "one": "Carrito, 1 pieza",
+      "many": "Carrito, {{count}} piezas"
+    },
+    "menu": {
+      "open": "Abrir menú",
+      "close": "Cerrar menú"
+    }
   },
   "hero": {
     "headline": "Arte en Resina Artesanal",
@@ -117,14 +129,37 @@
     "open": "Abrir",
     "currency": "EUR"
   },
+  "language": {
+    "label": "Idioma",
+    "switchTo": {
+      "es": "cambiar a español",
+      "en": "cambiar a inglés"
+    },
+    "selected": {
+      "es": "español, seleccionado",
+      "en": "inglés, seleccionado"
+    }
+  },
   "footer": {
     "tagline": "Hecho a mano con intención.",
     "rights": "Todos los derechos reservados.",
     "privacy": "Política de Privacidad",
     "terms": "Términos de Servicio",
+    "manifesto": "Celebración del arte botánico y los procesos artesanales lentos. Piezas elaboradas cuidadosamente a mano con texturas orgánicas, metales nobles y textiles naturales que honran la serenidad y la belleza atemporal.",
+    "studio": "Estudio & Taller · Piezas únicas",
+    "sections": {
+      "collections": "Colecciones & Servicios",
+      "connection": "Conexión"
+    },
+    "connection": {
+      "intro": "Sigue el proceso creativo diario, aperturas de taller y nuevas ediciones botánicas.",
+      "instagram": "Instagram: {{handle}} (se abre en una pestaña nueva)"
+    },
     "links": {
+      "collections": "Colecciones",
       "care": "Cuidados y envíos",
-      "contact": "Contacto"
+      "stock": "Stock",
+      "contact": "Contacto de Estudio"
     }
   },
   "seo": {

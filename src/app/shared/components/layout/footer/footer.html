@@ -1,29 +1,111 @@
-<footer class="w-full py-12 border-t border-outline-variant bg-footer/80 mt-xl">
-  <div
-    class="flex flex-col md:flex-row justify-between items-center px-8 max-w-content mx-auto gap-6"
-  >
-    <!-- Logo -->
-    <a routerLink="/" class="text-lg italic text-on-surface"> Sublime </a>
+<!--
+  Pie del nodo `3:285`: rejilla de 12 columnas repartida 5/4/3 sobre `#f3f5eb`
+  (`bg-surface-container-low`) con 80px de aire arriba y abajo (`py-xl`).
+  Del nodo quedan fuera las secciones sin pagina —Joyeria, Tote Bags, Talleres,
+  «Atencion al Coleccionista» y las dos paginas legales—: enlazarlas hoy mandaria a la
+  portada por el comodin de `app.routes.ts`.
+-->
+<footer class="w-full bg-surface-container-low py-xl">
+  <div class="max-w-content mx-auto px-margin-safe">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter pb-xl">
+      <!--
+        Columna 1 (5 de 12). Las dos lineas de marca —nombre e identificador de
+        Instagram— no pasan por i18n: no se traduce el nombre de una marca.
+      -->
+      <div class="md:col-span-5 flex flex-col gap-md">
+        <span class="text-h3 tracking-h1 text-deep-moss">SUBLIME CRAFT ART</span>
 
-    <!-- Links -->
-    <div class="flex flex-wrap justify-center gap-6">
-      <a
-        routerLink="/cuidados"
-        class="text-label-sm font-semibold tracking-label uppercase text-on-surface-variant hover:text-on-surface underline underline-offset-4 transition-colors duration-300"
-      >
-        {{ 'footer.links.care' | transloco }}
-      </a>
-      <a
-        routerLink="/contacto"
-        class="text-label-sm font-semibold tracking-label uppercase text-on-surface-variant hover:text-on-surface underline underline-offset-4 transition-colors duration-300"
-      >
-        {{ 'footer.links.contact' | transloco }}
-      </a>
+        <p class="text-body-md text-on-surface-variant">{{ 'footer.manifesto' | transloco }}</p>
+
+        <p class="flex items-center gap-xs">
+          <span class="w-2 h-2 bg-sage-leaf rounded-full shrink-0" aria-hidden="true"></span>
+          <span class="text-label-sm font-extrabold tracking-eyebrow uppercase text-secondary">
+            {{ 'footer.studio' | transloco }}
+          </span>
+        </p>
+      </div>
+
+      <!-- Columna 2 (4 de 12): las secciones con pagina, recorridas desde la constante. -->
+      <nav class="md:col-span-4 flex flex-col gap-sm" [attr.aria-labelledby]="collectionsTitleId">
+        <h2
+          [id]="collectionsTitleId"
+          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-deep-moss"
+        >
+          {{ 'footer.sections.collections' | transloco }}
+        </h2>
+
+        <ul class="flex flex-col gap-xs">
+          @for (link of links; track link.route) {
+            <li>
+              <a
+                [routerLink]="link.route"
+                class="text-body-md text-on-surface-variant hover:text-deep-moss transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {{ link.labelKey | transloco }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <!-- Columna 3 (3 de 12). -->
+      <nav class="md:col-span-3 flex flex-col gap-sm" [attr.aria-labelledby]="connectionTitleId">
+        <h2
+          [id]="connectionTitleId"
+          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-deep-moss"
+        >
+          {{ 'footer.sections.connection' | transloco }}
+        </h2>
+
+        <p class="text-body-md text-on-surface-variant">
+          {{ 'footer.connection.intro' | transloco }}
+        </p>
+
+        <a
+          [routerLink]="contact.route"
+          class="text-body-md text-on-surface-variant hover:text-deep-moss transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {{ contact.labelKey | transloco }}
+        </a>
+
+        <!--
+          La etiqueta accesible lleva el identificador como parametro y contiene el texto
+          visible, como pide el criterio 2.5.3 de WCAG, mas el aviso de que abre pestaña.
+        -->
+        <a
+          [href]="instagram.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="
+            'footer.connection.instagram' | transloco: { handle: instagram.handle }
+          "
+          class="flex items-center gap-xs text-body-sm font-bold tracking-label text-deep-moss hover:text-primary transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          {{ instagram.handle }}
+        </a>
+      </nav>
     </div>
 
-    <!-- Copyright -->
-    <p class="text-label-sm font-semibold tracking-label uppercase text-on-surface-variant">
-      © {{ year }} Sublime. {{ 'footer.tagline' | transloco }}
+    <!--
+      Fila inferior. El nodo pone dos enlaces legales a la derecha, pero ni la politica de
+      privacidad ni los terminos tienen pagina todavia (llegan con el change 14), y la
+      navegacion no ofrece lo que no existe: se queda el copyright, con el año calculado.
+    -->
+    <p class="pt-md text-label-sm font-extrabold tracking-eyebrow text-on-surface-variant">
+      © {{ year }} Sublime Craft Art. {{ 'footer.rights' | transloco }}
     </p>
   </div>
 </footer>

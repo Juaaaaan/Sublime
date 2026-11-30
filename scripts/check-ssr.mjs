@@ -21,7 +21,14 @@ const SERVER_ENTRY = 'dist/Sublime/server/server.mjs';
 const CSR_SHELL = 'dist/Sublime/browser/index.csr.html';
 const STARTUP_TIMEOUT_MS = 20_000;
 
-/** Rutas comprobadas, con un texto propio de cada página que solo aparece si hubo render. */
+/**
+ * Rutas comprobadas, con un texto propio de cada página que solo aparece si hubo render.
+ *
+ * Los textos van en español porque la precedencia de idioma acaba en `es` (decisiones D-5
+ * y D-6 del change `layout-navbar-footer`): el prerender no tiene petición, así que no hay
+ * cabecera `accept-language` y las páginas se generan en el idioma por defecto. Antes
+ * caían en inglés, y estos marcadores lo afirmaban solo por eso.
+ */
 const ROUTES = [
   { path: '/', markers: ['Intención hecha a mano', 'The Celestial Shore'] },
   { path: '/contacto', markers: ["Let's connect", 'Escríbenos por WhatsApp'] },

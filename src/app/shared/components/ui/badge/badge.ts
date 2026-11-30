@@ -17,11 +17,13 @@ export class Badge {
     primary: 'bg-primary-container text-on-primary-container',
     secondary: 'bg-secondary-container text-on-surface-variant',
     outline: 'border border-outline-variant text-on-surface-variant bg-transparent',
+    counter: 'bg-primary-container text-on-primary',
   };
 
   protected readonly sizeClasses: Record<BadgeSize, string> = {
     sm: 'px-xs py-badge-y text-label-xs',
     md: 'px-sm py-xs',
+    counter: 'px-xs py-badge-y',
   };
 
   /**

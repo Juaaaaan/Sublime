@@ -41,7 +41,13 @@ describe('Home', () => {
         provideRouter(appRoutes),
         // La portada no debe hablar con Supabase durante el test: el cliente real abriria
         // una conexion de verdad desde el navegador de Karma.
-        { provide: ProductsService, useValue: { getFeaturedProducts: () => Promise.resolve([]) } },
+        {
+          provide: ProductsService,
+          useValue: {
+            getFeaturedProducts: () => Promise.resolve([]),
+            getPrimaryImage: () => '',
+          },
+        },
       ],
     }).compileComponents();
 
@@ -87,17 +93,21 @@ describe('Home', () => {
   /**
    * El otro lado de la misma moneda: lo que navega tiene que ser un `<a>`. Un
    * `<div [routerLink]>` es enfocable, no tiene rol de enlace y **no se activa con Intro**
-   * (WCAG 2.1.1), y es lo que `category-tabs` hace hoy —se retira en el grupo 6—. Este caso
-   * documenta el estado real mientras tanto.
+   * (WCAG 2.1.1).
+   *
+   * Este caso admitia una excepcion —los dos `<div [routerLink]>` de `category-tabs`,
+   * mientras se daba por hecho que esa seccion se borraba (D-1)—. La seccion se queda y sus
+   * tarjetas son anclas desde la tarea 4.1, asi que la excepcion desaparece: **en toda la
+   * portada no puede quedar ni uno**.
    */
-  it('should keep every routerLink on a real anchor once category-tabs is gone', () => {
+  it('should keep every routerLink on a real anchor', () => {
     const fakeLinks = Array.from(el().querySelectorAll('[routerlink]')).filter(
       (node) => node.tagName !== 'A',
     );
 
-    // Los dos `<div [routerLink]>` de `category-tabs` (D-1, tarea 6.1). Fuera de esa
-    // seccion no queda ninguno, y «Nuestras Creaciones» no anade ninguno nuevo.
-    expect(fakeLinks.every((node) => node.closest('app-category-tabs') !== null)).toBeTrue();
+    expect(fakeLinks.map((node) => node.tagName)).toEqual([]);
+    // Ni un elemento enfocable a mano que haga de enlace sin serlo.
+    expect(el().querySelectorAll('[tabindex]:not(a):not(button)').length).toBe(0);
   });
 
   // Requirement: The home page says what the shop sells

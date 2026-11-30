@@ -65,6 +65,41 @@
     "link": "Ver las piezas",
     "image_alt": "Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre la mesa del taller"
   },
+  "elements": {
+    "eyebrow": "El catálogo",
+    "title": "Lo botánico, pieza a pieza",
+    "filters": {
+      "earrings": "Pendientes",
+      "pendants": "Colgantes",
+      "bracelets": "Pulseras",
+      "rings": "Anillos",
+      "keyrings": "Llaveros"
+    },
+    "cards": {
+      "earrings": {
+        "eyebrow": "Flores prensadas",
+        "title": "Pendientes",
+        "description": "Flores secas prensadas dentro de la resina, con el marco y el gancho dorados.",
+        "link": "Ver piezas disponibles",
+        "image_alt": "Dos pendientes rectangulares de resina con flores naranjas y un helecho dorado prensados dentro, con marco y gancho dorados, apoyados en una base de piedra clara"
+      },
+      "rings": {
+        "eyebrow": "Hecho a mano",
+        "title": "Anillos",
+        "description": "Resina transparente con virutas metálicas dentro, lijada y pulida a mano.",
+        "link": "Ver colecciones",
+        "image_alt": "Dos anillos con la parte superior hexagonal de resina transparente y virutas plateadas dentro, sobre un fondo melocotón"
+      }
+    }
+  },
+  "latest": {
+    "title": "Últimas piezas",
+    "link": "Ver todas las piezas",
+    "loading": "Cargando las últimas piezas…",
+    "empty": "Todavía no hay piezas publicadas. Vuelve pronto.",
+    "error": "No se han podido cargar las piezas ahora mismo. Vuelve a intentarlo en un momento.",
+    "image_missing": "Sin imagen"
+  },
   "creations": {
     "eyebrow": "Qué hacemos",
     "title": "Nuestras creaciones",

@@ -65,6 +65,41 @@
     "link": "See the pieces",
     "image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on the workshop table"
   },
+  "elements": {
+    "eyebrow": "The catalogue",
+    "title": "Botanicals, piece by piece",
+    "filters": {
+      "earrings": "Earrings",
+      "pendants": "Pendants",
+      "bracelets": "Bracelets",
+      "rings": "Rings",
+      "keyrings": "Keyrings"
+    },
+    "cards": {
+      "earrings": {
+        "eyebrow": "Pressed flowers",
+        "title": "Earrings",
+        "description": "Dried flowers pressed inside the resin, with a gold frame and hook.",
+        "link": "See the pieces in stock",
+        "image_alt": "Two rectangular resin earrings with orange flowers and a golden fern pressed inside, framed and hooked in gold, resting on a pale stone base"
+      },
+      "rings": {
+        "eyebrow": "Made by hand",
+        "title": "Rings",
+        "description": "Clear resin with metal flakes inside, sanded and polished by hand.",
+        "link": "See the collections",
+        "image_alt": "Two rings with a hexagonal top of clear resin holding silver flakes, on a peach background"
+      }
+    }
+  },
+  "latest": {
+    "title": "Latest pieces",
+    "link": "See every piece",
+    "loading": "Loading the latest pieces…",
+    "empty": "No pieces published yet. Come back soon.",
+    "error": "The pieces could not be loaded right now. Please try again in a moment.",
+    "image_missing": "No image"
+  },
   "creations": {
     "eyebrow": "What we make",
     "title": "Our creations",

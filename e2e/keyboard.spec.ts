@@ -63,3 +63,38 @@ test('the focused control shows a visible indicator', async ({ page }) => {
   expect(outline.style, `el foco no dibuja contorno: ${JSON.stringify(outline)}`).not.toBe('none');
   expect(parseFloat(outline.width)).toBeGreaterThan(0);
 });
+
+/**
+ * Tarea 4.1 del change `home-redesign`: las dos tarjetas del mosaico de «The Botanical
+ * Elements» eran `<div [routerLink] tabindex="0">`, es decir enfocables, sin rol de enlace
+ * y **sin activarse con Intro** (WCAG 2.1.1).
+ *
+ * Este es el unico sitio donde esa pulsacion se puede comprobar de verdad: Playwright
+ * manda un evento **de confianza**, que dispara la accion por defecto del ancla. Un
+ * `KeyboardEvent` sintetico de Karma no lo hace, asi que alli el caso pasaria igual sobre
+ * el `<div>` roto y no probaria nada.
+ */
+test('the mosaic cards navigate when Enter is pressed on them', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+
+  const cards = page.locator('app-category-tabs a');
+  await expect(cards).toHaveCount(2);
+
+  const destinations = await cards.evaluateAll((nodes) =>
+    nodes.map((node) => ({ tag: node.tagName, href: node.getAttribute('href') })),
+  );
+  // Un `<div>` con `routerLink` no tiene `href`: la precondicion se afirma antes de pulsar.
+  expect(destinations).toEqual([
+    { tag: 'A', href: '/stock' },
+    { tag: 'A', href: '/colecciones' },
+  ]);
+
+  for (const [index, path] of ['/stock', '/colecciones'].entries()) {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.locator('app-category-tabs a').nth(index).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(`**${path}`);
+
+    expect(new URL(page.url()).pathname, `Intro no navego a ${path}`).toBe(path);
+  }
+});

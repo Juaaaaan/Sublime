@@ -190,7 +190,7 @@ describe('Hero', () => {
 
       expect(images[0].getAttribute('alt')).toBe('Joyería artesanal de resina de Sublime');
       expect(images[1].getAttribute('alt')).toBe(
-        'Tote bag de algodón ilustrada a mano por Sublime',
+        'Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre la mesa del taller',
       );
     });
 

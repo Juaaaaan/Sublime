@@ -26,7 +26,6 @@
     "image_alt": "Joyería artesanal de resina de Sublime",
     "cta_collections": "Ver colecciones",
     "cta_story": "Nuestra historia",
-    "tote_image_alt": "Tote bag de algodón ilustrada a mano por Sublime",
     "stats": {
       "flowers": {
         "value": "100%",
@@ -40,7 +39,8 @@
         "value": "Madrid",
         "label": "Taller propio"
       }
-    }
+    },
+    "workshop_image_alt": "Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre la mesa del taller"
   },
   "manifesto": {
     "eyebrow": "El manifiesto",

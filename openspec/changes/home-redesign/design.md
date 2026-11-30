@@ -87,7 +87,7 @@ que se traducen abajo sección por sección.
 | Qué | Valor |
 | --- | --- |
 | Sección | padding vertical 80px, `max-w-[1200px] px-gutter` |
-| Cabecera | 48px abajo; antecabeza `label-sm` tracking `0.2em` `text-secondary`; h2 `headline-xl`; texto `body-md` `max-w-md` |
+| Cabecera | 48px abajo; antecabeza `label-sm` tracking `0.2em` `text-secondary`; h2 `headline-xl`; texto `body-md`; el frame pide `max-w-md` (448px), **imposible aquí** —`--spacing-md` ensombrece a `--container-md` y compila a **24px**, medido en el navegador—, así que va con `max-w-lead` (576px): 128px más ancho, preferible a acuñar un token por cada anchura |
 | Rejilla bento | 12 columnas, gap 32px |
 | Tarjetas 1 y 2 | **7 col** y **5 col**; radio 16px, `bg-forest-mist/20`; imagen **alto 320px**; distintivo `top-4 left-4`, `px-3 py-1`, radio 12px, `bg-surface-container-lowest/90`; cuerpo `p-8` (32px); h3 `headline-lg` 32px; texto 12px arriba `body-md`; etiquetas 16px arriba, gap 8px, `px-3 py-1`, radio 12px, `bg-surface-container-highest`, 12px peso 600; enlace 32px arriba sobre 24px de padding y filete, `label-md` mayúsculas |
 | Tarjeta 3 (talleres) | **12 col**, `bg-deep-moss text-ivory-surface`, rejilla 7+5 col, gap 24px; izquierda `p-8` móvil / `p-12` (48px) desktop; h3 **`headline-xl` 48px**; texto 16px arriba `body-lg` `text-forest-mist` peso 300; CTA `px-8 py-3.5` (32/14px) radio 4px `bg-ivory-surface text-deep-moss`; derecha alto 280px móvil, completo en `lg` |

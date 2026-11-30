@@ -26,7 +26,6 @@
     "image_alt": "Handcrafted resin jewelry by Sublime",
     "cta_collections": "View collections",
     "cta_story": "Our story",
-    "tote_image_alt": "Hand-illustrated cotton tote bag by Sublime",
     "stats": {
       "flowers": {
         "value": "100%",
@@ -40,7 +39,8 @@
         "value": "Madrid",
         "label": "Own studio"
       }
-    }
+    },
+    "workshop_image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on the workshop table"
   },
   "manifesto": {
     "eyebrow": "The manifesto",

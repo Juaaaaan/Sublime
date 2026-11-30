@@ -12,7 +12,7 @@
  *    `app-button`.
  * 3. `border-deep-moss/30` en el CTA secundario queda fuera: al 30% el limite del control no
  *    llega al 3:1 de SC 1.4.11. Borde entero.
- * 4. La entradilla va en peso 300 con `font-light` y sin token nuevo (decision D-5).
+ * 4. La entradilla va en peso 300 con `font-light` y sin token nuevo (decision D-8).
  *
  * **Por que los CTA no son `app-button`.** El primitivo renderiza un `<button>`, y un
  * `<button [routerLink]>` no tiene `href`: no se abre en otra pestana, no se copia el enlace y

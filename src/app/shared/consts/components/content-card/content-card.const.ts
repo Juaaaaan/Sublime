@@ -6,7 +6,7 @@
  * - `pillar`: los tres pilares del manifiesto (seccion 2 de `design.md`). Tarjeta blanca
  *   de `p-6` (24px) con radio de 8px y titulo `headline-md` (24px).
  * - `feature`: las tarjetas 1 y 2 del bento de «Nuestras Creaciones» (seccion 3). Fondo
- *   `forest-mist/20`, radio de **16px** (`rounded-card`, D-4) y titulo `headline-lg` (32px).
+ *   `forest-mist/20`, radio de **16px** (`rounded-card`, D-7) y titulo `headline-lg` (32px).
  *
  * Las medidas sin token nombrado se escriben con la escala numerica de Tailwind, que si
  * emite CSS (`p-8` = 32px, `mt-3` = 12px, `mt-8` = 32px) y pasa `lint:tokens`, en lugar de

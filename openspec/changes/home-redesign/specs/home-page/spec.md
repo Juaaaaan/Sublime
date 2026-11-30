@@ -46,18 +46,25 @@ Todo el texto visible de la portada SHALL provenir del sistema de traducciones, 
 - **WHEN** se inspecciona el marcado de la portada
 - **THEN** no contiene cadenas de interfaz escritas directamente, salvo nombres de marca
 
-### Requirement: Missing data does not break the page
+### Requirement: The home page depends on no runtime data
 
-La portada SHALL seguir siendo utilizable cuando los datos o las imágenes no lleguen.
+Tras D-9 la portada SHALL renderizarse entera sin consultar nada: retirada la rejilla de
+destacados, no le queda ninguna llamada a Supabase. Por eso prerenderiza completa y no puede
+mostrar un recuadro vacío cuando la red falla.
 
-#### Scenario: Products cannot be loaded
-- **WHEN** la consulta de productos falla o no devuelve nada
-- **THEN** la sección lo indica y el resto de la portada sigue funcionando
+#### Scenario: The page renders with no network
+- **WHEN** se sirve la portada sin acceso a la base de datos
+- **THEN** se ve completa, porque ninguna de sus cinco secciones depende de una consulta
 
 #### Scenario: An image fails to load
-- **WHEN** la imagen de una pieza no puede cargarse
-- **THEN** se muestra un respaldo visual en su lugar, y no queda un hueco
+- **WHEN** una imagen de la portada no puede cargarse
+- **THEN** no queda un hueco sin explicación
 
-#### Scenario: Loading is visible
-- **WHEN** los datos están en camino
-- **THEN** la sección lo indica en lugar de aparentar estar vacía
+> Los escenarios *Products cannot be loaded* y *Loading is visible* que este requisito tenía
+> **se quedaron sin sujeto** al retirar la rejilla de destacados: la portada ya no carga datos.
+> No se borran por desaparecer el síntoma — siguen siendo ciertos donde sí hay consulta, que es
+> `/stock`, con `getAvailableStock()` devolviendo `[]` ante error, indistinguible de «no hay
+> piezas» (D-5). **Al archivar este change hay que moverlos a la capacidad de stock**, no
+> dejarlos caer. La tarea 6.3 arregla el respaldo de imagen en `product-card`, que es donde el
+> catálogo lo necesita.
+

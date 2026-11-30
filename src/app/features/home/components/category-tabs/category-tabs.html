@@ -30,44 +30,60 @@
   <div class="grid grid-cols-1 gap-md lg:grid-cols-12">
     @for (card of cards; track card.id) {
       <!--
-        La tarjeta entera es un ancla de verdad, no un `<div [routerLink]>`: eso es lo que
-        la tarea 4.1 arregla. Un `<div>` enfocable no se activa con Intro, y el navegador
-        tampoco le sintetiza el click.
+        Con ruta, la tarjeta entera es un ancla de verdad, no un `<div [routerLink]>`: eso es
+        lo que la tarea 4.1 arregla. Un `<div>` enfocable no se activa con Intro, y el
+        navegador tampoco le sintetiza el click.
+
+        Sin ruta (tote bags, hasta el change 13) es un `<div>` a secas: nada enfocable y nada
+        anunciado como enlace. El cuerpo es el mismo en los dos casos.
       -->
-      <a [routerLink]="card.route" [class]="card.columnClasses + ' ' + cardClasses">
-        <img
-          [ngSrc]="card.image"
-          fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          class="object-cover transition-transform duration-500 group-hover:scale-105"
-          [alt]="card.imageAltKey | transloco"
-        />
-
-        <span [class]="veilClasses" aria-hidden="true"></span>
-
-        <span class="absolute inset-x-0 bottom-0 block p-8">
-          <span class="block text-label-sm font-bold uppercase tracking-eyebrow text-ivory-surface">
-            {{ card.eyebrowKey | transloco }}
-          </span>
-          <!--
-            `<h3>` dentro del ancla: el titular de la tarjeta es un encabezado de verdad y
-            asi sigue estando en el arbol de encabezados. HTML lo permite mientras dentro
-            no haya otro elemento interactivo, que es justo por lo que el rotulo de abajo
-            es un `<span>` y no un segundo enlace.
-          -->
-          <h3 class="mt-1 text-h2 tracking-h2 text-ivory-surface">
-            {{ card.titleKey | transloco }}
-          </h3>
-          <span class="mt-1 block text-body-md text-ivory-surface">
-            {{ card.descriptionKey | transloco }}
-          </span>
-          <span
-            class="mt-sm block text-label-md font-bold uppercase tracking-label-md text-ivory-surface underline underline-offset-4"
-          >
-            {{ card.linkKey | transloco }}
-          </span>
-        </span>
-      </a>
+      @if (card.route) {
+        <a [routerLink]="card.route" [class]="card.columnClasses + ' ' + cardClasses">
+          <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
+        </a>
+      } @else {
+        <div [class]="card.columnClasses + ' ' + cardClasses + ' ' + bareClasses">
+          <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
+        </div>
+      }
     }
   </div>
+
+  <ng-template #body let-card>
+    @if (card.image && card.imageAltKey) {
+      <img
+        [ngSrc]="card.image"
+        fill
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        class="object-cover transition-transform duration-500 group-hover:scale-105"
+        [alt]="card.imageAltKey | transloco"
+      />
+
+      <span [class]="veilClasses" aria-hidden="true"></span>
+    }
+
+    <span class="absolute inset-x-0 bottom-0 block p-8">
+      <span class="block text-label-sm font-bold uppercase tracking-eyebrow text-ivory-surface">
+        {{ card.eyebrowKey | transloco }}
+      </span>
+      <!--
+        `<h3>` dentro de la tarjeta: el titular es un encabezado de verdad y asi sigue estando
+        en el arbol de encabezados. HTML lo permite dentro de un ancla mientras dentro no haya
+        otro elemento interactivo, que es justo por lo que el rotulo es un `<span>`.
+      -->
+      <h3 class="mt-1 text-h2 tracking-h2 text-ivory-surface">
+        {{ card.titleKey | transloco }}
+      </h3>
+      <span class="mt-1 block text-body-md text-ivory-surface">
+        {{ card.descriptionKey | transloco }}
+      </span>
+      @if (card.linkKey) {
+        <span
+          class="mt-sm block text-label-md font-bold uppercase tracking-label-md text-ivory-surface underline underline-offset-4"
+        >
+          {{ card.linkKey | transloco }}
+        </span>
+      }
+    </span>
+  </ng-template>
 </section>

@@ -73,7 +73,7 @@
       "pendants": "Pendants",
       "bracelets": "Bracelets",
       "rings": "Rings",
-      "keyrings": "Keyrings"
+      "totes": "Tote bags"
     },
     "cards": {
       "earrings": {
@@ -83,12 +83,10 @@
         "link": "See the pieces in stock",
         "image_alt": "Two rectangular resin earrings with orange flowers and a golden fern pressed inside, framed and hooked in gold, resting on a pale stone base"
       },
-      "rings": {
-        "eyebrow": "Made by hand",
-        "title": "Rings",
-        "description": "Clear resin with metal flakes inside, sanded and polished by hand.",
-        "link": "See the collections",
-        "image_alt": "Two rings with a hexagonal top of clear resin holding silver flakes, on a peach background"
+      "totes": {
+        "eyebrow": "Textile",
+        "title": "Illustrated tote bags",
+        "description": "Cotton bags illustrated by hand, made for everyday use."
       }
     }
   },

@@ -73,7 +73,7 @@
       "pendants": "Colgantes",
       "bracelets": "Pulseras",
       "rings": "Anillos",
-      "keyrings": "Llaveros"
+      "totes": "Tote bags"
     },
     "cards": {
       "earrings": {
@@ -83,12 +83,10 @@
         "link": "Ver piezas disponibles",
         "image_alt": "Dos pendientes rectangulares de resina con flores naranjas y un helecho dorado prensados dentro, con marco y gancho dorados, apoyados en una base de piedra clara"
       },
-      "rings": {
-        "eyebrow": "Hecho a mano",
-        "title": "Anillos",
-        "description": "Resina transparente con virutas metálicas dentro, lijada y pulida a mano.",
-        "link": "Ver colecciones",
-        "image_alt": "Dos anillos con la parte superior hexagonal de resina transparente y virutas plateadas dentro, sobre un fondo melocotón"
+      "totes": {
+        "eyebrow": "Textil",
+        "title": "Tote bags ilustradas",
+        "description": "Bolsas de algodón ilustradas a mano, pensadas para el día a día."
       }
     }
   },

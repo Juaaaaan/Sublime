@@ -1,10 +1,11 @@
-import { NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { Chip } from '../../../../shared/components/ui/chip/chip';
 import {
+  ELEMENT_CARD_BARE_CLASSES,
   ELEMENT_CARD_CLASSES,
   ELEMENT_CARDS,
   ELEMENT_FILTER_KEYS,
@@ -30,12 +31,15 @@ import {
  * aunque sus pestanas ya no son pestanas: ver `ELEMENT_FILTER_KEYS` para por que las
  * pildoras son estaticas.
  *
+ * Una tarjeta **sin ruta** (tote bags, hasta el change 13) es un `<div>`: ni enfocable ni
+ * anunciada como enlace. Con ruta es un ancla de verdad.
+ *
  * `RouterLink` entra en `imports` a proposito: sin el, `routerLink` es un atributo inerte y
  * el ancla se queda sin `href`, que es el fallo que la tarea 2.2 arreglo en el hero.
  */
 @Component({
   selector: 'app-category-tabs',
-  imports: [Chip, NgOptimizedImage, RouterLink, TranslocoPipe],
+  imports: [Chip, NgOptimizedImage, NgTemplateOutlet, RouterLink, TranslocoPipe],
   templateUrl: './category-tabs.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -43,9 +47,10 @@ export class CategoryTabs {
   /** Las cinco pildoras. Contenido fijo del frame, como las cifras del hero. */
   readonly filterKeys = ELEMENT_FILTER_KEYS;
 
-  /** Las dos tarjetas del mosaico, 7 y 5 columnas. */
+  /** Las dos tarjetas del mosaico, 7 y 5 columnas. La de tote bags aun no enlaza ni tiene foto. */
   readonly cards = ELEMENT_CARDS;
 
   readonly cardClasses = ELEMENT_CARD_CLASSES;
+  readonly bareClasses = ELEMENT_CARD_BARE_CLASSES;
   readonly veilClasses = ELEMENT_VEIL_CLASSES;
 }

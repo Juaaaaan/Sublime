@@ -119,11 +119,10 @@ describe('Home', () => {
    * las categorias de joyeria y dos tarjetas que llevan al catalogo, y «Latest Release»,
    * con las piezas de verdad.
    *
-   * ⚠️ **Deuda, no omision**: con el bento fuera, **las tote bags y los talleres dejan de
-   * estar en la portada**, porque ninguna de las siete secciones del frame WEB los
-   * presenta. Queda anotado en la tarea 4.3 como pregunta para Ester; los changes 12 y 13
-   * son quienes les daran pagina. Este caso afirma lo que la portada presenta hoy, no lo
-   * que deberia presentar cuando esa pregunta se responda.
+   * Las tote bags **si estan**: son la tarjeta 2 de «The Botanical Elements», sin foto ni
+   * enlace hasta D8 y el change 13. Los talleres los presentan el CTA del hero y «En el
+   * taller» (grupo 5); la pagina propia llega con el change 12. Este caso afirma lo que la
+   * portada presenta hoy, no lo que presentara cuando esas paginas existan.
    */
   it('should present the catalogue it has, through the two sections that carry it', () => {
     const elements = el().querySelector('app-category-tabs') as HTMLElement;
@@ -139,13 +138,14 @@ describe('Home', () => {
       'Colgantes',
       'Pulseras',
       'Anillos',
-      'Llaveros',
+      'Tote bags',
     ]);
-    // Y dos entradas al catalogo, que son enlaces de verdad.
+    // Dos tarjetas, y solo la que tiene pagina es un enlace: la de tote bags no enlaza a nada.
+    expect(elements.querySelectorAll('section > div > *').length).toBe(2);
     expect(Array.from(elements.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
       '/stock',
-      '/colecciones',
     ]);
+    expect(elements.textContent).toContain('Tote bags ilustradas');
     expect(latest.querySelector('a')!.getAttribute('href')).toBe('/stock');
   });
 });

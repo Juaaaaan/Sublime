@@ -12,7 +12,7 @@ La portada SHALL presentar las líneas de producto de la tienda. NO SHALL limita
 
 #### Scenario: Product lines are on the page
 - **WHEN** se carga la portada
-- **THEN** se presentan las líneas de producto de la tienda, cada una identificable y con su entrada propia
+- **THEN** se presentan las líneas de producto de la tienda, cada una identificable. Con entrada propia solo las que tienen página: las demás aparecen igualmente, sin enlace
 
 #### Scenario: Only lines with a page are linked
 - **WHEN** una línea de producto todavía no tiene página

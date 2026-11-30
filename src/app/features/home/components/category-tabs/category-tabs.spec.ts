@@ -139,7 +139,11 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
   const eyebrow = () => el().querySelector('header p') as HTMLElement;
   const heading = () => el().querySelector('h2') as HTMLElement;
   const pills = () => Array.from(el().querySelectorAll('ul > li')) as HTMLElement[];
-  const cards = () => Array.from(el().querySelectorAll('a')) as HTMLAnchorElement[];
+  const mosaic = () => el().querySelector('section > div') as HTMLElement;
+  /** Las dos tarjetas del mosaico, enlacen o no: la de tote bags es un `<div>`. */
+  const cards = () => Array.from(mosaic().children) as HTMLElement[];
+  /** Solo las que son enlace de verdad. */
+  const links = () => Array.from(el().querySelectorAll('a')) as HTMLAnchorElement[];
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -194,7 +198,7 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       try {
         const view = doc.defaultView!;
         const grid = doc.querySelector('section > div') as HTMLElement;
-        const [wide, narrow] = Array.from(grid.querySelectorAll(':scope > a'));
+        const [wide, narrow] = Array.from(grid.querySelectorAll(':scope > *'));
 
         expect(view.getComputedStyle(grid).gridTemplateColumns.split(' ').length).toBe(12);
         expect(view.getComputedStyle(grid).columnGap).toBe('24px');
@@ -218,19 +222,18 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       expect(second.top).toBeGreaterThanOrEqual(first.bottom);
     });
 
-    it('should show both photographs in 16/10 with an 8px radius, via NgOptimizedImage', () => {
-      // Sin esto, el bucle de abajo pasaria en vacio si las tarjetas dejaran de ser anclas.
+    it('should shape both cards in 16/10 with an 8px radius, with a photo only on the first', () => {
+      // Sin esto, el bucle de abajo pasaria en vacio si las tarjetas desaparecieran.
       expect(cards().length).toBe(2);
       const images = Array.from(el().querySelectorAll('img')) as HTMLImageElement[];
-      expect(images.length).toBe(2);
+      // Una sola foto: no hay ninguna de tote bags en el repositorio (D8).
+      expect(images.length).toBe(1);
 
       // `NgOptimizedImage` es quien copia `ngSrc` a `src`: un `<img src>` a mano no lo tendria.
       expect(images[0].getAttribute('src')).toContain('images/home/rc-most_earrings.png');
-      expect(images[1].getAttribute('src')).toContain('images/home/rc-most_rings.png');
-
-      // El alt describe cada foto de verdad, no la seccion.
+      // El alt describe la foto de verdad, no la seccion.
       expect(images[0].getAttribute('alt')).toContain('pendientes rectangulares de resina');
-      expect(images[1].getAttribute('alt')).toContain('anillos');
+      expect(cards()[0].contains(images[0])).toBeTrue();
 
       for (const card of cards()) {
         const box = card.getBoundingClientRect();
@@ -239,12 +242,27 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
         expect(getComputedStyle(card).overflow).toBe('hidden');
       }
     });
+
+    /**
+     * La tarjeta de tote bags es la del frame —«Tote Bags & Lino»— y no se sustituye por otra
+     * linea con foto: las tote bags son una de las tres lineas de negocio. Sin foto, pinta
+     * Deep Moss liso a la vista, que es un hueco honesto hasta D8.
+     */
+    it('should draw the tote bags card on plain Deep Moss until it has a photo', () => {
+      const totes = cards()[1];
+
+      expect(totes.querySelector('img')).toBeNull();
+      expect(totes.querySelector('[aria-hidden="true"]')).toBeNull();
+      expect(channels(getComputedStyle(totes).backgroundColor).slice(0, 3)).toEqual([44, 53, 40]);
+      expect(totes.textContent).toContain('Tote bags ilustradas');
+    });
   });
 
   // ───────────────── Las pildoras: estaticas, y a proposito ─────────────────
   describe('the filter pills', () => {
-    it('should render the five categories as 12px chips', () => {
+    it('should render the five categories as 12px chips, tote bags included', () => {
       expect(pills().length).toBe(5);
+      expect(pills()[4].textContent!.trim()).toBe('Tote bags');
 
       const chip = pills()[0].querySelector('app-chip > *') as HTMLElement;
       const styles = getComputedStyle(chip);
@@ -271,14 +289,29 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
 
   // ─────────── El fallo que esta tarea arregla: anclas de verdad (WCAG 2.1.1) ───────────
   describe('the mosaic cards are real links', () => {
-    it('should render two anchors with an href, not focusable divs', () => {
+    it('should render an anchor with an href where the page exists, and a plain div where it does not', () => {
       expect(cards().length).toBe(2);
 
-      for (const card of cards()) {
-        expect(card.tagName).toBe('A');
-      }
-      // D-3: `/joyeria` y `/tote-bags` no existen todavia (changes 5 y 13).
-      expect(cards().map((card) => card.getAttribute('href'))).toEqual(['/stock', '/colecciones']);
+      expect(cards()[0].tagName).toBe('A');
+      // D-3: `/joyeria` y `/tote-bags` no existen todavia (changes 5 y 13), asi que la
+      // tarjeta de pendientes lleva a `/stock`, que si existe.
+      expect(cards()[0].getAttribute('href')).toBe('/stock');
+      expect(links().length).toBe(1);
+
+      // La de tote bags no enlaza a nada: un `<div>`, sin `href` ni `routerlink`.
+      expect(cards()[1].tagName).toBe('DIV');
+      expect(cards()[1].hasAttribute('href')).toBeFalse();
+      expect(cards()[1].hasAttribute('routerlink')).toBeFalse();
+    });
+
+    it('should leave nothing focusable or link-like on the card that does not link', () => {
+      const totes = cards()[1];
+
+      expect(totes.querySelectorAll('a, button, input, select, textarea, [tabindex], [role]').length).toBe(0);
+      totes.focus();
+      expect(document.activeElement).not.toBe(totes);
+      // Ni un «Ver…» sobre algo que no se puede pulsar.
+      expect(totes.textContent).not.toMatch(/\bVer\b/);
     });
 
     it('should leave no routerLink on anything that is not an anchor', () => {
@@ -300,17 +333,17 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
      * tarea 7.1.
      */
     it('should be focusable and navigate when activated', async () => {
-      expect(cards().length).toBe(2);
-      for (const [index, card] of cards().entries()) {
-        card.focus();
-        expect(document.activeElement).toBe(card);
-        expect(card.className).toContain('focus-visible:outline-2');
+      expect(links().length).toBe(1);
 
-        card.click();
-        await fixture.whenStable();
+      const card = links()[0];
+      card.focus();
+      expect(document.activeElement).toBe(card);
+      expect(card.className).toContain('focus-visible:outline-2');
 
-        expect(router.url).toBe(['/stock', '/colecciones'][index]);
-      }
+      card.click();
+      await fixture.whenStable();
+
+      expect(router.url).toBe('/stock');
     });
 
     it('should keep the heading of each card in the heading tree', () => {
@@ -332,8 +365,10 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
      * en la mitad donde el velo no baja del 75%.
      */
     it('should keep the veil at 75% or more wherever the text sits', () => {
-      expect(cards().length).toBe(2);
-      for (const card of cards()) {
+      // El velo solo existe donde hay foto: la tarjeta lisa no lo necesita.
+      const photoCards = cards().filter((card) => card.querySelector('img'));
+      expect(photoCards.length).toBe(1);
+      for (const card of photoCards) {
         const veil = card.querySelector('[aria-hidden="true"]') as HTMLElement;
         const alphas = stopAlphas(getComputedStyle(veil).backgroundImage);
 
@@ -360,12 +395,15 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       probe.remove();
       expect(moss.slice(0, 3)).toEqual([44, 53, 40]);
 
-      const worstBackground = over([...moss.slice(0, 3), 0.75], WHITE);
+      const worstOverPhoto = over([...moss.slice(0, 3), 0.75], WHITE);
 
       expect(cards().length).toBe(2);
       for (const card of cards()) {
+        // Con foto, el peor caso es el velo sobre blanco; sin ella, el fondo es Deep Moss liso.
+        const worstBackground = card.querySelector('img') ? worstOverPhoto : moss.slice(0, 3);
         const texts = Array.from(card.lastElementChild!.querySelectorAll('*')) as HTMLElement[];
-        expect(texts.length).toBeGreaterThan(3);
+        // Antecabeza, titulo y descripcion, mas el rotulo del enlace si la tarjeta enlaza.
+        expect(texts.length).toBeGreaterThanOrEqual(3);
 
         for (const node of texts) {
           const color = channels(getComputedStyle(node).color);
@@ -399,10 +437,10 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
         'Colgantes',
         'Pulseras',
         'Anillos',
-        'Llaveros',
+        'Tote bags',
       ]);
       expect(cards()[0].textContent).toContain('Flores prensadas');
-      expect(cards()[1].textContent).toContain('Ver colecciones');
+      expect(cards()[1].textContent).toContain('Tote bags ilustradas');
     });
 
     it('should translate every visible string when the language changes', async () => {
@@ -416,6 +454,7 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       expect(heading().textContent!.trim()).toBe('Botanicals, piece by piece');
       expect(pills()[1].textContent!.trim()).toBe('Pendants');
       expect(cards()[0].textContent).toContain('Pressed flowers');
+      expect(cards()[1].textContent).toContain('Illustrated tote bags');
       expect(el().querySelector('img')!.getAttribute('alt')).toContain('resin earrings');
 
       transloco.setActiveLang('es');
@@ -448,7 +487,11 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       transloco.setActiveLang('en');
       await fixture.whenStable();
 
+      // «Tote bags» se escribe igual en los dos idiomas: es un prestamo que el propio frame usa
+      // en espanol. No es una cadena olvidada en la plantilla, y viene de su clave igualmente.
+      const sameInBothLanguages = new Set(['Tote bags']);
       for (const text of visible()) {
+        if (sameInBothLanguages.has(text)) continue;
         expect(spanish.has(text)).withContext(text).toBeFalse();
       }
 

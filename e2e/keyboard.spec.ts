@@ -65,7 +65,7 @@ test('the focused control shows a visible indicator', async ({ page }) => {
 });
 
 /**
- * Tarea 4.1 del change `home-redesign`: las dos tarjetas del mosaico de «The Botanical
+ * Tarea 4.1 del change `home-redesign`: las tarjetas del mosaico de «The Botanical
  * Elements» eran `<div [routerLink] tabindex="0">`, es decir enfocables, sin rol de enlace
  * y **sin activarse con Intro** (WCAG 2.1.1).
  *
@@ -73,28 +73,39 @@ test('the focused control shows a visible indicator', async ({ page }) => {
  * manda un evento **de confianza**, que dispara la accion por defecto del ancla. Un
  * `KeyboardEvent` sintetico de Karma no lo hace, asi que alli el caso pasaria igual sobre
  * el `<div>` roto y no probaria nada.
+ *
+ * Solo la tarjeta de pendientes es un enlace: la de tote bags no tiene pagina todavia
+ * (change 13) y es un `<div>` sin nada enfocable. Se afirma tambien eso, porque una tarjeta
+ * que parece pulsable y no lo es era justo el defecto original.
  */
-test('the mosaic cards navigate when Enter is pressed on them', async ({ page }) => {
+test('the mosaic card with a page navigates when Enter is pressed, the other offers nothing to press', async ({
+  page,
+}) => {
   await page.goto('/', { waitUntil: 'networkidle' });
 
-  const cards = page.locator('app-category-tabs a');
+  const cards = page.locator('app-category-tabs section > div > *');
   await expect(cards).toHaveCount(2);
 
-  const destinations = await cards.evaluateAll((nodes) =>
+  const kinds = await cards.evaluateAll((nodes) =>
     nodes.map((node) => ({ tag: node.tagName, href: node.getAttribute('href') })),
   );
   // Un `<div>` con `routerLink` no tiene `href`: la precondicion se afirma antes de pulsar.
-  expect(destinations).toEqual([
+  expect(kinds).toEqual([
     { tag: 'A', href: '/stock' },
-    { tag: 'A', href: '/colecciones' },
+    { tag: 'DIV', href: null },
   ]);
 
-  for (const [index, path] of ['/stock', '/colecciones'].entries()) {
-    await page.goto('/', { waitUntil: 'networkidle' });
-    await page.locator('app-category-tabs a').nth(index).focus();
-    await page.keyboard.press('Enter');
-    await page.waitForURL(`**${path}`);
+  await expect(page.locator('app-category-tabs a')).toHaveCount(1);
+  await page.locator('app-category-tabs a').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/stock');
+  expect(new URL(page.url()).pathname, 'Intro no navego a /stock').toBe('/stock');
 
-    expect(new URL(page.url()).pathname, `Intro no navego a ${path}`).toBe(path);
-  }
+  // La tarjeta de tote bags no tiene nada enfocable dentro.
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const focusable = await cards
+    .nth(1)
+    .locator('a, button, input, select, textarea, [tabindex]')
+    .count();
+  expect(focusable).toBe(0);
 });

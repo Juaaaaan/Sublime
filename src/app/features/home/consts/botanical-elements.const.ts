@@ -42,7 +42,7 @@ export const ELEMENT_FILTER_KEYS: readonly string[] = [
   'elements.filters.pendants',
   'elements.filters.bracelets',
   'elements.filters.rings',
-  'elements.filters.keyrings',
+  'elements.filters.totes',
 ];
 
 /** Una tarjeta del mosaico: su hueco en la rejilla, su foto, su destino y sus textos. */
@@ -50,14 +50,23 @@ export interface ElementCard {
   readonly id: string;
   /** 7 y 5 columnas de 12, como pide la tabla. */
   readonly columnClasses: string;
-  readonly image: string;
-  readonly imageAltKey: string;
+  /** `null` mientras no haya foto (D8): la tarjeta pinta un fondo Deep Moss en su lugar. */
+  readonly image: string | null;
+  readonly imageAltKey: string | null;
   readonly eyebrowKey: string;
   readonly titleKey: string;
   readonly descriptionKey: string;
-  readonly linkKey: string;
-  /** Ruta **declarada en `app.routes.ts`** (decision D-3). Ver la nota de abajo. */
-  readonly route: string;
+  /**
+   * Rotulo del enlace. `null` cuando la tarjeta no enlaza: un «Ver…» sobre algo que no se
+   * puede pulsar anunciaria una accion que no existe.
+   */
+  readonly linkKey: string | null;
+  /**
+   * Ruta **declarada en `app.routes.ts`** (decision D-3), o `null` si la pagina todavia no
+   * existe. Sin ruta la tarjeta es un `<div>` y no un ancla: nada enfocable, nada anunciado
+   * como enlace. Ver la nota de abajo.
+   */
+  readonly route: string | null;
 }
 
 /**
@@ -69,10 +78,13 @@ export interface ElementCard {
  * resina hechas a mano**. Cada tarjeta describe lo que su foto ensena de verdad, sin nombrar
  * colecciones que nadie ha confirmado.
  *
- * **Destinos (D-3)**: `/joyeria` y `/tote-bags` son los changes 5 y 13 y todavia no existen,
- * asi que las dos tarjetas enlazan paginas que si estan en `app.routes.ts` —`/stock` y
- * `/colecciones`—. `home.spec.ts` comprueba que ningun enlace de la portada apunta a una
- * ruta sin declarar.
+ * **Destinos (D-3)**: `/joyeria` y `/tote-bags` son los changes 5 y 13 y todavia no existen.
+ * La tarjeta de pendientes enlaza `/stock`, que si esta en `app.routes.ts`; la de **tote bags
+ * no enlaza a nada** hasta el change 13, y tampoco tiene foto: no hay ninguna en el repositorio
+ * (D8). Es la misma tarjeta que dibuja el frame —«Tote Bags & Lino»—, con su hueco a la vista,
+ * y no una tarjeta de anillos puesta en su lugar: las tote bags son una de las tres lineas de
+ * negocio y sustituirlas las borraba de la portada sin que nadie lo decidiera.
+ * `home.spec.ts` comprueba que ningun enlace de la portada apunta a una ruta sin declarar.
  */
 export const ELEMENT_CARDS: readonly ElementCard[] = [
   {
@@ -87,17 +99,20 @@ export const ELEMENT_CARDS: readonly ElementCard[] = [
     route: '/stock',
   },
   {
-    id: 'rings',
+    id: 'totes',
     columnClasses: 'lg:col-span-5',
-    image: 'images/home/rc-most_rings.png',
-    imageAltKey: 'elements.cards.rings.image_alt',
-    eyebrowKey: 'elements.cards.rings.eyebrow',
-    titleKey: 'elements.cards.rings.title',
-    descriptionKey: 'elements.cards.rings.description',
-    linkKey: 'elements.cards.rings.link',
-    route: '/colecciones',
+    image: null,
+    imageAltKey: null,
+    eyebrowKey: 'elements.cards.totes.eyebrow',
+    titleKey: 'elements.cards.totes.title',
+    descriptionKey: 'elements.cards.totes.description',
+    linkKey: null,
+    route: null,
   },
 ];
+
+/** Fondo de la tarjeta que aun no tiene foto: Deep Moss liso, sin velo (12:1 con el marfil). */
+export const ELEMENT_CARD_BARE_CLASSES = 'bg-deep-moss';
 
 /**
  * La tarjeta entera es el enlace: `aspect-16/10`, radio de 8px y zoom al pasar por encima.

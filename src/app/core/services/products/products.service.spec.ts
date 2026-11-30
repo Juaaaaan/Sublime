@@ -51,6 +51,37 @@ describe('ProductsService', () => {
     expect(createService({ data: [], error: null })).toBeTruthy();
   });
 
+  describe('getFeaturedProducts', () => {
+    it('should return the products with their images sorted by sort_order', async () => {
+      const service = createService({
+        data: [
+          {
+            ...mockProduct,
+            images: [
+              { url: 'b.jpg', is_primary: false, sort_order: 2 },
+              { url: 'a.jpg', is_primary: false, sort_order: 1 },
+            ],
+          },
+        ],
+        error: null,
+      });
+
+      const products = await service.getFeaturedProducts();
+
+      expect(Array.isArray(products)).toBe(true);
+      expect(products.length).toBe(1);
+      expect(products[0].images.map((i) => i.url)).toEqual(['a.jpg', 'b.jpg']);
+    });
+
+    it('should return an empty array when supabase returns an error', async () => {
+      const service = createService({ data: null, error: { message: 'test error' } });
+
+      const products = await service.getFeaturedProducts();
+
+      expect(products).toEqual([]);
+    });
+  });
+
   describe('getAvailableStock', () => {
     it('should return a list of available stock items', async () => {
       const stockItem: StockItem = { id: 'stock-1', status: 'available', product: mockProduct };

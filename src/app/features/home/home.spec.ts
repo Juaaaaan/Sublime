@@ -4,6 +4,7 @@ import { Route, Routes, provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 
 import { routes as appRoutes } from '../../app.routes';
+import { ProductsService } from '../../core/services/products/products.service';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
 import { Home } from './home';
 
@@ -38,6 +39,9 @@ describe('Home', () => {
       providers: [
         provideZonelessChangeDetection(),
         provideRouter(appRoutes),
+        // La portada no debe hablar con Supabase durante el test: el cliente real abriria
+        // una conexion de verdad desde el navegador de Karma.
+        { provide: ProductsService, useValue: { getFeaturedProducts: () => Promise.resolve([]) } },
       ],
     }).compileComponents();
 
@@ -94,18 +98,6 @@ describe('Home', () => {
     // Los dos `<div [routerLink]>` de `category-tabs` (D-1, tarea 6.1). Fuera de esa
     // seccion no queda ninguno, y «Nuestras Creaciones» no anade ninguno nuevo.
     expect(fakeLinks.every((node) => node.closest('app-category-tabs') !== null)).toBeTrue();
-  });
-
-  /**
-   * Decision D-9: la portada ya no tiene rejilla de destacados, asi que **no consulta
-   * Supabase**. El test lo afirma de dos maneras: no queda ni una tarjeta de producto en
-   * la pagina, y el propio `TestBed` no provee `ProductsService` —si alguien vuelve a
-   * colgar una seccion con datos de la portada, montara el cliente real de Supabase desde
-   * el navegador de Karma y este fichero dejara de pasar en silencio.
-   */
-  it('should not keep a featured products grid on the page (decision D-9)', () => {
-    expect(el().querySelector('app-featured-products')).toBeNull();
-    expect(el().querySelectorAll('app-product-card').length).toBe(0);
   });
 
   // Requirement: The home page says what the shop sells

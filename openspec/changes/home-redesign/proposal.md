@@ -2,7 +2,7 @@
 
 ## Why
 
-La portada implementada es el frame `3:2`, que **D1 descartó**. La definitiva es `3:2905` «Nueva Propuesta», y la diferencia no es estética: `3:2` es editorial y canaliza todo hacia Stock a través de unas pestañas de categoría, mientras `3:2905` pone **las tres líneas de producto en portada** —joyería, tote bags y talleres— cada una con su entrada. Sublime vende joyas; la portada actual no lo dice.
+La portada implementada es el frame `3:2`, que **D1 descartó**. La definitiva es la pantalla de Stitch `09d998926bb6412db558fd5451572a06`, «**WEB** Home - Sublime Craft Art (Edición Original + En el Taller)» —el criterio es el prefijo WEB— , y la diferencia no es estética: `3:2` es editorial y canaliza todo hacia Stock a través de unas pestañas de categoría, mientras `3:2905` pone **las tres líneas de producto en portada** —joyería, tote bags y talleres— cada una con su entrada. Sublime vende joyas; la portada actual no lo dice.
 
 Al mapear el código apareció además que **buena parte de la portada actual no funciona**, y nadie se había dado cuenta porque no rompe nada visible:
 
@@ -14,7 +14,7 @@ Al mapear el código apareció además que **buena parte de la portada actual no
 
 ## What Changes
 
-La portada se **reescribe** según `3:2905`, con cinco secciones:
+La portada se **reescribe** según la pantalla WEB, con **siete** secciones. (Una primera versión de esta propuesta describía cinco, tomadas de «Nueva Propuesta», que no es la portada.)
 
 - **Hero asimétrico con cifras** — sustituye al hero 50/50 actual. Los dos CTA pasan a navegar de verdad.
 - **Manifiesto «¿Qué es SUBLIME?»** con tres tarjetas de valores — amplía el `brand-story` actual, que hoy tiene dos contadores y texto en duro.

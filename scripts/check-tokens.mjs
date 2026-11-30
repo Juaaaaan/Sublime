@@ -260,6 +260,9 @@ const REQUIRED_TOKENS = [
   '--container-modal-md',
   '--shadow-ambient',
   '--container-content',
+  '--radius-card',
+  '--text-title-sm',
+  '--aspect-reel',
 ];
 const missing = REQUIRED_TOKENS.filter((t) => !tokens.has(t));
 if (missing.length) {

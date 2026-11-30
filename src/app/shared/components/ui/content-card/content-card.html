@@ -1,0 +1,30 @@
+<!--
+  El color y la forma se escriben con `[class]` y no con `[attr.class]`: dependen solo de la
+  entrada `variant`, que vale lo mismo en el prerender y en el cliente, asi que el juego de
+  clases que anade la hidratacion es el que ya venia del servidor. `[attr.class]` haria falta
+  si dependieran de `localStorage`, del idioma o de una media query, como en `app-chip`.
+
+  El enlace es un `<a [routerLink]>` y nunca un `<div>` con `routerLink`: el ancla trae `href`,
+  foco y activacion con Intro de serie. `category-tabs` tenia ese `<div>` y por eso Intro no
+  hacia nada sobre sus dos tarjetas (WCAG 2.1.1). La tarjeta sin enlace no pinta nada
+  enfocable en su lugar: no hay `tabindex` ni `role="link"` de repuesto.
+-->
+<article [class]="classes()">
+  <!-- Imagen, icono o distintivo: los aporta quien usa la tarjeta, a sangre sobre el radio. -->
+  <ng-content select="[cardMedia]" />
+
+  <div [class]="bodyClasses()">
+    <h3 [class]="titleClasses()">{{ heading() }}</h3>
+
+    @if (description()) {
+      <p [class]="descriptionClasses">{{ description() }}</p>
+    }
+
+    <!-- Etiquetas y cualquier otro contenido de quien usa la tarjeta, antes del enlace. -->
+    <ng-content />
+
+    @if (hasLink()) {
+      <a [routerLink]="link()" [class]="linkClasses">{{ linkLabel() }}</a>
+    }
+  </div>
+</article>

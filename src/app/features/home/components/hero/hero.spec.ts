@@ -422,6 +422,44 @@ describe('Hero', () => {
     });
   });
 
+  // ─────────────────────────────── Tarea 2.3 ───────────────────────────────
+  describe('contrast and borders the frame gets wrong (task 2.3)', () => {
+    it('should give the subtitle a contrast ratio above 4.5:1 over the canvas', () => {
+      const subtitle = paragraphs()[1];
+      const color = getComputedStyle(subtitle).color;
+      const canvas = tokenColor('bg-surface');
+
+      // `sage-leaf` da 2,77:1 aqui; `secondary` (#54634c) sube a 6,1:1 conservando el verde.
+      expect(channels(color)).toEqual([84, 99, 76]);
+      expect(contrast(color, canvas)).toBeGreaterThan(4.5);
+    });
+
+    it('should draw the secondary CTA border with a border, not with a shadow', () => {
+      const secondary = ctas()[1];
+      const styles = getComputedStyle(secondary);
+
+      // Un `shadow-[0_0_0_1px_#2c3528]` dejaria `borderWidth` en 0 y `boxShadow` con valor.
+      expect(styles.boxShadow).toBe('none');
+      expect(styles.borderStyle).toBe('solid');
+      expect(styles.borderTopWidth).toBe('1px');
+      expect(channels(styles.borderTopColor)).toEqual([44, 53, 40]);
+      // 10,6:1 sobre marfil, muy por encima del 3:1 que la SC 1.4.11 pide a un control.
+      expect(contrast(styles.borderTopColor, tokenColor('bg-surface'))).toBeGreaterThan(3);
+    });
+
+    it('should never use sage-leaf as a text colour, nor arbitrary or heavy shadows', () => {
+      const markup = el().innerHTML;
+
+      expect(markup).not.toContain('text-sage-leaf');
+      for (const banned of ['shadow-lg', 'shadow-xl', 'shadow-md', 'shadow-sm', 'drop-shadow']) {
+        expect(markup).not.toContain(banned);
+      }
+      // Cualquier valor entre corchetes: sombras literales, hex en linea, tamanos sueltos.
+      expect(markup).not.toMatch(/[a-z]-\[/);
+      expect(markup).not.toContain('border-deep-moss/30');
+    });
+  });
+
   describe('translations', () => {
     it('should render the hero texts in the active language', () => {
       expect(el().querySelector('h1')!.textContent).toContain('Belleza');

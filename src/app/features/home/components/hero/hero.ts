@@ -9,11 +9,16 @@ import {
 } from '../../consts/hero.const';
 
 /**
- * Hero de la portada: seccion 1 del frame `3:2905` (tabla «1. Hero» de
- * `openspec/changes/home-redesign/design.md`).
+ * Hero de la portada: seccion 1 del frame **WEB** `09d998926bb6412db558fd5451572a06` (tabla
+ * «1. Hero partido 6/6» de `openspec/changes/home-redesign/design.md`).
  *
- * Composicion asimetrica —texto en 7 columnas, mosaico visual en 5— en lugar del 50/50
- * anterior, con antecabeza en pildora, titular, entradilla, dos CTA y tres cifras.
+ * Rejilla **6/6**: columna de texto con antecabeza de punto, titular de 48px, subtitulo de
+ * 24px en italica, entradilla, dos CTA y tres cifras en rejilla; columna de imagen con una
+ * sola foto en `aspect-reel` (4/5) y una ficha superpuesta.
+ *
+ * La version anterior implementaba la pantalla «Nueva Propuesta» —7/5 con mosaico, tarjeta de
+ * tote girada y sello de 96px—, que no es la portada. Ese marcado y los tests que lo median
+ * se han retirado porque se quedaron sin sujeto.
  *
  * **`RouterLink` entra en `imports` a proposito, y hay un test que lo defiende.** Sin el,
  * `routerLink` en la plantilla es un atributo inerte: el ancla se queda sin `href` y no navega

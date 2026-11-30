@@ -16,6 +16,130 @@ const testRoutes: Routes = [
   { path: 'contacto', component: StubPage },
 ];
 
+/** Punto de ruptura `lg` de Tailwind: por debajo, las clases `lg:` no se aplican. */
+const LG = 1024;
+
+/**
+ * `rgb(84, 99, 76)` -> `[84, 99, 76]`. Sirve igual para `rgba(...)` y para la forma
+ * `color(srgb 1 0 0 / 0.9)`, que es como Chrome serializa un color con modificador de
+ * opacidad (`bg-surface-container-lowest/90`): ahi los canales van de 0 a 1.
+ */
+function channels(color: string): [number, number, number] {
+  const parts = color.match(/[\d.]+(?:e-?\d+)?/g);
+  if (!parts || parts.length < 3) throw new Error(`color no reconocido: ${color}`);
+  const scale = color.startsWith('color(') ? 255 : 1;
+  const [r, g, b] = parts.slice(0, 3).map((p) => Math.round(Number(p) * scale));
+  return [r, g, b];
+}
+
+/**
+ * Blanco al 90%. Chrome devuelve el modificador de opacidad de Tailwind v4 como
+ * `oklab(0.999994 0.0000455678 0.0000200868 / 0.9)`: en oklab el blanco es L = 1 con los dos
+ * ejes cromaticos a cero. Se acepta tambien la forma `rgba(255, 255, 255, 0.9)` por si el
+ * navegador cambia de serializacion.
+ */
+function isWhiteAt90(color: string): boolean {
+  const oklab = color.match(/^oklab\(([\d.e-]+) ([\d.e-]+) ([\d.e-]+) \/ ([\d.]+)\)$/);
+  if (oklab) {
+    const [, l, a, b, alpha] = oklab;
+    return (
+      Number(l) > 0.99 &&
+      Math.abs(Number(a)) < 0.01 &&
+      Math.abs(Number(b)) < 0.01 &&
+      Number(alpha) === 0.9
+    );
+  }
+  return /^rgba\(255,\s*255,\s*255,\s*0\.9\)$/.test(color);
+}
+
+/** Luminancia relativa de WCAG 2.1 (formula de la SC 1.4.3). */
+function luminance(color: string): number {
+  const [r, g, b] = channels(color).map((c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** Ratio de contraste entre dos colores calculados por el navegador, no estimado. */
+function contrast(a: string, b: string): number {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+/**
+ * Monta un marcado en un **iframe de 1280px** y devuelve su documento.
+ *
+ * Karma corre con una ventana de 756px, asi que las clases `lg:` no llegan a aplicarse nunca:
+ * medir el 6/6 en la ventana del test seria medir la pila de movil y dar por buena cualquier
+ * reparticion de columnas. Un iframe tiene **su propia ventana grafica**, asi que las consultas
+ * de medios se evaluan contra sus 1280px aunque la de fuera sea mas estrecha.
+ */
+async function renderAtDesktop(html: string): Promise<{ doc: Document; dispose: () => void }> {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'width:1280px;height:900px;border:0;position:absolute;left:-9999px';
+  document.body.appendChild(frame);
+
+  const doc = frame.contentDocument!;
+  doc.open();
+  doc.write('<!doctype html><html><head></head><body></body></html>');
+  doc.close();
+
+  // Las reglas se copian **ya resueltas**, no clonando los `<link>`: dentro de un iframe
+  // escrito con `document.write` la base es `about:blank` y un href relativo no carga, que
+  // es como este caso se quedo midiendo un documento sin una sola regla de estilo.
+  const css = Array.from(document.styleSheets)
+    .flatMap((sheet) => {
+      try {
+        return Array.from(sheet.cssRules).map((rule) => rule.cssText);
+      } catch {
+        return [];
+      }
+    })
+    .join('\n');
+  const style = doc.createElement('style');
+  style.textContent = css;
+  doc.head.appendChild(style);
+
+  doc.body.innerHTML = html;
+
+  // Comprobacion de que el CSS esta dentro de verdad: sin ella, un fallo de copia dejaria
+  // los `expect` midiendo un documento desnudo y algunos pasarian por casualidad.
+  const probe = doc.querySelector('section') as HTMLElement;
+  if (doc.defaultView!.getComputedStyle(probe).maxWidth !== '1200px') {
+    throw new Error('el iframe de escritorio se monto sin la hoja de estilos del proyecto');
+  }
+
+  return { doc, dispose: () => frame.remove() };
+}
+
+/** El color real de un token de fondo, resuelto por la hoja de estilos de la aplicacion. */
+function tokenColor(className: string): string {
+  const probe = document.createElement('div');
+  probe.className = className;
+  document.body.appendChild(probe);
+  const color = getComputedStyle(probe).backgroundColor;
+  probe.remove();
+  return color;
+}
+
+/**
+ * Espera a que la hoja de estilos de la aplicacion este **aplicada** antes de medir.
+ *
+ * Karma la sirve por `<link>`, asi que si la suite arranca por este fichero los primeros
+ * casos pueden medir un documento sin una sola regla: la caja sale con los valores por
+ * defecto del navegador (padding 0, 16px de texto) y el test falla sin que nada este roto.
+ * Aparecio como fallo intermitente, 1 de cada 3 pasadas de la suite completa.
+ */
+async function waitForProjectStyles(probe: HTMLElement): Promise<void> {
+  for (let i = 0; i < 200 && getComputedStyle(probe).maxWidth !== '1200px'; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  if (getComputedStyle(probe).maxWidth !== '1200px') {
+    throw new Error('la hoja de estilos del proyecto no llego a aplicarse');
+  }
+}
+
 describe('Hero', () => {
   let component: Hero;
   let fixture: ComponentFixture<Hero>;
@@ -23,6 +147,9 @@ describe('Hero', () => {
 
   const el = () => fixture.nativeElement as HTMLElement;
   const ctas = () => Array.from(el().querySelectorAll('a')) as HTMLAnchorElement[];
+  const section = () => el().querySelector('section') as HTMLElement;
+  const paragraphs = () => Array.from(el().querySelectorAll('p')) as HTMLElement[];
+  const figure = () => el().querySelector('figure') as HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -34,8 +161,14 @@ describe('Hero', () => {
 
     fixture = TestBed.createComponent(Hero);
     component = fixture.componentInstance;
+    // Medir computado exige el componente en el documento, con la hoja de estilos de la
+    // aplicacion cargada: las clases por si solas pasan aunque no emitan ni un byte de CSS.
+    document.body.appendChild(el());
     await fixture.whenStable();
+    await waitForProjectStyles(section());
   });
+
+  afterEach(() => el().remove());
 
   it('should create', () => {
     expect(component).toBeTruthy();
@@ -43,9 +176,9 @@ describe('Hero', () => {
 
   // ─────────────────────────────── Tarea 2.2 ───────────────────────────────
   /**
-   * Estos cuatro casos son los que **muerden**: si `RouterLink` sale de los `imports` de
-   * `hero.ts`, `routerLink` vuelve a ser un atributo inerte, el ancla se queda sin `href` y
-   * los cuatro fallan. Comprobado quitando el import y ejecutando la suite, no deducido.
+   * Estos casos son los que **muerden**: si `RouterLink` sale de los `imports` de `hero.ts`,
+   * `routerLink` vuelve a ser un atributo inerte, el ancla se queda sin `href` y fallan.
+   * Comprobado quitando el import y ejecutando la suite, no deducido.
    */
   describe('CTAs that actually navigate (task 2.2)', () => {
     it('should render both CTAs as real anchors with an href', () => {
@@ -59,8 +192,6 @@ describe('Hero', () => {
     });
 
     it('should navigate to the collections page when the primary CTA is clicked', async () => {
-      document.body.appendChild(el());
-
       // `click()` es lo que el navegador sintetiza al pulsar Intro sobre un ancla; un
       // `KeyboardEvent` fabricado no es de confianza y no dispara la accion por defecto.
       ctas()[0].click();
@@ -70,8 +201,6 @@ describe('Hero', () => {
     });
 
     it('should navigate to the contact page when the secondary CTA is clicked', async () => {
-      document.body.appendChild(el());
-
       ctas()[1].click();
       await fixture.whenStable();
 
@@ -79,8 +208,6 @@ describe('Hero', () => {
     });
 
     it('should expose both CTAs to the keyboard with a visible focus ring', () => {
-      document.body.appendChild(el());
-
       for (const cta of ctas()) {
         cta.focus();
         expect(document.activeElement).toBe(cta);
@@ -96,138 +223,202 @@ describe('Hero', () => {
     });
   });
 
-  // ─────────────────────────────── Tarea 2.1 ───────────────────────────────
-  describe('asymmetric composition (task 2.1)', () => {
-    it('should split the grid into 7 columns of text and 5 of visual, not 50/50', () => {
-      const grid = el().querySelector('section > div') as HTMLElement;
+  // ─────────────────────── Tarea 2.1: frame WEB, 6/6 ───────────────────────
+  /**
+   * Medidas de la tabla «1. Hero partido 6/6» de `design.md`, leidas del navegador y no de la
+   * cadena de clases: una clase inexistente no emite CSS y un test de cadenas la aprueba igual.
+   */
+  describe('split 6/6 layout against the WEB frame (task 2.1)', () => {
+    it('should wrap the section at 1200px with the safe margin and the frame paddings', () => {
+      const styles = getComputedStyle(section());
 
-      expect(grid.className).toContain('lg:grid-cols-12');
-      expect(grid.querySelector('.lg\\:col-span-7')).toBeTruthy();
-      expect(grid.querySelector('.lg\\:col-span-5')).toBeTruthy();
-      // La mitad y mitad del hero anterior
-      expect(el().innerHTML).not.toContain('md:w-1/2');
+      expect(styles.maxWidth).toBe('1200px');
+      // Esta portada usa `px-margin-safe` (32px), no el gutter de 24px de la otra pantalla.
+      expect(styles.paddingLeft).toBe('32px');
+      expect(styles.paddingRight).toBe('32px');
+      expect(styles.paddingTop).toBe('32px');
+      // Karma mide 756px de ancho: por debajo de `lg` el pie son 64px. Los 96px de escritorio
+      // se comprueban en el caso del iframe, que si cruza el punto de ruptura.
+      expect(window.innerWidth).toBeLessThan(LG);
+      expect(styles.paddingBottom).toBe('64px');
     });
 
-    it('should wrap the section at 1200px with the gutter and the frame paddings', () => {
-      const section = el().querySelector('section') as HTMLElement;
+    it('should stack both columns on a narrow viewport', () => {
+      const grid = section().firstElementChild as HTMLElement;
+      const columns = Array.from(grid.querySelectorAll(':scope > *'));
 
-      expect(section.className).toContain('max-w-content');
-      expect(section.className).toContain('px-gutter');
-      expect(section.className).toContain('py-8');
-      expect(section.className).toContain('lg:py-16');
+      expect(columns.length).toBe(2);
+      // Apiladas: la segunda empieza por debajo de la primera, no a su lado.
+      const [text, image] = columns.map((c) => c.getBoundingClientRect());
+      expect(image.top).toBeGreaterThanOrEqual(text.bottom);
     });
 
-    it('should render the eyebrow as a pill with a decorative dot', () => {
-      const pill = el().querySelector('p') as HTMLElement;
+    it('should split the desktop grid into two halves of 6 columns, not 7 and 5', async () => {
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
 
-      expect(pill.textContent!.trim()).toBe('Intención hecha a mano');
-      expect(pill.className).toContain('rounded-chip');
-      expect(pill.className).toContain('bg-forest-mist/50');
-      expect(pill.className).toContain('px-3');
-      expect(pill.className).toContain('py-1.5');
+      try {
+        const view = doc.defaultView!;
+        const desktopSection = doc.querySelector('section') as HTMLElement;
+        const grid = desktopSection.firstElementChild as HTMLElement;
+        const columns = Array.from(grid.querySelectorAll(':scope > *'));
 
-      const dot = pill.querySelector('span') as HTMLElement;
+        // 12 pistas de rejilla y 48px de gap, como pide la tabla para `lg`.
+        expect(view.getComputedStyle(grid).gridTemplateColumns.split(' ').length).toBe(12);
+        expect(view.getComputedStyle(grid).columnGap).toBe('48px');
+        expect(view.getComputedStyle(desktopSection).paddingBottom).toBe('96px');
+
+        // Mitad y mitad de verdad, medido: con 7/5 la diferencia serian ~190px.
+        const [text, image] = columns.map((c) => c.getBoundingClientRect().width);
+        expect(text).toBeCloseTo(image, 0);
+        // Y las dos al lado y centradas entre si, no apiladas: con `items-center` lo que
+        // coincide es el centro vertical, no el borde superior.
+        const [textBox, imageBox] = columns.map((c) => c.getBoundingClientRect());
+        expect(imageBox.left).toBeGreaterThan(textBox.right);
+        expect((textBox.top + textBox.bottom) / 2).toBeCloseTo(
+          (imageBox.top + imageBox.bottom) / 2,
+          0,
+        );
+      } finally {
+        dispose();
+      }
+    });
+
+    it('should head the column with an 8px dot and a 12px eyebrow', () => {
+      const eyebrow = paragraphs()[0];
+      const dot = eyebrow.querySelector('span') as HTMLElement;
+      const dotBox = dot.getBoundingClientRect();
+
+      expect(eyebrow.textContent!.trim()).toBe('Intención hecha a mano');
+      expect(dotBox.width).toBeCloseTo(8, 1);
+      expect(dotBox.height).toBeCloseTo(8, 1);
       expect(dot.getAttribute('aria-hidden')).toBe('true');
       expect(dot.textContent!.trim()).toBe('');
+
+      const styles = getComputedStyle(eyebrow);
+      expect(styles.fontSize).toBe('12px');
+      expect(styles.fontWeight).toBe('800');
+      expect(styles.textTransform).toBe('uppercase');
+      // tracking ancho: 0.25em sobre 12px
+      expect(parseFloat(styles.letterSpacing)).toBeCloseTo(3, 1);
     });
 
-    it('should render a single h1 with the 48px scale', () => {
+    it('should render a single h1 at 48px bold', () => {
       const headings = el().querySelectorAll('h1');
-
       expect(headings.length).toBe(1);
-      expect(headings[0].className).toContain('text-h1');
-      expect(headings[0].className).toContain('tracking-h1');
+
+      const styles = getComputedStyle(headings[0]);
+      expect(styles.fontSize).toBe('48px');
+      expect(styles.fontWeight).toBe('700');
+      expect(parseFloat(styles.lineHeight) / 48).toBeCloseTo(1.08, 2);
     });
 
-    it('should render the lead in body-lg weight 300 (decision D-5)', () => {
-      const lead = el().querySelectorAll('p')[1];
+    it('should render the new subtitle at 24px italic weight 300', () => {
+      const subtitle = paragraphs()[1];
+      const styles = getComputedStyle(subtitle);
+
+      expect(subtitle.textContent!.trim()).toBe(
+        'Flores reales preservadas en resina, con calma botánica.',
+      );
+      expect(styles.fontSize).toBe('24px');
+      expect(styles.fontStyle).toBe('italic');
+      expect(styles.fontWeight).toBe('300');
+    });
+
+    it('should render the lead in body-lg weight 300 within 576px (D-8)', () => {
+      const lead = paragraphs()[2];
+      const styles = getComputedStyle(lead);
 
       expect(lead.textContent).toContain('artesana autodidacta');
-      expect(lead.className).toContain('text-body-lg');
-      expect(lead.className).toContain('font-light');
+      expect(styles.fontSize).toBe('18px');
+      expect(styles.fontWeight).toBe('300');
+      // `max-w-lead`. `max-w-lg` NO vale aqui: --spacing-lg ensombrece al contenedor y
+      // compilaria a 48px, dejando la entradilla en una columna de dos letras.
+      expect(styles.maxWidth).toBe('576px');
     });
 
-    it('should render the three figures over a rule, each with value and label', () => {
-      const figures = el().querySelectorAll('.grid-cols-3 > div');
+    it('should shape both CTAs as the frame asks: 32/14px padding and a 4px radius', () => {
+      for (const cta of ctas()) {
+        const styles = getComputedStyle(cta);
+        expect(styles.paddingLeft).toBe('32px');
+        expect(styles.paddingRight).toBe('32px');
+        expect(styles.paddingTop).toBe('14px');
+        expect(styles.paddingBottom).toBe('14px');
+        expect(styles.borderRadius).toBe('4px');
+        expect(styles.fontSize).toBe('14px');
+        expect(styles.textTransform).toBe('uppercase');
+      }
+    });
+
+    it('should lay the three figures out in a 3-column grid, not a row with rules', () => {
+      const stats = el().querySelector('.grid-cols-3') as HTMLElement;
+      const figures = stats.querySelectorAll(':scope > div');
 
       expect(figures.length).toBe(3);
-      expect((el().querySelector('.grid-cols-3') as HTMLElement).className).toContain(
-        'border-forest-mist/60',
-      );
+      expect(getComputedStyle(stats).gridTemplateColumns.split(' ').length).toBe(3);
+      expect(getComputedStyle(stats).columnGap).toBe('16px');
+      // El filete superior y los separadores verticales eran de la pantalla descartada.
+      expect(getComputedStyle(stats).borderTopWidth).toBe('0px');
 
       const values = Array.from(figures).map((f) => f.querySelector('p')!.textContent!.trim());
       expect(values).toEqual(['100%', '01/01', 'Madrid']);
 
       const labels = Array.from(figures).map((f) => f.querySelectorAll('p')[1].textContent!.trim());
       expect(labels).toEqual(['Flores reales', 'Piezas irrepetibles', 'Taller propio']);
-    });
 
-    it('should not use heavy shadows nor arbitrary values anywhere in the markup', () => {
-      const markup = el().innerHTML;
-
-      for (const banned of ['shadow-lg', 'shadow-xl', 'shadow-md', 'shadow-sm', 'drop-shadow']) {
-        expect(markup).not.toContain(banned);
-      }
-      // Opacidades por debajo del 3:1 en el limite de un control (SC 1.4.11)
-      expect(markup).not.toContain('border-deep-moss/30');
-      expect(markup).not.toContain('hover:bg-sage-leaf');
+      expect(getComputedStyle(figures[0].querySelector('p')!).fontSize).toBe('24px');
+      expect(getComputedStyle(figures[0].querySelectorAll('p')[1]).fontSize).toBe('12px');
     });
   });
 
-  describe('visual mosaic', () => {
-    it('should render both photographs with NgOptimizedImage and a translated alt', () => {
+  describe('image column with the overlaid plate (task 2.1)', () => {
+    it('should render one single photograph, in 4/5, with NgOptimizedImage', () => {
       const images = Array.from(el().querySelectorAll('img')) as HTMLImageElement[];
 
-      expect(images.length).toBe(2);
-      for (const image of images) {
-        // `NgOptimizedImage` es quien copia `ngSrc` a `src` y quien pone `loading`: un
-        // `<img src>` escrito a mano no tendria el atributo, asi que esta asercion falla si
-        // la directiva se cae de los `imports`.
-        expect(image.getAttribute('src')).toContain('images/home/');
-        expect(image.hasAttribute('loading')).toBeTrue();
-        expect(image.getAttribute('alt')!.length).toBeGreaterThan(0);
-      }
-
-      expect(images[0].getAttribute('alt')).toBe('Joyería artesanal de resina de Sublime');
-      expect(images[1].getAttribute('alt')).toBe(
-        'Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre la mesa del taller',
+      // El mosaico de dos fotos, la tarjeta girada y el sello eran del frame equivocado.
+      expect(images.length).toBe(1);
+      // `NgOptimizedImage` es quien copia `ngSrc` a `src` y quien pone `loading`: un
+      // `<img src>` escrito a mano no tendria el atributo.
+      expect(images[0].getAttribute('src')).toContain('images/home/rc-hero-background.png');
+      expect(images[0].getAttribute('loading')).toBe('eager');
+      expect(images[0].getAttribute('fetchpriority')).toBe('high');
+      expect(images[0].getAttribute('alt')).toBe(
+        'Colgante redondo de resina con una margarita seca y borde dorado, sobre un lino atravesado por la luz del sol',
       );
+
+      const box = figure().getBoundingClientRect();
+      expect(box.width / box.height).toBeCloseTo(0.8, 2);
+      expect(getComputedStyle(figure()).borderRadius).toBe('8px');
+      expect(getComputedStyle(figure()).overflow).toBe('hidden');
     });
 
-    it('should mark the main image as priority, since it is the LCP of the page', () => {
-      const main = el().querySelectorAll('img')[0];
+    it('should overlay the plate 24px from the three sides, blurred and padded 16px', () => {
+      const plate = el().querySelector('figcaption') as HTMLElement;
+      const styles = getComputedStyle(plate);
 
-      expect(main.getAttribute('fetchpriority')).toBe('high');
-      expect(main.getAttribute('loading')).toBe('eager');
+      expect(styles.position).toBe('absolute');
+      expect(styles.bottom).toBe('24px');
+      expect(styles.left).toBe('24px');
+      expect(styles.right).toBe('24px');
+      expect(styles.padding).toBe('16px');
+      expect(styles.borderRadius).toBe('4px');
+      expect(styles.backdropFilter).toContain('blur');
+      // Blanco al 90%, no opaco: la foto se ve por debajo. Chrome serializa el modificador
+      // de opacidad de Tailwind v4 como `oklab(L a b / alpha)`, no como `rgba(...)`.
+      expect(isWhiteAt90(styles.backgroundColor))
+        .withContext(styles.backgroundColor)
+        .toBeTrue();
+
+      const [label, text] = Array.from(plate.querySelectorAll('p'));
+      expect(getComputedStyle(label).fontSize).toBe('12px');
+      expect(getComputedStyle(text).fontSize).toBe('16px');
+      expect(getComputedStyle(text).fontStyle).toBe('italic');
+      expect(getComputedStyle(text).fontWeight).toBe('600');
     });
 
-    it('should measure the frame: 400px main image, 96px overlap, 1 degree and a 96px seal', () => {
-      document.body.appendChild(el());
-
-      const mainFrame = el().querySelector('.rounded-card') as HTMLElement;
-      expect(mainFrame.getBoundingClientRect().height).toBeCloseTo(400, 1);
-
-      const toteCard = el().querySelector('.rotate-1') as HTMLElement;
-      const toteStyles = getComputedStyle(toteCard);
-      expect(toteStyles.marginTop).toBe('-96px');
-      // Tailwind v4 gira con la propiedad `rotate`, no con `transform`.
-      expect(toteStyles.rotate).toBe('1deg');
-      // `offsetHeight` y no `getBoundingClientRect()`: la tarjeta esta girada, asi que su
-      // caja envolvente mide 227px aunque la altura maquetada sean 220.
-      expect((toteCard.querySelector('div') as HTMLElement).offsetHeight).toBe(220);
-
-      const seal = el().querySelector('.size-24') as HTMLElement;
-      const sealBox = seal.getBoundingClientRect();
-      expect(sealBox.width).toBeCloseTo(96, 1);
-      expect(sealBox.height).toBeCloseTo(96, 1);
-      expect(seal.getAttribute('aria-hidden')).toBe('true');
-    });
-
-    it('should keep the seal decorative, with no text of its own', () => {
-      const seal = el().querySelector('.size-24') as HTMLElement;
-
-      expect(seal.textContent!.trim()).toBe('');
-      expect(seal.querySelector('svg')).toBeTruthy();
+    it('should not claim a piece number it cannot back', () => {
+      // El frame escribe «Pieza Unica No. 41»: un inventario concreto que nadie ha verificado.
+      expect(el().textContent).not.toMatch(/No\.\s*\d+/);
+      expect(el().textContent).not.toMatch(/\bN[.º°]\s*\d+/);
     });
   });
 
@@ -237,13 +428,13 @@ describe('Hero', () => {
       expect(el().querySelector('h1 em')!.textContent).toBe('etérea');
       expect(el().textContent).toContain('Ver colecciones');
       expect(el().textContent).toContain('Nuestra historia');
+      expect(el().textContent).toContain('Pieza única');
     });
 
     /**
-     * Prueba el cambio de idioma en las **dos direcciones**. Al pasar `defaultLang` a `es`
-     * este caso quedo pidiendo `setActiveLang('es')`, que es el idioma que ya estaba activo:
-     * el test seguia verde sin que nada cambiase de idioma, y habria pasado igual con el
-     * fichero `en` roto. La sonda tiene que ser el idioma que **no** es el de arranque.
+     * Prueba el cambio de idioma en las **dos direcciones**. Con `defaultLang` en `es`, pedir
+     * `setActiveLang('es')` no cambia nada y el caso seguiria verde con el fichero `en` roto:
+     * la sonda tiene que ser el idioma que **no** es el de arranque.
      */
     it('should translate the hero texts when the language changes', async () => {
       const transloco = TestBed.inject(TranslocoService);
@@ -257,8 +448,10 @@ describe('Hero', () => {
       expect(el().querySelector('h1')!.textContent).not.toContain('Belleza');
       expect(el().querySelector('h1 em')!.textContent).toBe('ethereal');
       expect(el().querySelector('img')!.getAttribute('alt')).toBe(
-        'Handcrafted resin jewelry by Sublime',
+        'Round resin pendant with a dried daisy and a gold rim, on linen crossed by sunlight',
       );
+      expect(el().textContent).toContain('Real flowers preserved in resin');
+      expect(el().textContent).toContain('One of a kind');
       expect(el().textContent).toContain('View collections');
       expect(el().textContent).toContain('Our story');
       expect(el().textContent).toContain('Real flowers');
@@ -267,9 +460,7 @@ describe('Hero', () => {
       await fixture.whenStable();
 
       expect(el().querySelector('h1')!.textContent).toContain('Belleza');
-      expect(el().querySelector('img')!.getAttribute('alt')).toBe(
-        'Joyería artesanal de resina de Sublime',
-      );
+      expect(el().querySelector('img')!.getAttribute('alt')).toContain('margarita seca');
       expect(el().textContent).toContain('Ver colecciones');
       expect(el().textContent).toContain('Nuestra historia');
       expect(el().textContent).toContain('Flores reales');

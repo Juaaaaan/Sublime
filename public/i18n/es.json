@@ -100,31 +100,6 @@
     "error": "No se han podido cargar las piezas ahora mismo. Vuelve a intentarlo en un momento.",
     "image_missing": "Sin imagen"
   },
-  "creations": {
-    "eyebrow": "Qué hacemos",
-    "title": "Nuestras creaciones",
-    "description": "Tres formas de llevarse algo hecho a mano en el taller: joyería de resina, tote bags ilustradas y talleres para hacerte tu propia pieza.",
-    "jewellery": {
-      "title": "Joyería de resina",
-      "description": "Pendientes, collares y anillos con flores prensadas dentro de la resina, vertidos y pulidos a mano uno a uno.",
-      "image_alt": "Pendientes de resina con flores naranjas prensadas, apoyados en una base de piedra clara",
-      "tags": {
-        "earrings": "Pendientes",
-        "necklaces": "Collares",
-        "rings": "Anillos"
-      }
-    },
-    "totes": {
-      "title": "Tote bags ilustradas",
-      "description": "Bolsas de algodón ilustradas a mano, pensadas para el día a día."
-    },
-    "workshops": {
-      "title": "Talleres de resina",
-      "description": "Sesiones para trabajar la resina de principio a fin: elegir las flores, preparar la mezcla y salir con una pieza tuya.",
-      "note": "Las próximas fechas se anunciarán aquí.",
-      "image_alt": "Dos anillos de resina transparente con virutas metálicas en su interior"
-    }
-  },
   "cart": {
     "title": "Tu Carrito",
     "empty": "Tu carrito está vacío.",

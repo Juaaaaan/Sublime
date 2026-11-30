@@ -46,25 +46,31 @@ Todo el texto visible de la portada SHALL provenir del sistema de traducciones, 
 - **WHEN** se inspecciona el marcado de la portada
 - **THEN** no contiene cadenas de interfaz escritas directamente, salvo nombres de marca
 
-### Requirement: The home page depends on no runtime data
+### Requirement: A failure looks like a failure
 
-Tras D-9 la portada SHALL renderizarse entera sin consultar nada: retirada la rejilla de
-destacados, no le queda ninguna llamada a Supabase. Por eso prerenderiza completa y no puede
-mostrar un recuadro vacío cuando la red falla.
+La portada SHALL distinguir un fallo de carga de un catálogo vacío, y NO SHALL dejar un
+hueco sin explicación cuando una imagen no llegue.
 
-#### Scenario: The page renders with no network
+> Esta redacción sustituye a «The home page depends on no runtime data», que se escribió al
+> retirar la rejilla de destacados y dejó de ser cierta con **D-9 corregida**: la portada
+> WEB tiene «Latest Release» y vuelve a consultar el catálogo. Con ella vuelven los dos
+> escenarios que se habían dado por huérfanos, y **se quedan aquí**, no se mueven a stock.
+> Lo que sí sigue siendo de stock es el mismo defecto en `getAvailableStock()`, que conserva
+> su `[]` ante error a propósito.
+
+#### Scenario: Products cannot be loaded
+- **WHEN** la consulta del catálogo falla
+- **THEN** la sección lo dice como fallo, con otra frase que la de «todavía no hay piezas», y
+  no se presenta como un catálogo vacío
+
+#### Scenario: Loading is visible
+- **WHEN** la consulta del catálogo está en vuelo
+- **THEN** la espera se anuncia, y no se afirma todavía ni que hay piezas ni que no las hay
+
+#### Scenario: The rest of the page renders with no network
 - **WHEN** se sirve la portada sin acceso a la base de datos
-- **THEN** se ve completa, porque ninguna de sus cinco secciones depende de una consulta
+- **THEN** las demás secciones se ven completas, porque ninguna depende de una consulta
 
 #### Scenario: An image fails to load
 - **WHEN** una imagen de la portada no puede cargarse
 - **THEN** no queda un hueco sin explicación
-
-> Los escenarios *Products cannot be loaded* y *Loading is visible* que este requisito tenía
-> **se quedaron sin sujeto** al retirar la rejilla de destacados: la portada ya no carga datos.
-> No se borran por desaparecer el síntoma — siguen siendo ciertos donde sí hay consulta, que es
-> `/stock`, con `getAvailableStock()` devolviendo `[]` ante error, indistinguible de «no hay
-> piezas» (D-5). **Al archivar este change hay que moverlos a la capacidad de stock**, no
-> dejarlos caer. La tarea 6.3 arregla el respaldo de imagen en `product-card`, que es donde el
-> catálogo lo necesita.
-

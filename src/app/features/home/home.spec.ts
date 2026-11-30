@@ -112,13 +112,40 @@ describe('Home', () => {
 
   // Requirement: The home page says what the shop sells
   // Scenario: Product lines are on the page
-  it('should put the three product lines on the page', () => {
-    const creations = el().querySelector('app-creations') as HTMLElement;
+  /**
+   * `Creations` —el bento que presentaba joyeria, tote bags y talleres— **se retira en la
+   * tarea 4.3**: se construyo contra «Nueva Propuesta» y la portada WEB no tiene esa
+   * seccion. Lo que la portada dice que vende pasa a decirlo «The Botanical Elements», con
+   * las categorias de joyeria y dos tarjetas que llevan al catalogo, y «Latest Release»,
+   * con las piezas de verdad.
+   *
+   * ⚠️ **Deuda, no omision**: con el bento fuera, **las tote bags y los talleres dejan de
+   * estar en la portada**, porque ninguna de las siete secciones del frame WEB los
+   * presenta. Queda anotado en la tarea 4.3 como pregunta para Ester; los changes 12 y 13
+   * son quienes les daran pagina. Este caso afirma lo que la portada presenta hoy, no lo
+   * que deberia presentar cuando esa pregunta se responda.
+   */
+  it('should present the catalogue it has, through the two sections that carry it', () => {
+    const elements = el().querySelector('app-category-tabs') as HTMLElement;
+    const latest = el().querySelector('app-featured-products') as HTMLElement;
 
-    expect(creations).toBeTruthy();
-    expect(creations.querySelectorAll('app-content-card').length).toBe(2);
-    expect(creations.textContent).toContain('Joyería de resina');
-    expect(creations.textContent).toContain('Tote bags ilustradas');
-    expect(creations.textContent).toContain('Talleres de resina');
+    expect(el().querySelector('app-creations')).toBeNull();
+    expect(elements).toBeTruthy();
+    expect(latest).toBeTruthy();
+
+    // Las cinco categorias de joyeria, cada una identificable.
+    expect(Array.from(elements.querySelectorAll('ul > li')).map((li) => li.textContent!.trim())).toEqual([
+      'Pendientes',
+      'Colgantes',
+      'Pulseras',
+      'Anillos',
+      'Llaveros',
+    ]);
+    // Y dos entradas al catalogo, que son enlaces de verdad.
+    expect(Array.from(elements.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
+      '/stock',
+      '/colecciones',
+    ]);
+    expect(latest.querySelector('a')!.getAttribute('href')).toBe('/stock');
   });
 });

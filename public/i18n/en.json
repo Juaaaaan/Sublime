@@ -42,32 +42,28 @@
         "value": "Madrid",
         "label": "Own studio"
       }
-    },
-    "workshop_image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on the workshop table"
+    }
   },
   "quote_band": {
     "quote": "Slow work shows: every piece takes the time it needs, not the time we would rush it into."
   },
-  "manifesto": {
-    "eyebrow": "The manifesto",
-    "title": "What is SUBLIME?",
-    "statement": "Handmade resin jewellery, one piece at a time: choosing the flower, pressing it, pouring the resin and waiting the days it takes to cure. No shortcuts, and no two pieces alike.",
-    "lead": "Sublime is a small workshop. Every piece starts as an idea — a colour, a texture found in the countryside — and ends up as the earrings, the necklace or the ring someone wears every day.",
-    "body": "Each piece is poured, cured and finished by hand in the workshop, with no mass production and no deadline that could rush the resin.",
-    "pillars": {
-      "flowers": {
-        "title": "Real flowers",
-        "description": "Nothing printed or imitated: every piece holds natural flowers or petals, dried and pressed before they go into the resin."
+  "craft": {
+    "eyebrow": "Our process",
+    "title": "Craft as calm",
+    "quote": "Working with resin means waiting, and the waiting is part of the craft.",
+    "body": "Nothing is hurried: the flower sets its own drying time and the resin its own curing time. Every piece takes as long as it takes, and that is why no two come out alike.",
+    "steps": {
+      "flower": {
+        "title": "Choosing the flower",
+        "description": "The flower is chosen and pressed until every trace of moisture is gone, which is what lets it keep its colour inside the resin."
       },
       "resin": {
-        "title": "Resin that lasts",
-        "description": "Quality resin, cured in its own time and polished by hand, so the piece keeps its clarity with everyday wear."
-      },
-      "unique": {
-        "title": "One of each, only",
-        "description": "Because the resin is poured by hand, no two pieces come out identical: the one you choose is the only one with that shape and that flower."
+        "title": "Pouring the resin",
+        "description": "The resin is poured over the flower and cures at its own pace. The piece is then sanded and polished by hand, one at a time."
       }
-    }
+    },
+    "link": "See the pieces",
+    "image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on the workshop table"
   },
   "creations": {
     "eyebrow": "What we make",

@@ -42,32 +42,28 @@
         "value": "Madrid",
         "label": "Taller propio"
       }
-    },
-    "workshop_image_alt": "Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre la mesa del taller"
+    }
   },
   "quote_band": {
     "quote": "Lo hecho despacio se nota: cada pieza lleva el tiempo que necesita, no el que tendríamos prisa por darle."
   },
-  "manifesto": {
-    "eyebrow": "El manifiesto",
-    "title": "¿Qué es SUBLIME?",
-    "statement": "Joyas de resina hechas a mano, de una en una: elegir la flor, prensarla, verter la resina y esperar los días que tarda en curar. Sin atajos y sin dos piezas iguales.",
-    "lead": "Sublime es un taller pequeño. Cada pieza empieza como una idea —un color, una textura encontrada en el campo— y acaba siendo el pendiente, el collar o el anillo que alguien se pone a diario.",
-    "body": "Cada pieza se vierte, se cura y se acaba a mano en el taller, sin producción en serie ni plazos que apresuren la resina.",
-    "pillars": {
-      "flowers": {
-        "title": "Flores de verdad",
-        "description": "Nada impreso ni imitado: cada pieza lleva flores o pétalos naturales, secados y prensados antes de entrar en la resina."
+  "craft": {
+    "eyebrow": "Nuestro proceso",
+    "title": "El oficio como calma",
+    "quote": "Trabajar con resina obliga a esperar, y esa espera es parte del oficio.",
+    "body": "Nada se acelera: la flor marca su tiempo de secado y la resina el suyo de curado. Cada pieza tarda lo que tiene que tardar, y por eso ninguna sale igual que otra.",
+    "steps": {
+      "flower": {
+        "title": "Se elige la flor",
+        "description": "Se escoge la flor y se seca prensada hasta que pierde toda la humedad, que es lo que le permite conservar el color dentro de la resina."
       },
       "resin": {
-        "title": "Resina que dura",
-        "description": "Resina de calidad curada con sus tiempos y pulida a mano, para que la pieza conserve la transparencia con el uso."
-      },
-      "unique": {
-        "title": "Una sola de cada",
-        "description": "Al verterse a mano, ninguna pieza sale idéntica a otra: la que eliges es la única con esa forma y esa flor."
+        "title": "Se vierte la resina",
+        "description": "La resina se vierte sobre la flor y cura a su ritmo. Despues la pieza se lija y se pule a mano, una a una."
       }
-    }
+    },
+    "link": "Ver las piezas",
+    "image_alt": "Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre la mesa del taller"
   },
   "creations": {
     "eyebrow": "Qué hacemos",

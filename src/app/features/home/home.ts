@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Hero } from './components/hero/hero';
+import { QuoteBand } from './components/quote-band/quote-band';
 import { CategoryTabs } from './components/category-tabs/category-tabs';
 import { FeaturedProducts } from './components/featured-products/featured-products';
 import { Manifesto } from './components/manifesto/manifesto';
@@ -8,7 +9,7 @@ import { Creations } from './components/creations/creations';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, CategoryTabs, FeaturedProducts, Manifesto, Creations],
+  imports: [Hero, QuoteBand, CategoryTabs, FeaturedProducts, Manifesto, Creations],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

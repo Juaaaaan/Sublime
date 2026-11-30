@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Routes } from '@angular/router';
+import { provideRouter, Router, Routes } from '@angular/router';
 
 import { ContentCard } from './content-card';
 
@@ -43,17 +43,31 @@ class PillarHost {}
 })
 class FeatureHost {}
 
+/** Enlace sin etiqueta: no debe pintarse, porque seria un enlace sin nombre accesible. */
+@Component({
+  imports: [ContentCard],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ` <app-content-card heading="Tote bags" link="/talleres" /> `,
+})
+class UnlabelledLinkHost {}
+
+/** Selectores de todo lo que un navegador puede enfocar con el tabulador. */
+const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex], [contenteditable]';
+
 describe('ContentCard', () => {
   let fixture: ComponentFixture<ContentCard>;
   let component: ContentCard;
+  let router: Router;
 
   const card = () => fixture.nativeElement.querySelector('article') as HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ContentCard, PillarHost, FeatureHost],
+      imports: [ContentCard, PillarHost, FeatureHost, UnlabelledLinkHost],
       providers: [provideZonelessChangeDetection(), provideRouter(testRoutes)],
     }).compileComponents();
+
+    router = TestBed.inject(Router);
 
     fixture = TestBed.createComponent(ContentCard);
     component = fixture.componentInstance;
@@ -162,4 +176,71 @@ describe('ContentCard', () => {
     });
   });
 
+  // Tarea 1.2: es el fallo exacto que este change viene a matar. `category-tabs` tenia dos
+  // `<div [routerLink]>` enfocables, sin rol de enlace y que Intro no activaba (WCAG 2.1.1).
+  describe('accessibility of the optional link', () => {
+    it('should expose nothing focusable when it has no link', async () => {
+      const host = TestBed.createComponent(PillarHost);
+      await host.whenStable();
+
+      const article = host.nativeElement.querySelector('article') as HTMLElement;
+
+      expect(article.querySelector('a')).toBeNull();
+      expect(article.querySelectorAll(FOCUSABLE).length).toBe(0);
+      expect(article.querySelector('[role="link"]')).toBeNull();
+      expect(article.querySelector('[routerlink]')).toBeNull();
+    });
+
+    it('should render no link when it gets a route but no label', async () => {
+      const host = TestBed.createComponent(UnlabelledLinkHost);
+      await host.whenStable();
+
+      // Un `<a>` sin texto es un enlace sin nombre accesible: el lector lee la URL.
+      expect(host.nativeElement.querySelector('a')).toBeNull();
+      expect(host.nativeElement.querySelectorAll(FOCUSABLE).length).toBe(0);
+    });
+
+    it('should render the link as a real anchor with an href', async () => {
+      const host = TestBed.createComponent(FeatureHost);
+      await host.whenStable();
+
+      const link = host.nativeElement.querySelector('article a') as HTMLAnchorElement;
+
+      // Estas tres aserciones son las que muerden: un `<div [routerLink]>` no es `A`, no
+      // tiene atributo `href` y por tanto no se activa con Intro.
+      expect(link).toBeTruthy();
+      expect(link.tagName).toBe('A');
+      expect(link.getAttribute('href')).toBe('/talleres');
+      expect(link.textContent!.trim()).toBe('Ver talleres');
+    });
+
+    it('should be reachable with the keyboard and carry a visible focus ring', async () => {
+      const host = TestBed.createComponent(FeatureHost);
+      await host.whenStable();
+      document.body.appendChild(host.nativeElement);
+
+      const link = host.nativeElement.querySelector('article a') as HTMLAnchorElement;
+      link.focus();
+
+      expect(document.activeElement).toBe(link);
+      expect(link.className).toContain('focus-visible:outline-2');
+
+      host.nativeElement.remove();
+    });
+
+    it('should navigate to its route when activated', async () => {
+      const host = TestBed.createComponent(FeatureHost);
+      await host.whenStable();
+
+      const link = host.nativeElement.querySelector('article a') as HTMLAnchorElement;
+      link.click();
+      await host.whenStable();
+
+      // `click()` es exactamente lo que el navegador sintetiza al pulsar Intro sobre un
+      // `<a href>`, asi que esto cubre raton y teclado con el mismo camino. Un evento de
+      // teclado sintetico no serviria: al no ser de confianza, no dispara la accion por
+      // defecto del ancla, asi que pasaria igual sobre el `<div>` roto.
+      expect(router.url).toBe('/talleres');
+    });
+  });
 });

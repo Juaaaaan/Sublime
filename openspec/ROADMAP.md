@@ -153,6 +153,7 @@ tiene fichero y causa.
 | **Jerarquía de encabezados rota en las páginas**: `/cuidados` y `/contacto` tienen 0 `<h1>`, `/colecciones` tiene 2. El pie aporta dos `<h2>` a todas | Páginas | Changes 5+ y 16 |
 | **Claves de i18n muertas preexistentes**: `hero.headline`, `hero.subheadline`, `products.*`, `about.*`, `cart.close`, `cart.continueShopping`, `common.loading/backToTop/learnMore/open/currency`, y `footer.tagline`, que solo sobrevive en un host de test | `public/i18n/*.json` | Change de limpieza |
 | **El contador del carrito es una píldora, no un círculo**, con una cifra | `navbar.html` | Decisión de diseño |
+| **`app-content-card` no tiene hueco de medio con padding** | `shared/components/ui/content-card/` | `[cardMedia]` se proyecta **fuera** del cuerpo, a sangre, que es lo correcto para la foto del bento pero deja pegada al borde una caja de icono. El manifiesto lo sorteó metiendo el icono por el hueco por defecto con `order-first`. Si los grupos 4/5 o los changes 5/11/13 repiten el patrón, el primitivo necesita el hueco |
 | **`app-button` no sabe ser un enlace** | `shared/components/ui/button/` | Renderiza un `<button>`, que no puede llevar `href`. Los CTA del hero son anclas a mano por eso. «Nuestras Creaciones» y la rejilla de proceso traen al menos dos CTA navegables más: sin un modo ancla en el primitivo, acabarán en una tercera copia de la cadena de clases |
 | **`badge.scss` sigue vacío** (0 bytes) con su `styleUrl` | `ui/badge/` | Trivial |
 

@@ -139,6 +139,11 @@
   --tracking-label-md: 0.05em;
   --tracking-cta: 0.16em; /* 1.92px sobre 12px — etiqueta de boton */
   --tracking-eyebrow: 0.1em; /* 1.2px sobre 12px — antecabezas */
+  /* 3px sobre 12px — antecabezas de seccion de la portada (3:2905). El frame escribe
+     0.25em en el manifiesto y la rejilla de proceso, y 0.2em en «Creaciones»: dos valores
+     para el mismo elemento, que es inconsistencia del generador y no intencion. Se unifica
+     en 0.25em en vez de acunar dos tokens. */
+  --tracking-eyebrow-wide: 0.25em;
 
   /* ── Border Radius ── */
 

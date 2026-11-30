@@ -23,7 +23,7 @@
  */
 
 /** Seccion: marfil y 80px de aire arriba y abajo, con el ancho y el gutter del sistema. */
-export const MANIFESTO_SECTION_CLASSES = 'bg-ivory-surface py-xl';
+export const MANIFESTO_SECTION_CLASSES = 'bg-ivory-surface py-xl mt-8';
 
 /** Rejilla de 12: manifiesto en 5 columnas, relato en 7, gap de 48px. */
 export const MANIFESTO_GRID_CLASSES =
@@ -31,7 +31,7 @@ export const MANIFESTO_GRID_CLASSES =
 
 /** Antecabeza de la seccion. Ver traduccion 1: `text-secondary`, nunca `text-sage-leaf`. */
 export const MANIFESTO_EYEBROW_CLASSES =
-  'text-label-sm font-extrabold uppercase tracking-eyebrow text-secondary';
+  'text-label-sm font-extrabold uppercase tracking-eyebrow-wide text-secondary';
 
 /** Filete decorativo de 64x2px bajo el titular. */
 export const MANIFESTO_RULE_CLASSES = 'mt-md h-0.5 w-16 bg-deep-moss/30';

@@ -72,7 +72,7 @@ que se traducen abajo sección por sección.
 
 | Qué | Valor |
 | --- | --- |
-| Sección | `bg-ivory-surface`, padding vertical **80px**, 32px arriba |
+| Sección | `bg-ivory-surface`, padding vertical **80px** (`py-20`) **y margen superior 32px** (`mt-8`) — son dos cosas distintas, el marcado trae las dos. El margen deja ver el lienzo blanco entre el hero y el bloque marfil: es separación por color, no ritmo de sección |
 | Rejilla | izquierda 5 col, derecha 7 col, gap 48px |
 | Antecabeza | `label-sm`, tracking `0.25em`, `text-sage-leaf` (decorativo, va sobre marfil) |
 | h2 | **`headline-xl` 48px**, no 32px: el manifiesto titula como el hero |
@@ -125,6 +125,7 @@ habría metido clases que `npm run lint:tokens` o la revisión rechazan:
 | `hover:bg-sage-leaf` en CTA primario | `sage-leaf` da 2.77:1; texto marfil encima **no cumple AA** | mantener `bg-deep-moss` y bajar opacidad, como el primitivo `app-button` |
 | `border-deep-moss/30` en CTA secundario | 30% de opacidad deja el borde por debajo de 3:1 (SC 1.4.11) | `border-deep-moss` entero, como manda el sistema |
 | `text-[11px]`, `text-[12px]`, `text-[13px]` | fuera de la escala | `text-label-xs` (10px) o `text-label-sm` (12px) |
+| Antecabezas a `tracking-[0.25em]` y `tracking-[0.2em]` | dos valores para lo mismo en secciones distintas: inconsistencia del generador, no intención | un solo token, **`tracking-eyebrow-wide`** (0.25em), en todas las antecabezas de sección |
 | `font-light` en entradillas | no hay token de peso 300 para `body-lg` | **D-5** |
 | Avatar de perfil en la cabecera | no hay sesión de usuario, y la imagen es un `lh3.googleusercontent.com` de relleno | no se implementa |
 

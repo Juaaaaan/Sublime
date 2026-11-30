@@ -35,7 +35,7 @@
 
 ## 6. Rutas y títulos
 
-- [ ] 6.1 Añadir `title` a las 5 rutas de `app.routes.ts`, resuelto desde las mismas claves de i18n que usa el menú, para no duplicar textos y para que el título siga al idioma. Verificación: un test comprueba que navegar cambia el título del documento y que cambia con el idioma.
+- [x] 6.1 Título por ruta que siga al idioma. **Resuelto en `develop`, no aquí.** Este change implementó una `TranslatedTitleStrategy` que resolvía el `<title>` desde las claves del menú; mientras la rama esperaba a mergearse, en `develop` aterrizó `SeoService`, que hace lo mismo y además descripción y metadatos por página, y que **también escucha `langChanges$`**. Al rebasar se retiró la estrategia: dos sitios decidiendo el título de una página es peor que uno. Verificación: el prerender da un título propio por ruta (`Sublime | Joyas hechas a mano en resina`, `Contacto | Sublime`, `Piezas en stock | Sublime`) y `seo.service.ts:26,37` lo re-resuelve al cambiar de idioma.
 
 ## 7. Verificación de integración
 

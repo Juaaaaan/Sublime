@@ -63,6 +63,24 @@ npm run test:ssr           # Check the built server actually renders on the serv
 
 To run a single test file: `npx ng test --include='**/path/to/file.spec.ts'`
 
+### Which gate catches what
+
+| Command | Catches | Needs a build first |
+| --- | --- | --- |
+| `npm test` | Unit behaviour, in a browser with no server | no |
+| `npm run lint:tokens` | Tailwind classes that emit no CSS | no |
+| `npm run test:ssr` | The server serving the client shell instead of the rendered page | yes |
+| `npm run test:e2e` | Console errors, keyboard operability, preferences surviving a reload, page captures | yes |
+| `npm run test:e2e:hydration` | Hydration mismatches | yes, `build:dev` |
+
+`test:e2e` drives the Chrome installed on the machine, so it downloads no browsers. Its
+hydration check lives in its own script because it needs `npm run build:dev`, not
+`npm run build`: Angular's hydration warnings (NG0500, NG0505) exist only in development
+mode, and running that check against a production build would pass without verifying
+anything. Run against the wrong build it fails with that message rather than skipping
+itself — but it is kept out of `test:e2e` so the everyday gate is not permanently red,
+which is how a gate stops being read.
+
 ### Verifying SSR
 
 `@angular/ssr` validates the `host` header against an allow-list as DNS-rebinding protection. `src/server.ts` allows `localhost`, `127.0.0.1` and `[::1]`, plus whatever `NG_ALLOWED_HOSTS` carries as a comma-separated list; the deployed domain is added there, in the environment, never in the repository.

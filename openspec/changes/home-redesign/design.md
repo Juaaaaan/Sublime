@@ -201,6 +201,39 @@ explícita pise el peso del token tipográfico.
 Un `--text-body-lg-light` sería un segundo nombre para el mismo tamaño distinguido solo por el
 peso, y la escala tipográfica se duplicaría en cuanto apareciera la siguiente variante.
 
+### D-9. `FeaturedProducts` se retira, y con el la consulta de destacados
+
+`3:2905` **no tiene rejilla de producto destacado**: la portada presenta las tres lineas de
+producto y el catalogo vive en `/stock` y en `/colecciones`, que la cabecera ya enlaza. La
+seccion se borra entera —componente, plantilla, spec y su `.scss` de 0 bytes— y con ella
+`ProductsService.getFeaturedProducts()`, que no tenia ningun otro consumidor, y el
+`normalizeProduct()` privado, que solo ordenaba las imagenes de esa consulta.
+
+Tres razones, por orden:
+
+1. **Era la unica parte de la portada que hablaba con Supabase**, sin cache, en cada
+   montaje. Retirarla deja la portada sin red: se prerenderiza entera y no hay nada que
+   fallar al cargar.
+2. **Las fotos que pintaba son las rotas.** Es la seccion donde se ve el recuadro vacio de
+   la URL firmada caducada (D-4) y las fotos de relleno de picsum. Conservarla obligaba a
+   arrastrar hasta D8 el peor sintoma visible de la portada.
+3. **Era el unico componente de la portada sin `OnPush`** y el unico que confundia error con
+   vacio (D-5). Las dos cosas se arreglan borrandolo, que es mas barato que mantenerlo.
+
+*Alternativa descartada:* conservarla como franja de «ultimas piezas» con `OnPush` y estado
+de error. Es una seccion que el frame no tiene, asi que la comparacion visual de la tarea 7.2
+la marcaria como desviacion, y el enlace «ver todas las piezas» que justificaba la franja ya
+esta en la cabecera.
+
+**Lo que esto le hace a D-5 y al spec delta, dicho en voz alta:** la portada deja de tener
+consulta de productos, de modo que los escenarios *Products cannot be loaded* y *Loading is
+visible* del requisito «Missing data does not break the page» **se quedan sin sujeto en esta
+pagina**. No se cumplen por casualidad: no aplican. El escenario *An image fails to load*
+si sigue vivo, porque `product-card` lo usa `/stock` y la tarea 6.3 le pone el respaldo. Al
+archivar el change hay que recortar ese requisito a lo que la portada hace de verdad, o
+moverlo a `/stock`, que es donde `ProductsService` sigue devolviendo `[]` ante un error y
+donde D-5 queda pendiente para el change 4.
+
 ## Risks / Trade-offs
 
 - ~~**Implementar sin las medidas del frame**~~ → **resuelto**: las medidas están arriba, leídas del HTML de Stitch. Lo que queda de ese riesgo es copiar el diseño *literalmente*, con sus sombras pesadas y sus opacidades que incumplen contraste; la tabla de traducciones existe para eso.

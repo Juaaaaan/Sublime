@@ -3,11 +3,12 @@ import { Hero } from './components/hero/hero';
 import { CategoryTabs } from './components/category-tabs/category-tabs';
 import { FeaturedProducts } from './components/featured-products/featured-products';
 import { Manifesto } from './components/manifesto/manifesto';
+import { Creations } from './components/creations/creations';
 // import { Product } from '../../shared/models/products/products.model';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, CategoryTabs, FeaturedProducts, Manifesto],
+  imports: [Hero, CategoryTabs, FeaturedProducts, Manifesto, Creations],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -63,14 +63,30 @@
       }
     }
   },
-  "products": {
-    "title": "The Collection",
-    "subtitle": "Slow-made objects for intentional living.",
-    "addToCart": "Add to Cart",
-    "outOfStock": "Out of Stock",
-    "details": "View Details",
-    "new": "New",
-    "soldOut": "Sold Out"
+  "creations": {
+    "eyebrow": "What we make",
+    "title": "Our creations",
+    "description": "Three ways to take home something made by hand at the studio: resin jewellery, illustrated bags and workshops where you make your own piece.",
+    "jewellery": {
+      "title": "Resin jewellery",
+      "description": "Earrings, necklaces and rings with real pressed flowers set in resin, poured and polished by hand one at a time.",
+      "image_alt": "Resin earrings with pressed orange flowers, resting on a pale stone base",
+      "tags": {
+        "earrings": "Earrings",
+        "necklaces": "Necklaces",
+        "rings": "Rings"
+      }
+    },
+    "totes": {
+      "title": "Hand-painted bags",
+      "description": "Cotton bags illustrated by hand, made for everyday use."
+    },
+    "workshops": {
+      "title": "Resin workshops",
+      "description": "Sessions to work resin from start to finish: choose the flowers, prepare the mix and leave with a piece of your own.",
+      "note": "Upcoming dates will be announced here.",
+      "image_alt": "Two clear resin rings with metallic flakes set inside"
+    }
   },
   "cart": {
     "title": "Your Cart",

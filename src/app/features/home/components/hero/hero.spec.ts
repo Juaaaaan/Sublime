@@ -339,7 +339,7 @@ describe('Hero', () => {
       expect(styles.fontWeight).toBe('300');
     });
 
-    it('should render the lead in body-lg weight 300 within 576px (D-8)', () => {
+    it('should render the lead in body-lg weight 300 within 448px (D-8)', () => {
       const lead = paragraphs()[2];
       const styles = getComputedStyle(lead);
 
@@ -348,7 +348,7 @@ describe('Hero', () => {
       expect(styles.fontWeight).toBe('300');
       // `max-w-lead`. `max-w-lg` NO vale aqui: --spacing-lg ensombrece al contenedor y
       // compilaria a 48px, dejando la entradilla en una columna de dos letras.
-      expect(styles.maxWidth).toBe('576px');
+      expect(styles.maxWidth).toBe('448px');
     });
 
     /**

@@ -29,7 +29,7 @@
  *    del generador, y el token unifica.
  * 3. El texto de cabecera **no** usa `max-w-md`: en este tema `--spacing-md` (24px)
  *    ensombrece a `--container-md`, asi que `max-w-md` compilaria a 24px de ancho. Se usa
- *    `max-w-lead` (576px, el token del hero). Desviacion de los 448px del frame, anotada.
+ *    `max-w-lead`, que ahora vale 448px, los del frame.
  * 4. Ninguna sombra: el frame pide `shadow-sm` en las tarjetas del bento y `shadow-lg` en
  *    la banda. Las tarjetas se distinguen por fondo y por aire, que es la regla del sistema.
  */

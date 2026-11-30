@@ -198,10 +198,11 @@
   /* Anchos de panel propios. NO reutilizar `max-w-sm/md/lg`: Tailwind v4 resuelve
      `max-w-*` contra --spacing-* ANTES que contra --container-*, y este tema declara
      --spacing-sm/md/lg/xl, asi que `max-w-lg` compilaba a 48px. */
-  /* 36rem — ancho de la entradilla del hero (3:2905, seccion 1). El frame escribe
-     `max-w-xl`, que aqui es imposible: --spacing-xl (80px) ensombrece a --container-xl y
-     el parrafo saldria de 80px de ancho. Misma trampa que --spacing-lg con max-w-lg. */
-  --container-lead: 36rem; /* 576px */
+  /* 28rem — ancho de entradilla (frame WEB: hero y cabecera de seccion). El frame escribe
+     `max-w-lg` y `max-w-md`, imposibles los dos aqui: --spacing-lg y --spacing-md ensombrecen
+     a los contenedores y compilarian a 48px y 24px. Era 36rem cuando se midio sobre la
+     pantalla equivocada; la portada WEB pide 448px en los dos sitios. */
+  --container-lead: 28rem; /* 448px */
   --container-modal-sm: 24rem; /* 384px */
   --container-modal-md: 32rem; /* 512px */
   --container-modal-lg: 42rem; /* 672px */

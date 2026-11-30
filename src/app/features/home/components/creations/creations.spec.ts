@@ -96,7 +96,7 @@ describe('Creations', () => {
     it('should cap the header copy at the lead width, not at the 24px of max-w-md', () => {
       const copy = el().querySelector('header p:last-of-type') as HTMLElement;
 
-      expect(getComputedStyle(copy).maxWidth).toBe('576px');
+      expect(getComputedStyle(copy).maxWidth).toBe('448px');
       expect(getComputedStyle(copy).fontSize).toBe('16px');
     });
   });

@@ -54,7 +54,7 @@ Espaciado: `gutter` 24px, `margin-safe` 32px, `container-max` 1200px, `section-g
 | Antecabeza | punto de **8px** `bg-sage-leaf` + `label-sm` mayúsculas, tracking ancho, **peso 800** |
 | Titular | `headline-xl` 48px/700, `leading-[1.08]` |
 | Subtítulo | `headline-md` **24px itálica peso 300** — el frame lo pone en `text-sage-leaf`, **2,77:1, no cumple AA**: hay que cambiarlo |
-| Entradilla | `body-lg` 18px, `text-on-surface-variant`, ancho `max-w-lg` (**448px — ojo, `max-w-lg` aquí compila a 48px**) |
+| Entradilla | `body-lg` 18px, `text-on-surface-variant`, ancho **448px** con `max-w-lead` (el frame escribe `max-w-lg`, que aquí compila a 48px) |
 | CTA | 8px arriba, gap 16px; los dos `px-8 py-3.5` (**32/14px**), radio 4px, `label-md` mayúsculas. Primario `bg-deep-moss`; secundario transparente con **borde fingido con `shadow-[0_0_0_1px_#2c3528]`** |
 | Cifras | 24px arriba, **3 columnas** gap 16px; valor `headline-md` 24px bold, etiqueta `label-sm` 4px debajo |
 | Columna de imagen | radio 8px, **`aspect-[4/5]`** (= `aspect-reel`), sombra difusa, zoom al pasar por encima |

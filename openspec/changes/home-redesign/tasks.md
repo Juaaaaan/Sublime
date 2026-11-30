@@ -2,7 +2,7 @@
 
 ## 0. Bloqueante: leer el frame
 
-- [ ] 0.1 **Nada de lo que sigue se empieza hasta cerrar esta tarea.** Cuando el MCP de Figma recupere cuota, leer con `get_design_context` los nodos de las cinco secciones de `3:2905` y rellenar la tabla de medidas de `design.md`: tipografía (tamaño, peso, tracking, interlineado), colores **por token**, padding y gaps, proporciones de imagen y radios, sección por sección. Verificación: `design.md` no tiene ninguna fila pendiente y cada valor cita su nodo.
+- [x] 0.1 **Medidas leídas, y no desde Figma.** El MCP de **Stitch** está configurado en el proyecto y devuelve el HTML entero de la pantalla con su `tailwind.config`: los valores tal cual, sin nodos que interpretar ni cuota que se agote. Fuente: proyecto `3544349756916163070`, pantalla `a825d7c06f4e4035ba82d79ec727813d`. La tabla de `design.md` está completa, sección por sección, y añade dos cosas que Figma no habría dado tan claras: que la escala de radios del diseño **está desplazada** (`rounded-full` son 12px, no una píldora) y la lista de clases que nuestras reglas prohíben, con su traducción. Abre D-4 (`rounded-card`, 16px) y D-5 (`font-light`).
 - [ ] 0.2 Con la tabla delante, listar los **tokens que falten** antes de escribir componentes: previsiblemente un tamaño tipográfico por encima de 48px para las cifras del hero y un escalón de espaciado entre 24 y 48, más proporciones de imagen que hoy van en duro (`aspect-4/5`, `h-125`). Añadirlos a `@theme` **en un solo paso**, que `src/tailwind.css` es fichero en serie. Verificación: cada token nuevo emite CSS y `npm run lint:tokens` pasa.
 
 ## 1. Primitivo de tarjeta de contenido

@@ -197,6 +197,27 @@ Tokens nombrados definidos en `@theme`. Favorecer gaps `lg` y `xl` entre seccion
 
 ---
 
+## Clases dinámicas: `[class]` frente a `[attr.class]`
+
+Con **hidratación**, `[class]="cadena()"` **añade** sus clases a las que ya traía el HTML del
+servidor en lugar de sustituirlas. Si el valor depende de algo que difiere entre el prerender y
+el cliente, el elemento acaba con los dos juegos a la vez y gana el que esté más abajo en la hoja
+de estilos, no el correcto.
+
+Pasó de verdad: el selector de idioma renderizaba **texto blanco sobre fondo claro, 1,03:1**, con
+los dos chips invisibles y ninguno marcado como activo. El prerender no sabe qué idioma elegirá la
+visitante, así que el estado del chip difería siempre. Ocho tests y 100 % de cobertura no lo
+vieron; lo vio la primera captura de pantalla.
+
+- Si el valor de `[class]` depende **solo de entradas estáticas** (variante, tamaño, orientación)
+  o de estado idéntico en servidor y cliente, `[class]` está bien. Es el caso de los otros ocho
+  primitivos hoy.
+- Si depende de algo que puede diferir —`localStorage`, `navigator`, `Date`, media queries,
+  contadores, idioma—, usa **`[attr.class]`**, que escribe el atributo entero.
+- **`[attr.class]` tiene su precio**: en ese mismo elemento no puedes poner clases estáticas
+  (`class="relative"`) ni `[class.x]`, porque el binding sobrescribe el atributo completo y las
+  pierde en silencio. Si necesitas ambas cosas, mételas en la cadena calculada.
+
 ## Reglas prohibidas
 
 - ❌ Valores hex en línea (`text-[#172014]`); la sombra de elevación es el token `shadow-ambient`

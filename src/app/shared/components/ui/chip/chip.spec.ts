@@ -50,6 +50,80 @@ describe('Chip', () => {
     expect(component).toBeTruthy();
   });
 
+  /**
+   * Lo que este test cubre, y nada mas: que el atributo `class` que acaba en el DOM es
+   * exactamente lo que calcula `classes()`, y que al cambiar de estado no queda colgado
+   * el color del estado anterior.
+   *
+   * Lo que **no** cubre: el fallo que motivo `[attr.class]`. En un test de cliente esto
+   * pasa igual con `[class]`, porque fuera de hidratacion Angular tambien retira el valor
+   * que el mismo puso. El fallo real era el primer ciclo tras hidratar, con las clases que
+   * venian del HTML del servidor —calculadas con otro idioma— y que `[class]` no retira
+   * porque no son suyas: los dos chips invisibles, 1.03:1, y ninguno marcado como activo.
+   * Reproducirlo pide un navegador que hidrate HTML de servidor, asi que vive en la suite
+   * de navegador (`npm run test:e2e`, rama `e2e-playwright`), no aqui.
+   */
+  it('should write the computed classes and drop the previous state', async () => {
+    fixture.componentRef.setInput('interactive', true);
+    fixture.componentRef.setInput('selected', true);
+    await fixture.whenStable();
+
+    const control: HTMLElement = fixture.nativeElement.querySelector('button');
+    const expected = component.classes().split(/\s+/).filter(Boolean).sort();
+    const rendered = control.getAttribute('class')!.split(/\s+/).filter(Boolean).sort();
+
+    expect(rendered).toEqual(expected);
+
+    fixture.componentRef.setInput('selected', false);
+    await fixture.whenStable();
+
+    const afterwards = control.getAttribute('class')!.split(/\s+/).filter(Boolean);
+    expect(afterwards).not.toContain('bg-deep-moss');
+    expect(afterwards).toContain('bg-surface-container-low');
+  });
+
+  /**
+   * Esta es la aproximacion mas cercana al fallo que cabe en un test de TestBed: se
+   * siembra a mano, con `classList.add`, el resto que dejaria el HTML del servidor
+   * renderizado con el estado contrario, y se provoca un cambio de estado.
+   *
+   * Verificado invirtiendo el binding a `[class]`: este test falla y el de arriba no. Pero
+   * hay que decir por que falla, porque no es exactamente lo que se buscaba: lo que rompe
+   * es la comparacion literal `getAttribute('class') === classes()`, ya que `[class]`
+   * reconstruye el atributo en su propio orden. Las dos aserciones de `not.toContain`
+   * —el resto sembrado— pasan igual con los dos bindings, porque las clases sembradas
+   * coinciden con las del estado al que se pasa. Asi que lo que esto defiende es «el
+   * atributo es, literalmente, la cadena que calcula el componente», que es la propiedad
+   * que `[attr.class]` da y `[class]` no.
+   *
+   * Y sigue siendo una simulacion: aqui el resto lo pone el test, no la hidratacion, y el
+   * elemento no esta marcado como hidratado. El caso completo lo cubre la suite de
+   * navegador (`npm run test:e2e`, rama `e2e-playwright`).
+   */
+  it('should drop classes it did not compute when the state changes', async () => {
+    fixture.componentRef.setInput('interactive', true);
+    fixture.componentRef.setInput('selected', false);
+    await fixture.whenStable();
+
+    const control: HTMLElement = fixture.nativeElement.querySelector('button');
+
+    // Lo que dejaria el marcado del servidor renderizado con el estado contrario.
+    control.classList.add('bg-deep-moss', 'text-on-primary');
+
+    fixture.componentRef.setInput('selected', true);
+    await fixture.whenStable();
+
+    expect(control.getAttribute('class')).toBe(component.classes());
+
+    fixture.componentRef.setInput('selected', false);
+    await fixture.whenStable();
+
+    const tokens = control.getAttribute('class')!.split(/\s+/).filter(Boolean);
+    expect(tokens).not.toContain('bg-deep-moss');
+    expect(tokens).not.toContain('text-on-primary');
+    expect(control.getAttribute('class')).toBe(component.classes());
+  });
+
   it('should declare OnPush change detection', () => {
     // Escenario «Change detection strategy» del spec.
     expect((Chip as unknown as { ɵcmp: { onPush: boolean } }).ɵcmp.onPush).toBeTrue();

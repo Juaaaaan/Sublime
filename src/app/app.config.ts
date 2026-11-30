@@ -34,8 +34,9 @@ export const appConfig: ApplicationConfig = {
     provideTransloco({
       config: {
         availableLangs: ['en', 'es'],
-        defaultLang: 'en',
-        fallbackLang: 'en',
+        // D2: el sitio es bilingue es/en y el contenido se escribe en espanol.
+        defaultLang: 'es',
+        fallbackLang: 'es',
         reRenderOnLangChange: true,
         prodMode: true,
       },

@@ -69,6 +69,42 @@ describe('Badge', () => {
     }
   });
 
+  /**
+   * El contador del carrito de la cabecera. Con `variant="primary"` el numero salia en
+   * `on-primary-container` (#949e8d sobre #2c3528 = 4.57:1) y con `size="sm"` a 10px:
+   * ilegible justo donde hay que leer una cifra. `counter` lo pone blanco (12.75:1) y
+   * conserva el `text-label-sm` de la base, sin tocar lo que usa `product-card`.
+   */
+  it('should write the counter number in on-primary at 12px', async () => {
+    fixture.componentRef.setInput('variant', 'counter');
+    fixture.componentRef.setInput('size', 'counter');
+    await fixture.whenStable();
+
+    const classes = (fixture.nativeElement.querySelector('span') as HTMLElement).className.split(
+      /\s+/,
+    );
+
+    expect(classes).toContain('bg-primary-container');
+    expect(classes).toContain('text-on-primary');
+    expect(classes).not.toContain('text-on-primary-container');
+    expect(classes).toContain('text-label-sm');
+    expect(classes).not.toContain('text-label-xs');
+  });
+
+  // La etiqueta de producto no se mueve: sigue en 10px con su color de siempre.
+  it('should leave the primary/sm pairing used by product-card untouched', async () => {
+    fixture.componentRef.setInput('variant', 'primary');
+    fixture.componentRef.setInput('size', 'sm');
+    await fixture.whenStable();
+
+    const classes = (fixture.nativeElement.querySelector('span') as HTMLElement).className.split(
+      /\s+/,
+    );
+
+    expect(classes).toContain('text-on-primary-container');
+    expect(classes).toContain('text-label-xs');
+  });
+
   it('should apply sm size classes', () => {
     fixture.componentRef.setInput('size', 'sm');
     fixture.detectChanges();

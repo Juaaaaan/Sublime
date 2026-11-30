@@ -42,6 +42,27 @@
       }
     }
   },
+  "manifesto": {
+    "eyebrow": "The manifesto",
+    "title": "What is SUBLIME?",
+    "statement": "Handmade resin jewellery, one piece at a time: choosing the flower, pressing it, pouring the resin and waiting the days it takes to cure. No shortcuts, and no two pieces alike.",
+    "lead": "Sublime is a small workshop. Every piece starts as an idea — a colour, a texture found in the countryside — and ends up as the earrings, the necklace or the ring someone wears every day.",
+    "body": "Each piece is poured, cured and finished by hand in the workshop, with no mass production and no deadline that could rush the resin.",
+    "pillars": {
+      "flowers": {
+        "title": "Real flowers",
+        "description": "Nothing printed or imitated: every piece holds natural flowers or petals, dried and pressed before they go into the resin."
+      },
+      "resin": {
+        "title": "Resin that lasts",
+        "description": "Quality resin, cured in its own time and polished by hand, so the piece keeps its clarity with everyday wear."
+      },
+      "unique": {
+        "title": "One of each, only",
+        "description": "Because the resin is poured by hand, no two pieces come out identical: the one you choose is the only one with that shape and that flower."
+      }
+    }
+  },
   "products": {
     "title": "The Collection",
     "subtitle": "Slow-made objects for intentional living.",
@@ -120,10 +141,6 @@
       "title": "Care & Handcrafting Times",
       "subtitle": "Artistry requires patience and intentionality. Each piece is a journey from liquid resin to a wearable treasure."
     }
-  },
-  "about": {
-    "title": "About the Studio",
-    "body": "Every piece begins as an idea — a color, a feeling, a texture found in nature. We pour, cure, and finish each item by hand in our small studio."
   },
   "contact": {
     "title": "Let's connect",

@@ -42,6 +42,27 @@
       }
     }
   },
+  "manifesto": {
+    "eyebrow": "El manifiesto",
+    "title": "¿Qué es SUBLIME?",
+    "statement": "Joyas de resina hechas a mano, de una en una: elegir la flor, prensarla, verter la resina y esperar los días que tarda en curar. Sin atajos y sin dos piezas iguales.",
+    "lead": "Sublime es un taller pequeño. Cada pieza empieza como una idea —un color, una textura encontrada en el campo— y acaba siendo el pendiente, el collar o el anillo que alguien se pone a diario.",
+    "body": "Cada pieza se vierte, se cura y se acaba a mano en el taller, sin producción en serie ni plazos que apresuren la resina.",
+    "pillars": {
+      "flowers": {
+        "title": "Flores de verdad",
+        "description": "Nada impreso ni imitado: cada pieza lleva flores o pétalos naturales, secados y prensados antes de entrar en la resina."
+      },
+      "resin": {
+        "title": "Resina que dura",
+        "description": "Resina de calidad curada con sus tiempos y pulida a mano, para que la pieza conserve la transparencia con el uso."
+      },
+      "unique": {
+        "title": "Una sola de cada",
+        "description": "Al verterse a mano, ninguna pieza sale idéntica a otra: la que eliges es la única con esa forma y esa flor."
+      }
+    }
+  },
   "products": {
     "title": "La Colección",
     "subtitle": "Objetos hechos con calma para una vida intencional.",
@@ -120,10 +141,6 @@
       "title": "Tiempos de cuidado y elaboración artesanal",
       "subtitle": "El arte requiere paciencia y dedicación. Cada pieza es un viaje que va desde la resina líquida hasta convertirse en un tesoro que se puede llevar puesto."
     }
-  },
-  "about": {
-    "title": "Sobre el Estudio",
-    "body": "Cada pieza comienza como una idea — un color, una sensación, una textura encontrada en la naturaleza. Vertimos, curamos y terminamos cada artículo a mano en nuestro pequeño estudio."
   },
   "contact": {
     "title": "Let's connect",

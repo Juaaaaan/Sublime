@@ -41,6 +41,61 @@ describe('Hero', () => {
     expect(component).toBeTruthy();
   });
 
+  // ─────────────────────────────── Tarea 2.2 ───────────────────────────────
+  /**
+   * Estos cuatro casos son los que **muerden**: si `RouterLink` sale de los `imports` de
+   * `hero.ts`, `routerLink` vuelve a ser un atributo inerte, el ancla se queda sin `href` y
+   * los cuatro fallan. Comprobado quitando el import y ejecutando la suite, no deducido.
+   */
+  describe('CTAs that actually navigate (task 2.2)', () => {
+    it('should render both CTAs as real anchors with an href', () => {
+      const [collections, story] = ctas();
+
+      expect(ctas().length).toBe(2);
+      expect(collections.tagName).toBe('A');
+      expect(collections.getAttribute('href')).toBe('/colecciones');
+      expect(story.tagName).toBe('A');
+      expect(story.getAttribute('href')).toBe('/contacto');
+    });
+
+    it('should navigate to the collections page when the primary CTA is clicked', async () => {
+      document.body.appendChild(el());
+
+      // `click()` es lo que el navegador sintetiza al pulsar Intro sobre un ancla; un
+      // `KeyboardEvent` fabricado no es de confianza y no dispara la accion por defecto.
+      ctas()[0].click();
+      await fixture.whenStable();
+
+      expect(router.url).toBe('/colecciones');
+    });
+
+    it('should navigate to the contact page when the secondary CTA is clicked', async () => {
+      document.body.appendChild(el());
+
+      ctas()[1].click();
+      await fixture.whenStable();
+
+      expect(router.url).toBe('/contacto');
+    });
+
+    it('should expose both CTAs to the keyboard with a visible focus ring', () => {
+      document.body.appendChild(el());
+
+      for (const cta of ctas()) {
+        cta.focus();
+        expect(document.activeElement).toBe(cta);
+        expect(cta.className).toContain('focus-visible:outline-2');
+        expect(cta.className).toContain('focus-visible:outline-offset-2');
+        expect(cta.className).toContain('focus-visible:outline-primary');
+      }
+    });
+
+    it('should not fall back to a non-anchor element carrying routerLink', () => {
+      const fakes = el().querySelectorAll('[routerlink]:not(a), [tabindex]:not(a)');
+      expect(fakes.length).toBe(0);
+    });
+  });
+
   // ─────────────────────────────── Tarea 2.1 ───────────────────────────────
   describe('asymmetric composition (task 2.1)', () => {
     it('should split the grid into 7 columns of text and 5 of visual, not 50/50', () => {

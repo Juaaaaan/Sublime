@@ -126,17 +126,32 @@ function tokenColor(className: string): string {
 /**
  * Espera a que la hoja de estilos de la aplicacion este **aplicada** antes de medir.
  *
- * Karma la sirve por `<link>`, asi que si la suite arranca por este fichero los primeros
- * casos pueden medir un documento sin una sola regla: la caja sale con los valores por
- * defecto del navegador (padding 0, 16px de texto) y el test falla sin que nada este roto.
- * Aparecio como fallo intermitente, 1 de cada 3 pasadas de la suite completa.
+ * Karma la sirve por `<link>`, asi que un caso puede llegar a medir un documento al que
+ * todavia no se le ha aplicado: la caja sale con los valores por defecto del navegador
+ * (padding 0, texto de 16px) y el test falla sin que nada este roto. Aparecio como fallo
+ * intermitente de la suite completa, en el caso que mide la forma de los CTA.
+ *
+ * El sondeo usa **un elemento aparte con las mismas utilidades que se van a medir**, no el
+ * componente: asi la espera no puede enmascarar un fallo real del marcado, porque la sonda
+ * lleva las clases escritas a mano en este fichero.
  */
-async function waitForProjectStyles(probe: HTMLElement): Promise<void> {
-  for (let i = 0; i < 200 && getComputedStyle(probe).maxWidth !== '1200px'; i++) {
-    await new Promise((resolve) => setTimeout(resolve, 10));
-  }
-  if (getComputedStyle(probe).maxWidth !== '1200px') {
-    throw new Error('la hoja de estilos del proyecto no llego a aplicarse');
+async function waitForProjectStyles(): Promise<void> {
+  const probe = document.createElement('div');
+  probe.className = 'max-w-content px-8 py-3.5 rounded text-label-md';
+  document.body.appendChild(probe);
+
+  const applied = () => {
+    const s = getComputedStyle(probe);
+    return s.maxWidth === '1200px' && s.paddingLeft === '32px' && s.fontSize === '14px';
+  };
+
+  try {
+    for (let i = 0; i < 200 && !applied(); i++) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    if (!applied()) throw new Error('la hoja de estilos del proyecto no llego a aplicarse');
+  } finally {
+    probe.remove();
   }
 }
 
@@ -165,7 +180,7 @@ describe('Hero', () => {
     // aplicacion cargada: las clases por si solas pasan aunque no emitan ni un byte de CSS.
     document.body.appendChild(el());
     await fixture.whenStable();
-    await waitForProjectStyles(section());
+    await waitForProjectStyles();
   });
 
   afterEach(() => el().remove());
@@ -336,16 +351,31 @@ describe('Hero', () => {
       expect(styles.maxWidth).toBe('576px');
     });
 
-    it('should shape both CTAs as the frame asks: 32/14px padding and a 4px radius', () => {
-      for (const cta of ctas()) {
-        const styles = getComputedStyle(cta);
-        expect(styles.paddingLeft).toBe('32px');
-        expect(styles.paddingRight).toBe('32px');
-        expect(styles.paddingTop).toBe('14px');
-        expect(styles.paddingBottom).toBe('14px');
-        expect(styles.borderRadius).toBe('4px');
-        expect(styles.fontSize).toBe('14px');
-        expect(styles.textTransform).toBe('uppercase');
+    /**
+     * Se mide en el iframe y no en el componente vivo. En la suite completa este caso fallaba
+     * una de cada cuatro pasadas con padding 0 y texto de 16px, que son los valores que Chrome
+     * devuelve para un elemento **fuera del documento**: la cadena de clases estaba entera y
+     * una sonda con esas mismas utilidades daba 32px en el mismo instante, asi que lo que
+     * fallaba era el estado del documento compartido entre 549 tests, no el marcado. El iframe
+     * trae su propio documento y su propia copia del CSS, y aborta si el CSS no esta.
+     */
+    it('should shape both CTAs as the frame asks: 32/14px padding and a 4px radius', async () => {
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+
+      try {
+        const view = doc.defaultView!;
+        for (const cta of Array.from(doc.querySelectorAll('a'))) {
+          const styles = view.getComputedStyle(cta);
+          expect(styles.paddingLeft).withContext(cta.className).toBe('32px');
+          expect(styles.paddingRight).toBe('32px');
+          expect(styles.paddingTop).toBe('14px');
+          expect(styles.paddingBottom).toBe('14px');
+          expect(styles.borderRadius).toBe('4px');
+          expect(styles.fontSize).toBe('14px');
+          expect(styles.textTransform).toBe('uppercase');
+        }
+      } finally {
+        dispose();
       }
     });
 

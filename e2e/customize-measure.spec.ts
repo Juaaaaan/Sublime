@@ -581,7 +581,7 @@ test('layout at 1280px matches design.md, deviations listed', async ({ page }) =
       got: m.cardH[0],
       deviation: {
         accepted: 107.59,
-        why: 'el svg es inline en una caja de linea de 24px: +3,59px de linea base',
+        why: 'borde 2px + linea de text-body-md de 25,6px (no 24): 48 + 24 + 8 + 25,59 + 2. No es el svg: su caja ya mide 24px',
       },
     },
     { what: 'formulario: relleno lateral (md:p-lg)', want: 48, got: m.formPadX },

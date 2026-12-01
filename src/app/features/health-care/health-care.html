@@ -1,7 +1,26 @@
-<ng-container *transloco="let t" id="rc-collections">
-  <app-intro-page-section
-    [title]="t('care.title_section.title')"
-    [description]="t('care.title_section.subtitle')"
-  ></app-intro-page-section>
-  <app-health-cards></app-health-cards>
-</ng-container>
+<!--
+  Esquema de encabezados: h1 -> h2 (banda, sr-only) / h2 por linea (con su h3 de cuidados) /
+  h2 de envio (con tres h3). Los bloques llevan su propio margen inferior, como en el frame:
+  cabecera 64/80, banda 64, lineas 80, envio 80.
+-->
+<div class="mx-auto max-w-content px-sm pb-24 pt-lg sm:px-md md:px-10">
+  <section class="mx-auto mb-16 max-w-3xl text-center md:mb-20">
+    <app-care-pill variant="hero" class="mb-4">{{ eyebrowKey | transloco }}</app-care-pill>
+    <h1 class="mb-5 text-h2 font-extrabold text-deep-moss md:text-h1">
+      {{ titleKey | transloco }}
+    </h1>
+    <p class="text-body-md text-on-surface-variant md:text-body-lg">
+      {{ introKey | transloco }}
+    </p>
+  </section>
+
+  <app-care-highlights class="mb-16" />
+
+  <div class="mb-20 space-y-6 md:space-y-16">
+    @for (line of lines; track line.id) {
+      <app-craft-line [line]="line" />
+    }
+  </div>
+
+  <app-shipping-section class="mb-20" />
+</div>

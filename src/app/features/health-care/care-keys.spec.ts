@@ -58,8 +58,6 @@ describe('care i18n keys', () => {
   const esLeaves = leaves(es as Tree);
   const enLeaves = leaves(en as Tree);
   const isCare = (key: string) => key.startsWith('care.');
-  // Hasta la tarea 3.1 la pagina antigua sigue usando `care.title_section.*`.
-  const isNewCare = (key: string) => isCare(key) && !key.startsWith('care.title_section.');
 
   const required = [...STATIC_KEYS, ...CARE_LINES.flatMap((line) => careLineKeys(line))];
 
@@ -78,7 +76,7 @@ describe('care i18n keys', () => {
 
   it('should not carry a key the page never uses', () => {
     const used = new Set(required);
-    const extra = Object.keys(esLeaves).filter((key) => isNewCare(key) && !used.has(key));
+    const extra = Object.keys(esLeaves).filter((key) => isCare(key) && !used.has(key));
     expect(extra).toEqual([]);
   });
 
@@ -95,7 +93,7 @@ describe('care i18n keys', () => {
     ['en', enLeaves],
   ] as const) {
     it(`should make no unconfirmed claim in the ${lang} text`, () => {
-      for (const [key, text] of Object.entries(leafMap).filter(([k]) => isNewCare(k))) {
+      for (const [key, text] of Object.entries(leafMap).filter(([k]) => isCare(k))) {
         for (const pattern of UNCONFIRMED) {
           expect(text).withContext(`${lang} ${key}`).not.toMatch(pattern);
         }

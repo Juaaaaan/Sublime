@@ -329,6 +329,28 @@ describe('RadioGroup', () => {
     expect(indicator.className).toContain('peer-checked:border-deep-moss');
   });
 
+  // --- Flechas rapidas: el valor vuelve por una senal y no esta pintado entre dos pulsaciones ---
+
+  it('should advance twice with two ArrowRight presses and no change detection in between', () => {
+    const emitted: string[] = [];
+    component.valueChange.subscribe((v) => emitted.push(v));
+    fixture.componentRef.setInput('options', [
+      { value: 'a', label: 'A' },
+      { value: 'b', label: 'B' },
+      { value: 'c', label: 'C' },
+    ]);
+    fixture.componentRef.setInput('value', 'a');
+    fixture.detectChanges();
+    const radios = fixture.nativeElement.querySelectorAll('input[type="radio"]');
+
+    radios[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    (document.activeElement as HTMLElement).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+    );
+
+    expect(emitted).toEqual(['b', 'c']);
+  });
+
   // --- Variante `list` sin cambios ---
 
   it('should render the list variant exactly as it was before the card variant existed', () => {
@@ -439,6 +461,15 @@ describe('RadioGroup card variant', () => {
 
     expect(fixture.componentInstance.value).toBe('b');
     expect(document.activeElement).toBe(radios()[1]);
+  });
+
+  it('should advance twice with two ArrowRight presses and no change detection in between', () => {
+    radios()[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    (document.activeElement as HTMLElement).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+    );
+
+    expect(fixture.componentInstance.value).toBe('c');
   });
 
   it('should paint the projected icon as decorative and leave no gap without one', () => {

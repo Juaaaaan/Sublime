@@ -85,7 +85,16 @@ export class RadioGroup {
       .map((entry) => entry.option),
   );
 
+  /**
+   * Ultima seleccion hecha con flechas, mientras `value()` aun no la refleja. El valor vuelve
+   * por un `input()` y no se actualiza hasta el siguiente ciclo de deteccion: dos flechas
+   * rapidas partian las dos del mismo radio. Solo vale mientras `value()` siga siendo `from` y la
+   * pulsacion venga del radio al que se movio el foco.
+   */
+  private pending: { from: string; to: string } | null = null;
+
   onChange(value: string): void {
+    this.pending = null;
     this.valueChange.emit(value);
   }
 
@@ -104,12 +113,18 @@ export class RadioGroup {
 
     event.preventDefault();
 
-    const current = options.findIndex((option) => option.value === this.value());
+    const shown = this.value();
+    // Solo se fia de la seleccion pendiente si el evento viene del radio al que se movio el foco.
+    const target = (event.target as HTMLInputElement | null)?.value;
+    const usePending = this.pending?.from === shown && this.pending.to === target;
+    const from = usePending ? this.pending!.to : shown;
+    const current = options.findIndex((option) => option.value === from);
     const next =
       current === -1
         ? options[forward ? 0 : options.length - 1]
         : options[(current + (forward ? 1 : -1) + options.length) % options.length];
 
+    this.pending = { from: shown, to: next.value };
     this.valueChange.emit(next.value);
     this.focusOption(next.value);
   }

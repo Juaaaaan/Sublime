@@ -690,15 +690,9 @@ test('contrast of the error message and of the panel after sending', async ({ pa
 // ---------------------------------------------------------------------------------------------
 
 test('two arrow presses without a pause move two options, not one', async ({ page }) => {
-  // BUG CONOCIDO (QA de `customize-piece`, importante): `RadioGroup.onKeydown` calcula la opcion
-  // actual con `this.value()`, que es una `input()` y solo se actualiza tras el ciclo de deteccion
-  // del padre; dos flechas dentro del mismo cuadro parten las dos de la misma opcion y la
-  // seleccion se queda en la intermedia. Ocurre igual en la variante `list` (el codigo viene de
-  // antes de este change). Arreglo propuesto, en el primitivo: tomar la opcion de partida del
-  // radio que recibe el evento (`(event.target as HTMLInputElement).value`) en vez de `value()`.
-  // `test.fail` documenta el fallo sin ocultarlo: cuando el arreglo llegue este caso se pondra
-  // rojo y habra que quitar la linea.
-  test.fail(true, 'RadioGroup.onKeydown lee value() obsoleto con flechas rapidas');
+  // `RadioGroup.onKeydown` partia de `value()`, una `input()` que solo se actualiza tras el
+  // ciclo de deteccion del padre: dos flechas dentro del mismo cuadro salian las dos de la
+  // misma opcion. Ahora el primitivo recuerda la seleccion pendiente.
   await openCustomize(page, 1280);
   await startAtTheTop(page);
   await page.keyboard.press('Tab');

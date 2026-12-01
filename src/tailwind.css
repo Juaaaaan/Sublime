@@ -186,3 +186,24 @@
      (0 12px 32px), que es elevacion de modal: 32 veces mas difusa. */
   --shadow-raised: 0 1px 8px rgba(44, 53, 40, 0.04);
 }
+
+/*
+ * Lienzo de la pagina y color del texto.
+ *
+ * Se aplican con `@apply` y no con `var(--color-...)` en `styles.scss`: Tailwind v4 solo emite
+ * una variable de tema si algun fichero escaneado usa una clase que la necesite, asi que una
+ * referencia directa a una variable que ninguna clase usa queda sin definir. Asi estuvieron el
+ * fondo (transparente, blanco por accidente) y el color del texto (negro puro del navegador en
+ * lugar del verde casi negro del sistema), y bastaba con escribir el nombre de la variable en un
+ * comentario de cualquier fichero para que el lienzo pasara de blanco a marfil sin que nadie
+ * lo decidiera. `@apply` genera la declaracion con el valor ya resuelto.
+ *
+ * Blanco, no marfil: decision del usuario del 2026-12-01. Las pantallas WEB, que son lo que se
+ * implementa, pintan su <body> con `surface-container-lowest`; el marfil (`surface`) queda para
+ * las secciones que lo piden.
+ */
+@layer base {
+  body {
+    @apply bg-surface-container-lowest text-on-surface;
+  }
+}

@@ -6,9 +6,10 @@ import { NavLink } from '../../models/nav/nav.model';
  * pequeno, de modo que anadir una seccion sea una linea aqui mas dos de i18n.
  *
  * Solo entran secciones **con pagina**: Joyeria y Talleres llegan con los changes 5 y 12.
- * `/tote-bags` ya tiene pagina (change `tote-bags-page`, contenido de marcador hasta D6). Hasta entonces, enlazarlas seria mandar a la portada por el comodin
- * de `app.routes.ts`. `/personaliza` ya tiene pagina (change `customize-piece`) y va tras
- * `stock`, antes de contacto.
+ * Hasta entonces, enlazarlas seria mandar a la portada por el comodin de `app.routes.ts`.
+ * `/tote-bags` (change `tote-bags-page`, contenido de marcador hasta D6) y `/personaliza`
+ * (change `customize-piece`) ya tienen pagina: `/personaliza` va tras `stock` y `/tote-bags`
+ * detras de ella, antes de contacto.
  */
 export const LINKS_NAVBAR: NavLink[] = [
   { labelKey: 'nav.home', route: '/', exact: true },

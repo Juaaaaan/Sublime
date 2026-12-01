@@ -93,3 +93,23 @@ Todo el texto de la página SHALL venir de Transloco, con el mismo conjunto de c
 #### Scenario: Badge contrast
 - **WHEN** se mide el texto de una insignia contra su fondo
 - **THEN** el contraste es al menos 4,5:1
+
+### Requirement: Placeholder product text is marked as Spanish
+
+Mientras el nombre y la descripción de las tarjetas sean marcadores en español de la constante (D6) y no pasen por Transloco, SHALL llevar `lang="es"`, con la interfaz en cualquier idioma, para que un lector de pantalla no los lea con voz inglesa.
+
+#### Scenario: Interface in English
+- **WHEN** la interfaz está en inglés y se inspeccionan el nombre y la descripción de una tarjeta
+- **THEN** ambos llevan `lang="es"`
+
+#### Scenario: Interface in Spanish
+- **WHEN** la interfaz está en español
+- **THEN** ambos siguen llevando `lang="es"`, sin efecto observable
+
+### Requirement: The header fits on one line with the new link
+
+Con el enlace «Tote bags» añadido, la cabecera SHALL seguir cabiendo en una sola línea a 1280px, en español y en inglés.
+
+#### Scenario: Header at 1280px
+- **WHEN** la ventana mide 1280px, en español o en inglés
+- **THEN** el nombre de la marca y los 7 enlaces ocupan una sola línea cada uno, y el último enlace queda al menos 16px antes del selector de idioma

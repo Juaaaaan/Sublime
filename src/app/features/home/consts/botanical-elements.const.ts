@@ -80,8 +80,8 @@ export interface ElementCard {
  *
  * **Destinos (D-3)**: `/joyeria` es el change 5 y todavia no existe. La tarjeta de pendientes
  * enlaza `/stock`; la de **tote bags enlaza `/tote-bags`** (change `tote-bags-page`, cuyo
- * contenido es marcador hasta D6), y no tiene foto: no hay ninguna en el repositorio (D8). Es la misma tarjeta que dibuja el frame —«Tote Bags & Lino»—, con su hueco a la vista,
- * y no una tarjeta de anillos puesta en su lugar: las tote bags son una de las tres lineas de
+ * contenido es marcador hasta D6), y no tiene foto: no hay ninguna en el repositorio (D8). Es
+ * la misma tarjeta que dibuja el frame —«Tote Bags & Lino»—, con su hueco a la vista, y no una tarjeta de anillos puesta en su lugar: las tote bags son una de las tres lineas de
  * negocio y sustituirlas las borraba de la portada sin que nadie lo decidiera.
  * `home.spec.ts` comprueba que ningun enlace de la portada apunta a una ruta sin declarar.
  */

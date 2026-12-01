@@ -6,6 +6,7 @@
     "collections": "Colecciones",
     "care": "Cuidados y Tiempos",
     "stock": "Stock",
+    "customize": "Personaliza",
     "contact": "Contacto",
     "cart": {
       "empty": "Carrito de compra",
@@ -239,6 +240,51 @@
       "message": "Mensaje"
     }
   },
+  "customize": {
+    "title": "Personaliza tu pieza",
+    "subtitle": "Elige una categoría y cuéntanos tu idea. Lo hablamos con calma por WhatsApp.",
+    "image_alt": "Colgante redondo de resina con una margarita seca y un borde dorado, sobre lino a la luz del sol",
+    "craft": {
+      "title": "Proceso artesanal",
+      "body": "Cada pieza se hace a mano, con tiempo y a partir de tu idea. Por eso cada una sale distinta.",
+      "tags": {
+        "handmade": "Hecho a mano",
+        "unique": "Pieza única"
+      }
+    },
+    "steps": {
+      "category": "01. Elige una categoría",
+      "description": "02. Cuéntanos lo que necesitas"
+    },
+    "categories": {
+      "jewellery": "Joyería",
+      "accessories": "Accesorios",
+      "totes": "Tote bags"
+    },
+    "description": {
+      "placeholder": "Colores, flores, tamaño, para quién es…",
+      "hint": "Cuanto más nos cuentes, mejor podremos orientarte."
+    },
+    "errors": {
+      "descriptionRequired": "Cuéntanos qué pieza tienes en mente.",
+      "tooLong": "Es demasiado largo: el máximo son {{max}} caracteres."
+    },
+    "legalNotice": "Tu encargo no queda formalizado hasta que hablemos personalmente y se confirme todo.",
+    "form": {
+      "submit": "Abrir WhatsApp con mi idea"
+    },
+    "dataNote": "Se abre WhatsApp con tu mensaje y esta web no guarda tus datos.",
+    "sent": {
+      "body": "Hemos intentado abrir WhatsApp con tu idea escrita. Si no se ha abierto, usa el enlace de abajo. Tu consulta nos llega cuando pulses enviar allí.",
+      "again": "Abrir WhatsApp de nuevo"
+    },
+    "newTab": "(se abre en una pestaña nueva)",
+    "draft": {
+      "greeting": "Hola, os escribo desde la web de Sublime para personalizar una pieza.",
+      "category": "Categoría",
+      "description": "Descripción"
+    }
+  },
   "common": {
     "close": "Cerrar"
   },
@@ -270,6 +316,7 @@
       "collections": "Colecciones",
       "care": "Cuidados y envíos",
       "stock": "Stock",
+      "customize": "Personaliza",
       "contact": "Contacto de Estudio"
     }
   },
@@ -293,6 +340,10 @@
     "contact": {
       "title": "Contacto | Sublime",
       "description": "Escríbenos por WhatsApp o correo para consultas y encargos de joyas hechas a mano."
+    },
+    "customize": {
+      "title": "Personaliza tu pieza | Sublime",
+      "description": "Cuéntanos qué pieza de resina quieres: elige una categoría, descríbela y abre WhatsApp con tu idea ya escrita."
     }
   }
 }

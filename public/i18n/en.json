@@ -6,6 +6,7 @@
     "collections": "Collections",
     "care": "Care & Times",
     "stock": "Stock",
+    "customize": "Customise",
     "contact": "Contact",
     "cart": {
       "empty": "Shopping cart",
@@ -239,6 +240,51 @@
       "message": "Message"
     }
   },
+  "customize": {
+    "title": "Customise your piece",
+    "subtitle": "Pick a category and tell us your idea. We will talk it through calmly on WhatsApp.",
+    "image_alt": "Round resin pendant with a dried daisy and a gold rim, resting on linen in the sunlight",
+    "craft": {
+      "title": "Handcrafted process",
+      "body": "Every piece is made by hand, with time, from your idea. That is why each one turns out different.",
+      "tags": {
+        "handmade": "Handmade",
+        "unique": "One of a kind"
+      }
+    },
+    "steps": {
+      "category": "01. Choose a category",
+      "description": "02. Tell us what you need"
+    },
+    "categories": {
+      "jewellery": "Jewellery",
+      "accessories": "Accessories",
+      "totes": "Tote bags"
+    },
+    "description": {
+      "placeholder": "Colours, flowers, size, who it is for…",
+      "hint": "The more you tell us, the better we can guide you."
+    },
+    "errors": {
+      "descriptionRequired": "Tell us which piece you have in mind.",
+      "tooLong": "It is too long: the maximum is {{max}} characters."
+    },
+    "legalNotice": "Your order is not formalised until we have spoken in person and everything is confirmed.",
+    "form": {
+      "submit": "Open WhatsApp with my idea"
+    },
+    "dataNote": "WhatsApp opens with your message and this site does not store your details.",
+    "sent": {
+      "body": "We tried to open WhatsApp with your idea written. If it did not open, use the link below. Your enquiry reaches us when you press send there.",
+      "again": "Open WhatsApp again"
+    },
+    "newTab": "(opens in a new tab)",
+    "draft": {
+      "greeting": "Hello, I am writing from the Sublime website to customise a piece.",
+      "category": "Category",
+      "description": "Description"
+    }
+  },
   "common": {
     "close": "Close"
   },
@@ -270,6 +316,7 @@
       "collections": "Collections",
       "care": "Care and shipping",
       "stock": "Stock",
+      "customize": "Customise",
       "contact": "Studio Contact"
     }
   },
@@ -293,6 +340,10 @@
     "contact": {
       "title": "Contact | Sublime",
       "description": "Message us on WhatsApp or by email about handmade jewelry and custom orders."
+    },
+    "customize": {
+      "title": "Customise your piece | Sublime",
+      "description": "Tell us which resin piece you would like: pick a category, describe it and open WhatsApp with your idea already written."
     }
   }
 }

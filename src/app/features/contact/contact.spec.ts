@@ -5,6 +5,8 @@ import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { Contact } from './contact';
 import { environment } from '../../../environments/environment';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
+import en from '../../../../public/i18n/en.json';
+import es from '../../../../public/i18n/es.json';
 
 /**
  * Monta un marcado en un **iframe de 1280px** y devuelve su documento. Karma corre a 756px,
@@ -629,6 +631,101 @@ describe('Contact', () => {
         }
         expect(el.querySelector('[aria-live="polite"] a')).not.toBeNull();
       });
+    });
+  });
+  describe('translations', () => {
+    const flatten = (node: object, prefix: string): string[] =>
+      Object.entries(node).flatMap(([key, value]) =>
+        typeof value === 'object' && value !== null
+          ? flatten(value, `${prefix}${key}.`)
+          : [`${prefix}${key}`],
+      );
+
+    /**
+     * Las claves que la pagina usa, por clave completa o por prefijo dinamico
+     * (`contact.errors.<campo>Required`, `contact.draft.<etiqueta>`, `contact.subjects.<asunto>`).
+     * Es una lista cerrada a proposito: una clave nueva sin uso, o una usada que se borre,
+     * rompe este test y obliga a decidir en lugar de dejar texto huerfano.
+     */
+    const USED = [
+      'title',
+      'subtitle',
+      'legalNotice',
+      'whatsapp',
+      'emailLink',
+      'image_alt',
+      'newTab',
+      'form.name',
+      'form.email',
+      'form.phone',
+      'form.phoneHint',
+      'form.phonePlaceholder',
+      'form.subject',
+      'form.subjectPlaceholder',
+      'form.message',
+      'form.submit',
+      'subjects.general',
+      'subjects.custom',
+      'subjects.workshops',
+      'subjects.totes',
+      'errors.nameRequired',
+      'errors.emailRequired',
+      'errors.emailInvalid',
+      'errors.phoneRequired',
+      'errors.phoneInvalid',
+      'errors.subjectRequired',
+      'errors.messageRequired',
+      'errors.tooLong',
+      'dataNote',
+      'sent.body',
+      'sent.again',
+      'draft.greeting',
+      'draft.name',
+      'draft.email',
+      'draft.phone',
+      'draft.subject',
+      'draft.message',
+    ].map((key) => `contact.${key}`);
+
+    it('should carry exactly the same contact keys in Spanish and English', () => {
+      const spanish = flatten(es.contact, 'contact.').sort();
+      const english = flatten(en.contact, 'contact.').sort();
+
+      expect(english).toEqual(spanish);
+    });
+
+    it('should have no contact key the page does not use, and use none that is missing', () => {
+      expect(flatten(es.contact, 'contact.').sort()).toEqual([...USED].sort());
+    });
+
+    it('should translate every used key in both languages, with no empty text', () => {
+      const transloco = TestBed.inject(TranslocoService);
+      // El ejemplo de telefono y el nombre del producto no cambian de idioma.
+      const same = new Set(['contact.form.phonePlaceholder', 'contact.subjects.totes']);
+
+      for (const key of USED) {
+        const spanish = transloco.translate(key, {}, 'es');
+        const english = transloco.translate(key, {}, 'en');
+        expect(spanish.trim()).withContext(key).not.toBe('');
+        expect(spanish).withContext(`${key} (es)`).not.toBe(key);
+        expect(english).withContext(`${key} (en)`).not.toBe(key);
+        if (!same.has(key))
+          expect(english).withContext(`${key} igual en es y en`).not.toBe(spanish);
+      }
+    });
+
+    it('should resolve every error key the form can ask for', () => {
+      const transloco = TestBed.inject(TranslocoService);
+      const asked = (['name', 'email', 'phone', 'message'] as const).map(
+        (field) => `contact.errors.${field}Required`,
+      );
+
+      for (const key of asked) {
+        expect(flatten(es.contact, 'contact.')).withContext(key).toContain(key);
+        expect(transloco.translate(key, {}, 'en'))
+          .withContext(key)
+          .not.toBe(key);
+      }
     });
   });
 });

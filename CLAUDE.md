@@ -142,7 +142,7 @@ Material Design 3 tonal palette. Key roles:
 
 | Role | Token | Use |
 |------|-------|-----|
-| Page canvas | `bg-surface` | Ivory (#f8faf0), main background |
+| Page canvas | `bg-surface-container-lowest` | White (#ffffff). Painted explicitly on `<body>` from `tailwind.css`; the WEB frames are white. `bg-surface` (ivory #f8faf0) is for sections that ask for it |
 | Card / highlight | `bg-surface-container-lowest` | Pure white, product cards |
 | Borders / dividers | `border-outline-variant` | Soft grey-green (#c5c7bf), 1px, decorative only (1.6:1 contrast) |
 | Body text | `text-on-surface` | Near-black green (#191d17), high contrast |

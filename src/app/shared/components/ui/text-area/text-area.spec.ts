@@ -422,4 +422,14 @@ describe('TextArea', () => {
       expect(textareaEl().className).not.toContain('border-outline');
     });
   });
+
+  // Escenario del spec: «The text area hydrates without mismatches». Un <textarea> con espacio
+  // entre sus etiquetas lleva un nodo de texto en el cliente que el HTML del servidor no trae
+  // (el analizador descarta el salto de linea inicial), y la hidratacion lanza NG0500.
+  describe('hydration', () => {
+    it('should render a textarea with no child nodes, so the server markup matches', () => {
+      const textareaEl: HTMLTextAreaElement = fixture.nativeElement.querySelector('textarea');
+      expect(textareaEl.childNodes.length).toBe(0);
+    });
+  });
 });

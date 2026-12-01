@@ -18,39 +18,120 @@
     }
   },
   "hero": {
-    "headline": "Handcrafted Resin Art",
-    "subheadline": "Each piece is a unique expression — shaped by hand, sealed in time.",
-    "cta": "Explore the Collection",
     "eyebrow": "Handcrafted intention",
     "title_before": "Wearable",
     "title_emphasis": "ethereal",
     "title_after": "beauty",
+    "subtitle": "Real flowers preserved in resin, with botanical calm.",
     "intro": "I am a self-taught artisan who found peace in the flowing rhythm of working with resin. Each piece is a meditation, capturing the quiet elegance of nature's imperfections within polished, crystalline forms.",
-    "image_alt": "Handcrafted resin jewelry by Sublime",
+    "image_alt": "Round resin pendant with a dried daisy and a gold rim, on linen crossed by sunlight",
+    "plate_label": "One of a kind",
+    "plate_text": "Handmade in the studio, one at a time.",
     "cta_collections": "View collections",
-    "cta_story": "Our story"
+    "cta_story": "Write to us",
+    "stats": {
+      "flowers": {
+        "value": "100%",
+        "label": "Real flowers"
+      },
+      "unique": {
+        "value": "01/01",
+        "label": "One-of-a-kind pieces"
+      },
+      "studio": {
+        "value": "Madrid",
+        "label": "Own studio"
+      }
+    }
   },
-  "products": {
-    "title": "The Collection",
-    "subtitle": "Slow-made objects for intentional living.",
-    "addToCart": "Add to Cart",
-    "outOfStock": "Out of Stock",
-    "details": "View Details",
-    "new": "New",
-    "soldOut": "Sold Out"
+  "quote_band": {
+    "quote": "Slow work shows: every piece takes the time it needs, not the time we would rush it into."
+  },
+  "workshop": {
+    "eyebrow": "The workshop",
+    "title": "In the workshop",
+    "lead": "A glimpse of the place where flowers are dried, set in resin and polished by hand.",
+    "cta": {
+      "contact": "Write to us",
+      "pieces": "See the available pieces"
+    }
+  },
+  "craft": {
+    "eyebrow": "Our process",
+    "title": "Craft as calm",
+    "quote": "Working with resin means waiting, and the waiting is part of the craft.",
+    "body": "Nothing is hurried: the flower sets its own drying time and the resin its own curing time. Every piece takes as long as it takes, and that is why no two come out alike.",
+    "steps": {
+      "flower": {
+        "title": "Choosing the flower",
+        "description": "The flower is chosen and pressed until every trace of moisture is gone, which is what lets it keep its colour inside the resin."
+      },
+      "resin": {
+        "title": "Pouring the resin",
+        "description": "The resin is poured over the flower and cures at its own pace. The piece is then sanded and polished by hand, one at a time."
+      }
+    },
+    "link": "See the pieces",
+    "image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on the workshop table"
+  },
+  "guarantees": {
+    "title": "Our commitment",
+    "delivery": {
+      "title": "Delivery",
+      "text": "Tell us which piece you like and we will agree how you receive it."
+    },
+    "packaging": {
+      "title": "Packaging",
+      "text": "Each piece is prepared with care for the journey."
+    },
+    "direct": {
+      "title": "Direct contact",
+      "text": "For any question, write to us from the contact page."
+    }
+  },
+  "elements": {
+    "eyebrow": "The catalogue",
+    "title": "Botanicals, piece by piece",
+    "filters": {
+      "earrings": "Earrings",
+      "pendants": "Pendants",
+      "bracelets": "Bracelets",
+      "rings": "Rings",
+      "totes": "Tote bags"
+    },
+    "cards": {
+      "earrings": {
+        "eyebrow": "Pressed flowers",
+        "title": "Earrings",
+        "description": "Dried flowers pressed inside the resin, with a gold frame and hook.",
+        "link": "See the pieces in stock",
+        "image_alt": "Two rectangular resin earrings with orange flowers and a golden fern pressed inside, framed and hooked in gold, resting on a pale stone base"
+      },
+      "totes": {
+        "eyebrow": "Textile",
+        "title": "Illustrated tote bags",
+        "description": "Cotton bags illustrated by hand, made for everyday use."
+      }
+    }
+  },
+  "latest": {
+    "title": "Latest pieces",
+    "link": "See every piece",
+    "loading": "Loading the latest pieces…",
+    "empty": "No pieces published yet. Come back soon.",
+    "error": "The pieces could not be loaded right now. Please try again in a moment.",
+    "image_missing": "No image"
   },
   "cart": {
     "title": "Your Cart",
     "empty": "Your cart is empty.",
-    "continueShopping": "Continue Shopping",
     "subtotal": "Subtotal",
     "shipping": "Shipping",
     "selectShipping": "Select shipping",
     "total": "Total",
     "checkout": "Proceed to Checkout",
     "remove": "Remove",
-    "quantity": "Qty",
-    "close": "Close cart"
+    "quantity": "Qty"
   },
   "shipping": {
     "ordinary": "Standard mail",
@@ -109,25 +190,57 @@
       "subtitle": "Artistry requires patience and intentionality. Each piece is a journey from liquid resin to a wearable treasure."
     }
   },
-  "about": {
-    "title": "About the Studio",
-    "body": "Every piece begins as an idea — a color, a feeling, a texture found in nature. We pour, cure, and finish each item by hand in our small studio."
-  },
   "contact": {
     "title": "Let's connect",
     "subtitle": "Write to us without rush — every message is read slowly, the way every piece is made.",
-    "legalNotice": "Your order is not confirmed until we talk and payment is received.",
+    "legalNotice": "Your enquiry or order is not formalised until we have spoken in person and everything is confirmed.",
     "whatsapp": "Message us on WhatsApp",
     "emailLink": "Email us",
-    "studioLocation": "Studio Location"
+    "image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on a teal table",
+    "newTab": "(opens in a new tab)",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "phoneHint": "So we can call you or message you on WhatsApp if needed.",
+      "phonePlaceholder": "612 345 678",
+      "subject": "Subject",
+      "subjectPlaceholder": "Choose a reason…",
+      "message": "Message",
+      "submit": "Open WhatsApp with my message"
+    },
+    "subjects": {
+      "general": "General enquiry",
+      "custom": "Custom piece",
+      "workshops": "Workshops",
+      "totes": "Tote bags"
+    },
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Enter an email in the form name@domain.com.",
+      "phoneRequired": "Enter your phone number.",
+      "phoneInvalid": "Enter a phone number of 9 to 15 digits; spaces and a leading + are fine.",
+      "subjectRequired": "Choose a subject.",
+      "messageRequired": "Write your message.",
+      "tooLong": "This is too long: the maximum is {{max}} characters."
+    },
+    "dataNote": "Pressing the button opens WhatsApp with your message already written. This site does not store your details.",
+    "sent": {
+      "body": "We tried to open WhatsApp with your message written. If it did not open, use the link below. Your enquiry reaches us when you press send there.",
+      "again": "Open WhatsApp again"
+    },
+    "draft": {
+      "greeting": "Hello, I am writing from the Sublime website.",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "subject": "Subject",
+      "message": "Message"
+    }
   },
   "common": {
-    "loading": "Loading…",
-    "backToTop": "Back to top",
-    "learnMore": "Learn more",
-    "close": "Close",
-    "open": "Open",
-    "currency": "EUR"
+    "close": "Close"
   },
   "language": {
     "label": "Language",
@@ -143,8 +256,6 @@
   "footer": {
     "tagline": "Handmade with intention.",
     "rights": "All rights reserved.",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
     "manifesto": "A celebration of botanical art and the slow pace of making by hand. Pieces shaped with care from organic textures, fine metals and natural textiles, in honour of stillness and of beauty that does not date.",
     "studio": "Studio & workshop · One-of-a-kind pieces",
     "sections": {

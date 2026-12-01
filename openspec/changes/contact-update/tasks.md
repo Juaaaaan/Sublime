@@ -2,8 +2,8 @@
 
 ## 0. Comprobar antes de construir
 
-- [ ] 0.1 **Reproducir o descartar el `NG0500` del `<textarea>`** (riesgo 1 de `design.md`). Pintar `<app-text-area>` en `/contacto`, ejecutar `npm run build:dev` y `npm run test:e2e:hydration`, y anotar el resultado tal cual, sea cual sea. Verificación: el informe dice si hay o no `NG0500`/`NG0505`, con la salida pegada; sin tocar nada más hasta saberlo.
-- [ ] 0.2 **Solo si el 0.1 lo reproduce**: arreglarlo en `app-text-area`, no en la página, con un test en el spec del primitivo que falle antes del arreglo, y un escenario de hidratación en un delta de `ui-primitives`. Si no se reproduce, marcar esta tarea con la frase «no aplica: no se reproduce» y la evidencia del 0.1. Verificación: `test:e2e:hydration` en verde con el `<textarea>` en la página.
+- [x] 0.1 **Reproducir o descartar el `NG0500` del `<textarea>`** (riesgo 1 de `design.md`). Pintar `<app-text-area>` en `/contacto`, ejecutar `npm run build:dev` y `npm run test:e2e:hydration`, y anotar el resultado tal cual, sea cual sea. Verificación: el informe dice si hay o no `NG0500`/`NG0505`, con la salida pegada; sin tocar nada más hasta saberlo.
+- [x] 0.2 **Solo si el 0.1 lo reproduce**: arreglarlo en `app-text-area`, no en la página, con un test en el spec del primitivo que falle antes del arreglo, y un escenario de hidratación en un delta de `ui-primitives`. Si no se reproduce, marcar esta tarea con la frase «no aplica: no se reproduce» y la evidencia del 0.1. Verificación: `test:e2e:hydration` en verde con el `<textarea>` en la página. **Hecho**: el 0.1 reprodujo NG0500 (nodo de texto de espacio dentro del `<textarea>`); arreglado quitando el espacio entre etiquetas; el test del primitivo falló antes y pasa después; hidratación en verde con el `<textarea>` temporal.
 
 ## 1. Lógica del formulario, sin maquetar
 

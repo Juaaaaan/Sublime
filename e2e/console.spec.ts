@@ -1,6 +1,5 @@
 import { expect, test, type ConsoleMessage } from '@playwright/test';
 import { ROUTES } from './routes';
-import { stubVercelInsights } from './vercel';
 
 /**
  * Consola e hidratacion.
@@ -20,16 +19,11 @@ const HYDRATION_CODES = ['NG0500', 'NG0501', 'NG0502', 'NG0503', 'NG0504', 'NG05
 
 type Captured = { type: string; text: string };
 
-
 function collect(messages: Captured[]) {
   return (message: ConsoleMessage) => messages.push({ type: message.type(), text: message.text() });
 }
 
 test.describe('browser console', () => {
-  test.beforeEach(async ({ page }) => {
-    await stubVercelInsights(page);
-  });
-
   for (const route of ROUTES) {
     test(`${route.path} loads without console errors`, async ({ page }) => {
       const messages: Captured[] = [];

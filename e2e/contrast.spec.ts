@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import { stubVercelInsights } from './vercel';
 
 /**
  * Tarea 7.3 del change `home-redesign`: contraste **calculado** de todos los textos de la
@@ -287,7 +286,6 @@ test.describe('home contrast, computed with the SC 1.4.3 formula', () => {
       // quitar la marca. Quitarla ahora esconderia el fallo; arreglarlo aqui es una decision
       // de diseno que no es de este change.
       test.fail(width === 390, 'mosaic card text overflows the veil on mobile (change 15)');
-      await stubVercelInsights(page);
       await page.route('**/rest/v1/products*', (route) =>
         route.fulfill({
           status: 200,

@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import { stubVercelInsights } from './vercel';
 
 /**
  * Tarea 7.2 del change `home-redesign`: la portada a 1280px **medida** contra las tablas de
@@ -650,7 +649,6 @@ async function measureAll(page: Page, checks: Check[]): Promise<(number | string
 
 /** Abre la portada al ancho dado, con tres productos de prueba para que «Latest Release» pinte tarjetas. */
 async function openHome(page: Page, width: number): Promise<void> {
-  await stubVercelInsights(page);
   await page.route('**/rest/v1/products*', (route) =>
     route.fulfill({
       status: 200,
@@ -719,7 +717,6 @@ test('the home at 390px stacks what the frame stacks below md', async ({ page })
  * desplazarse en horizontal.
  */
 test('the home at 390px has no horizontal overflow', async ({ page }) => {
-  await stubVercelInsights(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'networkidle' });
 

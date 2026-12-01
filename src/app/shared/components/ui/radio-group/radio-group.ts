@@ -2,23 +2,27 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   ElementRef,
   inject,
   input,
   output,
   viewChildren,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { UiIdService } from '../../../../core/services/ui-id/ui-id.service';
 import { RadioOption } from '../../../models/ui/radio-group.model';
 import {
   RADIO_GROUP_NEXT_KEYS,
   RADIO_GROUP_PREVIOUS_KEYS,
   RadioGroupOrientation,
+  RadioGroupVariant,
 } from '../../../consts/components/radio-group/radio-group.const';
+import { RadioCardIcon } from './radio-card-icon';
 
 @Component({
   selector: 'app-radio-group',
-  imports: [],
+  imports: [NgTemplateOutlet],
   templateUrl: './radio-group.html',
   styleUrl: './radio-group.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +45,11 @@ export class RadioGroup {
   disabled = input<boolean>(false);
   required = input<boolean>(false);
   name = input<string>(this.uid);
+  /** `card` ignora `orientation`: la rejilla la pone la propia variante. */
+  variant = input<RadioGroupVariant>('list');
+
+  /** Plantilla de icono proyectada por quien usa el grupo (solo la variante `card` la pinta). */
+  readonly iconTemplate = contentChild(RadioCardIcon);
 
   valueChange = output<string>();
 
@@ -51,9 +60,10 @@ export class RadioGroup {
 
   private readonly radioInputs = viewChildren<ElementRef<HTMLInputElement>>('radioInput');
 
-  readonly groupClasses = computed(() =>
-    this.orientation() === 'horizontal' ? 'flex flex-wrap gap-md' : 'flex flex-col gap-sm',
-  );
+  readonly groupClasses = computed(() => {
+    if (this.variant() === 'card') return 'grid grid-cols-1 md:grid-cols-3 gap-sm';
+    return this.orientation() === 'horizontal' ? 'flex flex-wrap gap-md' : 'flex flex-col gap-sm';
+  });
 
   /**
    * Las opciones ya resueltas para la plantilla: `disabled` y `selected` se derivan aqui

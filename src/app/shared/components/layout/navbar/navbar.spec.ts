@@ -146,9 +146,23 @@ describe('NavbarComponent', () => {
   it('should not link to sections without a page', () => {
     const routesInMenu = LINKS_NAVBAR.map((link) => link.route);
 
-    expect(routesInMenu).not.toContain('/personaliza');
     expect(routesInMenu).not.toContain('/joyeria');
     expect(routesInMenu).not.toContain('/talleres');
+  });
+
+  it('should link /personaliza after stock and before contact, translated in both languages', async () => {
+    const hrefs = () => navLinks().map((a) => a.getAttribute('href'));
+    const labels = () => navLinks().map((a) => a.textContent!.trim());
+
+    expect(hrefs().indexOf('/personaliza')).toBe(hrefs().indexOf('/stock') + 1);
+    expect(hrefs().indexOf('/contacto')).toBe(hrefs().indexOf('/personaliza') + 1);
+    expect(labels()).toContain('Personaliza');
+
+    transloco.setActiveLang('en');
+    await settle();
+
+    expect(labels()).toContain('Customise');
+    expect(labels()).not.toContain('Personaliza');
   });
 
   it('should initialize menuOpen to false', () => {

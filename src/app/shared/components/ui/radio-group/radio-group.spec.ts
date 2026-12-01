@@ -1,6 +1,8 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { RadioOption } from '../../../models/ui/radio-group.model';
+import { RadioCardIcon } from './radio-card-icon';
 import { RadioGroup } from './radio-group';
 
 const mockOptions: RadioOption[] = [
@@ -325,5 +327,211 @@ describe('RadioGroup', () => {
     const indicator = fixture.nativeElement.querySelector('label > span');
     expect(indicator.className).toContain('border-outline');
     expect(indicator.className).toContain('peer-checked:border-deep-moss');
+  });
+
+  // --- Flechas rapidas: el valor vuelve por una senal y no esta pintado entre dos pulsaciones ---
+
+  it('should advance twice with two ArrowRight presses and no change detection in between', () => {
+    const emitted: string[] = [];
+    component.valueChange.subscribe((v) => emitted.push(v));
+    fixture.componentRef.setInput('options', [
+      { value: 'a', label: 'A' },
+      { value: 'b', label: 'B' },
+      { value: 'c', label: 'C' },
+    ]);
+    fixture.componentRef.setInput('value', 'a');
+    fixture.detectChanges();
+    const radios = fixture.nativeElement.querySelectorAll('input[type="radio"]');
+
+    radios[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    (document.activeElement as HTMLElement).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+    );
+
+    expect(emitted).toEqual(['b', 'c']);
+  });
+
+  // --- Variante `list` sin cambios ---
+
+  it('should render the list variant exactly as it was before the card variant existed', () => {
+    const f = TestBed.createComponent(RadioGroup);
+    f.componentRef.setInput('label', 'Tipo');
+    f.componentRef.setInput('name', 'fixed');
+    f.componentRef.setInput('required', true);
+    f.componentRef.setInput('hint', 'Pista');
+    f.componentRef.setInput('value', 'epoxy');
+    f.componentRef.setInput('options', [
+      { value: 'uv', label: 'UV', description: 'Rapida' },
+      { value: 'epoxy', label: 'Epoxy' },
+      { value: 'poly', label: 'Poly', disabled: true },
+    ]);
+    f.detectChanges();
+
+    expect(normalise(f.nativeElement.innerHTML)).toBe(LIST_SNAPSHOT);
+  });
+});
+
+// Instantanea del marcado de `list` tomada ANTES de anadir la variante. Se normalizan los
+// comentarios de anclaje de Angular, el atributo de encapsulado y los ids/aria generados.
+const LIST_SNAPSHOT =
+  '<div class="flex flex-col gap-xs w-full"><span class="text-label-sm font-semibold tracking-label uppercase text-on-surface-variant mb-xs"> Tipo <span aria-hidden="true" class="text-error ml-1">*</span></span><div role="radiogroup" class="flex flex-col gap-sm" aria-required="true"><label class="flex items-start gap-sm cursor-pointer group"><input type="radio" class="sr-only peer" name="fixed" value="uv"><span class="mt-px shrink-0 w-5 h-5 rounded-full border border-outline bg-surface-container-lowest transition-all duration-300 peer-checked:border-deep-moss peer-checked:border-[5px] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary group-hover:border-deep-moss"></span><span class="flex flex-col"><span class="text-body-sm text-deep-moss transition-colors duration-300"> UV </span><span class="text-label-sm text-on-surface-variant mt-xs"> Rapida </span></span></label><label class="flex items-start gap-sm cursor-pointer group"><input type="radio" class="sr-only peer" name="fixed" value="epoxy"><span class="mt-px shrink-0 w-5 h-5 rounded-full border border-outline bg-surface-container-lowest transition-all duration-300 peer-checked:border-deep-moss peer-checked:border-[5px] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary group-hover:border-deep-moss"></span><span class="flex flex-col"><span class="text-body-sm text-deep-moss transition-colors duration-300"> Epoxy </span></span></label><label class="flex items-start gap-sm cursor-pointer group opacity-40 pointer-events-none"><input type="radio" class="sr-only peer" name="fixed" value="poly" disabled=""><span class="mt-px shrink-0 w-5 h-5 rounded-full border border-outline bg-surface-container-lowest transition-all duration-300 peer-checked:border-deep-moss peer-checked:border-[5px] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary group-hover:border-deep-moss"></span><span class="flex flex-col"><span class="text-body-sm text-deep-moss transition-colors duration-300"> Poly </span></span></label></div><span class="text-label-sm text-on-surface-variant">Pista</span></div>';
+
+function normalise(html: string): string {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/ _ngcontent-[\w-]+=""/g, '')
+    .replace(/ id="radio-group-\d+(-\w+)?"/g, '')
+    .replace(/ aria-labelledby="[^"]*"| aria-describedby="[^"]*"/g, '');
+}
+
+@Component({
+  selector: 'app-radio-card-host',
+  imports: [RadioGroup, RadioCardIcon],
+  template: `
+    <app-radio-group
+      label="Categoria"
+      variant="card"
+      [options]="options"
+      [value]="value"
+      (valueChange)="value = $event"
+    >
+      <ng-template appRadioCardIcon let-option>
+        <svg viewBox="0 0 24 24" width="24" height="24" [attr.data-for]="option.value"></svg>
+      </ng-template>
+    </app-radio-group>
+  `,
+})
+class CardHost {
+  options: RadioOption[] = [
+    { value: 'a', label: 'Alfa' },
+    { value: 'b', label: 'Beta' },
+    { value: 'c', label: 'Gamma' },
+  ];
+  value = 'a';
+}
+
+@Component({
+  selector: 'app-radio-card-plain-host',
+  imports: [RadioGroup],
+  template: `<app-radio-group variant="card" [options]="options" />`,
+})
+class PlainCardHost {
+  options: RadioOption[] = [{ value: 'a', label: 'Alfa' }];
+}
+
+describe('RadioGroup card variant', () => {
+  let fixture: ComponentFixture<CardHost>;
+  const el = () => fixture.nativeElement as HTMLElement;
+  const radios = () => Array.from(el().querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+  const cards = () => Array.from(el().querySelectorAll<HTMLElement>('label > span'));
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [CardHost] }).compileComponents();
+    fixture = TestBed.createComponent(CardHost);
+    fixture.detectChanges();
+  });
+
+  it('should keep every input in the focus order: sr-only, never display:none', () => {
+    radios().forEach((radio) => {
+      expect(radio.classList).toContain('sr-only');
+      expect(radio.classList).not.toContain('hidden');
+      expect(getComputedStyle(radio).display).not.toBe('none');
+    });
+  });
+
+  it('should expose a radiogroup labelled by its label', () => {
+    const group = el().querySelector('[role="radiogroup"]')!;
+    const labelledBy = group.getAttribute('aria-labelledby')!;
+
+    expect(el().querySelector(`#${labelledBy}`)!.textContent).toContain('Categoria');
+  });
+
+  it('should select the option when clicking anywhere on its card', () => {
+    cards()[1].click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.value).toBe('b');
+    expect(radios()[1].checked).toBeTrue();
+    expect(radios().filter((r) => r.checked).length).toBe(1);
+  });
+
+  it('should move selection and focus with the arrow keys like the list variant', () => {
+    radios()[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.value).toBe('b');
+    expect(document.activeElement).toBe(radios()[1]);
+  });
+
+  it('should advance twice with two ArrowRight presses and no change detection in between', () => {
+    radios()[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    (document.activeElement as HTMLElement).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+    );
+
+    expect(fixture.componentInstance.value).toBe('c');
+  });
+
+  it('should paint the projected icon as decorative and leave no gap without one', () => {
+    const decorative = el().querySelectorAll('label span[aria-hidden="true"]');
+    expect(decorative.length).toBe(3);
+    expect(decorative[1].querySelector('svg')!.getAttribute('data-for')).toBe('b');
+
+    const plain = TestBed.createComponent(PlainCardHost);
+    plain.detectChanges();
+
+    expect(plain.nativeElement.querySelectorAll('[aria-hidden="true"]').length).toBe(0);
+    expect(plain.nativeElement.querySelector('svg')).toBeNull();
+  });
+
+  it('should border unselected cards with border-outline and add border-primary and ring-1 when checked', () => {
+    const card = cards()[0];
+
+    expect(card.classList).toContain('border-outline');
+    expect(card.classList).not.toContain('border-outline-variant');
+    expect(card.classList).toContain('peer-checked:border-primary');
+    expect(card.classList).toContain('peer-checked:ring-1');
+    expect(card.classList).toContain('peer-checked:ring-primary');
+  });
+
+  it('should lay the cards out in a grid and ignore orientation', () => {
+    const group = el().querySelector('[role="radiogroup"]')!;
+
+    expect(group.className).toContain('grid-cols-1');
+    expect(group.className).toContain('md:grid-cols-3');
+    expect(group.className).not.toContain('flex-col');
+  });
+
+  it('should measure at least 44px both ways in a 390px viewport', async () => {
+    const iframe = document.createElement('iframe');
+    iframe.style.width = '390px';
+    iframe.style.height = '900px';
+    document.body.appendChild(iframe);
+    try {
+      const doc = iframe.contentDocument!;
+      const pending: Promise<void>[] = [];
+      document.querySelectorAll('style, link[rel="stylesheet"]').forEach((node) => {
+        const copy = node.cloneNode(true) as HTMLElement;
+        if (copy.tagName === 'LINK') {
+          pending.push(new Promise((resolve) => (copy.onload = copy.onerror = () => resolve())));
+        }
+        doc.head.appendChild(copy);
+      });
+      await Promise.all(pending);
+      doc.body.appendChild(el());
+
+      const measured = Array.from(doc.querySelectorAll<HTMLElement>('label > span')).map((c) =>
+        c.getBoundingClientRect(),
+      );
+      expect(measured.length).toBe(3);
+      measured.forEach((rect) => {
+        expect(rect.width).toBeGreaterThanOrEqual(44);
+        expect(rect.height).toBeGreaterThanOrEqual(44);
+      });
+      // En 390px la rejilla es de una columna: las tarjetas se apilan.
+      expect(measured[1].top).toBeGreaterThan(measured[0].bottom - 1);
+    } finally {
+      iframe.remove();
+    }
   });
 });

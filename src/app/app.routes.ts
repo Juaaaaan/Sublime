@@ -35,6 +35,13 @@ export const routes: Routes = [
       },
 
       {
+        path: 'personaliza',
+        pathMatch: 'full',
+        data: { seo: 'customize' },
+        loadComponent: () => import('./features/customize/customize').then((m) => m.Customize),
+      },
+
+      {
         path: 'contacto',
         pathMatch: 'full',
         data: { seo: 'contact' },

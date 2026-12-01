@@ -17,6 +17,8 @@ import { InputComponent } from '../../shared/components/ui/input/input';
 import { Select } from '../../shared/components/ui/select/select';
 import { TextArea } from '../../shared/components/ui/text-area/text-area';
 import { SelectOption } from '../../shared/models/ui/select.model';
+import { buildWhatsAppUrl } from '../../shared/utils/whatsapp/whatsapp-url';
+import { requiredTrimmed } from '../../shared/validators/required-trimmed';
 import {
   CONTACT_MAX_LENGTH,
   CONTACT_SUBJECT_KEYS,
@@ -24,7 +26,7 @@ import {
   isValidEmail,
   isValidPhone,
 } from './consts/contact-form.const';
-import { buildWhatsAppUrl, composeContactMessage } from './utils/contact-message';
+import { composeContactMessage } from './utils/contact-message';
 
 type ContactField = 'name' | 'email' | 'phone' | 'subject' | 'message';
 
@@ -39,14 +41,6 @@ const FIELD_IDS: Record<ContactField, string> = {
   subject: 'contact-subject',
   message: 'contact-message',
 };
-
-/**
- * `Validators.required` solo rechaza la cadena vacia: «   » lo cruzaba y abria WhatsApp con
- * «Nombre: » y un mensaje en blanco. `trim()` quita tambien el espacio no separable y los demas
- * espacios Unicode. Conserva la clave `required` para que los mensajes de error no cambien.
- */
-const requiredTrimmed: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
-  String(control.value ?? '').trim() === '' ? { required: true } : null;
 
 const emailValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
   !control.value || isValidEmail(control.value) ? null : { email: true };
@@ -88,14 +82,8 @@ export class Contact {
 
   readonly form = inject(FormBuilder).nonNullable.group({
     name: ['', [requiredTrimmed, Validators.maxLength(CONTACT_MAX_LENGTH.name)]],
-    email: [
-      '',
-      [requiredTrimmed, emailValidator, Validators.maxLength(CONTACT_MAX_LENGTH.email)],
-    ],
-    phone: [
-      '',
-      [requiredTrimmed, phoneValidator, Validators.maxLength(CONTACT_MAX_LENGTH.phone)],
-    ],
+    email: ['', [requiredTrimmed, emailValidator, Validators.maxLength(CONTACT_MAX_LENGTH.email)]],
+    phone: ['', [requiredTrimmed, phoneValidator, Validators.maxLength(CONTACT_MAX_LENGTH.phone)]],
     subject: ['', [Validators.required, subjectValidator]],
     message: ['', [requiredTrimmed, Validators.maxLength(CONTACT_MAX_LENGTH.message)]],
   });

@@ -1,0 +1,134 @@
+<ng-container *transloco="let t">
+  <div class="mx-auto max-w-content px-gutter pt-lg pb-xl md:px-margin-safe">
+    <header class="mx-auto mb-lg max-w-2xl text-center">
+      <h1 class="mb-sm text-h2 tracking-h2 text-on-surface md:text-h1 md:tracking-h1">
+        {{ t('customize.title') }}
+      </h1>
+      <p class="text-body-md italic text-secondary md:text-body-lg">
+        {{ t('customize.subtitle') }}
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+      <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1">
+        <form
+          class="flex h-full flex-col gap-lg rounded-lg border border-outline-variant bg-surface-container-lowest p-md shadow-ambient md:p-lg"
+          [formGroup]="form"
+          (ngSubmit)="onSubmit()"
+        >
+          <app-radio-group
+            variant="card"
+            [label]="t('customize.steps.category')"
+            [options]="categoryOptions()"
+            [value]="values().category ?? ''"
+            (valueChange)="setCategory($event)"
+          >
+            <ng-template appRadioCardIcon let-option>
+              <svg
+                class="size-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                @switch (option.value) {
+                  @case ('jewellery') {
+                    <path d="M6 3h12l3 6-9 12L3 9l3-6z" />
+                    <path d="M3 9h18M9 3l3 18M15 3l-3 18" />
+                  }
+                  @case ('accessories') {
+                    <circle cx="12" cy="12" r="6" />
+                    <path d="M12 9v3l2 1M9 6l1-3h4l1 3M9 18l1 3h4l1-3" />
+                  }
+                  @default {
+                    <path d="M5 8h14l1 13H4L5 8z" />
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                  }
+                }
+              </svg>
+            </ng-template>
+          </app-radio-group>
+
+          <app-text-area
+            [id]="descriptionId"
+            [label]="t('customize.steps.description')"
+            [placeholder]="t('customize.description.placeholder')"
+            [hint]="t('customize.description.hint')"
+            [rows]="6"
+            [maxLength]="max"
+            [required]="true"
+            [value]="values().description ?? ''"
+            [error]="descriptionError() && t(descriptionError(), { max })"
+            (valueChange)="setDescription($event)"
+          />
+
+          <div class="flex flex-col gap-md border-t border-outline-variant pt-md">
+            <app-callout>{{ t('customize.legalNotice') }}</app-callout>
+
+            <app-button type="submit" size="lg" [fullWidth]="true">
+              {{ t('customize.form.submit') }}
+              <span aria-hidden="true">&rarr;</span>
+            </app-button>
+
+            <!--
+              La region viva envuelve la linea de datos: una region vacia sola seria un hijo mas
+              del flex y dejaria un hueco de 24px. Lo que se anuncia al enviar es solo el panel.
+            -->
+            <div class="flex flex-col gap-md" aria-live="polite">
+              <p class="text-label-sm text-secondary">{{ t('customize.dataNote') }}</p>
+              @if (draftUrl(); as url) {
+                <div
+                  [id]="sentPanelId"
+                  class="flex flex-col gap-xs border-t border-outline-variant pt-md"
+                >
+                  <p class="text-body-sm text-on-surface">{{ t('customize.sent.body') }}</p>
+                  <a
+                    [href]="url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="self-start text-body-sm font-semibold text-secondary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    {{ t('customize.sent.again') }}
+                    <span class="sr-only">{{ t('customize.newTab') }}</span>
+                  </a>
+                </div>
+              }
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!--
+        El aside va DESPUES del formulario en el DOM para que en movil el formulario quede
+        arriba. En escritorio `lg:col-start-*` y `lg:row-start-1` lo devuelven a la izquierda:
+        el orden visual cambia, pero el aside no tiene ningun control enfocable (foto, titulo,
+        parrafo y dos chips no interactivos), asi que el orden de tabulacion no se altera.
+      -->
+      <aside class="flex flex-col gap-md lg:col-span-5 lg:col-start-1 lg:row-start-1">
+        <div
+          class="aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high"
+        >
+          <img
+            ngSrc="images/home/rc-hero-background.png"
+            width="512"
+            height="512"
+            class="size-full object-cover"
+            [alt]="t('customize.image_alt')"
+          />
+        </div>
+
+        <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-md">
+          <h2 class="mb-xs text-h3 text-on-surface">{{ t('customize.craft.title') }}</h2>
+          <p class="mb-sm text-body-md text-on-surface-variant">{{ t('customize.craft.body') }}</p>
+          <div class="flex flex-wrap gap-xs">
+            <app-chip>{{ t('customize.craft.tags.handmade') }}</app-chip>
+            <app-chip>{{ t('customize.craft.tags.unique') }}</app-chip>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</ng-container>

@@ -26,7 +26,7 @@ Cada sección deja `lint` y `test:coverage` en verde (el pre-commit de Husky eje
 
 ## 4. Navegación
 
-- [ ] 4.1 `LINKS_NAVBAR` y `LINKS_FOOTER` ganan `/personaliza` (tras `stock`, antes de contacto), claves `nav.customize` y `footer.links.customize`, y se **invierten en el mismo commit** los dos «no enlazar `/personaliza`» de `navbar.spec.ts` y `footer.spec.ts` y los comentarios de `navbar.const.ts` y `footer.const.ts`. Verificación: ambos specs afirman ahora que el enlace existe con su etiqueta traducida en los dos idiomas y que `/joyeria`, `/talleres` y `/privacidad` siguen ausentes; `lint` y `test:coverage` en verde.
+- [x] 4.1 `LINKS_NAVBAR` y `LINKS_FOOTER` ganan `/personaliza` (tras `stock`, antes de contacto), claves `nav.customize` y `footer.links.customize`, y se **invierten en el mismo commit** los dos «no enlazar `/personaliza`» de `navbar.spec.ts` y `footer.spec.ts` y los comentarios de `navbar.const.ts` y `footer.const.ts`. Verificación: ambos specs afirman ahora que el enlace existe con su etiqueta traducida en los dos idiomas y que `/joyeria`, `/talleres` y `/privacidad` siguen ausentes; `lint` y `test:coverage` en verde.
 
 ## 5. Verificación de integración
 

@@ -101,7 +101,7 @@ Fuente: pantalla `7109e2467024465d871ec6de43607f74`. Cada valor sale de su HTML.
 | Aviso | fondo `#F0F4EE`, `border-l-4 border-deep-moss`, itálica 14px | **`app-callout`**: es exactamente ese patrón |
 | Botón | `px-8 py-3.5`, radio 2px, 12px, tracking `0.16em`, ancho completo en móvil | **`app-button` primario**: 32/14px, `text-cta`, `tracking-cta`. El ancho completo solo en móvil no existe como entrada responsiva: ver riesgo 6 |
 | Foto | `aspect-[4/3]`, radio 2px, borde y sombra, `brightness-[1.02]` | `aspect-4/3 rounded-field border border-outline-variant`; sin filtro de brillo |
-| Enlaces directos | tarjetas `p-5`, fondo `#F4F7F2` y `#F0F4EE` al pasar, borde `#E2E8DF`, gap 14px, icono de 24px, flecha que se desplaza | `p-5 bg-surface-container-low hover:bg-surface-container border border-outline-variant rounded-field gap-3.5`; iconos SVG en línea, decorativos; flecha con `duration-300` |
+| Enlaces directos | tarjetas `p-5`, fondo `#F4F7F2` y `#F0F4EE` al pasar, borde `#E2E8DF`, icono de 24px, flecha que se desplaza. **Dos huecos distintos, que esta fila confundía**: 14px *entre las dos tarjetas* (`gap-3.5` de la cuadrícula) y 16px *dentro de cada una*, del icono al texto (`gap-4`); la foto queda a 24px de los enlaces (`gap-6` de la columna) | `p-5 bg-surface-container-low hover:bg-surface-container border border-outline-variant rounded-field`; cuadrícula `gap-3.5`, tarjeta `gap-sm`, columna `gap-md`; iconos SVG en línea, decorativos; flecha con `duration-300` |
 | Rótulo de la tarjeta | `text-[11px]` bold mayúsculas | `text-label-sm`: 11px no está en la escala |
 
 ### Lo que el diseño pide y nuestras reglas prohíben

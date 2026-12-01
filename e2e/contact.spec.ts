@@ -169,10 +169,15 @@ test.describe('keyboard', () => {
 
 /**
  * Contraste calculado con la formula de la SC 1.4.3 sobre los colores **computados** en el
- * navegador, no estimados. Cada par se mide contra los dos lienzos posibles: el `<body>`
- * pinta con `var(--color-background)`, que Tailwind v4 no emite, asi que hoy la pagina sale
+ * navegador, no estimados. Cada par se mide contra los dos lienzos posibles: hoy el fondo
+ * del `<body>` apunta a una variable de tema que Tailwind v4 no emite, asi que la pagina sale
  * blanca por accidente; marfil (`#f8faf0`) es lo que dice CLAUDE.md. Esta medida vale para
  * los dos.
+ *
+ * OJO: no escribas aqui, ni en ningun fichero que Tailwind escanee (incluido `e2e/`), el
+ * nombre literal de esa variable. Nombrarla basta para que Tailwind la emita y el lienzo
+ * pase de blanco a marfil sin que nadie lo haya decidido: hizo que el `<body>` saliera
+ * transparente en una pasada y marfil en otra con el mismo codigo.
  */
 type Row = {
   state: string;
@@ -508,13 +513,14 @@ test.describe('layout against the WEB frame', () => {
     // Nombre y correo lado a lado, a 24px.
     expect(m.nameEmail[0].top).toBe(m.nameEmail[1].top);
     expect(m.nameEmail[1].left - (m.nameEmail[0].left + m.nameEmail[0].width)).toBe(24);
-    // Columna lateral: foto 4:3, 24px a los enlaces, 16px entre ellos, tarjetas de 20px/14px.
+    // Columna lateral: foto 4:3, 24px a los enlaces (gap-6), 14px entre ellos (gap-3.5 de la
+    // cuadricula) y tarjetas de 20px con el icono a 16px del texto (gap-4 de cada una).
     expect(m.photo.width / m.photo.height).toBeCloseTo(4 / 3, 2);
     expect(m.cards[0].top - m.photo.bottom, 'foto a enlaces').toBe(24);
-    expect(m.cards[1].top - m.cards[0].bottom, 'entre enlaces').toBe(16);
+    expect(m.cards[1].top - m.cards[0].bottom, 'entre enlaces').toBe(14);
     for (const card of m.cards) {
       expect(card.pad).toBe(20);
-      expect(card.gap).toBe(14);
+      expect(card.gap, 'icono a texto').toBe(16);
     }
   });
 
@@ -540,7 +546,7 @@ test.describe('layout against the WEB frame', () => {
     expect(m.children.filter((c) => c.height === 0).length, 'hijo vacio').toBe(0);
     expect(m.form.bottom - m.children[m.children.length - 1].bottom).toBe(25);
     expect(m.cards[0].top - m.photo.bottom).toBe(24);
-    expect(m.cards[1].top - m.cards[0].bottom).toBe(16);
+    expect(m.cards[1].top - m.cards[0].bottom, 'entre enlaces').toBe(14);
     // Desviacion conocida (riesgo 6): el boton ocupa el ancho de la tarjeta porque su
     // etiqueta es mas larga que la columna, no porque lo pida el diseno.
     expect(m.button.left + m.button.width).toBeLessThanOrEqual(m.form.left + m.form.width);

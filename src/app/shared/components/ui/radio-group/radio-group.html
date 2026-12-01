@@ -20,42 +20,83 @@
     [attr.aria-invalid]="error() ? true : null"
   >
     @for (entry of renderOptions(); track entry.option.value) {
-      <label
-        class="flex items-start gap-sm cursor-pointer group"
-        [class.opacity-40]="entry.disabled"
-        [class.pointer-events-none]="entry.disabled"
-      >
-        <!-- Input nativo oculto — accesibilidad correcta -->
-        <input
-          #radioInput
-          type="radio"
-          [name]="name()"
-          [value]="entry.option.value"
-          [checked]="entry.selected"
-          [disabled]="entry.disabled"
-          class="sr-only peer"
-          (change)="onChange(entry.option.value)"
-          (keydown)="onKeydown($event)"
-        />
-
-        <!-- Radio visual custom -->
-        <span
-          class="mt-px shrink-0 w-5 h-5 rounded-full border border-outline bg-surface-container-lowest transition-all duration-300 peer-checked:border-deep-moss peer-checked:border-[5px] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary group-hover:border-deep-moss"
+      @if (variant() === 'card') {
+        <label
+          class="group relative block cursor-pointer"
+          [class.opacity-40]="entry.disabled"
+          [class.pointer-events-none]="entry.disabled"
         >
-        </span>
+          <!-- El input sigue siendo un radio nativo: sr-only, nunca display:none (saldria del foco) -->
+          <input
+            #radioInput
+            type="radio"
+            [name]="name()"
+            [value]="entry.option.value"
+            [checked]="entry.selected"
+            [disabled]="entry.disabled"
+            class="sr-only peer"
+            (change)="onChange(entry.option.value)"
+            (keydown)="onKeydown($event)"
+          />
 
-        <!-- Label + descripción -->
-        <span class="flex flex-col">
-          <span class="text-body-sm text-deep-moss transition-colors duration-300">
-            {{ entry.option.label }}
+          <!-- La tarjeta: el estado marcado y el foco salen de `peer-*`, no de `[class]` -->
+          <span
+            class="flex h-full flex-col items-center p-md text-center rounded border border-outline bg-surface-container-lowest transition-all duration-300 group-hover:border-primary peer-checked:border-primary peer-checked:bg-surface-container-high peer-checked:ring-1 peer-checked:ring-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
+          >
+            @if (iconTemplate(); as icon) {
+              <span aria-hidden="true" class="block mb-xs text-deep-moss">
+                <ng-container
+                  [ngTemplateOutlet]="icon.template"
+                  [ngTemplateOutletContext]="{ $implicit: entry.option }"
+                />
+              </span>
+            }
+            <span class="text-body-md text-deep-moss">{{ entry.option.label }}</span>
+            @if (entry.option.description) {
+              <span class="text-label-sm text-on-surface-variant mt-xs">
+                {{ entry.option.description }}
+              </span>
+            }
           </span>
-          @if (entry.option.description) {
-            <span class="text-label-sm text-on-surface-variant mt-xs">
-              {{ entry.option.description }}
+        </label>
+      } @else {
+        <label
+          class="flex items-start gap-sm cursor-pointer group"
+          [class.opacity-40]="entry.disabled"
+          [class.pointer-events-none]="entry.disabled"
+        >
+          <!-- Input nativo oculto — accesibilidad correcta -->
+          <input
+            #radioInput
+            type="radio"
+            [name]="name()"
+            [value]="entry.option.value"
+            [checked]="entry.selected"
+            [disabled]="entry.disabled"
+            class="sr-only peer"
+            (change)="onChange(entry.option.value)"
+            (keydown)="onKeydown($event)"
+          />
+
+          <!-- Radio visual custom -->
+          <span
+            class="mt-px shrink-0 w-5 h-5 rounded-full border border-outline bg-surface-container-lowest transition-all duration-300 peer-checked:border-deep-moss peer-checked:border-[5px] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary group-hover:border-deep-moss"
+          >
+          </span>
+
+          <!-- Label + descripción -->
+          <span class="flex flex-col">
+            <span class="text-body-sm text-deep-moss transition-colors duration-300">
+              {{ entry.option.label }}
             </span>
-          }
-        </span>
-      </label>
+            @if (entry.option.description) {
+              <span class="text-label-sm text-on-surface-variant mt-xs">
+                {{ entry.option.description }}
+              </span>
+            }
+          </span>
+        </label>
+      }
     }
   </div>
 

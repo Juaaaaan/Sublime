@@ -40,6 +40,7 @@ const ROUTES = [
   // entonces en rojo sin que el SSR tuviera nada roto. Son los dos de secciones que la
   // portada WEB sí tiene.
   { path: '/', markers: ['Intención hecha a mano', 'El oficio como calma'] },
+  { path: '/personaliza', markers: ['Personaliza tu pieza', 'Proceso artesanal'] },
   { path: '/contacto', markers: ['Hablemos', 'Escríbenos por WhatsApp'] },
 ];
 

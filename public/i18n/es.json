@@ -18,39 +18,120 @@
     }
   },
   "hero": {
-    "headline": "Arte en Resina Artesanal",
-    "subheadline": "Cada pieza es una expresión única — moldeada a mano, sellada en el tiempo.",
-    "cta": "Explorar la Colección",
     "eyebrow": "Intención hecha a mano",
     "title_before": "Belleza",
     "title_emphasis": "etérea",
     "title_after": "para llevar",
+    "subtitle": "Flores reales preservadas en resina, con calma botánica.",
     "intro": "Soy una artesana autodidacta que encontró la paz en el ritmo fluido del trabajo con resina. Cada pieza es una meditación, capturando la quieta elegancia de las imperfecciones de la naturaleza dentro de formas cristalinas y pulidas.",
-    "image_alt": "Joyería artesanal de resina de Sublime",
+    "image_alt": "Colgante redondo de resina con una margarita seca y borde dorado, sobre un lino atravesado por la luz del sol",
+    "plate_label": "Pieza única",
+    "plate_text": "Hecha a mano en el taller, de una en una.",
     "cta_collections": "Ver colecciones",
-    "cta_story": "Nuestra historia"
+    "cta_story": "Escríbenos",
+    "stats": {
+      "flowers": {
+        "value": "100%",
+        "label": "Flores reales"
+      },
+      "unique": {
+        "value": "01/01",
+        "label": "Piezas irrepetibles"
+      },
+      "studio": {
+        "value": "Madrid",
+        "label": "Taller propio"
+      }
+    }
   },
-  "products": {
-    "title": "La Colección",
-    "subtitle": "Objetos hechos con calma para una vida intencional.",
-    "addToCart": "Agregar al Carrito",
-    "outOfStock": "Sin Stock",
-    "details": "Ver Detalles",
-    "new": "Nuevo",
-    "soldOut": "Agotado"
+  "quote_band": {
+    "quote": "Lo hecho despacio se nota: cada pieza lleva el tiempo que necesita, no el que tendríamos prisa por darle."
+  },
+  "workshop": {
+    "eyebrow": "El taller",
+    "title": "En el taller",
+    "lead": "Un vistazo al lugar donde las flores se secan, se funden en resina y se pulen a mano.",
+    "cta": {
+      "contact": "Escríbenos",
+      "pieces": "Ver las piezas disponibles"
+    }
+  },
+  "craft": {
+    "eyebrow": "Nuestro proceso",
+    "title": "El oficio como calma",
+    "quote": "Trabajar con resina obliga a esperar, y esa espera es parte del oficio.",
+    "body": "Nada se acelera: la flor marca su tiempo de secado y la resina el suyo de curado. Cada pieza tarda lo que tiene que tardar, y por eso ninguna sale igual que otra.",
+    "steps": {
+      "flower": {
+        "title": "Se elige la flor",
+        "description": "Se escoge la flor y se seca prensada hasta que pierde toda la humedad, que es lo que le permite conservar el color dentro de la resina."
+      },
+      "resin": {
+        "title": "Se vierte la resina",
+        "description": "La resina se vierte sobre la flor y cura a su ritmo. Despues la pieza se lija y se pule a mano, una a una."
+      }
+    },
+    "link": "Ver las piezas",
+    "image_alt": "Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre la mesa del taller"
+  },
+  "guarantees": {
+    "title": "Nuestro compromiso",
+    "delivery": {
+      "title": "Entrega",
+      "text": "Cuéntanos qué pieza te interesa y acordamos cómo recibirla."
+    },
+    "packaging": {
+      "title": "Embalaje",
+      "text": "Cada pieza se prepara con cuidado para el viaje."
+    },
+    "direct": {
+      "title": "Trato directo",
+      "text": "Para cualquier duda, escríbenos desde la página de contacto."
+    }
+  },
+  "elements": {
+    "eyebrow": "El catálogo",
+    "title": "Lo botánico, pieza a pieza",
+    "filters": {
+      "earrings": "Pendientes",
+      "pendants": "Colgantes",
+      "bracelets": "Pulseras",
+      "rings": "Anillos",
+      "totes": "Tote bags"
+    },
+    "cards": {
+      "earrings": {
+        "eyebrow": "Flores prensadas",
+        "title": "Pendientes",
+        "description": "Flores secas prensadas dentro de la resina, con el marco y el gancho dorados.",
+        "link": "Ver piezas disponibles",
+        "image_alt": "Dos pendientes rectangulares de resina con flores naranjas y un helecho dorado prensados dentro, con marco y gancho dorados, apoyados en una base de piedra clara"
+      },
+      "totes": {
+        "eyebrow": "Textil",
+        "title": "Tote bags ilustradas",
+        "description": "Bolsas de algodón ilustradas a mano, pensadas para el día a día."
+      }
+    }
+  },
+  "latest": {
+    "title": "Últimas piezas",
+    "link": "Ver todas las piezas",
+    "loading": "Cargando las últimas piezas…",
+    "empty": "Todavía no hay piezas publicadas. Vuelve pronto.",
+    "error": "No se han podido cargar las piezas ahora mismo. Vuelve a intentarlo en un momento.",
+    "image_missing": "Sin imagen"
   },
   "cart": {
     "title": "Tu Carrito",
     "empty": "Tu carrito está vacío.",
-    "continueShopping": "Seguir Comprando",
     "subtotal": "Subtotal",
     "shipping": "Envío",
     "selectShipping": "Seleccionar envío",
     "total": "Total",
     "checkout": "Proceder al Pago",
     "remove": "Eliminar",
-    "quantity": "Cant.",
-    "close": "Cerrar carrito"
+    "quantity": "Cant."
   },
   "shipping": {
     "ordinary": "Correo ordinario",
@@ -109,10 +190,6 @@
       "subtitle": "El arte requiere paciencia y dedicación. Cada pieza es un viaje que va desde la resina líquida hasta convertirse en un tesoro que se puede llevar puesto."
     }
   },
-  "about": {
-    "title": "Sobre el Estudio",
-    "body": "Cada pieza comienza como una idea — un color, una sensación, una textura encontrada en la naturaleza. Vertimos, curamos y terminamos cada artículo a mano en nuestro pequeño estudio."
-  },
   "contact": {
     "title": "Hablemos",
     "subtitle": "Escríbenos sin prisa — cada mensaje se lee con calma, como se hace cada pieza.",
@@ -163,12 +240,7 @@
     }
   },
   "common": {
-    "loading": "Cargando…",
-    "backToTop": "Volver arriba",
-    "learnMore": "Saber más",
-    "close": "Cerrar",
-    "open": "Abrir",
-    "currency": "EUR"
+    "close": "Cerrar"
   },
   "language": {
     "label": "Idioma",
@@ -184,8 +256,6 @@
   "footer": {
     "tagline": "Hecho a mano con intención.",
     "rights": "Todos los derechos reservados.",
-    "privacy": "Política de Privacidad",
-    "terms": "Términos de Servicio",
     "manifesto": "Celebración del arte botánico y los procesos artesanales lentos. Piezas elaboradas cuidadosamente a mano con texturas orgánicas, metales nobles y textiles naturales que honran la serenidad y la belleza atemporal.",
     "studio": "Estudio & Taller · Piezas únicas",
     "sections": {

@@ -19,7 +19,7 @@ Usa **siempre los tokens Tailwind**, nunca valores hex en línea.
 
 | Rol                   | Token Tailwind                | Hex       | Uso                                                             |
 | --------------------- | ----------------------------- | --------- | --------------------------------------------------------------- |
-| Fondo principal       | `bg-surface`                  | `#f8faf0` | Canvas de página, Ivory Surface                                 |
+| Fondo principal       | `bg-surface-container-lowest` | `#ffffff` | Canvas de página (blanco, como las pantallas WEB). El marfil `bg-surface` `#f8faf0` queda para las secciones que lo piden |
 | Cards / highlights    | `bg-surface-container-lowest` | `#ffffff` | Cards de producto, blanco puro                                  |
 | Fondo tenue           | `bg-surface-container-low`    | `#f3f5eb` | Secciones alternadas                                            |
 | Fondo sección         | `bg-surface-container`        | `#edefe5` | Bloques de contenido                                            |

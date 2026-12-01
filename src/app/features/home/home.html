@@ -1,11 +1,38 @@
 <div id="rc-home">
-  <app-hero
-    (shopCollections)="router.navigate(['/colecciones'])"
-    (ourStory)="router.navigate(['/contacto'])"
-  />
+  <!--
+    El hero ya no emite nada: sus dos CTA son anclas con `routerLink`, asi que navegan solas
+    (tarea 2.2 del change `home-redesign`). Antes `ourStory` no lo disparaba nadie.
+  -->
+  <app-hero />
+
+  <!--
+    Seccion 2 del frame WEB: banda de cita a ancho completo, justo detras del hero. La frase
+    es de la tienda y no lleva firma — el frame la atribuye a Virginia Woolf sin nada que lo
+    respalde (decision D-10).
+  -->
+  <app-quote-band />
+
+  <!--
+    Seccion 3 del frame WEB: «The Botanical Elements», pildoras de categoria y mosaico de
+    dos tarjetas que llevan al catalogo. Reconstruida en la tarea 4.1.
+  -->
   <app-category-tabs />
-  <!-- <app-featured-products (addToBag)="onAddToBag($event)" /> -->
+
+  <!-- Seccion 4: «Latest Release», las ultimas piezas del catalogo (tarea 4.2). -->
   <app-featured-products />
 
-  <app-brand-story />
+  <!--
+    Seccion 5 del frame WEB: «En el taller», galeria de cuatro marcos y dos CTA (tarea 5.1).
+    Va antes de «El oficio como calma», como en el frame.
+  -->
+  <app-workshop />
+
+  <!--
+    Seccion 6 del frame WEB: «El oficio como calma», rejilla 6/6 con lista de proceso y foto
+    en 4/3. Sustituye al `Manifesto`, que era la seccion de otra pantalla.
+  -->
+  <app-craft-relaxation />
+
+  <!-- Seccion 7 del frame WEB: banda de garantias, tres elementos dentro de una tarjeta (tarea 5.2). -->
+  <app-guarantees-band />
 </div>

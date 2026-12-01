@@ -73,12 +73,20 @@ describe('ProductsService', () => {
       expect(products[0].images.map((i) => i.url)).toEqual(['a.jpg', 'b.jpg']);
     });
 
-    it('should return an empty array when supabase returns an error', async () => {
+    /**
+     * D-5: devolver `[]` ante error hacia que una caida de Supabase se viera igual que un
+     * catalogo vacio. Ahora lanza, y es «Latest Release» quien decide como contarlo.
+     */
+    it('should throw when supabase returns an error, instead of looking empty', async () => {
       const service = createService({ data: null, error: { message: 'test error' } });
 
-      const products = await service.getFeaturedProducts();
+      await expectAsync(service.getFeaturedProducts()).toBeRejectedWithError('test error');
+    });
 
-      expect(products).toEqual([]);
+    it('should return an empty array when the catalogue really has no products', async () => {
+      const service = createService({ data: [], error: null });
+
+      expect(await service.getFeaturedProducts()).toEqual([]);
     });
   });
 

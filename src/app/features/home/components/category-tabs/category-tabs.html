@@ -1,69 +1,96 @@
-<section class="py-xl bg-surface-container-lowest">
-  <div class="max-w-content mx-auto px-margin-safe">
-    <!-- Título -->
-    <div class="flex flex-col items-center mb-lg" appScrollReveal direction="up">
-      <h2 class="text-h2 text-on-surface text-center mb-sm">The Elements</h2>
-      <div class="w-12 h-px bg-outline-variant"></div>
+<!--
+  Seccion 3 del frame WEB. Medidas de la tabla «3. The Botanical Elements» de design.md:
+  seccion de 1200px con `px-margin-safe` (32px) y 64px de padding vertical; cabecera a 32px
+  del mosaico, con antecabeza `label-sm` peso 700 y h2 de 32px 4px debajo; pildoras de 16/6px
+  con radio de 12px (las pone `app-chip`); mosaico de 12 columnas con gap de 24px, 7 + 5;
+  tarjetas en `aspect-16/10` con radio de 8px y zoom al pasar; velo en degradado y contenido
+  abajo con 32px de padding.
+
+  Cero cadenas de interfaz en el marcado: todo por Transloco, textos alternativos incluidos.
+-->
+<section class="mx-auto max-w-content px-margin-safe py-16">
+  <!--
+    Cabecera del frame: `flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8`.
+    Titulo a la izquierda y pildoras a la derecha **en la misma fila desde `md:`**, alineadas
+    por abajo; por debajo de `md:` van apiladas con 16px entre una cosa y otra.
+  -->
+  <header class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <p class="text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
+        {{ 'elements.eyebrow' | transloco }}
+      </p>
+      <h2 class="mt-1 text-h2 tracking-h2 text-deep-moss">{{ 'elements.title' | transloco }}</h2>
     </div>
 
-    <!-- Tabs -->
-    <div
-      class="flex flex-wrap justify-center gap-md md:gap-lg mb-xl border-b border-outline-variant"
-    >
-      @for (tab of tabs; track tab.slug) {
-        <button
-          class="pb-sm text-label-sm font-semibold tracking-label uppercase transition-colors duration-300 cursor-pointer"
-          [class.text-on-surface]="activeTab() === tab.slug"
-          [class.border-b-2]="activeTab() === tab.slug"
-          [class.border-primary]="activeTab() === tab.slug"
-          [class.text-on-surface-variant]="activeTab() !== tab.slug"
-          [class.hover:text-on-surface]="activeTab() !== tab.slug"
-          (click)="setActive(tab.slug)"
-        >
-          {{ tab.label }}
-        </button>
+    <!--
+      Las pildoras son `app-chip` **estaticos**: ni enfocables ni anunciados como control.
+      El porque esta en `botanical-elements.const.ts`: aqui no hay catalogo que filtrar y
+      `/stock` ignora cualquier parametro de categoria.
+    -->
+    <ul class="flex flex-wrap gap-xs">
+      @for (filterKey of filterKeys; track filterKey) {
+        <li><app-chip>{{ filterKey | transloco }}</app-chip></li>
       }
-    </div>
+    </ul>
+  </header>
 
-    <!-- Bento grid -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter" appScrollReveal direction="up">
-      <!-- Feature principal -->
-      <div
-        class="md:col-span-8 group cursor-pointer relative overflow-hidden h-125"
-        [routerLink]="['/stock']"
-        [queryParams]="{ categoria: activeTab() }"
-      >
-        <div class="w-full h-full bg-surface-container-high flex items-center justify-center">
-          <img src="images/home/rc-most_earrings.png" alt="" class="w-full h-full object-cover" />
-        </div>
-        <div
-          class="absolute inset-0 bg-on-surface/5 transition-opacity group-hover:opacity-20"
-        ></div>
-        <div class="absolute bottom-lg left-lg">
-          <span
-            class="text-label-sm font-semibold tracking-label uppercase text-white bg-on-surface/40 backdrop-blur-md px-sm py-xs mb-xs inline-block"
-          >
-            MÁS VENDIDO
-          </span>
-          <h3 class="text-h3 text-white drop-shadow-sm">Botanical Series</h3>
-        </div>
-      </div>
+  <div class="grid grid-cols-1 gap-md md:grid-cols-12">
+    @for (card of cards; track card.id) {
+      <!--
+        Con ruta, la tarjeta entera es un ancla de verdad, no un `<div [routerLink]>`: eso es
+        lo que la tarea 4.1 arregla. Un `<div>` enfocable no se activa con Intro, y el
+        navegador tampoco le sintetiza el click.
 
-      <!-- Feature secundario -->
-      <div
-        class="md:col-span-4 group cursor-pointer relative overflow-hidden h-125"
-        [routerLink]="['/colecciones']"
-      >
-        <div class="w-full h-full bg-surface-container flex items-center justify-center">
-          <img src="images/home/rc-most_rings.png" alt="" class="w-full h-full object-cover" />
+        Sin ruta (tote bags, hasta el change 13) es un `<div>` a secas: nada enfocable y nada
+        anunciado como enlace. El cuerpo es el mismo en los dos casos.
+      -->
+      @if (card.route) {
+        <a [routerLink]="card.route" [class]="card.columnClasses + ' ' + cardClasses">
+          <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
+        </a>
+      } @else {
+        <div [class]="card.columnClasses + ' ' + cardClasses + ' ' + bareClasses">
+          <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
         </div>
-        <div
-          class="absolute inset-0 bg-on-surface/5 transition-opacity group-hover:opacity-20"
-        ></div>
-        <div class="absolute bottom-lg left-lg">
-          <h3 class="text-h3 text-white drop-shadow-sm">Geometric Clarity</h3>
-        </div>
-      </div>
-    </div>
+      }
+    }
   </div>
+
+  <ng-template #body let-card>
+    @if (card.image && card.imageAltKey) {
+      <img
+        [ngSrc]="card.image"
+        fill
+        sizes="(min-width: 768px) 50vw, 100vw"
+        class="object-cover transition-transform duration-500 group-hover:scale-105"
+        [alt]="card.imageAltKey | transloco"
+      />
+
+      <span [class]="veilClasses" aria-hidden="true"></span>
+    }
+
+    <span class="absolute inset-x-0 bottom-0 block p-8">
+      <span class="block text-label-sm font-bold uppercase tracking-eyebrow text-ivory-surface">
+        {{ card.eyebrowKey | transloco }}
+      </span>
+      <!--
+        `<h3>` dentro de la tarjeta: el titular es un encabezado de verdad y asi sigue estando
+        en el arbol de encabezados. HTML lo permite dentro de un ancla mientras dentro no haya
+        otro elemento interactivo, que es justo por lo que el rotulo es un `<span>`.
+      -->
+      <h3 class="mt-1 text-h2 tracking-h2 text-ivory-surface">
+        {{ card.titleKey | transloco }}
+      </h3>
+      <span class="mt-1 block text-body-md text-ivory-surface">
+        {{ card.descriptionKey | transloco }}
+      </span>
+      @if (card.linkKey) {
+        <span
+          class="mt-sm block text-label-md font-bold uppercase tracking-label-md text-ivory-surface underline underline-offset-4"
+        >
+          {{ card.linkKey | transloco }}
+        </span>
+      }
+    </span>
+  </ng-template>
 </section>

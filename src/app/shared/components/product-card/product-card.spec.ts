@@ -120,6 +120,28 @@ describe('ProductCard', () => {
       expect(placeholder).toBeTruthy();
     });
 
+    describe('image load failure', () => {
+      it('should replace a broken image with the "Sin imagen" fallback', async () => {
+        el.querySelector('img')!.dispatchEvent(new Event('error'));
+        await fixture.whenStable();
+        expect(el.querySelector('img')).toBeNull();
+        expect(el.querySelector('.bg-surface-container-high')?.textContent?.trim()).toBe(
+          'Sin imagen',
+        );
+      });
+
+      it('should try again when the card receives another product', async () => {
+        el.querySelector('img')!.dispatchEvent(new Event('error'));
+        await fixture.whenStable();
+        fixture.componentRef.setInput('product', {
+          ...mockProduct,
+          images: [{ url: 'https://example.com/other.jpg', is_primary: true, sort_order: 0 }],
+        });
+        await fixture.whenStable();
+        expect(el.querySelector('img')).toBeTruthy();
+      });
+    });
+
     describe('availability badge', () => {
       it('should show "Disponible" badge for available status', async () => {
         fixture.componentRef.setInput('stockStatus', 'available' as StockStatus);

@@ -30,7 +30,16 @@ const STARTUP_TIMEOUT_MS = 20_000;
  * caían en inglés, y estos marcadores lo afirmaban solo por eso.
  */
 const ROUTES = [
-  { path: '/', markers: ['Intención hecha a mano', 'The Celestial Shore'] },
+  // Dos marcadores de secciones distintas, los dos de i18n y ninguno de la base de datos.
+  // «The Celestial Shore» era un nombre de producto de la rejilla de destacados: al retirarla
+  // (D-9) este guard se puso en rojo sin que el SSR tuviera nada roto. Un centinela que
+  // depende de un dato remoto convierte un cambio de catalogo en un fallo de infraestructura.
+  //
+  // El segundo marcador era «¿Qué es SUBLIME?», del manifiesto, y quedó colgando al
+  // sustituir esa sección por «El oficio como calma» (tarea 3.2): el guard llevaba desde
+  // entonces en rojo sin que el SSR tuviera nada roto. Son los dos de secciones que la
+  // portada WEB sí tiene.
+  { path: '/', markers: ['Intención hecha a mano', 'El oficio como calma'] },
   { path: '/contacto', markers: ['Hablemos', 'Escríbenos por WhatsApp'] },
 ];
 

@@ -1,62 +1,131 @@
-<section class="py-xl px-margin-safe bg-surface">
-  <div class="max-w-content mx-auto">
-    <!-- Header -->
-    <div class="flex justify-between items-end mb-lg">
-      <div>
-        <span class="text-label-sm font-semibold text-primary mb-xs block uppercase tracking-widest">
-          Últimas novedades
-        </span>
-        <h2 class="text-h2 text-on-surface">The Celestial Shore</h2>
-      </div>
-      <a
-        routerLink="/stock"
-        class="text-label-sm font-semibold tracking-label uppercase text-on-surface-variant border-b border-outline-variant hover:text-on-surface transition-colors pb-px"
-      >
-        VER TODAS LAS PIEZAS
-      </a>
-    </div>
+<!--
+  Seccion 4 del frame WEB. Medidas de la tabla «4. Latest Release» de design.md: seccion de
+  1200px con `px-margin-safe` (32px) y 64px de padding vertical; cabecera a 32px de la
+  rejilla, con h2 de 32px y enlace «ver todas» en `label-md` mayusculas; rejilla de 3
+  columnas con gap de 32px; tarjeta blanca de radio 8px con sombra solo al pasar; imagen
+  **cuadrada** de radio 8px sobre `surface-container-low`; distintivo arriba a la izquierda;
+  cuerpo a 16px con el nombre de 24px y el precio de 18px alineados por la base, y la
+  descripcion en italica.
 
-    <!-- Estado de carga -->
-    @if (loading()) {
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
-        @for (i of [1, 2, 3]; track i) {
-          <div class="flex flex-col gap-md animate-pulse">
-            <div class="aspect-4/5 bg-surface-container-high rounded"></div>
-            <div class="h-4 bg-surface-container-high rounded w-3/4"></div>
-            <div class="h-3 bg-surface-container-high rounded w-1/4"></div>
+  Lo que **no** se implementa del frame, y por que:
+
+  - **Las muestras de acabado.** El diseno pinta tres circulos de 12px con `bg-[#E5D3B3]`,
+    `bg-[#D1D5DB]` y `bg-[#C2825E]`: hex en linea de tres acabados —oro, plata, cobre— que
+    ni estan en la paleta ni existen en el catalogo. `products` no guarda acabados, asi que
+    pintarlos seria inventar una afirmacion de inventario pieza por pieza. Queda anotado
+    para el change 4, que es quien decide el modelo de datos.
+  - **Los precios y los nombres del frame** (48,00 €, 42,00 €, 54,00 €), que son relleno: el
+    precio sale del catalogo.
+-->
+<section class="mx-auto max-w-content px-margin-safe py-16">
+  <header class="mb-8 flex items-center justify-between">
+    <h2 class="text-h2 tracking-h2 text-deep-moss">{{ 'latest.title' | transloco }}</h2>
+
+    <!-- `/stock` existe en `app.routes.ts` (D-3), y es un ancla de verdad. -->
+    <a
+      routerLink="/stock"
+      class="text-label-md font-bold uppercase tracking-label-md text-deep-moss underline underline-offset-4 transition-colors duration-300 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    >
+      {{ 'latest.link' | transloco }}
+    </a>
+  </header>
+
+  <!--
+    Region viva **persistente y vacia al inicio**: un `role="status"` que se inserta junto
+    con su texto no lo anuncian muchos lectores de pantalla. Esta existe siempre y su texto
+    solo aparece despues de pintar (ver `announcingLoad`) y se retira al llegar el contenido.
+  -->
+  <p class="sr-only" role="status">
+    @if (announcingLoad()) {
+      {{ 'latest.loading' | transloco }}
+    }
+  </p>
+
+  @switch (state()) {
+    @case ('loading') {
+      <!--
+        Tres huecos con la forma de la tarjeta. `aria-hidden` porque no son contenido; lo
+        que anuncia la espera es la region viva de arriba.
+      -->
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3" aria-hidden="true">
+        @for (placeholder of [1, 2, 3]; track placeholder) {
+          <div class="animate-pulse rounded-lg bg-surface-container-lowest">
+            <div class="aspect-square rounded-lg bg-surface-container-low"></div>
+            <div class="mt-4 h-6 w-3/4 rounded-lg bg-surface-container-low"></div>
+            <div class="mt-1 h-4 w-1/3 rounded-lg bg-surface-container-low"></div>
           </div>
         }
       </div>
     }
 
-    <!-- Error -->
-    @if (error()) {
-      <p class="text-body-md text-on-surface-variant text-center py-lg">
-        {{ error() }}
+    @case ('error') {
+      <!--
+        D-5: un fallo de carga **no** se cuenta como «no hay piezas». Son dos frases
+        distintas y dos estados distintos, y hay un test por cada uno.
+      -->
+      <p role="alert" class="py-lg text-center text-body-md text-on-surface-variant">
+        {{ 'latest.error' | transloco }}
       </p>
     }
 
-    <!-- Productos -->
-    @if (!loading() && !error() && products().length > 0) {
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
-        @for (product of products(); track product.id; let i = $index) {
-          <app-product-card
-            [product]="product"
-            [isNew]="i === 0"
-            (addToBag)="onAddToBag($event)"
-            appScrollReveal
-            direction="up"
-            [delay]="i * 100"
-          />
-        }
-      </div>
-    }
+    @default {
+      @if (isEmpty()) {
+        <p class="py-lg text-center text-body-md text-on-surface-variant">
+          {{ 'latest.empty' | transloco }}
+        </p>
+      } @else {
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+          @for (product of products(); track product.id) {
+            <!--
+              Sin relleno propio (`flex flex-col`, sin `p-*` en el frame): la imagen ocupa todo
+              el ancho de la columna y el texto va debajo, alineado con sus bordes.
+            -->
+            <article
+              class="flex flex-col rounded-lg bg-surface-container-lowest transition-shadow duration-300 hover:shadow-raised"
+            >
+              <div class="relative aspect-square overflow-hidden rounded-lg bg-surface-container-low">
+                @if (hasImage(product)) {
+                  <img
+                    [ngSrc]="imageUrl(product)"
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    class="object-cover"
+                    [alt]="product.name"
+                    (error)="onImageError(product)"
+                  />
+                } @else {
+                  <!-- D-4: una foto que no carga dice que no hay foto, no deja un hueco. -->
+                  <span
+                    class="absolute inset-0 flex items-center justify-center text-label-sm font-semibold uppercase tracking-label text-on-surface-variant"
+                  >
+                    {{ 'latest.image_missing' | transloco }}
+                  </span>
+                }
 
-    <!-- Sin productos -->
-    @if (!loading() && !error() && products().length === 0) {
-      <p class="text-body-md text-on-surface-variant text-center py-lg">
-        Próximamente nuevas piezas.
-      </p>
+                @if (product.collection; as collection) {
+                  <!-- El distintivo es dato: el nombre de la coleccion, no una etiqueta
+                       escrita a mano del tipo «mas vendido». -->
+                  <span class="absolute left-3 top-3"><app-chip>{{ collection.name }}</app-chip></span>
+                }
+              </div>
+
+              <!-- Cuerpo del frame: `pt-4 flex flex-col space-y-1`, 16px arriba y 4px entre bloques. -->
+              <div class="flex flex-col space-y-1 pt-4">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h3 class="text-h3 text-deep-moss">{{ product.name }}</h3>
+                  <p class="text-body-lg font-bold text-deep-moss">
+                    {{ product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}
+                  </p>
+                </div>
+
+                <p class="text-body-md italic text-on-surface-variant">
+                  {{ product.description }}
+                </p>
+              </div>
+            </article>
+          }
+        </div>
+      }
     }
-  </div>
+  }
 </section>

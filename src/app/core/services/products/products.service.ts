@@ -16,6 +16,17 @@ export class ProductsService {
     images:product_images(url, is_primary, sort_order)
   `;
 
+  /**
+   * Las ultimas piezas publicadas, para «Latest Release» de la portada.
+   *
+   * **Lanza cuando la consulta falla**, en lugar de devolver `[]` (decision D-5 del change
+   * `home-redesign`): mientras devolvia la lista vacia, una caida de Supabase se veia
+   * exactamente igual que un catalogo sin piezas, y quien compra no podia saber si volver
+   * mas tarde o si es que no hay nada. Quien llama decide como contarlo.
+   *
+   * `getAvailableStock()` sigue devolviendo `[]` ante error a proposito: ese es el mismo
+   * defecto en `/stock` y pertenece a la capacidad de stock, no a este change.
+   */
   async getFeaturedProducts(limit = MAGIC_NUMBERS.THREE): Promise<Product[]> {
     const { data, error } = await this.supabase
       .from('products')
@@ -25,7 +36,7 @@ export class ProductsService {
       .limit(limit);
 
     if (error) {
-      return [];
+      throw new Error(error.message);
     }
     return data.map(this.normalizeProduct);
   }

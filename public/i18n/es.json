@@ -124,15 +124,13 @@
   "cart": {
     "title": "Tu Carrito",
     "empty": "Tu carrito está vacío.",
-    "continueShopping": "Seguir Comprando",
     "subtotal": "Subtotal",
     "shipping": "Envío",
     "selectShipping": "Seleccionar envío",
     "total": "Total",
     "checkout": "Proceder al Pago",
     "remove": "Eliminar",
-    "quantity": "Cant.",
-    "close": "Cerrar carrito"
+    "quantity": "Cant."
   },
   "shipping": {
     "ordinary": "Correo ordinario",
@@ -200,12 +198,7 @@
     "studioLocation": "Ubicación del estudio"
   },
   "common": {
-    "loading": "Cargando…",
-    "backToTop": "Volver arriba",
-    "learnMore": "Saber más",
-    "close": "Cerrar",
-    "open": "Abrir",
-    "currency": "EUR"
+    "close": "Cerrar"
   },
   "language": {
     "label": "Idioma",
@@ -221,8 +214,6 @@
   "footer": {
     "tagline": "Hecho a mano con intención.",
     "rights": "Todos los derechos reservados.",
-    "privacy": "Política de Privacidad",
-    "terms": "Términos de Servicio",
     "manifesto": "Celebración del arte botánico y los procesos artesanales lentos. Piezas elaboradas cuidadosamente a mano con texturas orgánicas, metales nobles y textiles naturales que honran la serenidad y la belleza atemporal.",
     "studio": "Estudio & Taller · Piezas únicas",
     "sections": {

@@ -124,15 +124,13 @@
   "cart": {
     "title": "Your Cart",
     "empty": "Your cart is empty.",
-    "continueShopping": "Continue Shopping",
     "subtotal": "Subtotal",
     "shipping": "Shipping",
     "selectShipping": "Select shipping",
     "total": "Total",
     "checkout": "Proceed to Checkout",
     "remove": "Remove",
-    "quantity": "Qty",
-    "close": "Close cart"
+    "quantity": "Qty"
   },
   "shipping": {
     "ordinary": "Standard mail",
@@ -200,12 +198,7 @@
     "studioLocation": "Studio Location"
   },
   "common": {
-    "loading": "Loading…",
-    "backToTop": "Back to top",
-    "learnMore": "Learn more",
-    "close": "Close",
-    "open": "Open",
-    "currency": "EUR"
+    "close": "Close"
   },
   "language": {
     "label": "Language",
@@ -221,8 +214,6 @@
   "footer": {
     "tagline": "Handmade with intention.",
     "rights": "All rights reserved.",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
     "manifesto": "A celebration of botanical art and the slow pace of making by hand. Pieces shaped with care from organic textures, fine metals and natural textiles, in honour of stillness and of beauty that does not date.",
     "studio": "Studio & workshop · One-of-a-kind pieces",
     "sections": {

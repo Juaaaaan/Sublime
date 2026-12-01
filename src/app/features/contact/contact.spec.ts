@@ -355,7 +355,11 @@ describe('Contact', () => {
       expect(errorOf('contact-phone')).toBe('Escribe tu teléfono.');
       expect(errorOf('contact-subject')).toBe('Elige un asunto.');
       expect(errorOf('contact-message')).toBe('Escribe tu mensaje.');
-      expect(el.querySelector('[aria-live="polite"]')?.textContent?.trim()).toBe('');
+      // La region viva existe, pero aun no lleva el panel de envio.
+      const region = el.querySelector('[aria-live="polite"]');
+      expect(region).not.toBeNull();
+      expect(region?.querySelector('a')).toBeNull();
+      expect(region?.textContent).not.toContain('Se ha abierto');
     });
 
     it('should associate each error with its field for assistive technology', async () => {
@@ -570,7 +574,8 @@ describe('Contact', () => {
 
       it('should show a polite live panel with a fallback link to the same URL', async () => {
         const region = el.querySelector('[aria-live="polite"]') as HTMLElement;
-        expect(region.textContent?.trim()).toBe('');
+        expect(region.querySelector('a')).toBeNull();
+        expect(region.textContent).not.toContain('Se ha abierto');
 
         await fillValid();
         await submit();

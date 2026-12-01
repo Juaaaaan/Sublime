@@ -12,8 +12,8 @@
 
 ## 2. Página: estructura, cabecera y columna lateral
 
-- [ ] 2.1 Reescribir `contact.ts` y `contact.html`: contenedor `max-w-content`, cabecera propia con **un único `<h1>`** (D-5) y rejilla 7/5. Se retiran `IntroPageSection`, `max-w-[1200px]`, la foto de `picsum.photos` y el bloque «Madrid, Spain». Verificación: spec que mide en un iframe de 1280px (patrón de `craft-relaxation.spec.ts`) la rejilla de 12 pistas con gap de 48px y el reparto 7/5; que cuenta un solo `h1`; y que el marcado no contiene `max-w-[`, `picsum` ni «Madrid».
-- [ ] 2.2 Columna lateral (D-7, D-8): foto `rc-relax.png` con `NgOptimizedImage` en `aspect-4/3`, y los dos enlaces directos con iconos SVG en línea decorativos. Verificación: spec que afirma que los `href` salen de `environment.contact`, que **no** aparecen `hello@sublimecraftart.com` ni `wa.me/#`, que el enlace de WhatsApp lleva `rel="noopener noreferrer"` y el texto oculto de pestaña nueva, y que el nombre accesible de cada enlace contiene su texto visible (SC 2.5.3). Abrir la foto y comprobar que el alt la describe.
+- [x] 2.1 Reescribir `contact.ts` y `contact.html`: contenedor `max-w-content`, cabecera propia con **un único `<h1>`** (D-5) y rejilla 7/5. Se retiran `IntroPageSection`, `max-w-[1200px]`, la foto de `picsum.photos` y el bloque «Madrid, Spain». Verificación: spec que mide en un iframe de 1280px (patrón de `craft-relaxation.spec.ts`) la rejilla de 12 pistas con gap de 48px y el reparto 7/5; que cuenta un solo `h1`; y que el marcado no contiene `max-w-[`, `picsum` ni «Madrid».
+- [x] 2.2 Columna lateral (D-7, D-8): foto `rc-relax.png` con `NgOptimizedImage` en `aspect-4/3`, y los dos enlaces directos con iconos SVG en línea decorativos. Verificación: spec que afirma que los `href` salen de `environment.contact`, que **no** aparecen `hello@sublimecraftart.com` ni `wa.me/#`, que el enlace de WhatsApp lleva `rel="noopener noreferrer"` y el texto oculto de pestaña nueva, y que el nombre accesible de cada enlace contiene su texto visible (SC 2.5.3). Abrir la foto y comprobar que el alt la describe.
 
 ## 3. Formulario
 

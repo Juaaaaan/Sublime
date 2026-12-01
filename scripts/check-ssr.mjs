@@ -31,7 +31,7 @@ const STARTUP_TIMEOUT_MS = 20_000;
  */
 const ROUTES = [
   { path: '/', markers: ['Intención hecha a mano', 'The Celestial Shore'] },
-  { path: '/contacto', markers: ["Let's connect", 'Escríbenos por WhatsApp'] },
+  { path: '/contacto', markers: ['Hablemos', 'Escríbenos por WhatsApp'] },
 ];
 
 const failures = [];

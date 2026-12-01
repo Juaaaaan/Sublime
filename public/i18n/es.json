@@ -114,12 +114,13 @@
     "body": "Cada pieza comienza como una idea — un color, una sensación, una textura encontrada en la naturaleza. Vertimos, curamos y terminamos cada artículo a mano en nuestro pequeño estudio."
   },
   "contact": {
-    "title": "Let's connect",
+    "title": "Hablemos",
     "subtitle": "Escríbenos sin prisa — cada mensaje se lee con calma, como se hace cada pieza.",
-    "legalNotice": "Tu pedido no se confirma hasta que hablemos y se reciba el pago.",
+    "legalNotice": "Tu consulta o encargo no queda formalizado hasta que hablemos personalmente y se confirme todo.",
     "whatsapp": "Escríbenos por WhatsApp",
     "emailLink": "Escríbenos por correo",
-    "studioLocation": "Ubicación del estudio"
+    "image_alt": "Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre una mesa verde azulada",
+    "newTab": "(se abre en una pestaña nueva)"
   },
   "common": {
     "loading": "Cargando…",

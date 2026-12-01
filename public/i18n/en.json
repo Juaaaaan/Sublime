@@ -116,10 +116,11 @@
   "contact": {
     "title": "Let's connect",
     "subtitle": "Write to us without rush — every message is read slowly, the way every piece is made.",
-    "legalNotice": "Your order is not confirmed until we talk and payment is received.",
+    "legalNotice": "Your enquiry or order is not formalised until we have spoken in person and everything is confirmed.",
     "whatsapp": "Message us on WhatsApp",
     "emailLink": "Email us",
-    "studioLocation": "Studio Location"
+    "image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on a teal table",
+    "newTab": "(opens in a new tab)"
   },
   "common": {
     "loading": "Loading…",

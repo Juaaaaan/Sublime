@@ -49,6 +49,16 @@ describe('ShippingSection', () => {
       expect(normalized()).not.toMatch(/madrid|perales|tielmes|morata|arganda/i);
     });
 
+    it('should not promise free hand delivery while no zone is confirmed', async () => {
+      expect(normalized()).toContain('Entrega en mano A convenir');
+      expect(normalized()).not.toMatch(/gratuit|sin coste/i);
+
+      TestBed.inject(TranslocoService).setActiveLang('en');
+      await fixture.whenStable();
+      expect(normalized()).toContain('Hand delivery To be arranged');
+      expect(normalized()).not.toMatch(/free hand|no charge/i);
+    });
+
     it('should paint the towns in bold only when the data holds some', async () => {
       fixture.componentRef.setInput('towns', ['Alpha', 'Beta', 'Gamma']);
       await fixture.whenStable();

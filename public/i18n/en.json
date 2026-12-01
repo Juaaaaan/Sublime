@@ -306,8 +306,8 @@
         "foot": "The order leaves the workshop when the piece is ready."
       },
       "hand": {
-        "title": "Free hand delivery",
-        "figure": "No charge",
+        "title": "Hand delivery",
+        "figure": "To be arranged",
         "text": "Hand delivery or pick-up, agreeing the place and time with you.",
         "towns_before": "Hand delivery or pick-up, agreeing the place and time with you in ",
         "towns_after": ".",

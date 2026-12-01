@@ -306,8 +306,8 @@
         "foot": "El pedido sale del taller cuando la pieza está lista."
       },
       "hand": {
-        "title": "Entrega en mano gratuita",
-        "figure": "Sin coste",
+        "title": "Entrega en mano",
+        "figure": "A convenir",
         "text": "Entrega o recogida en mano, acordando contigo el punto y el horario.",
         "towns_before": "Entrega o recogida en mano, acordando contigo el punto y el horario en ",
         "towns_after": ".",

@@ -1,0 +1,75 @@
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TranslocoTestingModule } from '@jsverse/transloco';
+
+import { TRANSLOCO_CONST_CONFIG } from '../../../../shared/consts/translations/transloco.const';
+import { ToteBag } from '../../models/tote-bag.model';
+import { ToteBagCard } from './tote-bag-card';
+
+const BAG: ToteBag = {
+  id: 'x',
+  name: 'Nombre',
+  description: 'Descripcion',
+  price: 13.95,
+  badge: 'dtf',
+};
+
+describe('ToteBagCard', () => {
+  let fixture: ComponentFixture<ToteBagCard>;
+  const el = () => fixture.nativeElement as HTMLElement;
+
+  function render(bag: ToteBag): void {
+    fixture = TestBed.createComponent(ToteBagCard);
+    fixture.componentRef.setInput('bag', bag);
+    fixture.detectChanges();
+  }
+
+  beforeEach(() => {
+    registerLocaleData(localeEs);
+    TestBed.configureTestingModule({
+      imports: [ToteBagCard, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [provideZonelessChangeDetection()],
+    });
+  });
+
+  it('should show name, description and the price in Spanish format', () => {
+    render(BAG);
+    expect(el().querySelector('h3')!.textContent).toContain('Nombre');
+    expect(el().textContent).toContain('Descripcion');
+    expect(el().textContent).toMatch(/13,95\s€/);
+  });
+
+  it('should show the badge when the bag has one', () => {
+    render(BAG);
+    expect(el().textContent).toContain('Estampado DTF');
+  });
+
+  it('should not paint an empty badge when the bag has none', () => {
+    render({ ...BAG, badge: undefined });
+    expect(el().querySelector('.absolute')).toBeNull();
+  });
+
+  it('should show the missing-photo box and no img without a photo', () => {
+    render(BAG);
+    expect(el().querySelector('img')).toBeNull();
+    expect(el().textContent).toContain('Foto próxima');
+  });
+
+  it('should paint the photo with NgOptimizedImage and its own alt', () => {
+    render({ ...BAG, image: { src: 'images/tote-bags/a.png', width: 800, height: 800 } });
+    const img = el().querySelector('img')!;
+    expect(img.getAttribute('src')).toContain('images/tote-bags/a.png');
+    expect(img.getAttribute('alt')).toBe('Tote bag «Nombre»');
+    expect(el().textContent).not.toContain('Foto próxima');
+  });
+
+  it('should not be focusable or look clickable', () => {
+    render(BAG);
+    const article = el().querySelector('article')!;
+    expect(article.hasAttribute('tabindex')).toBeFalse();
+    expect(article.className).not.toContain('cursor-pointer');
+    expect(el().querySelectorAll('a, button, [tabindex]').length).toBe(0);
+  });
+});

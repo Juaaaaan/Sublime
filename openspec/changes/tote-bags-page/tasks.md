@@ -4,13 +4,13 @@
 
 ## 0. Bloqueante: decisiones
 
-- [ ] 0.1 Resolver con el usuario las preguntas 1 a 6 de «Open Questions» de `design.md` (D6, origen de datos, acción de la tarjeta, nombres con marcas, material, cuándo enlazar). **Verificación**: cada una con respuesta escrita en `design.md`; si D6 se cierra, la fila D6 del `ROADMAP.md` se actualiza en el commit de implementación.
+- [x] 0.1 Resolver con el usuario las preguntas 1 a 6 de «Open Questions» de `design.md` (D6, origen de datos, acción de la tarjeta, nombres con marcas, material, cuándo enlazar). **Verificación**: cada una con respuesta escrita en `design.md`; si D6 se cierra, la fila D6 del `ROADMAP.md` se actualiza en el commit de implementación.
 
 ## 1. Datos y tarjeta
 
-- [ ] 1.1 Compilar y medir el ancho de `max-w-2xl` contra 672px (D-2 de medidas); si no es 672, añadir `--container-lead-xl: 42rem` a `@theme` **con comentario**. **Verificación**: salida del compilado con el ancho resuelto.
-- [ ] 1.2 Modelo `ToteBag` y constante `TOTE_BAGS` (11 entradas de marcador, `TODO(D6)`, cuatro sin insignia, ninguna con imagen) en `features/tote-bags/`. **Verificación**: test que afirma 11 entradas, ids únicos y precios positivos.
-- [ ] 1.3 `app-tote-bag-card` (presentacional, `OnPush`, `input.required`): foto cuadrada o recuadro «Foto próxima», insignia opcional con `text-on-surface-variant`, `h3` de 18px/600, descripción y precio con `currency: 'EUR' : 'symbol' : '1.2-2' : 'es'`. Sin `cursor-pointer`, sin zoom, sin `tabindex`. **Verificación**: specs de precio «13,95 €», sin insignia, sin foto, con foto (`ngSrc`), y que el `<article>` no es enfocable; cobertura ≥ 80 %.
+- [x] 1.1 Compilar y medir el ancho de `max-w-2xl` contra 672px (D-2 de medidas); si no es 672, añadir `--container-lead-xl: 42rem` a `@theme` **con comentario**. **Verificación**: salida del compilado con el ancho resuelto.
+- [x] 1.2 Modelo `ToteBag` y constante `TOTE_BAGS` (11 entradas de marcador, `TODO(D6)`, cuatro sin insignia, ninguna con imagen) en `features/tote-bags/`. **Verificación**: test que afirma 11 entradas, ids únicos y precios positivos.
+- [x] 1.3 `app-tote-bag-card` (presentacional, `OnPush`, `input.required`): foto cuadrada o recuadro «Foto próxima», insignia opcional con `text-on-surface-variant`, `h3` de 18px/600, descripción y precio con `currency: 'EUR' : 'symbol' : '1.2-2' : 'es'`. Sin `cursor-pointer`, sin zoom, sin `tabindex`. **Verificación**: specs de precio «13,95 €», sin insignia, sin foto, con foto (`ngSrc`), y que el `<article>` no es enfocable; cobertura ≥ 80 %.
 
 ## 2. Página, ruta y SEO
 

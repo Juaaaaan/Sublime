@@ -195,6 +195,21 @@ Aditivo. Sin migración de datos. Revertir = quitar la ruta, el enlace de navega
 7. **Mayúsculas en la insignia** y **`rounded` / `px-3` exactos**: se confirman en captura.
 8. **Foto neutra** frente a recuadro «foto próxima» (D-3).
 
+### Respuestas del usuario (2026-12-01, cierre de la tarea 0.1)
+
+| # | Pregunta | Respuesta |
+| --- | --- | --- |
+| 1 | D6 / catálogo | Marcadores en la constante `TOTE_BAGS` (11 entradas, marcadas `TODO(D6)`; los precios del frame solo como marcador; recuadro «Foto próxima»). Sin tabla `products` todavía (change 4). **D6 sigue abierta**: el contenido es marcador. |
+| 2 | Origen de los datos | Constante ahora (D-1). |
+| 3 | Pulsar una tarjeta | No hace nada: tarjeta informativa, sin foco de teclado (D-5). |
+| 4 | Nombres con marcas ajenas | **Fuera**. Nombres genéricos de marcador; no se copian los del frame. |
+| 5 | Material | Sin calificar: «algodón», sin «orgánico» ni «natural» (D-7). |
+| 6 | Cuándo enlazar | **Ya**: `nav.totes` en `LINKS_NAVBAR` y la tarjeta de tote de la portada enlazan a `/tote-bags` (sección 3). |
+| 7 | Mayúsculas de la insignia y `rounded` / `px-3` | Se sigue la recomendación: HTML del frame (sin mayúsculas); se confirma en captura (4.4). |
+| 8 | Foto neutra o recuadro | Se sigue la recomendación: recuadro «Foto próxima» (D-3). |
+
+**Medida de la tarea 1.1**: `max-w-2xl` compila a `max-width: var(--container-2xl)` y `--container-2xl` es `42rem` (= 672px) en el tema por defecto de Tailwind 4.2.4 (`node_modules/tailwindcss/theme.css:340`); `src/tailwind.css` no declara `--spacing-2xl`, así que no hay sombra. **No hace falta token nuevo**: se usa `max-w-2xl`.
+
 ## Texto pendiente de revisión (todo texto nuevo)
 
 Cadenas que entrarán en la tabla «Texto de marca escrito por máquina» de `openspec/ROADMAP.md` al implementar (esta propuesta no edita el roadmap). Claves es/en con paridad:

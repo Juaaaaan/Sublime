@@ -71,6 +71,7 @@ Todo lo que sigue está leído del HTML de la pantalla, hijo por hijo: el `space
 | --- | --- | --- |
 | Etiqueta | `inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary-container/70 text-on-secondary-container text-xs font-bold tracking-widest uppercase mb-4 border border-secondary-fixed` → `care-pill` variante `hero`: `rounded-chip`, `text-label-sm font-bold uppercase tracking-eyebrow` | `px` 14px, `py` 6px, gap 8px, **16px debajo**. Icono `spa` de 12-16px: **se descarta** (D-5). Contraste del texto sobre el fondo compuesto: **4,99:1** (límite 4,5: se mide en 5.2) |
 | `<h1>` | `text-3xl md:text-5xl font-extrabold text-deep-moss tracking-tight leading-tight mb-5` → `text-h2 md:text-h1 font-extrabold text-deep-moss` | **20px debajo** (`mb-5`). `leading-tight` (1.25) **no se copia**: el interlineado lo da el token (1.08 a 48px, 1.2 a 32px) |
+| Nota de plazos (añadida tras design-qa) | — → `text-body-sm italic text-on-surface-variant` en un `<p class="mt-sm">` bajo la entradilla | **16px** sobre ella, 14px; «Plazos orientativos: empiezan a contar cuando hablamos y confirmas el pago». No altera ninguna otra distancia (la cabecera crece por dentro) |
 | Entradilla | `text-base md:text-lg text-on-surface-variant leading-relaxed font-normal` → `text-body-md md:text-body-lg text-on-surface-variant` | sin margen inferior (es el último). Ancho: el padre, 768px |
 
 ### 2. Banda de tres valores (**una sola vez**, D-2)
@@ -302,7 +303,7 @@ Aplicando la decisión del 2026-11-25 («si un texto contradice el negocio, se c
 | «Guárdala en la bolsita individual de tela **que te envío**» | «Guárdala en una bolsita, lejos de otras piezas» | afirma un contenido del paquete |
 | «Número de seguimiento incluido en cada envío» | se quita | promesa de servicio sin confirmar; el carrito habla de correo ordinario, que no siempre lleva seguimiento |
 | «Plazo según modalidad (**estándar o urgente**)» | «Plazo según la modalidad elegida» | `shipping.ordinary/certified/pickup` ya existen y no son «estándar/urgente» |
-| «**Sureste de Madrid**: Perales de Tajuña, Tielmes, Morata de Tajuña y Arganda del Rey» | cifra y lista fuera: «Entrega en mano acordada, sin coste» | `/contacto` retiró «Madrid, Spain» y la portada no afirma ubicación; la lista es un dato vacío (`HAND_DELIVERY_TOWNS`) que, **si se rellena, se pinta** |
+| «**Sureste de Madrid**: Perales de Tajuña, Tielmes, Morata de Tajuña y Arganda del Rey» | cifra y lista fuera: «Entrega en mano», titular «A convenir» (design-qa: sin zona confirmada no se promete que sea gratuita) | `/contacto` retiró «Madrid, Spain» y la portada no afirma ubicación; la lista es un dato vacío (`HAND_DELIVERY_TOWNS`) que, **si se rellena, se pinta** |
 | «Elaboro cada una de **mis** piezas… en **mi** taller», «Consejo de **mi** taller», «**te doy** solución inmediata» | voz de tienda | primera persona = biografía y promesa que nadie ha dicho en esos términos (P-8) |
 | «Coordinación previa directa por WhatsApp o mensaje» | **se conserva** | es el procedimiento de toda la tienda (`/contacto`, `config.yaml`) |
 | «Piezas personalizadas no admiten devolución (salvo desperfecto en transporte)» | **se conserva**, sin «te doy solución inmediata» | es la única regla de devolución que el frame pone **en la página** |
@@ -324,7 +325,7 @@ h1  Cuidados y tiempos de creación
     h3 Cómo lavar y cuidar tu tote bag
   h2 Tiempos de envío y empaquetado               -- sección oscura
     h3 España peninsular
-    h3 Entrega en mano gratuita
+    h3 Entrega en mano
     h3 Piezas personalizadas y devoluciones
 ```
 

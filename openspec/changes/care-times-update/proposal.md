@@ -56,7 +56,7 @@ Dependen de la clienta; **no se resuelven en este change** y no se inventan. Cad
 
 | # | Decisión | Por defecto |
 | --- | --- | --- |
-| P-1 | **Plazos de fabricación**: joyería en resina 3-5 días laborables, alambre 2-4, tote bags 2-3 (hasta 7 «según disponibilidad técnica») y «curado de 48 h» | Se muestran los del frame, **como datos** en `consts/` (cambiar uno es una línea). Marcados como sin verificar |
+| P-1 | **Plazos de fabricación**: joyería en resina 3-5 días laborables, alambre 2-4, tote bags 2-3 (hasta 7 «según disponibilidad» (es; antes «técnica», igualado con el inglés)) y «curado de 48 h» | Se muestran los del frame, **como datos** en `consts/` (cambiar uno es una línea). Marcados como sin verificar |
 | P-2 | **Plazo de envío** a la península: 24-72 h «estándar o urgente» | Se muestra, sin las palabras «estándar o urgente» (D-9): hoy `shipping.*` del carrito habla de correo ordinario y certificado, y las dos cosas no coinciden |
 | P-3 | **Tarifa**: 3,99 € y envío gratis desde 45 € | Se muestra. Coincide con la fila 7 del roadmap («envío 3,99 € (gratis desde 45 €)»), que sí viene de la clienta. Change 7 lo lleva a una fuente común |
 | P-4 | **Entrega en mano**: ¿en qué municipios? El frame dice «Sureste de Madrid: Perales de Tajuña, Tielmes, Morata de Tajuña y Arganda del Rey» | **No se publica ningún municipio ni región** hasta que Ester los dé: `/contacto` retiró «Madrid, Spain» por lo mismo y la portada no afirma ubicación. La tarjeta existe (la modalidad `shipping.pickup` ya está en el sitio) con texto neutro, y la lista de municipios es un dato vacío en `consts/` (D-9) |
@@ -71,6 +71,7 @@ Toda cadena nueva o copiada del frame es **texto escrito por la IA de Stitch**, 
 
 | Clave | Qué es y qué se hizo con el texto del frame |
 | --- | --- |
+| `care.hero.lead_times` (nueva tras design-qa) | «Plazos orientativos: empiezan a contar cuando hablamos y confirmas el pago». Ancla de los plazos de P-1, que nadie ha verificado; texto nuestro, no del frame |
 | `care.hero.eyebrow`, `care.hero.title`, `care.hero.intro` | Cabecera. El frame: «Hecho con calma y dedicación», «Cuidados & Tiempos de Creación» y una entradilla **en primera persona** que promete «mis recomendaciones». Pasa a voz de tienda |
 | `care.highlights.title` (nueva, solo lectores de pantalla), `care.highlights.craft.*`, `care.highlights.time.*`, `care.highlights.pack.*` | Banda de tres valores. «Mimo en el envío» decía «Empaquetado **biodegradable** y protegido, listo para regalar»: se quita «biodegradable» (P-7). «Sin producción en serie» es la misma afirmación sin verificar que las cifras de la portada |
 | `care.lines.time_label`, `care.lines.unit`, `care.lines.tip_label` | Etiquetas comunes: «Tiempo de fabricación», «días laborables», «Consejo del taller» (el frame: «Consejo de mi taller») |
@@ -80,7 +81,8 @@ Toda cadena nueva o copiada del frame es **texto escrito por la IA de Stitch**, 
 | `care.lines.totes.*` y `care.lines.totes.tips.inside_out.*`, `.detergent.*`, `.air_dry.*`, `.iron.*` | Tote bags. «Algodón orgánico» pasa a «algodón» (P-7). «Hasta 7 días laborables según disponibilidad técnica» es un plazo sin verificar (P-1). Los consejos de lavado (30 °C, sin lejía, plancha del revés) son los habituales del estampado DTF; sin verificar por Ester |
 | `care.shipping.eyebrow`, `.title`, `.intro` | Cabecera oscura. El frame decía «envoltorio 100 % biodegradable» (P-7): se quita |
 | `care.shipping.mainland.*` | España peninsular: plazo, tarifa, descripción y pie. El frame decía «según modalidad (estándar o urgente)» y «Número de seguimiento incluido en cada envío» (P-2, P-7): se quitan |
-| `care.shipping.hand.*` | Entrega en mano. Texto neutro, **sin municipios ni región** (P-4). «Coordinación previa directa por WhatsApp o mensaje» se conserva: es el procedimiento de toda la tienda (`/contacto`) |
+| `care.shipping.hand.*` | Entrega en mano. **Tras design-qa: título «Entrega en mano» (sin «gratuita») y titular «A convenir» / «To be arranged» (sin «Sin coste»)**, porque sin zona confirmada no se promete gratuidad. Texto neutro, **sin municipios ni región** (P-4). «Coordinación previa directa por WhatsApp o mensaje» se conserva: es el procedimiento de toda la tienda (`/contacto`) |
+| `care.shipping.returns.*` (**duda para Ester y el change 14**) | Frase «Las piezas personalizadas no admiten devolución, salvo desperfecto en el transporte»: **se puede leer como recorte de derechos del consumidor**. Pendiente de acotarla a desistimiento por piezas a medida y remitir a hablar con Ester. No se reescribe aquí. |
 | `care.shipping.returns.*` | Piezas personalizadas y devoluciones. Solo la regla de piezas personalizadas (P-5). «Te doy solución inmediata» se quita: es una promesa de servicio en primera persona |
 | ~~`care.title_section.*`~~ | **Se retiran**: cabecera genérica de la página anterior |
 | ~~Modal «Políticas del Taller, Envíos y Devoluciones»~~ y ~~«Descargar Guía en PDF»~~ | **No implementados, a propósito** (D-4, D-6). Los 14 días de devolución, las 24-48 h de aviso por daños y la lista de municipios solo estaban en el modal |

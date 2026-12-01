@@ -20,7 +20,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 type Rgb = [number, number, number];
 
-type ContrastRow = {
+interface ContrastRow {
   viewport: number;
   kind: 'text' | 'control-border' | 'focus-ring';
   sample: string;
@@ -30,7 +30,7 @@ type ContrastRow = {
   weight: number;
   required: number;
   ratio: number;
-};
+}
 
 /**
  * Mide el contraste de todo lo que pinta `app-customize`. Va dentro de la pagina porque solo
@@ -170,7 +170,7 @@ async function measureContrast(page: Page): Promise<Omit<ContrastRow, 'viewport'
   });
 }
 
-type StateRow = { what: string; unchecked: string; checked: string };
+interface StateRow { what: string; unchecked: string; checked: string }
 
 /** Lo que cambia entre una tarjeta marcada y una sin marcar, en valores computados. */
 async function measureCardStates(page: Page) {
@@ -472,13 +472,13 @@ test('marked vs unmarked: border, fill and ring differ, and not by colour alone'
 // Maquetacion
 // ---------------------------------------------------------------------------------------------
 
-type Measure = {
+interface Measure {
   what: string;
   want: number | string;
   got: number | string;
   /** Diferencia conocida: lo que hay de verdad (`accepted`) y por que no es `want`. */
   deviation?: { accepted: number; why: string };
-};
+}
 
 async function measureLayout(page: Page, width: number) {
   return page.evaluate((w) => {

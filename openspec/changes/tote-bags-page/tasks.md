@@ -25,10 +25,10 @@
 
 ## 4. Puertas de navegador
 
-- [ ] 4.1 `e2e/layout.spec.ts`: medir a 1280px la sección de tote bags con la tabla del frame: contenido 1152, rejilla 3 × 368 con gap 24, foto 344 × 344, relleno de tarjeta 12, `h1` 48px, `h2` 32px, `h3` 18px/600, precio 14px/600, insignia a 16/16 de la esquina de la foto. **Verificación**: `npm run test:e2e` con la sección en verde y sin `deviation` salvo las de la tabla de desviaciones.
-- [ ] 4.2 `e2e/contrast.spec.ts`: cubre la ruta nueva en es y en (texto de insignia ≥ 4,5:1, descripción, precio, párrafo, borde de tarjeta como decorativo). **Verificación**: ratios calculados y tabla en este fichero.
-- [ ] 4.3 `e2e/keyboard.spec.ts`: Tab recorre la página y **ninguna tarjeta recibe el foco**; el enlace «Tote bags» de la navegación es activable con Intro. **Verificación**: caso en verde.
-- [ ] 4.4 Captura de `/tote-bags` en 1280px y comparación contra el HTML del frame, con la tabla de desviaciones (mayúsculas de la insignia, `rounded`, color del borde). **Verificación**: tabla escrita, o constatación de que no hay.
+- [x] 4.1 `e2e/layout.spec.ts`: medir a 1280px la sección de tote bags con la tabla del frame: contenido 1152, rejilla 3 × 368 con gap 24, foto 344 × 344, relleno de tarjeta 12, `h1` 48px, `h2` 32px, `h3` 18px/600, precio 14px/600, insignia a 16/16 de la esquina de la foto. **Verificación**: `npm run test:e2e` con la sección en verde y sin `deviation` salvo las de la tabla de desviaciones. *Hecho (QA)*: 50 medidas a 1280px y 4 a 390px; 4 desviaciones (radio de tarjeta 8, foto 342, insignia 24) documentadas en `design.md` «Resultado de la captura»; probado con mutación (CSS inyectado) que muerde.
+- [x] 4.2 `e2e/contrast.spec.ts`: cubre la ruta nueva en es y en (texto de insignia ≥ 4,5:1, descripción, precio, párrafo, borde de tarjeta como decorativo). **Verificación**: ratios calculados y tabla en este fichero. *Hecho (QA)*: es y en, 0 pares bajo umbral; insignia 7,04:1; borde de tarjeta 1,22:1 decorativo.
+- [x] 4.3 `e2e/keyboard.spec.ts`: Tab recorre la página y **ninguna tarjeta recibe el foco**; el enlace «Tote bags» de la navegación es activable con Intro. **Verificación**: caso en verde. *Hecho (QA)*: 5 casos nuevos y 3 de la portada actualizados (la tarjeta de tote ya es un `<a>`); mutación con `tabindex` en una tarjeta los pone en rojo.
+- [x] 4.4 Captura de `/tote-bags` en 1280px y comparación contra el HTML del frame, con la tabla de desviaciones (mayúsculas de la insignia, `rounded`, color del borde). **Verificación**: tabla escrita, o constatación de que no hay.
 
 ## 5. Cierre
 

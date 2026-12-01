@@ -208,6 +208,21 @@ Aditivo. Sin migración de datos. Revertir = quitar la ruta, el enlace de navega
 | 7 | Mayúsculas de la insignia y `rounded` / `px-3` | Se sigue la recomendación: HTML del frame (sin mayúsculas); se confirma en captura (4.4). |
 | 8 | Foto neutra o recuadro | Se sigue la recomendación: recuadro «Foto próxima» (D-3). |
 
+### Resultado de la captura a 1280px (tarea 4.4, 2026-12-01)
+
+Captura de `/tote-bags` en es y comparación con las notas del frame (sin acceso a Stitch). Medidas: `e2e/layout.spec.ts` (50 filas a 1280px, 4 a 390px). Contraste: `e2e/contrast.spec.ts`.
+
+| # | En el frame / design.md | Hay | Veredicto |
+| --- | --- | --- | --- |
+| 1 | Foto 344 × 344 | **342 × 342** | Error de la tabla: olvidaba el borde de 1px (368 − 2 − 24). El frame, con el mismo `border-box`, también da 342. Sin cambio |
+| 2 | Insignia «altura ≈ 20» | **24** | Estimación de la tabla: es un `<span>` en línea como en el frame (contenido de fuente 16 + 8 de relleno). Sin cambio |
+| 3 | Radio de la tarjeta 4px (`lg` del frame) | **8px** (`rounded-lg` del sistema) | Desviación aceptada: las tarjetas de producto son 8px en `design-system.md`. La foto sí lleva 4px (`rounded`) |
+| 4 | Borde `stone-200/40` | `outline-variant/40`: 1,22:1 sobre blanco | Decorativo, no es un control (SC 1.4.11 no aplica); la tarjeta no contiene controles (comprobado) |
+| 5 | Texto de insignia `on-secondary-container` (4,56:1) | `on-surface-variant`: **7,04:1** medido | Según D-4 |
+
+**Pregunta 7 (mayúsculas, `rounded`, `px-3`)**: la insignia queda **sin mayúsculas** (como el HTML del frame; medido `text-transform: none`, 12px/600, relleno 12 × 4, radio 12). En captura se lee bien y es coherente con el resto de etiquetas de la tarjeta. `rounded` (4px) en la foto y `px-3` quedan como están.
+**Pregunta 8 (foto neutra o recuadro)**: se mantiene el recuadro «Foto próxima»: en captura es claramente un hueco (`#f3f5eb`, 8,48:1 de texto) y no parece una pieza sin foto por error; una foto genérica sería una afirmación falsa (D-3).
+
 **Medida de la tarea 1.1**: `max-w-2xl` compila a `max-width: var(--container-2xl)` y `--container-2xl` es `42rem` (= 672px) en el tema por defecto de Tailwind 4.2.4 (`node_modules/tailwindcss/theme.css:340`); `src/tailwind.css` no declara `--spacing-2xl`, así que no hay sombra. **No hace falta token nuevo**: se usa `max-w-2xl`.
 
 ## Texto pendiente de revisión (todo texto nuevo)

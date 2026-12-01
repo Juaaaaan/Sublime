@@ -25,7 +25,7 @@
 
 ## 4. Texto
 
-- [ ] 4.1 **Barrido de cadenas** como en el change de contacto: el comando (con `cwd` en `src/app/features/health-care`) no imprime nada sobre `.html` y `.ts` de componentes y `consts/` (cero cadenas de interfaz, `alt`, `aria-label`, `title`, ni texto en los `*.const.ts`), y **un spec de la página recorre el texto visible en los dos idiomas** afirmando: ninguna palabra de P-7 (`biodegrad`, `orgánic`/`organic`, `hipoalerg`/`hypoallerg`, `seguimiento`/`tracking`, `latón`/`brass`), ningún municipio de P-4 ni «Madrid», ninguna primera persona del singular de P-8 («mi taller», «mis piezas», «my workshop», «my pieces»), y que tras cambiar a inglés **ningún texto visible sigue en español**. Muerde: inyectar `<p>Hola mundo</p>`, `alt="Foto"` y «biodegradable» hace fallar cada caso; restaurado, pasa.
+- [x] 4.1 **Barrido de cadenas** como en el change de contacto: el comando (con `cwd` en `src/app/features/health-care`) no imprime nada sobre `.html` y `.ts` de componentes y `consts/` (cero cadenas de interfaz, `alt`, `aria-label`, `title`, ni texto en los `*.const.ts`), y **un spec de la página recorre el texto visible en los dos idiomas** afirmando: ninguna palabra de P-7 (`biodegrad`, `orgánic`/`organic`, `hipoalerg`/`hypoallerg`, `seguimiento`/`tracking`, `latón`/`brass`), ningún municipio de P-4 ni «Madrid», ninguna primera persona del singular de P-8 («mi taller», «mis piezas», «my workshop», «my pieces»), y que tras cambiar a inglés **ningún texto visible sigue en español**. Muerde: inyectar `<p>Hola mundo</p>`, `alt="Foto"` y «biodegradable» hace fallar cada caso; restaurado, pasa.
 
 ## 5. Verificación de integración
 

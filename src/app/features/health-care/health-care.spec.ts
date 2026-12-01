@@ -89,6 +89,54 @@ describe('HealthCare', () => {
     expect(el().textContent).not.toContain('Cuidados');
   });
 
+  describe('text sweep in both languages', () => {
+    /** Palabras que la pagina no puede afirmar (P-4, P-7) ni escribir en primera persona (P-8). */
+    const FORBIDDEN: [string, RegExp][] = [
+      ['biodegradable packaging (P-7)', /biodegrad/i],
+      ['organic cotton (P-7)', /org[aá]nic/i],
+      ['hypoallergenic (P-7)', /hipoal[eé]rg|hypoallerg/i],
+      ['tracking number (P-7)', /seguimiento|tracking/i],
+      ['brass (P-7/P-6)', /lat[oó]n|brass/i],
+      ['a named place (P-4)', /perales|tielmes|morata|arganda|madrid/i],
+      [
+        'first person (P-8)',
+        /\bmi taller|\bmis piezas|my workshop|my pieces|\belaboro\b|\bte doy\b/i,
+      ],
+    ];
+    /** Marcas de castellano que no pueden quedar en la pagina una vez cambiada a ingles. */
+    const SPANISH =
+      /[áéíóúñ¿¡]|\b(para|con|los|las|una|del|tus|cada|según|sin|desde|pieza|piezas|envío|tiempo|cuidar)\b/i;
+
+    const visibleText = () => (el().textContent ?? '').replace(/\s+/g, ' ').trim();
+
+    for (const lang of ['es', 'en'] as const) {
+      it(`should make no unconfirmed claim in ${lang}`, async () => {
+        TestBed.inject(TranslocoService).setActiveLang(lang);
+        await fixture.whenStable();
+
+        for (const [name, pattern] of FORBIDDEN) {
+          expect(visibleText()).withContext(`${lang}: ${name}`).not.toMatch(pattern);
+        }
+      });
+    }
+
+    it('should leave no Spanish text after switching to English', async () => {
+      TestBed.inject(TranslocoService).setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(visibleText()).not.toMatch(SPANISH);
+      expect(visibleText().length).toBeGreaterThan(1500);
+    });
+
+    it('should detect Spanish when it is there (the check can fail)', () => {
+      expect(visibleText()).toMatch(SPANISH);
+    });
+
+    it('should carry no literal alt, aria-label or title outside the translation', () => {
+      expect(el().querySelectorAll('[alt], [aria-label], [title]').length).toBe(0);
+    });
+  });
+
   describe('vertical rhythm at 1280px', () => {
     it('should leave 48px under the fixed header, not a duplicated gap', async () => {
       const { doc, dispose } = await renderAt(inMain(), 1280);

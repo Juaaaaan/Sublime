@@ -170,7 +170,11 @@ async function measureContrast(page: Page): Promise<Omit<ContrastRow, 'viewport'
   });
 }
 
-interface StateRow { what: string; unchecked: string; checked: string }
+interface StateRow {
+  what: string;
+  unchecked: string;
+  checked: string;
+}
 
 /** Lo que cambia entre una tarjeta marcada y una sin marcar, en valores computados. */
 async function measureCardStates(page: Page) {
@@ -511,6 +515,10 @@ async function measureLayout(page: Page, width: number) {
       columnGap: px(gs.columnGap),
       contentWidth: r2(box(grid).width),
       asideW: r2(box(aside).width),
+      formTop: r2(box(form).top + window.scrollY),
+      formLeft: r2(box(form).left),
+      asideTop: r2(box(aside).top + window.scrollY),
+      asideLeft: r2(box(aside).left),
       formColW: r2(box(form.parentElement!).width),
       asideH: r2(box(aside).height),
       formH: r2(box(form).height),
@@ -615,6 +623,10 @@ test('layout at 1280px matches design.md, deviations listed', async ({ page }) =
     const expected = r.deviation ? r.deviation.accepted : Number(r.want);
     expect(r.got, r.what).toBeCloseTo(expected, 0);
   }
+  // Orden visual de escritorio intacto: el aside a la izquierda, el formulario a la derecha,
+  // los dos en la misma fila aunque el DOM lleve primero el formulario.
+  expect(m.asideLeft).toBeLessThan(m.formLeft);
+  expect(m.asideTop).toBeCloseTo(m.formTop, 0);
   // Las dos columnas se estiran a la misma altura (sin `items-start`): la tarjeta del formulario
   // llena la fila entera, como el frame.
   expect(Math.abs(m.formH - m.asideH)).toBeLessThan(1);
@@ -629,6 +641,12 @@ test('layout at 390px stacks, keeps 44px targets and does not overflow', async (
   );
 
   expect(m.cols, 'una sola columna').toBe(1);
+  // El formulario va antes que la foto y la tarjeta de proceso (orden del DOM, no `order-*`).
+  console.log(
+    `  y del formulario a 390px: ${m.formTop} (viewport 844); y del aside: ${m.asideTop}`,
+  );
+  expect(m.formTop, 'el formulario queda en la primera pantalla').toBeLessThan(844);
+  expect(m.formTop).toBeLessThan(m.asideTop);
   expect(m.overflow, 'desbordamiento horizontal').toBeLessThanOrEqual(0);
   expect(m.h1Size, 'text-h2 (32px), la bajada movil de design.md D-5').toBe(32);
   expect(m.formPadX, 'relleno movil (p-md)').toBe(24);

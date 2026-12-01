@@ -10,30 +10,7 @@
     </header>
 
     <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
-      <aside class="flex flex-col gap-md lg:col-span-5">
-        <div
-          class="aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high"
-        >
-          <img
-            ngSrc="images/home/rc-hero-background.png"
-            width="512"
-            height="512"
-            class="size-full object-cover"
-            [alt]="t('customize.image_alt')"
-          />
-        </div>
-
-        <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-md">
-          <h2 class="mb-xs text-h3 text-on-surface">{{ t('customize.craft.title') }}</h2>
-          <p class="mb-sm text-body-md text-on-surface-variant">{{ t('customize.craft.body') }}</p>
-          <div class="flex flex-wrap gap-xs">
-            <app-chip>{{ t('customize.craft.tags.handmade') }}</app-chip>
-            <app-chip>{{ t('customize.craft.tags.unique') }}</app-chip>
-          </div>
-        </section>
-      </aside>
-
-      <div class="lg:col-span-7">
+      <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1">
         <form
           class="flex h-full flex-col gap-lg rounded-lg border border-outline-variant bg-surface-container-lowest p-md shadow-ambient md:p-lg"
           [formGroup]="form"
@@ -120,6 +97,35 @@
           </div>
         </form>
       </div>
+
+      <!--
+        El aside va DESPUES del formulario en el DOM para que en movil el formulario quede
+        arriba. En escritorio `lg:col-start-*` y `lg:row-start-1` lo devuelven a la izquierda:
+        el orden visual cambia, pero el aside no tiene ningun control enfocable (foto, titulo,
+        parrafo y dos chips no interactivos), asi que el orden de tabulacion no se altera.
+      -->
+      <aside class="flex flex-col gap-md lg:col-span-5 lg:col-start-1 lg:row-start-1">
+        <div
+          class="aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high"
+        >
+          <img
+            ngSrc="images/home/rc-hero-background.png"
+            width="512"
+            height="512"
+            class="size-full object-cover"
+            [alt]="t('customize.image_alt')"
+          />
+        </div>
+
+        <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-md">
+          <h2 class="mb-xs text-h3 text-on-surface">{{ t('customize.craft.title') }}</h2>
+          <p class="mb-sm text-body-md text-on-surface-variant">{{ t('customize.craft.body') }}</p>
+          <div class="flex flex-wrap gap-xs">
+            <app-chip>{{ t('customize.craft.tags.handmade') }}</app-chip>
+            <app-chip>{{ t('customize.craft.tags.unique') }}</app-chip>
+          </div>
+        </section>
+      </aside>
     </div>
   </div>
 </ng-container>

@@ -154,7 +154,11 @@ describe('Customize', () => {
         const view = doc.defaultView!;
         const container = doc.body.firstElementChild as HTMLElement;
         const grid = container.querySelector('.grid') as HTMLElement;
-        const [side, main] = Array.from(grid.children) as HTMLElement[];
+        const [main, side] = Array.from(grid.children) as HTMLElement[];
+
+        // En el DOM va primero el formulario; en escritorio el aside se coloca a su izquierda.
+        expect(main.querySelector('form')).not.toBeNull();
+        expect(side.tagName).toBe('ASIDE');
 
         expect(view.getComputedStyle(grid).gridTemplateColumns.split(' ').length).toBe(12);
         expect(view.getComputedStyle(grid).columnGap).toBe('24px');
@@ -165,10 +169,31 @@ describe('Customize', () => {
         expect(sideBox.width).toBeCloseTo((5 * (1136 - 11 * 24)) / 12 + 4 * 24, 0);
         expect(mainBox.width).toBeCloseTo((7 * (1136 - 11 * 24)) / 12 + 6 * 24, 0);
         expect(mainBox.left - sideBox.right).toBeCloseTo(24, 0);
+        expect(sideBox.left).toBeLessThan(mainBox.left);
+        expect(sideBox.top).toBeCloseTo(mainBox.top, 0);
         expect(container.getBoundingClientRect().width).toBeLessThanOrEqual(1200);
       } finally {
         dispose();
       }
+    });
+
+    it('should put the form before the photo and the craft card on a narrow screen', () => {
+      const form = el.querySelector('form') as HTMLElement;
+      const aside = el.querySelector('aside') as HTMLElement;
+
+      expect(window.innerWidth).toBeLessThan(1024);
+      expect(form.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+        aside.getBoundingClientRect().top + 1,
+      );
+      expect(form.compareDocumentPosition(aside) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('should keep every focusable control out of the aside, so tab order matches at any width', () => {
+      const aside = el.querySelector('aside') as HTMLElement;
+
+      expect(aside.querySelectorAll('a, button, input, select, textarea, [tabindex]').length).toBe(
+        0,
+      );
     });
 
     it('should stack the columns below the lg breakpoint', () => {

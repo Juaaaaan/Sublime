@@ -189,6 +189,137 @@
     "title_section": {
       "title": "Tiempos de cuidado y elaboración artesanal",
       "subtitle": "El arte requiere paciencia y dedicación. Cada pieza es un viaje que va desde la resina líquida hasta convertirse en un tesoro que se puede llevar puesto."
+    },
+    "hero": {
+      "eyebrow": "Hecho con calma y dedicación",
+      "title": "Cuidados y tiempos de creación",
+      "intro": "Cada pieza se elabora a mano, respetando los tiempos de curado, grabado y confección. Aquí encontrarás recomendaciones para que tus piezas te acompañen intactas durante mucho tiempo."
+    },
+    "highlights": {
+      "title": "Lo que nos define",
+      "craft": {
+        "title": "Elaboración única",
+        "text": "Piezas hechas a mano una a una, sin producción en serie."
+      },
+      "time": {
+        "title": "Tiempos naturales",
+        "text": "Se respetan los tiempos de curado y secado para una mayor durabilidad."
+      },
+      "pack": {
+        "title": "Mimo en el envío",
+        "text": "Empaquetado protegido y listo para regalar."
+      }
+    },
+    "lines": {
+      "time_label": "Tiempo de fabricación",
+      "unit": "días laborables",
+      "max_note": "(hasta {{days}} días laborables según disponibilidad técnica)",
+      "tip_label": "Consejo del taller:",
+      "resin": {
+        "badge": "Línea artesanal",
+        "title": "Joyería en resina",
+        "subtitle": "Resina UV y resina epoxi",
+        "description": "Capas vertidas a mano con inclusiones botánicas y minerales, fotopolimerización y pulido artesanal.",
+        "detail": "Curado de 48 h + pulido manual",
+        "care_title": "Cómo cuidar tus joyas de resina",
+        "final_tip": "Guárdala en una bolsita, lejos de otras piezas, metales o llaves, para evitar roces.",
+        "tips": {
+          "sun": {
+            "title": "Evita el sol directo prolongado",
+            "text": "Guárdala lejos de la luz solar continua y del calor para conservar su transparencia."
+          },
+          "chemicals": {
+            "title": "Lejos de perfumes y químicos",
+            "text": "Póntela después de aplicar perfume, cremas o laca: los químicos dañan el brillo."
+          },
+          "water": {
+            "title": "No la sumerjas en agua",
+            "text": "Evita ducharte o bañarte en la piscina o la playa con ella puesta."
+          },
+          "cleaning": {
+            "title": "Limpieza con microfibra suave",
+            "text": "Pasa una gamuza seca o ligeramente humedecida en agua tibia. Sin abrasivos."
+          }
+        }
+      },
+      "wire": {
+        "badge": "Orfebrería flexible",
+        "title": "Alambre y fornituras",
+        "subtitle": "Hilo de metal y acero inoxidable",
+        "description": "Moldeado y trenzado manual con alicates de punta fina para crear siluetas ligeras.",
+        "detail": "Modelado manual, engaste milimétrico y ajuste seguro",
+        "care_title": "Cómo cuidar tus piezas de alambre",
+        "final_tip": "Guárdalas en un cajón seco y cerrado: la humedad ambiental acelera la oxidación de los metales.",
+        "tips": {
+          "pull": {
+            "title": "Trato delicado, sin tirones",
+            "text": "Son estructuras maleables hechas a mano. Evita tirones y aplastamientos."
+          },
+          "sleep": {
+            "title": "Quítatelas al dormir y al ducharte",
+            "text": "Así se conserva el brillo y se evita que se deformen."
+          },
+          "humidity": {
+            "title": "Protégelas de la humedad",
+            "text": "Guárdalas en un ambiente seco, lejos del vapor del baño."
+          },
+          "polish": {
+            "title": "Gamuza especial para joyería",
+            "text": "Límpialas de vez en cuando con una gamuza suave para reavivar su lustre."
+          }
+        }
+      },
+      "totes": {
+        "badge": "Confección e ilustración",
+        "title": "Tote bags personalizadas",
+        "subtitle": "Técnica DTF y algodón",
+        "description": "Ilustraciones originales estampadas en DTF de alta resolución y fijadas con calor sobre algodón.",
+        "detail": "Preparación digital, prensado térmico DTF y control de calidad artesanal",
+        "care_title": "Cómo lavar y cuidar tu tote bag",
+        "final_tip": "El algodón agradece el secado plano para mantener su estructura, sin arrugas marcadas.",
+        "tips": {
+          "inside_out": {
+            "title": "Lávala siempre del revés",
+            "text": "Agua fría (máx. 30 °C) en ciclo corto o delicado para cuidar el estampado."
+          },
+          "detergent": {
+            "title": "Detergentes suaves, sin lejía",
+            "text": "Usa jabón neutro. Nada de blanqueadores ni centrifugados agresivos."
+          },
+          "air_dry": {
+            "title": "Secado al aire, sin secadora",
+            "text": "Tiéndela a la sombra. La secadora deforma el tejido."
+          },
+          "iron": {
+            "title": "Plancha con protección",
+            "text": "Plánchala del revés o con un paño o papel vegetal sobre el estampado."
+          }
+        }
+      }
+    },
+    "shipping": {
+      "eyebrow": "Viaje seguro y cuidado",
+      "title": "Tiempos de envío y empaquetado",
+      "intro": "Cada pedido se empaqueta con cuidado una vez terminada la creación de la pieza.",
+      "mainland": {
+        "title": "España peninsular",
+        "time": "{{min}} - {{max}} h",
+        "rate": "{{fee}} (envío gratis en pedidos desde {{threshold}})",
+        "text": "El plazo depende de la modalidad elegida y cuenta desde que la pieza está terminada.",
+        "foot": "El pedido sale del taller cuando la pieza está lista."
+      },
+      "hand": {
+        "title": "Entrega en mano gratuita",
+        "figure": "Sin coste",
+        "text": "Entrega o recogida en mano, acordando contigo el punto y el horario.",
+        "towns_before": "Entrega o recogida en mano, acordando contigo el punto y el horario en ",
+        "towns_after": ".",
+        "foot": "Se coordina antes por WhatsApp o mensaje."
+      },
+      "returns": {
+        "title": "Piezas personalizadas y devoluciones",
+        "text": "Las piezas personalizadas no admiten devolución, salvo desperfecto en el transporte."
+      }
     }
   },
   "contact": {

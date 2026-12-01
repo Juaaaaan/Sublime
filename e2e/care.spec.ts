@@ -141,15 +141,7 @@ function checksFor(width: number): Check[] {
     C('linea 1 -> linea 2', L(1), 'gapTo', e.md ? 64 : 24, { to: L(2) }),
     C('linea 2 -> linea 3', L(2), 'gapTo', e.md ? 64 : 24, { to: L(3) }),
     C('ultima linea -> envio', L(3), 'gapTo', 80, { to: SHIP }),
-    C('envio -> fondo de la pagina', SHIP, 'gapTo', 176, {
-      to: `${PAGE}::end`,
-      deviation: {
-        got: 176,
-        why:
-          'mb-20 (80) + pb-24 (96): en el frame el mb-20 separa la seccion oscura de la segunda ' +
-          'banda de valores, que no se implementa (D-2), asi que aqui son 80px de aire de mas',
-      },
-    }),
+    C('envio -> fondo de la pagina (pb-24)', SHIP, 'gapTo', 96, { to: `${PAGE}::end` }),
 
     // --- Banda de tres valores ----------------------------------------------------------
     C('banda: ancho', HL, 'w', e.content),

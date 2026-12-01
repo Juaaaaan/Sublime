@@ -61,7 +61,7 @@ Todo lo que sigue está leído del HTML de la pantalla, hijo por hijo: el `space
 - `pt-32` son 128px porque el frame lleva una cabecera fija de 80px: 80 + 48 de aire. **Nuestro layout ya pone los 80** (`pt-header`), así que la página lleva **`pt-lg` (48px)**. Con `pt-32` quedaría una franja de 128px (D-7).
 - `pb-24` = 96px (no hay token; la base numérica de Tailwind lo emite). `px-sm sm:px-md md:px-10`: 16 → 24 → 40px (`px-sm` y `px-md` son tokens; 40 no, y `md:px-10` emite).
 - `max-w-content mx-auto`.
-- **Los hijos del `<main>` no llevan `space-y`**: cada bloque lleva su propio `mb-*`. Hueco real entre bloques = el `mb` del de arriba: hero **64 móvil / 80 `md:`**, banda de valores **64**, líneas **80**, sección oscura **80** (y luego el `pb-24`).
+- **Los hijos del `<main>` no llevan `space-y`**: cada bloque lleva su propio `mb-*`. Hueco real entre bloques = el `mb` del de arriba: hero **64 móvil / 80 `md:`**, banda de valores **64**, líneas **80**, sección oscura **80** en el frame (y luego el `pb-24`). **Aquí la sección oscura no lleva `mb-20`**: ese margen separaba la segunda banda de valores, que no se implementa (D-2); bajo la sección quedan solo los 96px del `pb-24`.
 
 ### 1. Cabecera (hero)
 

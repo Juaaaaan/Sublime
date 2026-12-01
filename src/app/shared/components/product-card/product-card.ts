@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output, PLATFORM_ID } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Product } from '../../models/products/products.model';
 import { ProductsService } from '../../../core/services/products/products.service';
@@ -32,12 +41,25 @@ export class ProductCard {
 
   isBrowser = computed(() => isPlatformBrowser(this.platformId));
   imageUrl = computed(() => this.productService.getPrimaryImage(this.product()));
+  /**
+   * La URL que ya ha fallado, no un booleano: si la tarjeta recibe otro producto, su URL es
+   * distinta y la foto se vuelve a intentar sin necesitar un `effect` que reinicie nada.
+   */
+  private failedUrl = signal<string | null>(null);
+  showImage = computed(
+    () => this.isBrowser() && !!this.imageUrl() && this.imageUrl() !== this.failedUrl(),
+  );
   stockBadge = computed(() => {
     const status = this.stockStatus();
     return status ? STOCK_BADGE_MAP[status] : null;
   });
 
   addToBag = output<Product>();
+
+  /** D-4: una foto que no carga muestra el respaldo «Sin imagen» en vez de dejar un hueco. */
+  onImageError(): void {
+    this.failedUrl.set(this.imageUrl());
+  }
 
   onAddToBag(event: MouseEvent): void {
     event.preventDefault();

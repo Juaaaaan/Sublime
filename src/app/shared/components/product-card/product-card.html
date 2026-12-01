@@ -1,10 +1,11 @@
 <article class="flex flex-col group cursor-pointer">
   <div class="aspect-4/5 bg-surface-container mb-md relative overflow-hidden">
-    @if (isBrowser() && imageUrl()) {
+    @if (showImage()) {
       <img
         [ngSrc]="imageUrl()"
         [alt]="product().name"
         fill
+        (error)="onImageError()"
         class="object-cover transition-transform duration-500 group-hover:scale-105"
       />
     } @else {

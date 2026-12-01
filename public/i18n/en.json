@@ -47,6 +47,15 @@
   "quote_band": {
     "quote": "Slow work shows: every piece takes the time it needs, not the time we would rush it into."
   },
+  "workshop": {
+    "eyebrow": "The workshop",
+    "title": "In the workshop",
+    "lead": "A glimpse of the place where flowers are dried, set in resin and polished by hand.",
+    "cta": {
+      "contact": "Write to us",
+      "pieces": "See the available pieces"
+    }
+  },
   "craft": {
     "eyebrow": "Our process",
     "title": "Craft as calm",

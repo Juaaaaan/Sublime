@@ -3,12 +3,13 @@ import { Hero } from './components/hero/hero';
 import { QuoteBand } from './components/quote-band/quote-band';
 import { CategoryTabs } from './components/category-tabs/category-tabs';
 import { FeaturedProducts } from './components/featured-products/featured-products';
+import { Workshop } from './components/workshop/workshop';
 import { CraftRelaxation } from './components/craft-relaxation/craft-relaxation';
 // import { Product } from '../../shared/models/products/products.model';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, QuoteBand, CategoryTabs, FeaturedProducts, CraftRelaxation],
+  imports: [Hero, QuoteBand, CategoryTabs, FeaturedProducts, Workshop, CraftRelaxation],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

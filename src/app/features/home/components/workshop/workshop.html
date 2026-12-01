@@ -1,0 +1,31 @@
+<!--
+  Seccion 5 del frame WEB (tabla «5. En el taller» de design.md): seccion de 1200px con
+  `px-margin-safe` y 64px (96px en `lg`) de padding vertical; cabecera a 48px de la galeria;
+  rejilla de 12 columnas con gap de 24px y cuatro marcos 7/5/5/7; CTA a 48px, centrados, gap 16px.
+
+  Antecabeza y entradilla en `text-secondary`, no `sage-leaf` (2,77:1). Los marcos son
+  marcadores `aria-hidden` sin texto: no hay fotos de taller (ver workshop.const.ts).
+-->
+<section class="mx-auto max-w-content px-margin-safe py-16 lg:py-24">
+  <header class="mb-lg max-w-2xl">
+    <p class="text-label-sm font-bold uppercase tracking-eyebrow-wide text-secondary">
+      {{ 'workshop.eyebrow' | transloco }}
+    </p>
+    <h2 class="mt-1 text-h1 tracking-h1 text-deep-moss">{{ 'workshop.title' | transloco }}</h2>
+    <p class="mt-md text-body-lg font-light italic text-secondary">
+      {{ 'workshop.lead' | transloco }}
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 gap-md lg:grid-cols-12" data-testid="workshop-gallery">
+    @for (frame of frames; track frame.id) {
+      <div [class]="frameBase + ' ' + frame.classes" aria-hidden="true"></div>
+    }
+  </div>
+
+  <div class="mt-lg flex flex-col items-center justify-center gap-sm sm:flex-row sm:items-stretch">
+    @for (cta of ctas; track cta.route) {
+      <a [routerLink]="cta.route" [class]="cta.classes">{{ cta.labelKey | transloco }}</a>
+    }
+  </div>
+</section>

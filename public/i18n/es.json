@@ -47,6 +47,15 @@
   "quote_band": {
     "quote": "Lo hecho despacio se nota: cada pieza lleva el tiempo que necesita, no el que tendríamos prisa por darle."
   },
+  "workshop": {
+    "eyebrow": "El taller",
+    "title": "En el taller",
+    "lead": "Un vistazo al lugar donde las flores se secan, se funden en resina y se pulen a mano.",
+    "cta": {
+      "contact": "Escríbenos",
+      "pieces": "Ver las piezas disponibles"
+    }
+  },
   "craft": {
     "eyebrow": "Nuestro proceso",
     "title": "El oficio como calma",

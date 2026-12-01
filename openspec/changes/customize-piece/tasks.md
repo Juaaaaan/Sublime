@@ -4,12 +4,12 @@ Cada sección deja `lint` y `test:coverage` en verde (el pre-commit de Husky eje
 
 ## 0. Comprobar antes de construir
 
-- [ ] 0.1 **Línea base y fuente de diseño.** Ejecutar `npm run lint`, `npm run lint:tokens` y `npm run test:coverage` sobre la rama sin tocar y anotar el resultado; intentar leer el frame de Figma `3:1651` (y `4:2`, `3:2749`) con `get_design_context`/`get_screenshot`. Verificación: informe con la salida pegada y la frase «Figma leído» o «Figma no disponible: se sigue el HTML de Stitch `6270a3b3…`»; si difiere del HTML en estructura, parar y avisar antes de seguir.
+- [x] 0.1 **Línea base y fuente de diseño.** Ejecutar `npm run lint`, `npm run lint:tokens` y `npm run test:coverage` sobre la rama sin tocar y anotar el resultado; intentar leer el frame de Figma `3:1651` (y `4:2`, `3:2749`) con `get_design_context`/`get_screenshot`. Verificación: informe con la salida pegada y la frase «Figma leído» o «Figma no disponible: se sigue el HTML de Stitch `6270a3b3…`»; si difiere del HTML en estructura, parar y avisar antes de seguir.
 
 ## 1. Extraer lo compartido con contacto (sin cambio de comportamiento)
 
-- [ ] 1.1 Mover `buildWhatsAppUrl` a `src/app/shared/utils/whatsapp/whatsapp-url.ts` y actualizar los imports de `features/contact/`. Verificación: sus casos de `contact-message.spec.ts` (los de `&`, `#`, saltos de línea, acentos y emojis, y que empieza por `https://wa.me/` + el número recibido) viajan a `whatsapp-url.spec.ts`; `contact-message.spec.ts` conserva los del compositor; `npx ng test --include='**/features/contact/**'` en verde antes y después; muerde: quitando `encodeURIComponent`, falla el caso del `&`.
-- [ ] 1.2 Mover `requiredTrimmed` a `src/app/shared/validators/required-trimmed.ts` y usarlo desde `contact.ts`. Verificación: spec propio con `''`, `'   '`, espacio no separable (` `), `null` y un valor válido, conservando la clave de error `required`; los tests de contacto (incluido el de `«   »` que no abre WhatsApp) siguen en verde; `lint`, `lint:tokens` y `test:coverage` con ≥80 % por fichero.
+- [x] 1.1 Mover `buildWhatsAppUrl` a `src/app/shared/utils/whatsapp/whatsapp-url.ts` y actualizar los imports de `features/contact/`. Verificación: sus casos de `contact-message.spec.ts` (los de `&`, `#`, saltos de línea, acentos y emojis, y que empieza por `https://wa.me/` + el número recibido) viajan a `whatsapp-url.spec.ts`; `contact-message.spec.ts` conserva los del compositor; `npx ng test --include='**/features/contact/**'` en verde antes y después; muerde: quitando `encodeURIComponent`, falla el caso del `&`.
+- [x] 1.2 Mover `requiredTrimmed` a `src/app/shared/validators/required-trimmed.ts` y usarlo desde `contact.ts`. Verificación: spec propio con `''`, `'   '`, espacio no separable (` `), `null` y un valor válido, conservando la clave de error `required`; los tests de contacto (incluido el de `«   »` que no abre WhatsApp) siguen en verde; `lint`, `lint:tokens` y `test:coverage` con ≥80 % por fichero.
 
 ## 2. Tarjetas de radio en el primitivo
 

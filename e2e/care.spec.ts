@@ -226,16 +226,10 @@ function checksFor(width: number): Check[] {
         to: L(n, 'h2 + p + p'),
       }),
       C(
-        t('subtitulo: interlineado 12 (una linea; el frame pone 16)'),
+        t('subtitulo: interlineado 16 (leading-4, el text-xs del frame)'),
         L(n, 'h2 + p'),
         'lineH',
-        12,
-        {
-          deviation: {
-            got: 12,
-            why: 'text-label-sm trae line-height 1 y el subtitulo no lleva leading-*: caja de 12px donde el frame tiene 16 (text-xs)',
-          },
-        },
+        16,
       ),
       C(t('descripcion: interlineado 22,75 (leading-relaxed)'), L(n, 'h2 + p + p'), 'lineH', 22.75),
       C(
@@ -552,16 +546,6 @@ for (const lang of ['es', 'en'] as const) {
       });
 
       test(`${width}px: ningun texto de 12px se pisa (riesgo 2)`, async ({ page }) => {
-        // Hallazgo de QA: hasta ~414px en español (y a 320px tambien en ingles) el `<h3>` de la
-        // fila de devoluciones («Piezas personalizadas y devoluciones», mayusculas de 12px)
-        // ocupa dos lineas con el
-        // interlineado 1 de `text-label-sm`, porque no lleva `leading-*` (shipping-section.html).
-        // Se marca como fallo esperado, como `contrast.spec.ts` con el mosaico: si alguien le
-        // pone `leading-normal`, este caso pasa a rojo y avisa de que hay que quitar la marca.
-        test.fail(
-          lang === 'es' && width === 390,
-          'returns h3 wraps with line-height 1 at 390px (shipping-section.html)',
-        );
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/cuidados', { waitUntil: 'networkidle' });
         expect(
@@ -570,6 +554,20 @@ for (const lang of ['es', 'en'] as const) {
         ).toEqual([]);
       });
     }
+  });
+}
+
+for (const lang of ['es', 'en'] as const) {
+  test.describe(`/cuidados a 320px (${lang})`, () => {
+    test.use({ locale: lang === 'es' ? 'es-ES' : 'en-US' });
+
+    test('sin textos pisados y sin desbordamiento horizontal', async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 900 });
+      await page.goto('/cuidados', { waitUntil: 'networkidle' });
+      expect(await squashedParagraphs(page), 'textos de varias lineas pisados').toEqual([]);
+      const o = await overflow(page);
+      expect(o.scroll).toBeLessThanOrEqual(o.client);
+    });
   });
 }
 

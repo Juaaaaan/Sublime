@@ -14,9 +14,9 @@
 
 ## 2. Página, ruta y SEO
 
-- [ ] 2.1 Componente de página `ToteBags` con cabecera (`h1` + párrafo), `h2` y rejilla `grid-cols-1 md:grid-cols-3 gap-md`, sin enlace «Ver todas». **Verificación**: spec de estructura de encabezados (1 `h1`, 1 `h2`, 11 `h3`).
-- [ ] 2.2 Ruta `tote-bags` con `loadComponent` y `data: { seo: 'toteBags' }` en `app.routes.ts`, y entrada en `e2e/routes.ts`. **Verificación**: spec de ruta que resuelve el componente, y `/tote-bags` ya no redirige a la portada.
-- [ ] 2.3 Claves de i18n es/en con paridad (`totes.*`, `seo.toteBags.*`), todo el texto por Transloco. **Verificación**: test de paridad de claves existente en verde y el `grep` de cadenas de interfaz sin Transloco en `features/tote-bags/**` vacío (el script de `home-redesign` 6.2).
+- [x] 2.1 Componente de página `ToteBags` con cabecera (`h1` + párrafo), `h2` y rejilla `grid-cols-1 md:grid-cols-3 gap-md`, sin enlace «Ver todas». **Verificación**: spec de estructura de encabezados (1 `h1`, 1 `h2`, 11 `h3`).
+- [x] 2.2 Ruta `tote-bags` con `loadComponent` y `data: { seo: 'toteBags' }` en `app.routes.ts`, y entrada en `e2e/routes.ts`. **Verificación**: spec de ruta que resuelve el componente, y `/tote-bags` ya no redirige a la portada.
+- [x] 2.3 Claves de i18n es/en con paridad (`totes.*`, `seo.toteBags.*`), todo el texto por Transloco. **Verificación**: test de paridad de claves existente en verde y el `grep` de cadenas de interfaz sin Transloco en `features/tote-bags/**` vacío (el script de `home-redesign` 6.2).
 
 ## 3. Puntos de entrada (ficheros compartidos: en serie)
 

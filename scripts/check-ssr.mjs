@@ -41,6 +41,7 @@ const ROUTES = [
   // portada WEB sí tiene.
   { path: '/', markers: ['Intención hecha a mano', 'El oficio como calma'] },
   { path: '/personaliza', markers: ['Personaliza tu pieza', 'Proceso artesanal'] },
+  { path: '/tote-bags', markers: ['Nuestras tote bags', 'Foto próxima'] },
   { path: '/contacto', markers: ['Hablemos', 'Escríbenos por WhatsApp'] },
 ];
 

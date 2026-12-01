@@ -235,7 +235,8 @@ describe('CraftRelaxation', () => {
       expect(quoteStyles.fontSize).toBe('24px');
       expect(quoteStyles.fontStyle).toBe('italic');
       expect(quoteStyles.fontWeight).toBe('300');
-      expect(quoteStyles.marginTop).toBe('24px');
+      // agrupada con el h2: 4px, no 24
+      expect(quoteStyles.marginTop).toBe('4px');
 
       const bodyStyles = getComputedStyle(body());
       expect(bodyStyles.fontSize).toBe('18px');

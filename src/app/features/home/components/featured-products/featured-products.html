@@ -18,7 +18,7 @@
     precio sale del catalogo.
 -->
 <section class="mx-auto max-w-content px-margin-safe py-16">
-  <header class="mb-8 flex flex-wrap items-end justify-between gap-sm">
+  <header class="mb-8 flex items-center justify-between">
     <h2 class="text-h2 tracking-h2 text-deep-moss">{{ 'latest.title' | transloco }}</h2>
 
     <!-- `/stock` existe en `app.routes.ts` (D-3), y es un ancla de verdad. -->
@@ -37,11 +37,11 @@
         que anuncia la espera es el `role="status"` de debajo, que sustituye al texto por el
         contenido real cuando llega.
       -->
-      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3" aria-hidden="true">
         @for (placeholder of [1, 2, 3]; track placeholder) {
-          <div class="animate-pulse rounded-lg bg-surface-container-lowest p-md">
+          <div class="animate-pulse rounded-lg bg-surface-container-lowest">
             <div class="aspect-square rounded-lg bg-surface-container-low"></div>
-            <div class="mt-sm h-6 w-3/4 rounded-lg bg-surface-container-low"></div>
+            <div class="mt-4 h-6 w-3/4 rounded-lg bg-surface-container-low"></div>
             <div class="mt-1 h-4 w-1/3 rounded-lg bg-surface-container-low"></div>
           </div>
         }
@@ -65,17 +65,21 @@
           {{ 'latest.empty' | transloco }}
         </p>
       } @else {
-        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
           @for (product of products(); track product.id) {
+            <!--
+              Sin relleno propio (`flex flex-col`, sin `p-*` en el frame): la imagen ocupa todo
+              el ancho de la columna y el texto va debajo, alineado con sus bordes.
+            -->
             <article
-              class="rounded-lg bg-surface-container-lowest p-md transition-shadow duration-300 hover:shadow-raised"
+              class="flex flex-col rounded-lg bg-surface-container-lowest transition-shadow duration-300 hover:shadow-raised"
             >
               <div class="relative aspect-square overflow-hidden rounded-lg bg-surface-container-low">
                 @if (hasImage(product)) {
                   <img
                     [ngSrc]="imageUrl(product)"
                     fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     class="object-cover"
                     [alt]="product.name"
                     (error)="onImageError(product)"
@@ -96,16 +100,19 @@
                 }
               </div>
 
-              <div class="mt-sm flex items-baseline justify-between gap-sm">
-                <h3 class="text-h3 text-deep-moss">{{ product.name }}</h3>
-                <p class="text-body-lg font-bold text-deep-moss">
-                  {{ product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}
+              <!-- Cuerpo del frame: `pt-4 flex flex-col space-y-1`, 16px arriba y 4px entre bloques. -->
+              <div class="flex flex-col space-y-1 pt-4">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h3 class="text-h3 text-deep-moss">{{ product.name }}</h3>
+                  <p class="text-body-lg font-bold text-deep-moss">
+                    {{ product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}
+                  </p>
+                </div>
+
+                <p class="text-body-md italic text-on-surface-variant">
+                  {{ product.description }}
                 </p>
               </div>
-
-              <p class="mt-1 text-body-md italic text-on-surface-variant">
-                {{ product.description }}
-              </p>
             </article>
           }
         </div>

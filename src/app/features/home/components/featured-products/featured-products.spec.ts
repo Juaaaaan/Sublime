@@ -270,7 +270,7 @@ describe('FeaturedProducts — «Latest Release»', () => {
     it('should set the name at 24px and the price at 18px bold, aligned by the baseline', () => {
       const title = cards()[0].querySelector('h3') as HTMLElement;
       const price = cards()[0].querySelector('h3 + p') as HTMLElement;
-      const description = cards()[0].querySelector('div + div + p') as HTMLElement;
+      const description = cards()[0].querySelector('article > div:last-child > p') as HTMLElement;
 
       expect(getComputedStyle(title).fontSize).toBe('24px');
       expect(getComputedStyle(price).fontSize).toBe('18px');

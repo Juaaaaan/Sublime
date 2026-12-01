@@ -262,6 +262,7 @@ const REQUIRED_TOKENS = [
   '--container-content',
   '--text-title-sm',
   '--aspect-reel',
+  '--container-lead-lg',
 ];
 const missing = REQUIRED_TOKENS.filter((t) => !tokens.has(t));
 if (missing.length) {

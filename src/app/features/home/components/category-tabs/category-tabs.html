@@ -9,25 +9,32 @@
   Cero cadenas de interfaz en el marcado: todo por Transloco, textos alternativos incluidos.
 -->
 <section class="mx-auto max-w-content px-margin-safe py-16">
-  <header class="mb-8">
-    <p class="text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
-      {{ 'elements.eyebrow' | transloco }}
-    </p>
-    <h2 class="mt-1 text-h2 tracking-h2 text-deep-moss">{{ 'elements.title' | transloco }}</h2>
+  <!--
+    Cabecera del frame: `flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8`.
+    Titulo a la izquierda y pildoras a la derecha **en la misma fila desde `md:`**, alineadas
+    por abajo; por debajo de `md:` van apiladas con 16px entre una cosa y otra.
+  -->
+  <header class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <p class="text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
+        {{ 'elements.eyebrow' | transloco }}
+      </p>
+      <h2 class="mt-1 text-h2 tracking-h2 text-deep-moss">{{ 'elements.title' | transloco }}</h2>
+    </div>
+
+    <!--
+      Las pildoras son `app-chip` **estaticos**: ni enfocables ni anunciados como control.
+      El porque esta en `botanical-elements.const.ts`: aqui no hay catalogo que filtrar y
+      `/stock` ignora cualquier parametro de categoria.
+    -->
+    <ul class="flex flex-wrap gap-xs">
+      @for (filterKey of filterKeys; track filterKey) {
+        <li><app-chip>{{ filterKey | transloco }}</app-chip></li>
+      }
+    </ul>
   </header>
 
-  <!--
-    Las pildoras son `app-chip` **estaticos**: ni enfocables ni anunciados como control.
-    El porque esta en `botanical-elements.const.ts`: aqui no hay catalogo que filtrar y
-    `/stock` ignora cualquier parametro de categoria.
-  -->
-  <ul class="mb-8 flex flex-wrap gap-xs">
-    @for (filterKey of filterKeys; track filterKey) {
-      <li><app-chip>{{ filterKey | transloco }}</app-chip></li>
-    }
-  </ul>
-
-  <div class="grid grid-cols-1 gap-md lg:grid-cols-12">
+  <div class="grid grid-cols-1 gap-md md:grid-cols-12">
     @for (card of cards; track card.id) {
       <!--
         Con ruta, la tarjeta entera es un ancla de verdad, no un `<div [routerLink]>`: eso es
@@ -54,7 +61,7 @@
       <img
         [ngSrc]="card.image"
         fill
-        sizes="(min-width: 1024px) 50vw, 100vw"
+        sizes="(min-width: 768px) 50vw, 100vw"
         class="object-cover transition-transform duration-500 group-hover:scale-105"
         [alt]="card.imageAltKey | transloco"
       />

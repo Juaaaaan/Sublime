@@ -174,9 +174,16 @@ describe('Workshop', () => {
       const h = getComputedStyle(heading());
       expect(h.fontSize).toBe('48px');
       expect(h.fontWeight).toBe('700');
-      expect(h.marginTop).toBe('4px');
+
+      // `space-y-2` del bloque izquierdo: 8px entre antecabeza, h2 y entradilla (no 24).
+      const gap = (above: HTMLElement, below: HTMLElement) =>
+        below.getBoundingClientRect().top - above.getBoundingClientRect().bottom;
+      expect(gap(eyebrow(), heading())).toBeCloseTo(8, 0);
+      expect(gap(heading(), lead())).toBeCloseTo(8, 0);
 
       const l = getComputedStyle(lead());
+      // 576px del `max-w-xl` del frame: `max-w-lead-lg`, porque `max-w-xl` aqui son 80px.
+      expect(l.maxWidth).toBe('576px');
       expect(l.fontSize).toBe('18px');
       expect(l.fontStyle).toBe('italic');
       expect(l.fontWeight).toBe('300');

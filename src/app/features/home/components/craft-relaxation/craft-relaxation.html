@@ -12,17 +12,24 @@
 <section class="mx-auto max-w-content px-margin-safe py-16">
   <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-lg">
     <!-- Columna de texto: 6 de 12 -->
-    <div class="lg:col-span-6">
-      <p class="text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
-        {{ 'craft.eyebrow' | transloco }}
-      </p>
+    <!--
+      `flex flex-col space-y-6` del frame: 24px entre hijos, mas el relleno propio de la lista
+      de proceso y del enlace (`pt-2` en el frame, aqui `mt-2`: mismo hueco en la caja), de modo que cuerpo -> proceso y proceso -> enlace son
+      32px. Antecabeza, h2 y cita van agrupados con 4px entre ellos.
+    -->
+    <div class="flex flex-col gap-md lg:col-span-6">
+      <div>
+        <p class="text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
+          {{ 'craft.eyebrow' | transloco }}
+        </p>
 
-      <h2 class="mt-1 text-h1 tracking-h1 text-deep-moss">{{ 'craft.title' | transloco }}</h2>
+        <h2 class="mt-1 text-h1 tracking-h1 text-deep-moss">{{ 'craft.title' | transloco }}</h2>
 
-      <!-- Cita de la tienda, sin comillas y sin firma: la misma regla que la banda (D-10) -->
-      <p class="mt-md text-lead italic text-secondary">{{ 'craft.quote' | transloco }}</p>
+        <!-- Cita de la tienda, sin comillas y sin firma: la misma regla que la banda (D-10) -->
+        <p class="mt-1 text-lead italic text-secondary">{{ 'craft.quote' | transloco }}</p>
+      </div>
 
-      <p class="mt-md text-body-lg leading-relaxed text-on-surface-variant">
+      <p class="text-body-lg leading-relaxed text-on-surface-variant">
         {{ 'craft.body' | transloco }}
       </p>
 
@@ -31,10 +38,13 @@
         informacion, y asi un lector de pantalla lo anuncia sin depender de las cifras. Las
         cifras «01» y «02» van `aria-hidden` justamente por eso, para no leerlas dos veces.
       -->
-      <ol class="mt-md flex flex-col gap-sm">
+      <ol class="mt-2 flex flex-col gap-sm">
         @for (step of steps; track step.number) {
           <li class="flex gap-sm">
-            <span class="text-label-md font-bold tracking-label-md text-deep-moss" aria-hidden="true">
+            <span
+              class="pt-0.5 text-label-md font-bold tracking-label-md text-deep-moss"
+              aria-hidden="true"
+            >
               {{ step.number }}
             </span>
             <div>

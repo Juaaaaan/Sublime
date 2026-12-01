@@ -7,14 +7,21 @@
   marcadores `aria-hidden` sin texto: no hay fotos de taller (ver workshop.const.ts).
 -->
 <section class="mx-auto max-w-content px-margin-safe py-16 lg:py-24">
-  <header class="mb-lg max-w-2xl">
-    <p class="text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
-      {{ 'workshop.eyebrow' | transloco }}
-    </p>
-    <h2 class="mt-1 text-h1 tracking-h1 text-deep-moss">{{ 'workshop.title' | transloco }}</h2>
-    <p class="mt-md text-body-lg font-light italic text-secondary">
-      {{ 'workshop.lead' | transloco }}
-    </p>
+  <!--
+    Cabecera del frame: `flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12`.
+    El bloque izquierdo es `space-y-2`: 8px entre antecabeza, h2 y entradilla. La entradilla
+    mide 576px (`max-w-xl` del frame; aqui `max-w-xl` compilaria a 80px, de ahi `max-w-lead-lg`).
+  -->
+  <header class="mb-lg flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <div class="space-y-2">
+      <p class="text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
+        {{ 'workshop.eyebrow' | transloco }}
+      </p>
+      <h2 class="text-h1 tracking-h1 text-deep-moss">{{ 'workshop.title' | transloco }}</h2>
+      <p class="max-w-lead-lg text-body-lg font-light italic text-secondary">
+        {{ 'workshop.lead' | transloco }}
+      </p>
+    </div>
   </header>
 
   <div class="grid grid-cols-1 gap-md lg:grid-cols-12" data-testid="workshop-gallery">

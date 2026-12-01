@@ -193,6 +193,7 @@
      a los contenedores y compilarian a 48px y 24px. Era 36rem cuando se midio sobre la
      pantalla equivocada; la portada WEB pide 448px en los dos sitios. */
   --container-lead: 28rem; /* 448px */
+  --container-lead-lg: 36rem; /* 576px — entradilla de «En el taller»: `max-w-xl` del frame compilaria a 80px aqui */
   --container-modal-sm: 24rem; /* 384px */
   --container-modal-md: 32rem; /* 512px */
   --container-modal-lg: 42rem; /* 672px */

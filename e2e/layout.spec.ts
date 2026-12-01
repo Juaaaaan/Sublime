@@ -214,7 +214,13 @@ const CHECKS: Check[] = [
   C('4 Latest', 'nombre: tamano', 'app-featured-products article h3', 'fontSize', 24),
   C('4 Latest', 'precio: tamano', 'app-featured-products article h3 + p', 'fontSize', 18),
   C('4 Latest', 'precio: peso', 'app-featured-products article h3 + p', 'fontWeight', 700),
-  C('4 Latest', 'descripcion: estilo', 'app-featured-products article > p', 'fontStyle', 'italic'),
+  C(
+    '4 Latest',
+    'descripcion: estilo',
+    'app-featured-products article > div:last-child > p',
+    'fontStyle',
+    'italic',
+  ),
 
   // 5. En el taller
   C('5 Taller', 'seccion: padding vertical (lg)', 'app-workshop section', 'paddingTop', 96),
@@ -329,7 +335,7 @@ const CHECKS: Check[] = [
   C('6 Craft', 'h2: separacion de la antecabeza', 'app-craft-relaxation h2', 'marginTop', 4),
   C('6 Craft', 'cita: tamano', 'app-craft-relaxation h2 + p', 'fontSize', 24),
   C('6 Craft', 'cita: peso', 'app-craft-relaxation h2 + p', 'fontWeight', 300),
-  C('6 Craft', 'cuerpo: tamano', 'app-craft-relaxation h2 + p + p', 'fontSize', 18),
+  C('6 Craft', 'cuerpo: tamano', 'app-craft-relaxation section > div > div > p', 'fontSize', 18),
   C('6 Craft', 'proceso: gap entre pasos', 'app-craft-relaxation ol', 'rowGap', 16),
   C('6 Craft', 'proceso: titulo de paso', 'app-craft-relaxation ol h3', 'fontSize', 16),
   C('6 Craft', 'proceso: peso del titulo', 'app-craft-relaxation ol h3', 'fontWeight', 600),
@@ -359,6 +365,230 @@ const CHECKS: Check[] = [
   C('7 Garantias', 'titulo: peso', 'app-guarantees-band h3', 'fontWeight', 600),
   C('7 Garantias', 'texto: tamano', 'app-guarantees-band h3 + p', 'fontSize', 14),
   C('7 Garantias', 'texto: separacion del titulo', 'app-guarantees-band h3 + p', 'marginTop', 4),
+
+  // ── Huecos verticales entre bloques hermanos, secciones 3 a 7 (estructura «autoridad» de design.md) ──
+
+  // 3. Elements: antecabeza -> h2 4; cabecera -> mosaico 32; pildoras a la derecha y alineadas por abajo
+  C('3 Elements', 'hueco antecabeza / h2', 'app-category-tabs h2', 'gapAbove', 4),
+  C('3 Elements', 'hueco cabecera / mosaico', 'app-category-tabs header + div', 'gapAbove', 32),
+  C(
+    '3 Elements',
+    'pildoras en la fila del titulo (alineadas por abajo)',
+    'app-category-tabs header > ul',
+    'bottom',
+    0,
+    {
+      rel: 'app-category-tabs header > div',
+    },
+  ),
+  C(
+    '3 Elements',
+    'tarjeta: hueco antecabeza / h3',
+    'app-category-tabs a > span:last-child > h3',
+    'gapAbove',
+    4,
+  ),
+  C(
+    '3 Elements',
+    'tarjeta: hueco h3 / descripcion',
+    'app-category-tabs a > span:last-child > h3 + span',
+    'gapAbove',
+    4,
+  ),
+  C(
+    '3 Elements',
+    'tarjeta: hueco descripcion / enlace',
+    'app-category-tabs a > span:last-child > h3 + span + span',
+    'gapAbove',
+    16,
+  ),
+  C('3 Elements', 'mosaico: gap vertical', 'app-category-tabs section > div', 'rowGap', 24),
+
+  // 4. Latest Release
+  C('4 Latest', 'hueco cabecera / rejilla', 'app-featured-products header + div', 'gapAbove', 32),
+  C('4 Latest', 'cabecera: en fila', 'app-featured-products header', 'flexDirection', 'row'),
+  C('4 Latest', 'tarjeta: sin relleno propio', 'app-featured-products article', 'paddingLeft', 0),
+  C('4 Latest', 'tarjeta: ancho (1 de 3)', 'app-featured-products article', 'w', 357.33, {
+    tol: 0.1,
+  }),
+  C(
+    '4 Latest',
+    'imagen: ocupa todo el ancho de la columna',
+    'app-featured-products article > div:first-child',
+    'w',
+    357.33,
+    { tol: 0.1 },
+  ),
+  C(
+    '4 Latest',
+    'cuerpo: 16px arriba (pt-4)',
+    'app-featured-products article > div:last-child',
+    'paddingTop',
+    16,
+  ),
+  C(
+    '4 Latest',
+    'cuerpo: hueco imagen / cuerpo',
+    'app-featured-products article > div:last-child',
+    'gapAbove',
+    0,
+  ),
+  C(
+    '4 Latest',
+    'cuerpo: hueco fila nombre / descripcion',
+    'app-featured-products article > div:last-child > p',
+    'gapAbove',
+    4,
+  ),
+  C(
+    '4 Latest',
+    'cuerpo: alineado con la imagen',
+    'app-featured-products article > div:last-child',
+    'left',
+    0,
+    {
+      rel: 'app-featured-products article > div:first-child',
+    },
+  ),
+
+  // 5. En el taller
+  C('5 Taller', 'hueco antecabeza / h2 (space-y-2)', 'app-workshop header h2', 'gapAbove', 8),
+  C('5 Taller', 'hueco h2 / entradilla (space-y-2)', 'app-workshop header h2 + p', 'gapAbove', 8),
+  C('5 Taller', 'entradilla: ancho 576 (max-w-lead-lg)', 'app-workshop header h2 + p', 'w', 576),
+  C('5 Taller', 'cabecera: en fila', 'app-workshop header', 'flexDirection', 'row'),
+  C('5 Taller', 'hueco cabecera / galeria', 'app-workshop header + div', 'gapAbove', 48),
+  C('5 Taller', 'hueco galeria / CTA', 'app-workshop section > div:last-child', 'gapAbove', 48),
+  C('5 Taller', 'galeria: gap vertical', '[data-testid="workshop-gallery"]', 'rowGap', 24),
+
+  // 6. Craft as Relaxation: cabecera -> cuerpo 24, cuerpo -> proceso 32, proceso -> enlace 32
+  C('6 Craft', 'hueco antecabeza / h2', 'app-craft-relaxation h2', 'gapAbove', 4),
+  C('6 Craft', 'hueco h2 / cita', 'app-craft-relaxation h2 + p', 'gapAbove', 4),
+  C(
+    '6 Craft',
+    'hueco cabecera / cuerpo (space-y-6)',
+    'app-craft-relaxation section > div > div > p',
+    'gapAbove',
+    24,
+  ),
+  C(
+    '6 Craft',
+    'hueco cuerpo / proceso (24 + pt-2)',
+    'app-craft-relaxation section > div > div > ol',
+    'gapAbove',
+    32,
+  ),
+  C(
+    '6 Craft',
+    'hueco proceso / enlace (24 + pt-2)',
+    'app-craft-relaxation section > div > div > a',
+    'gapAbove',
+    32,
+  ),
+  C('6 Craft', 'paso: gap numero / texto', 'app-craft-relaxation ol li', 'columnGap', 16),
+  C('6 Craft', 'paso: numero a 2px (pt-0.5)', 'app-craft-relaxation ol li > span', 'paddingTop', 2),
+  C('6 Craft', 'paso: hueco titulo / texto', 'app-craft-relaxation ol h3 + p', 'gapAbove', 4),
+
+  // 7. Garantias
+  C('7 Garantias', 'hueco titulo / texto', 'app-guarantees-band h3 + p', 'gapAbove', 4),
+  C('7 Garantias', 'rejilla: gap vertical', 'app-guarantees-band ul', 'rowGap', 32),
+  C(
+    '7 Garantias',
+    'tarjeta: padding inferior (lg)',
+    'app-guarantees-band section > div',
+    'paddingBottom',
+    48,
+  ),
+];
+
+/** A 800px (`md:` si, `lg:` no): donde el frame ya esta en fila o en rejilla y nosotros no lo estabamos. */
+const CHECKS_800: Check[] = [
+  C('3 Elements', 'cabecera: en fila desde md', 'app-category-tabs header', 'flexDirection', 'row'),
+  C(
+    '3 Elements',
+    'pildoras en la fila del titulo (alineadas por abajo)',
+    'app-category-tabs header > ul',
+    'bottom',
+    0,
+    {
+      rel: 'app-category-tabs header > div',
+    },
+  ),
+  C('3 Elements', 'hueco cabecera / mosaico', 'app-category-tabs header + div', 'gapAbove', 32),
+  C('3 Elements', 'mosaico: columnas desde md', 'app-category-tabs section > div', 'cols', 12),
+  C(
+    '3 Elements',
+    'tarjeta 1: ancho (7 col)',
+    'app-category-tabs section > div > :nth-child(1)',
+    'w',
+    419.33,
+    { tol: 0.1 },
+  ),
+  C(
+    '3 Elements',
+    'tarjeta 2: ancho (5 col)',
+    'app-category-tabs section > div > :nth-child(2)',
+    'w',
+    292.67,
+    { tol: 0.1 },
+  ),
+  C(
+    '3 Elements',
+    'tarjeta 1: proporcion 16/10',
+    'app-category-tabs section > div > :nth-child(1)',
+    'ratio',
+    1.6,
+    { tol: 0.01 },
+  ),
+  C('4 Latest', 'rejilla: 3 columnas desde md', 'app-featured-products article', 'cols', 3, {
+    get: 'parentCols',
+  }),
+  C('4 Latest', 'tarjeta: ancho (1 de 3)', 'app-featured-products article', 'w', 224, { tol: 0.1 }),
+  C(
+    '4 Latest',
+    'imagen: ocupa todo el ancho de la columna',
+    'app-featured-products article > div:first-child',
+    'w',
+    224,
+    { tol: 0.1 },
+  ),
+  C(
+    '4 Latest',
+    'cuerpo: 16px arriba (pt-4)',
+    'app-featured-products article > div:last-child',
+    'paddingTop',
+    16,
+  ),
+  C(
+    '4 Latest',
+    'cuerpo: hueco fila nombre / descripcion',
+    'app-featured-products article > div:last-child > p',
+    'gapAbove',
+    4,
+  ),
+  C('5 Taller', 'cabecera: en fila desde md', 'app-workshop header', 'flexDirection', 'row'),
+  C('5 Taller', 'hueco antecabeza / h2 (space-y-2)', 'app-workshop header h2', 'gapAbove', 8),
+  C('5 Taller', 'hueco h2 / entradilla (space-y-2)', 'app-workshop header h2 + p', 'gapAbove', 8),
+  C('5 Taller', 'entradilla: ancho 576 (max-w-lead-lg)', 'app-workshop header h2 + p', 'w', 576),
+  C('5 Taller', 'hueco cabecera / galeria', 'app-workshop header + div', 'gapAbove', 48),
+  C('7 Garantias', 'rejilla: 3 columnas desde md', 'app-guarantees-band ul', 'cols', 3),
+];
+
+/** A 390px: por debajo de `md:` la cabecera de «Elements» se apila con 16px entre titulo y pildoras. */
+const CHECKS_390: Check[] = [
+  C('3 Elements', 'cabecera: apilada', 'app-category-tabs header', 'flexDirection', 'column'),
+  C(
+    '3 Elements',
+    'hueco titulo / pildoras (gap-4)',
+    'app-category-tabs header > ul',
+    'gapAbove',
+    16,
+  ),
+  C('3 Elements', 'mosaico: una columna', 'app-category-tabs section > div', 'cols', 1),
+  C('4 Latest', 'rejilla: una columna', 'app-featured-products article', 'cols', 1, {
+    get: 'parentCols',
+  }),
+  C('5 Taller', 'cabecera: apilada', 'app-workshop header', 'flexDirection', 'column'),
+  C('7 Garantias', 'rejilla: una columna', 'app-guarantees-band ul', 'cols', 1),
 ];
 
 async function measureAll(page: Page, checks: Check[]): Promise<(number | string | null)[]> {
@@ -392,6 +622,9 @@ async function measureAll(page: Page, checks: Check[]): Promise<(number | string
         case 'gapAbove':
           // Distancia al hermano anterior: lo que `design.md` llama «bloques separados 24px».
           return r.top - el.previousElementSibling!.getBoundingClientRect().bottom;
+        case 'gapBelowRel':
+          // Distancia entre el borde inferior de `rel` y el superior de `el`, sin ser hermanos.
+          return r.top - rr!.bottom;
         case 'gapRight':
           // Distancia entre el borde derecho de `rel` y el izquierdo de `el`.
           return r.left - rr!.right;
@@ -405,7 +638,8 @@ async function measureAll(page: Page, checks: Check[]): Promise<(number | string
   }, checks);
 }
 
-test('the home at 1280px matches the measurements of design.md', async ({ page }) => {
+/** Abre la portada al ancho dado, con tres productos de prueba para que «Latest Release» pinte tarjetas. */
+async function openHome(page: Page, width: number): Promise<void> {
   await stubVercelInsights(page);
   await page.route('**/rest/v1/products*', (route) =>
     route.fulfill({
@@ -427,14 +661,16 @@ test('the home at 1280px matches the measurements of design.md', async ({ page }
       ),
     }),
   );
-  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.setViewportSize({ width, height: 900 });
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.locator('app-featured-products article')).toHaveCount(3);
+}
 
-  const got = await measureAll(page, CHECKS);
+async function expectMeasurements(page: Page, checks: Check[], width: number): Promise<void> {
+  const got = await measureAll(page, checks);
   const lines: string[] = [];
   const wrong: string[] = [];
-  CHECKS.forEach((c, i) => {
+  checks.forEach((c, i) => {
     const value = got[i];
     const near =
       typeof c.want === 'number' && typeof value === 'number'
@@ -443,13 +679,28 @@ test('the home at 1280px matches the measurements of design.md', async ({ page }
     const known = c.deviation && value === c.deviation.got;
     const shown = typeof value === 'number' ? Math.round(value * 100) / 100 : value;
     lines.push(
-      `${near ? 'ok   ' : known ? 'DESV ' : 'FALLA'} ${c.section.padEnd(11)} ${c.what.padEnd(42)} pide ${String(c.want).padStart(8)}  hay ${String(shown).padStart(8)}`,
+      `${near ? 'ok   ' : known ? 'DESV ' : 'FALLA'} ${c.section.padEnd(11)} ${c.what.padEnd(52)} pide ${String(c.want).padStart(8)}  hay ${String(shown).padStart(8)}`,
     );
     if (!near && !known) wrong.push(`${c.section} ${c.what}: pide ${c.want}, hay ${shown}`);
   });
-  console.log(`Medidas a 1280px (${CHECKS.length}):\n${lines.join('\n')}`);
+  console.log(`Medidas a ${width}px (${checks.length}):\n${lines.join('\n')}`);
 
   expect(wrong, 'medidas que no coinciden con design.md').toEqual([]);
+}
+
+test('the home at 1280px matches the measurements of design.md', async ({ page }) => {
+  await openHome(page, 1280);
+  await expectMeasurements(page, CHECKS, 1280);
+});
+
+test('the home at 800px matches the frame where it already switches at md', async ({ page }) => {
+  await openHome(page, 800);
+  await expectMeasurements(page, CHECKS_800, 800);
+});
+
+test('the home at 390px stacks what the frame stacks below md', async ({ page }) => {
+  await openHome(page, 390);
+  await expectMeasurements(page, CHECKS_390, 390);
 });
 
 /**

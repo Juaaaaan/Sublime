@@ -89,7 +89,7 @@ export interface ElementCard {
 export const ELEMENT_CARDS: readonly ElementCard[] = [
   {
     id: 'earrings',
-    columnClasses: 'lg:col-span-7',
+    columnClasses: 'md:col-span-7',
     image: 'images/home/rc-most_earrings.png',
     imageAltKey: 'elements.cards.earrings.image_alt',
     eyebrowKey: 'elements.cards.earrings.eyebrow',
@@ -100,7 +100,7 @@ export const ELEMENT_CARDS: readonly ElementCard[] = [
   },
   {
     id: 'totes',
-    columnClasses: 'lg:col-span-5',
+    columnClasses: 'md:col-span-5',
     image: null,
     imageAltKey: null,
     eyebrowKey: 'elements.cards.totes.eyebrow',

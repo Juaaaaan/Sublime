@@ -1,5 +1,13 @@
 import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
@@ -56,6 +64,21 @@ export class FeaturedProducts implements OnInit {
    * sin explicacion; con esto, la tarjeta dice que no hay imagen.
    */
   private readonly brokenImages = signal<ReadonlySet<string>>(new Set<string>());
+
+  /**
+   * `true` una vez pintada la seccion en el navegador. La region viva del estado de carga
+   * **existe vacia desde el principio** y solo se rellena despues: un lector de pantalla
+   * anuncia los cambios de texto de una region que ya estaba en el arbol, no el texto que
+   * llega junto con la propia region. Tampoco se rellena en el servidor.
+   */
+  private readonly rendered = signal(false);
+
+  /** `true` mientras hay que anunciar la espera; `false` deja la region vacia. */
+  readonly announcingLoad = computed(() => this.rendered() && this.state() === 'loading');
+
+  constructor() {
+    afterNextRender(() => this.rendered.set(true));
+  }
 
   /** `[]` con la consulta en vuelo tambien, para que la plantilla no decida nada. */
   readonly isEmpty = computed(() => this.state() === 'ready' && this.products().length === 0);

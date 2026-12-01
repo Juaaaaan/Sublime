@@ -28,7 +28,7 @@
     "plate_label": "Pieza única",
     "plate_text": "Hecha a mano en el taller, de una en una.",
     "cta_collections": "Ver colecciones",
-    "cta_story": "Nuestra historia",
+    "cta_story": "Escríbenos",
     "stats": {
       "flowers": {
         "value": "100%",
@@ -75,6 +75,7 @@
     "image_alt": "Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre la mesa del taller"
   },
   "guarantees": {
+    "title": "Nuestro compromiso",
     "delivery": {
       "title": "Entrega",
       "text": "Cuéntanos qué pieza te interesa y acordamos cómo recibirla."

@@ -533,7 +533,7 @@ describe('Hero', () => {
       expect(el().querySelector('h1')!.textContent).toContain('Belleza');
       expect(el().querySelector('h1 em')!.textContent).toBe('etérea');
       expect(el().textContent).toContain('Ver colecciones');
-      expect(el().textContent).toContain('Nuestra historia');
+      expect(el().textContent).toContain('Escríbenos');
       expect(el().textContent).toContain('Pieza única');
     });
 
@@ -559,7 +559,7 @@ describe('Hero', () => {
       expect(el().textContent).toContain('Real flowers preserved in resin');
       expect(el().textContent).toContain('One of a kind');
       expect(el().textContent).toContain('View collections');
-      expect(el().textContent).toContain('Our story');
+      expect(el().textContent).toContain('Write to us');
       expect(el().textContent).toContain('Real flowers');
 
       transloco.setActiveLang('es');
@@ -568,7 +568,7 @@ describe('Hero', () => {
       expect(el().querySelector('h1')!.textContent).toContain('Belleza');
       expect(el().querySelector('img')!.getAttribute('alt')).toContain('margarita seca');
       expect(el().textContent).toContain('Ver colecciones');
-      expect(el().textContent).toContain('Nuestra historia');
+      expect(el().textContent).toContain('Escríbenos');
       expect(el().textContent).toContain('Flores reales');
     });
   });

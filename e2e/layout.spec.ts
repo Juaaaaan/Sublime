@@ -405,7 +405,17 @@ const CHECKS: Check[] = [
   C('3 Elements', 'mosaico: gap vertical', 'app-category-tabs section > div', 'rowGap', 24),
 
   // 4. Latest Release
-  C('4 Latest', 'hueco cabecera / rejilla', 'app-featured-products header + div', 'gapAbove', 32),
+  // La region viva (`sr-only`, fuera de flujo) va entre la cabecera y la rejilla: no son hermanos contiguos.
+  C(
+    '4 Latest',
+    'hueco cabecera / rejilla',
+    'app-featured-products section > div',
+    'gapBelowRel',
+    32,
+    {
+      rel: 'app-featured-products header',
+    },
+  ),
   C('4 Latest', 'cabecera: en fila', 'app-featured-products header', 'flexDirection', 'row'),
   C('4 Latest', 'tarjeta: sin relleno propio', 'app-featured-products article', 'paddingLeft', 0),
   C('4 Latest', 'tarjeta: ancho (1 de 3)', 'app-featured-products article', 'w', 357.33, {

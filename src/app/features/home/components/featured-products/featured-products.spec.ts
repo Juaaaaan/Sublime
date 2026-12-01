@@ -162,6 +162,8 @@ describe('FeaturedProducts — «Latest Release»', () => {
       expect(component.state()).toBe('loading');
       const status = el().querySelector('[role="status"]') as HTMLElement;
       expect(status.textContent!.trim()).toBe('Cargando las últimas piezas…');
+      // La region cuelga de la seccion, no del estado: sobrevive al cambio de estado.
+      expect(status.parentElement!.tagName).toBe('SECTION');
       // Tres huecos con la forma de la tarjeta, fuera del arbol de accesibilidad.
       const skeleton = el().querySelector('[aria-hidden="true"]') as HTMLElement;
       expect(skeleton.querySelectorAll(':scope > div').length).toBe(3);
@@ -172,7 +174,10 @@ describe('FeaturedProducts — «Latest Release»', () => {
       // de `ngOnInit`; la segunda, la deteccion de cambios que repinta la seccion.
       await fixture.whenStable();
       await fixture.whenStable();
-      expect(el().querySelector('[role="status"]')).toBeNull();
+      // Persistente: el mismo nodo, ahora vacio. Un nodo nuevo con texto no se anuncia.
+      expect(el().querySelector('[role="status"]')).toBe(status);
+      expect(status.textContent!.trim()).toBe('');
+      expect(el().querySelectorAll('[role="status"]').length).toBe(1);
       expect(cards().length).toBe(3);
     });
 

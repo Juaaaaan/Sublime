@@ -121,6 +121,19 @@ describe('GuaranteesBand', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should head the three h3 with a translated h2 that only a screen reader sees', () => {
+    const headings = Array.from(el().querySelectorAll('h2, h3')) as HTMLElement[];
+
+    // El h2 va primero: los tres h3 cuelgan de el y no del h2 de la seccion anterior.
+    expect(headings.map((h) => h.tagName)).toEqual(['H2', 'H3', 'H3', 'H3']);
+    expect(headings[0].textContent!.trim()).toBe('Nuestro compromiso');
+    // `sr-only`: recortado a 1px y fuera de flujo, sin ocupar hueco en la tarjeta.
+    const styles = getComputedStyle(headings[0]);
+    expect(styles.position).toBe('absolute');
+    expect(styles.width).toBe('1px');
+    expect(styles.height).toBe('1px');
+  });
+
   describe('layout against the WEB frame', () => {
     it('should wrap the section at 1200px with 48px above and 80px below', () => {
       const s = getComputedStyle(section());
@@ -290,7 +303,7 @@ describe('GuaranteesBand', () => {
         return out;
       };
       const spanish = new Set(visible());
-      expect(spanish.size).toBe(6);
+      expect(spanish.size).toBe(7); // 3 titulos, 3 textos y el h2 oculto
 
       transloco.setActiveLang('en');
       await fixture.whenStable();

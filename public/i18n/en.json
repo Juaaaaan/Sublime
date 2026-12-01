@@ -28,7 +28,7 @@
     "plate_label": "One of a kind",
     "plate_text": "Handmade in the studio, one at a time.",
     "cta_collections": "View collections",
-    "cta_story": "Our story",
+    "cta_story": "Write to us",
     "stats": {
       "flowers": {
         "value": "100%",
@@ -75,6 +75,7 @@
     "image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on the workshop table"
   },
   "guarantees": {
+    "title": "Our commitment",
     "delivery": {
       "title": "Delivery",
       "text": "Tell us which piece you like and we will agree how you receive it."

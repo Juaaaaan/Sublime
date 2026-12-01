@@ -30,12 +30,22 @@
     </a>
   </header>
 
+  <!--
+    Region viva **persistente y vacia al inicio**: un `role="status"` que se inserta junto
+    con su texto no lo anuncian muchos lectores de pantalla. Esta existe siempre y su texto
+    solo aparece despues de pintar (ver `announcingLoad`) y se retira al llegar el contenido.
+  -->
+  <p class="sr-only" role="status">
+    @if (announcingLoad()) {
+      {{ 'latest.loading' | transloco }}
+    }
+  </p>
+
   @switch (state()) {
     @case ('loading') {
       <!--
         Tres huecos con la forma de la tarjeta. `aria-hidden` porque no son contenido; lo
-        que anuncia la espera es el `role="status"` de debajo, que sustituye al texto por el
-        contenido real cuando llega.
+        que anuncia la espera es la region viva de arriba.
       -->
       <div class="grid grid-cols-1 gap-8 md:grid-cols-3" aria-hidden="true">
         @for (placeholder of [1, 2, 3]; track placeholder) {
@@ -46,7 +56,6 @@
           </div>
         }
       </div>
-      <p class="sr-only" role="status">{{ 'latest.loading' | transloco }}</p>
     }
 
     @case ('error') {

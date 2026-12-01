@@ -6,6 +6,8 @@
 -->
 <section class="mx-auto max-w-content px-margin-safe pb-xl pt-lg">
   <div class="rounded-lg bg-surface-container-low p-8 lg:p-12">
+    <!-- Sin este h2 los tres h3 colgarian del h2 de la seccion anterior. -->
+    <h2 class="sr-only">{{ 'guarantees.title' | transloco }}</h2>
     <ul class="grid grid-cols-1 gap-8 md:grid-cols-3">
       @for (item of items; track item.id) {
         <li class="flex items-start gap-sm">

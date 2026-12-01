@@ -266,6 +266,32 @@ citar la obra.
 Es la misma regla que ya aplicamos a la cita firmada «Notas desde mi banco de trabajo» del otro
 frame, y por la misma razón.
 
+### D-11. `app-content-card` se retira; `ScrollRevealDirective` se queda, sin consumidor
+
+**`app-content-card`.** Sus dos variantes (`pillar`, para el manifiesto, y `feature`, para el
+bento) quedaron sin uso al rehacer la portada contra el frame WEB: la tarjeta del manifiesto
+murió en el grupo 3 y la del bento en la 4.3. Un `grep` en `src`, `e2e`, `public`, `scripts` y
+`docs` no encuentra ningún consumidor fuera de su propio spec. D-2 lo justificaba por los
+changes 5, 11 y 13, pero esos changes se medirán contra pantallas WEB que nadie ha leído
+todavía: esa necesidad es una suposición, y un primitivo con cero consumidores es código que
+mantener y probar sin que nada lo ejerza. **Se retira** (primitivo, constantes, plantilla y
+spec). Si un change lo necesita de verdad, se recupera de git: el último commit que lo contiene
+es `6dacc12` (`git show 6dacc12:src/app/shared/components/ui/content-card/content-card.ts`) y
+se vuelve a medir contra la pantalla que lo pida.
+
+**`ScrollRevealDirective`.** También quedó sin consumidor (ninguna plantilla de `src/app` la
+usa), pero **no se retira aquí**: su capacidad, `openspec/specs/scroll-reveal-directive/`, está
+**publicada**, y retirar la directiva obliga a decidir qué pasa con esa spec (una delta
+`REMOVED` en este change, o conservarla para un uso futuro). No es evidente y no es una
+decisión de limpieza: la toma quien lleva el producto. Mientras tanto la directiva sigue ahí,
+con su spec y sus tests, y es inerte. **Pendiente de decisión del usuario.**
+
+**`MAGIC_NUMBERS.THREE`** sigue vivo (`featured-products.ts`, `products.service.ts`).
+**`rc-most_rings.png`** se borra: tras comprobar el repositorio entero, solo aparecía como
+cadena en el fixture de `featured-products.spec.ts` —cambiado a `rc-most_earrings.png`, que
+existe—. Sin esto, un `<img>` a un fichero inexistente habría dejado ese test dependiendo de un
+404 asíncrono.
+
 ## Risks / Trade-offs
 
 - ~~**Implementar sin las medidas del frame**~~ → **resuelto**: las medidas están arriba, leídas del HTML de Stitch. Lo que queda de ese riesgo es copiar el diseño *literalmente*, con sus sombras pesadas y sus opacidades que incumplen contraste; la tabla de traducciones existe para eso.

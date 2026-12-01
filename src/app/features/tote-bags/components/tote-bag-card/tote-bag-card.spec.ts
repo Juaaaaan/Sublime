@@ -2,7 +2,7 @@ import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { TRANSLOCO_CONST_CONFIG } from '../../../../shared/consts/translations/transloco.const';
 import { ToteBag } from '../../models/tote-bag.model';
@@ -71,5 +71,18 @@ describe('ToteBagCard', () => {
     expect(article.hasAttribute('tabindex')).toBeFalse();
     expect(article.className).not.toContain('cursor-pointer');
     expect(el().querySelectorAll('a, button, [tabindex]').length).toBe(0);
+  });
+
+  it('should mark the placeholder name and description as Spanish, in both interface languages', async () => {
+    render(BAG);
+    expect(el().querySelector('h3')!.closest('[lang]')!.getAttribute('lang')).toBe('es');
+    expect(el().querySelector('h3')!.getAttribute('lang')).toBe('es');
+    expect(el().querySelector('h3 + p')!.getAttribute('lang')).toBe('es');
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(el().querySelector('h3')!.getAttribute('lang')).toBe('es');
+    expect(el().querySelector('h3 + p')!.getAttribute('lang')).toBe('es');
   });
 });

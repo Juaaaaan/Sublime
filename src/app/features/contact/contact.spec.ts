@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
@@ -109,9 +110,12 @@ describe('Contact', () => {
       expect(markup).not.toContain('Madrid');
     });
 
-    it('should not render a form that cannot send messages', () => {
-      expect(el.querySelector('form')).toBeNull();
-      expect(el.querySelector('button, input, textarea, select')).toBeNull();
+    it('should render a form that can send messages', () => {
+      const form = el.querySelector('form');
+
+      expect(form).not.toBeNull();
+      expect(form?.querySelector('button[type="submit"]')).not.toBeNull();
+      expect(form?.hasAttribute('novalidate')).toBeTrue();
     });
 
     it('should keep the notice that nothing is formalised without talking', () => {
@@ -241,7 +245,17 @@ describe('Contact', () => {
       };
       const spanish = new Set(visible());
       // Los datos de contacto y la flecha no cambian de idioma.
-      const language = new Set([environment.contact.whatsappDisplay, environment.contact.email, '→']);
+      // Tampoco cambian el asterisco de «obligatorio», el contador, el ejemplo de telefono y
+      // «Tote bags», que es el nombre del producto en los dos idiomas.
+      const language = new Set([
+        environment.contact.whatsappDisplay,
+        environment.contact.email,
+        '→',
+        '*',
+        '0 / 500',
+        '612 345 678',
+        'Tote bags',
+      ]);
 
       const transloco = TestBed.inject(TranslocoService);
       transloco.setActiveLang('en');
@@ -257,6 +271,360 @@ describe('Contact', () => {
       transloco.setActiveLang('es');
       await fixture.whenStable();
       expect(el.querySelector('h1')?.textContent?.trim()).toBe('Hablemos');
+    });
+  });
+
+  describe('form', () => {
+    const doc = () => TestBed.inject(DOCUMENT);
+    const formEl = () => el.querySelector('form') as HTMLFormElement;
+    const field = (id: string) => el.querySelector<HTMLInputElement>(`#${id}`) as HTMLInputElement;
+    const errorOf = (id: string) =>
+      el.querySelector(`#${id}-message[role="alert"]`)?.textContent?.trim() ?? null;
+
+    async function type(id: string, value: string): Promise<void> {
+      const control = field(id);
+      control.value = value;
+      control.dispatchEvent(new Event(control.tagName === 'SELECT' ? 'change' : 'input'));
+      await fixture.whenStable();
+    }
+    async function submit(): Promise<void> {
+      formEl().dispatchEvent(new Event('submit', { cancelable: true }));
+      await fixture.whenStable();
+    }
+    async function fillValid(): Promise<void> {
+      await type('contact-name', 'Ana Pérez');
+      await type('contact-email', 'ana@example.com');
+      await type('contact-phone', '+34 612 345 678');
+      await type('contact-subject', 'custom');
+      await type('contact-message', 'Quiero un colgante & una "caja" #1\nGracias 🌿');
+    }
+
+    let openSpy: jasmine.Spy;
+    beforeEach(() => {
+      openSpy = spyOn(doc().defaultView!, 'open').and.returnValue(null);
+    });
+
+    it('should offer the five fields, labelled and required, with the closed subjects', () => {
+      for (const id of [
+        'contact-name',
+        'contact-email',
+        'contact-phone',
+        'contact-subject',
+        'contact-message',
+      ]) {
+        expect(el.querySelector(`label[for="${id}"]`))
+          .withContext(id)
+          .not.toBeNull();
+        expect(field(id).getAttribute('aria-required')).withContext(id).toBe('true');
+      }
+      expect(field('contact-email').type).toBe('email');
+      expect(field('contact-phone').type).toBe('tel');
+      expect(field('contact-phone').getAttribute('aria-describedby')).toBe('contact-phone-message');
+      expect(el.querySelector('#contact-phone-message')?.textContent).toContain('WhatsApp');
+      expect(field('contact-message').getAttribute('maxlength')).toBe('500');
+      expect(field('contact-message').getAttribute('rows')).toBe('5');
+      const options = Array.from(el.querySelectorAll('#contact-subject option:not([disabled])'));
+      expect(options.map((o) => o.getAttribute('value'))).toEqual([
+        'general',
+        'custom',
+        'workshops',
+        'totes',
+      ]);
+      expect(options.map((o) => o.textContent?.trim())).toEqual([
+        'Consulta general',
+        'Pieza personalizada',
+        'Talleres',
+        'Tote bags',
+      ]);
+    });
+
+    it('should show no error before the first submit attempt', async () => {
+      await type('contact-email', 'abc');
+
+      expect(el.querySelectorAll('[role="alert"]').length).toBe(0);
+    });
+
+    it('should open nothing and explain every empty field on submit', async () => {
+      await submit();
+
+      expect(openSpy).not.toHaveBeenCalled();
+      expect(errorOf('contact-name')).toBe('Escribe tu nombre.');
+      expect(errorOf('contact-email')).toBe('Escribe tu correo electrónico.');
+      expect(errorOf('contact-phone')).toBe('Escribe tu teléfono.');
+      expect(errorOf('contact-subject')).toBe('Elige un asunto.');
+      expect(errorOf('contact-message')).toBe('Escribe tu mensaje.');
+      expect(el.querySelector('[aria-live="polite"]')?.textContent?.trim()).toBe('');
+    });
+
+    it('should associate each error with its field for assistive technology', async () => {
+      await submit();
+
+      for (const id of [
+        'contact-name',
+        'contact-email',
+        'contact-phone',
+        'contact-subject',
+        'contact-message',
+      ]) {
+        expect(field(id).getAttribute('aria-invalid')).withContext(id).toBe('true');
+        expect(field(id).getAttribute('aria-describedby')).withContext(id).toBe(`${id}-message`);
+        expect(el.querySelector(`#${id}-message`)?.getAttribute('role')).toBe('alert');
+      }
+    });
+
+    it('should reject the phone when it is empty, with its own message', async () => {
+      await fillValid();
+      await type('contact-phone', '');
+      await submit();
+
+      expect(openSpy).not.toHaveBeenCalled();
+      expect(errorOf('contact-phone')).toBe('Escribe tu teléfono.');
+      expect(errorOf('contact-name')).toBeNull();
+    });
+
+    it('should give the malformed email and the malformed phone their own messages', async () => {
+      await fillValid();
+      await type('contact-email', 'a@b');
+      await type('contact-phone', 'abc');
+      await submit();
+
+      expect(openSpy).not.toHaveBeenCalled();
+      expect(errorOf('contact-email')).toContain('nombre@dominio');
+      expect(errorOf('contact-phone')).toContain('9 a 15 cifras');
+
+      await type('contact-phone', '1234');
+      expect(errorOf('contact-phone')).toContain('9 a 15 cifras');
+    });
+
+    it('should refuse a name that would overflow the link, with the limit in the message', async () => {
+      await fillValid();
+      await type('contact-name', 'a'.repeat(81));
+      await submit();
+
+      expect(openSpy).not.toHaveBeenCalled();
+      expect(errorOf('contact-name')).toBe('Es demasiado largo: el máximo son 80 caracteres.');
+    });
+
+    it('should refuse a subject that is not one of the closed options', async () => {
+      await fillValid();
+      fixture.componentInstance.setValue('subject', 'hacked');
+      await submit();
+
+      expect(openSpy).not.toHaveBeenCalled();
+      expect(errorOf('contact-subject')).toBe('Elige un asunto.');
+    });
+
+    it('should accept phones written with spaces and an international prefix', async () => {
+      await fillValid();
+      for (const phone of ['612 345 678', '+34 612 345 678', '612-345-678']) {
+        await type('contact-phone', phone);
+        await submit();
+        expect(errorOf('contact-phone')).withContext(phone).toBeNull();
+      }
+    });
+
+    it('should clear each error live once the person corrects the field', async () => {
+      await submit();
+      expect(errorOf('contact-name')).not.toBeNull();
+
+      await type('contact-name', 'Ana');
+
+      expect(errorOf('contact-name')).toBeNull();
+      expect(errorOf('contact-email')).not.toBeNull();
+    });
+
+    it('should move the focus to the first invalid field, in visual order', async () => {
+      await submit();
+      expect(doc().activeElement?.id).toBe('contact-name');
+
+      await type('contact-name', 'Ana');
+      await type('contact-email', 'ana@example.com');
+      await submit();
+      expect(doc().activeElement?.id).toBe('contact-phone');
+
+      await type('contact-phone', '612345678');
+      await type('contact-subject', 'general');
+      await submit();
+      expect(doc().activeElement?.id).toBe('contact-message');
+    });
+
+    it('should lay name and email side by side at 1280px', async () => {
+      const { doc: frame, dispose } = await renderAtDesktop(el.innerHTML);
+
+      try {
+        const view = frame.defaultView!;
+        const row = frame.querySelector('form .grid') as HTMLElement;
+        const [name, email] = Array.from(row.children) as HTMLElement[];
+
+        expect(view.getComputedStyle(row).gridTemplateColumns.split(' ').length).toBe(2);
+        expect(view.getComputedStyle(row).columnGap).toBe('24px');
+        expect(name.getBoundingClientRect().top).toBe(email.getBoundingClientRect().top);
+        expect(email.getBoundingClientRect().left).toBeGreaterThan(
+          name.getBoundingClientRect().right,
+        );
+      } finally {
+        dispose();
+      }
+    });
+
+    it('should stack name and email below the md breakpoint', () => {
+      const row = el.querySelector('form .grid') as HTMLElement;
+      const [name, email] = Array.from(row.children) as HTMLElement[];
+
+      expect(window.innerWidth).toBeLessThan(768);
+      expect(email.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        name.getBoundingClientRect().bottom,
+      );
+    });
+
+    describe('notice and data line', () => {
+      it('should keep the fields, then the notice, then the button, in DOM order', () => {
+        const form = formEl();
+        const lastField = form.querySelector('app-text-area') as Element;
+        const notice = form.querySelector('app-callout') as Element;
+        const button = form.querySelector('app-button') as Element;
+        const before = Node.DOCUMENT_POSITION_FOLLOWING;
+
+        expect(notice.textContent).toContain('no queda formalizado');
+        expect(lastField.compareDocumentPosition(notice) & before).toBeTruthy();
+        expect(notice.compareDocumentPosition(button) & before).toBeTruthy();
+      });
+
+      it('should say that WhatsApp opens and that the site keeps nothing, after the button', () => {
+        const button = formEl().querySelector('app-button') as Element;
+        const note = Array.from(formEl().querySelectorAll('p')).find((p) =>
+          p.textContent?.includes('no guarda tus datos'),
+        ) as Element;
+
+        expect(note.textContent).toContain('se abre WhatsApp');
+        expect(
+          button.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+      });
+
+      it('should send the data nowhere but the WhatsApp URL', async () => {
+        const urls: string[] = [];
+        const record = (url: unknown) => urls.push(String(url));
+        spyOn(window, 'fetch').and.callFake((input) => {
+          record(input);
+          return Promise.resolve(new Response());
+        });
+        const xhrOpen = spyOn(XMLHttpRequest.prototype, 'open').and.callFake(((
+          _method: string,
+          url: string | URL,
+        ) => record(url)) as never);
+        spyOn(navigator, 'sendBeacon').and.callFake((url) => {
+          record(url);
+          return true;
+        });
+
+        await fillValid();
+        await submit();
+
+        expect(openSpy).toHaveBeenCalledTimes(1);
+        expect(xhrOpen).not.toHaveBeenCalled();
+        for (const url of urls) {
+          expect(url.startsWith('https://wa.me/')).withContext(url).toBeTrue();
+        }
+        expect(urls.length).toBe(0);
+      });
+    });
+
+    describe('submission', () => {
+      it('should open WhatsApp in a new tab with the shop number and the five data', async () => {
+        await fillValid();
+        await submit();
+
+        expect(openSpy).toHaveBeenCalledTimes(1);
+        const [url, target, features] = openSpy.calls.mostRecent().args;
+        expect(target).toBe('_blank');
+        expect(features).toBe('noopener,noreferrer');
+        expect(
+          url.startsWith(`https://wa.me/${environment.contact.whatsappNumber}?text=`),
+        ).toBeTrue();
+
+        const text = decodeURIComponent(url.split('?text=')[1]);
+        for (const datum of [
+          'Ana Pérez',
+          'ana@example.com',
+          '+34 612 345 678',
+          'Pieza personalizada',
+          'Quiero un colgante & una "caja" #1\nGracias 🌿',
+        ]) {
+          expect(text).withContext(datum).toContain(datum);
+        }
+      });
+
+      it('should write the draft in the active language', async () => {
+        TestBed.inject(TranslocoService).setActiveLang('en');
+        await fixture.whenStable();
+        await fillValid();
+        await submit();
+
+        const text = decodeURIComponent(openSpy.calls.mostRecent().args[0].split('?text=')[1]);
+        expect(text).toContain('I am writing from the Sublime website');
+        expect(text).toContain('Subject: Custom piece');
+      });
+
+      it('should show a polite live panel with a fallback link to the same URL', async () => {
+        const region = el.querySelector('[aria-live="polite"]') as HTMLElement;
+        expect(region.textContent?.trim()).toBe('');
+
+        await fillValid();
+        await submit();
+
+        const url = openSpy.calls.mostRecent().args[0];
+        const link = region.querySelector('a') as HTMLAnchorElement;
+        expect(region.textContent).toContain('Se ha abierto WhatsApp');
+        expect(region.textContent).toContain('cuando pulses enviar allí');
+        expect(link.getAttribute('href')).toBe(url);
+        expect(link.textContent).toContain('Abrir WhatsApp de nuevo');
+        expect(link.getAttribute('target')).toBe('_blank');
+        expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+        expect(link.querySelector('.sr-only')?.textContent).toContain(
+          'se abre en una pestaña nueva',
+        );
+      });
+
+      it('should keep what the person wrote', async () => {
+        await fillValid();
+        await submit();
+
+        expect(field('contact-name').value).toBe('Ana Pérez');
+        expect(field('contact-email').value).toBe('ana@example.com');
+        expect(field('contact-phone').value).toBe('+34 612 345 678');
+        expect(field('contact-subject').value).toBe('custom');
+        expect(field('contact-message').value).toContain('Quiero un colgante');
+      });
+
+      it('should never claim the message was sent, received or delivered, in both languages', async () => {
+        const forbidden = /enviado|recibido|entregado|sent|received|delivered/i;
+        await fillValid();
+        await submit();
+        const region = el.querySelector('[aria-live="polite"]') as HTMLElement;
+        const spanish = region.textContent ?? '';
+        expect(spanish).toContain('Se ha abierto');
+
+        TestBed.inject(TranslocoService).setActiveLang('en');
+        await fixture.whenStable();
+        const english = region.textContent ?? '';
+
+        expect(english).toContain('WhatsApp has opened');
+        expect(spanish).not.toMatch(forbidden);
+        expect(english).not.toMatch(forbidden);
+      });
+
+      it('should not throw when there is no window to open, as on the server', async () => {
+        await fillValid();
+        Object.defineProperty(doc(), 'defaultView', { value: null, configurable: true });
+
+        try {
+          await expectAsync(submit()).toBeResolved();
+        } finally {
+          delete (doc() as { defaultView?: unknown }).defaultView;
+        }
+        expect(el.querySelector('[aria-live="polite"] a')).not.toBeNull();
+      });
     });
   });
 });

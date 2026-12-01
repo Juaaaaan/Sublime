@@ -120,7 +120,47 @@
     "whatsapp": "Escríbenos por WhatsApp",
     "emailLink": "Escríbenos por correo",
     "image_alt": "Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre una mesa verde azulada",
-    "newTab": "(se abre en una pestaña nueva)"
+    "newTab": "(se abre en una pestaña nueva)",
+    "form": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "phoneHint": "Para poder llamarte o escribirte por WhatsApp si hace falta.",
+      "phonePlaceholder": "612 345 678",
+      "subject": "Asunto",
+      "subjectPlaceholder": "Selecciona un motivo…",
+      "message": "Mensaje",
+      "submit": "Abrir WhatsApp con mi mensaje"
+    },
+    "subjects": {
+      "general": "Consulta general",
+      "custom": "Pieza personalizada",
+      "workshops": "Talleres",
+      "totes": "Tote bags"
+    },
+    "errors": {
+      "nameRequired": "Escribe tu nombre.",
+      "emailRequired": "Escribe tu correo electrónico.",
+      "emailInvalid": "Escribe un correo con el formato nombre@dominio.es.",
+      "phoneRequired": "Escribe tu teléfono.",
+      "phoneInvalid": "Escribe un teléfono de 9 a 15 cifras; puede llevar espacios y un + al principio.",
+      "subjectRequired": "Elige un asunto.",
+      "messageRequired": "Escribe tu mensaje.",
+      "tooLong": "Es demasiado largo: el máximo son {{max}} caracteres."
+    },
+    "dataNote": "Al pulsar el botón se abre WhatsApp con tu mensaje ya escrito. Esta web no guarda tus datos.",
+    "sent": {
+      "body": "Se ha abierto WhatsApp con tu mensaje escrito. Tu consulta nos llega cuando pulses enviar allí.",
+      "again": "Abrir WhatsApp de nuevo"
+    },
+    "draft": {
+      "greeting": "Hola, os escribo desde la web de Sublime.",
+      "name": "Nombre",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "subject": "Asunto",
+      "message": "Mensaje"
+    }
   },
   "common": {
     "loading": "Cargando…",

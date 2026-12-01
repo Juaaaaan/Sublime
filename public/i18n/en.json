@@ -120,7 +120,47 @@
     "whatsapp": "Message us on WhatsApp",
     "emailLink": "Email us",
     "image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on a teal table",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "phoneHint": "So we can call you or message you on WhatsApp if needed.",
+      "phonePlaceholder": "612 345 678",
+      "subject": "Subject",
+      "subjectPlaceholder": "Choose a reason…",
+      "message": "Message",
+      "submit": "Open WhatsApp with my message"
+    },
+    "subjects": {
+      "general": "General enquiry",
+      "custom": "Custom piece",
+      "workshops": "Workshops",
+      "totes": "Tote bags"
+    },
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Enter an email in the form name@domain.com.",
+      "phoneRequired": "Enter your phone number.",
+      "phoneInvalid": "Enter a phone number of 9 to 15 digits; spaces and a leading + are fine.",
+      "subjectRequired": "Choose a subject.",
+      "messageRequired": "Write your message.",
+      "tooLong": "This is too long: the maximum is {{max}} characters."
+    },
+    "dataNote": "Pressing the button opens WhatsApp with your message already written. This site does not store your details.",
+    "sent": {
+      "body": "WhatsApp has opened with your message written. Your enquiry reaches us when you press send there.",
+      "again": "Open WhatsApp again"
+    },
+    "draft": {
+      "greeting": "Hello, I am writing from the Sublime website.",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "subject": "Subject",
+      "message": "Message"
+    }
   },
   "common": {
     "loading": "Loading…",

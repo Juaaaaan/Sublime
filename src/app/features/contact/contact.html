@@ -10,9 +10,101 @@
     </header>
 
     <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-lg">
-      <!-- Columna del formulario (grupo 3). Mientras no exista, solo el aviso: nada que parezca enviar. -->
       <div class="lg:col-span-7">
-        <app-callout>{{ t('contact.legalNotice') }}</app-callout>
+        <form
+          class="flex flex-col gap-md rounded-field border border-outline-variant bg-surface-container-lowest p-md shadow-raised sm:p-8 md:p-10"
+          [formGroup]="form"
+          (ngSubmit)="onSubmit()"
+        >
+          @let nameError = errorKeys().name;
+          @let emailError = errorKeys().email;
+          @let phoneError = errorKeys().phone;
+          @let subjectError = errorKeys().subject;
+          @let messageError = errorKeys().message;
+
+          <div class="grid grid-cols-1 gap-md md:grid-cols-2">
+            <app-input
+              [id]="ids.name"
+              [label]="t('contact.form.name')"
+              [required]="true"
+              [value]="values().name ?? ''"
+              [error]="nameError && t(nameError, { max: max.name })"
+              (valueChange)="setValue('name', $event)"
+            />
+            <app-input
+              [id]="ids.email"
+              type="email"
+              [label]="t('contact.form.email')"
+              [required]="true"
+              [value]="values().email ?? ''"
+              [error]="emailError && t(emailError, { max: max.email })"
+              (valueChange)="setValue('email', $event)"
+            />
+          </div>
+
+          <app-input
+            [id]="ids.phone"
+            type="tel"
+            [label]="t('contact.form.phone')"
+            [placeholder]="t('contact.form.phonePlaceholder')"
+            [hint]="t('contact.form.phoneHint')"
+            [required]="true"
+            [value]="values().phone ?? ''"
+            [error]="phoneError && t(phoneError, { max: max.phone })"
+            (valueChange)="setValue('phone', $event)"
+          />
+
+          <app-select
+            [id]="ids.subject"
+            [label]="t('contact.form.subject')"
+            [placeholder]="t('contact.form.subjectPlaceholder')"
+            [options]="subjectOptions()"
+            [required]="true"
+            [value]="values().subject ?? ''"
+            [error]="subjectError && t(subjectError)"
+            (valueChange)="setValue('subject', $event)"
+          />
+
+          <app-text-area
+            [id]="ids.message"
+            [label]="t('contact.form.message')"
+            [rows]="5"
+            [maxLength]="max.message"
+            [required]="true"
+            [value]="values().message ?? ''"
+            [error]="messageError && t(messageError, { max: max.message })"
+            (valueChange)="setValue('message', $event)"
+          />
+
+          <app-callout>{{ t('contact.legalNotice') }}</app-callout>
+
+          <!--
+            El frame pide el boton a ancho completo solo en movil (riesgo 6). `app-button` solo
+            ofrece `fullWidth` fijo y no hay entrada responsiva; se queda con su ancho natural.
+          -->
+          <div>
+            <app-button type="submit">{{ t('contact.form.submit') }}</app-button>
+          </div>
+
+          <p class="text-label-sm text-secondary">{{ t('contact.dataNote') }}</p>
+
+          <div aria-live="polite">
+            @if (draftUrl(); as url) {
+              <div class="flex flex-col gap-xs border-t border-outline-variant pt-md">
+                <p class="text-body-sm text-on-surface">{{ t('contact.sent.body') }}</p>
+                <a
+                  [href]="url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="self-start text-body-sm font-semibold text-secondary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {{ t('contact.sent.again') }}
+                  <span class="sr-only">{{ t('contact.newTab') }}</span>
+                </a>
+              </div>
+            }
+          </div>
+        </form>
       </div>
 
       <aside class="flex flex-col gap-md lg:col-span-5">

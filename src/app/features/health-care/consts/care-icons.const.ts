@@ -94,12 +94,7 @@ export const CARE_ICONS = {
     'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
     'M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
   ],
-  'package-return': [
-    'M3 8 12 3l9 5v8l-9 5-9-5z',
-    'M3 8l9 5 9-5',
-    'M12 13v8',
-    'M7.5 5.5l9 5',
-  ],
+  'package-return': ['M3 8 12 3l9 5v8l-9 5-9-5z', 'M3 8l9 5 9-5', 'M12 13v8', 'M7.5 5.5l9 5'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type CareIconId = keyof typeof CARE_ICONS;

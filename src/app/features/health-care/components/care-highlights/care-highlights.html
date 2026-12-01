@@ -1,0 +1,29 @@
+<!--
+  Banda de tres valores. El frame pone un `<h2>` en cada valor, antes de las tarjetas de
+  linea: daria un esquema invertido. Aqui es una lista con un unico `<h2 class="sr-only">`
+  (el patron de `guarantees.title` de la portada) y los titulos son `<p>`.
+  Tres columnas desde `md:` (768), no desde `lg:`.
+-->
+<section class="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-6 md:p-8">
+  <h2 class="sr-only">{{ titleKey | transloco }}</h2>
+  <ul class="grid grid-cols-1 items-center gap-6 md:grid-cols-3">
+    @for (item of items; track item.id) {
+      <li class="flex items-start gap-sm">
+        <span
+          class="flex size-12 shrink-0 items-center justify-center rounded shadow-raised"
+          [class]="item.tone"
+        >
+          <app-care-icon [icon]="item.icon" [size]="24" />
+        </span>
+        <div>
+          <p class="mb-0.5 text-label-md font-bold uppercase tracking-label-md text-deep-moss">
+            {{ key(item.id, 'title') | transloco }}
+          </p>
+          <p class="text-label-sm leading-normal text-on-surface-variant md:text-body-sm">
+            {{ key(item.id, 'text') | transloco }}
+          </p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

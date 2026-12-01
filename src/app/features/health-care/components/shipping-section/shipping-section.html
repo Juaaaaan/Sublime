@@ -1,0 +1,93 @@
+<!--
+  Seccion oscura. Los tres titulos (dos tarjetas y la fila) son `<h3>` hijos del `<h2>`; el
+  frame los ponia en `<span>`/`<strong>`. No hay `backdrop-blur`: detras hay un color plano.
+-->
+<section class="rounded-2xl bg-deep-moss p-8 text-on-primary shadow-raised md:p-12">
+  <div class="mx-auto max-w-4xl">
+    <div class="mb-8 text-center">
+      <app-care-pill variant="shipping" class="mb-3">{{
+        key('eyebrow') | transloco
+      }}</app-care-pill>
+      <h2 class="mb-xs text-h3 font-extrabold md:text-h2">{{ key('title') | transloco }}</h2>
+      <p class="mx-auto max-w-lead-lg text-body-sm leading-relaxed text-forest-mist">
+        {{ key('intro') | transloco }}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div
+        class="flex flex-col justify-between rounded-lg border border-on-primary/15 bg-on-primary/10 p-6"
+      >
+        <div>
+          <div class="mb-3 flex items-center justify-between">
+            <h3 class="text-label-sm font-bold uppercase tracking-eyebrow text-forest-mist">
+              {{ key('mainland', 'title') | transloco }}
+            </h3>
+            <app-care-icon icon="truck" [size]="24" class="text-secondary-fixed" />
+          </div>
+          <p class="mb-1 text-h2 font-extrabold tracking-normal text-on-primary">
+            {{ key('mainland', 'time') | transloco: { min: hours.min, max: hours.max } }}
+          </p>
+          <p class="mb-3 text-label-sm font-bold leading-normal text-secondary-fixed">
+            {{ key('mainland', 'rate') | transloco: rateParams() }}
+          </p>
+          <p class="mb-sm text-label-sm leading-relaxed text-forest-mist/90">
+            {{ key('mainland', 'text') | transloco }}
+          </p>
+        </div>
+        <p
+          class="border-t border-on-primary/10 pt-3 text-label-sm leading-normal text-on-primary/70"
+        >
+          {{ key('mainland', 'foot') | transloco }}
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col justify-between rounded-lg border border-on-primary/15 bg-on-primary/10 p-6"
+      >
+        <div>
+          <div class="mb-3 flex items-center justify-between">
+            <h3 class="text-label-sm font-bold uppercase tracking-eyebrow text-forest-mist">
+              {{ key('hand', 'title') | transloco }}
+            </h3>
+            <app-care-icon icon="map-pin" [size]="24" class="text-secondary-fixed" />
+          </div>
+          <p class="mb-xs text-h2 font-extrabold tracking-normal text-on-primary">
+            {{ key('hand', 'figure') | transloco }}
+          </p>
+          <p class="mb-sm text-label-sm leading-relaxed text-forest-mist/90">
+            @if (towns().length) {
+              {{ key('hand', 'towns_before') | transloco }}<strong>{{ townList() }}</strong
+              >{{ key('hand', 'towns_after') | transloco }}
+            } @else {
+              {{ key('hand', 'text') | transloco }}
+            }
+          </p>
+        </div>
+        <p
+          class="border-t border-on-primary/10 pt-3 text-label-sm leading-normal text-on-primary/70"
+        >
+          {{ key('hand', 'foot') | transloco }}
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="mt-6 flex flex-col items-start gap-sm rounded-lg border border-on-primary/15 bg-on-primary/10 p-5 text-forest-mist sm:flex-row sm:items-center"
+    >
+      <span
+        class="flex size-10 shrink-0 items-center justify-center rounded border border-forest-mist/20 bg-surface-container-highest/20 text-secondary-fixed"
+      >
+        <app-care-icon icon="package-return" [size]="20" />
+      </span>
+      <div class="flex-1 text-label-sm leading-relaxed md:text-body-sm">
+        <h3 class="mb-0.5 block text-label-sm font-bold uppercase tracking-label text-on-primary">
+          {{ key('returns', 'title') | transloco }}
+        </h3>
+        <p class="text-label-sm leading-relaxed text-forest-mist/90">
+          {{ key('returns', 'text') | transloco }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

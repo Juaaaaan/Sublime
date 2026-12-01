@@ -1,0 +1,76 @@
+<!--
+  Tarjeta de linea. Dos columnas 4/8 sin hueco desde `lg:` (1024), apilada por debajo; los
+  consejos van a dos columnas desde `md:` (768). La caja de tiempo queda pegada al fondo de la
+  columna izquierda (`justify-between`), que se estira a la altura de la derecha.
+-->
+<article
+  class="overflow-hidden rounded-lg border border-outline-variant/70 bg-surface-container-lowest shadow-raised"
+>
+  <div class="grid grid-cols-1 gap-0 lg:grid-cols-12">
+    <div
+      class="flex flex-col justify-between border-b border-outline-variant/60 bg-surface-container-lowest p-6 md:p-8 lg:col-span-4 lg:border-b-0 lg:border-r"
+    >
+      <div>
+        <app-care-pill variant="line" class="mb-3">{{ key('badge') | transloco }}</app-care-pill>
+        <h2 class="mb-1 text-h3 font-bold text-deep-moss">{{ key('title') | transloco }}</h2>
+        <p class="mb-3 text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
+          {{ key('subtitle') | transloco }}
+        </p>
+        <p class="mb-6 text-body-sm leading-relaxed text-on-surface-variant">
+          {{ key('description') | transloco }}
+        </p>
+      </div>
+      <div class="rounded border border-outline-variant/50 bg-surface-container-low p-4">
+        <span class="mb-1 block text-label-sm font-bold uppercase tracking-label text-secondary">
+          {{ timeLabelKey | transloco }}
+        </span>
+        <div class="flex items-baseline gap-xs">
+          <span class="text-h2 font-extrabold tracking-normal text-deep-moss"
+            >{{ line().days.min }}-{{ line().days.max }}</span
+          >
+          <span class="text-body-sm font-bold text-on-surface">{{ unitKey | transloco }}</span>
+        </div>
+        @if (line().maxDaysNote; as maxDays) {
+          <div class="mt-0.5 text-label-sm font-medium leading-normal text-secondary">
+            {{ maxNoteKey | transloco: { days: maxDays } }}
+          </div>
+        }
+        <div
+          class="mt-xs border-t border-outline-variant/40 pt-xs text-label-sm leading-normal text-on-surface-variant"
+        >
+          {{ key('detail') | transloco }}
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col justify-between p-6 md:p-8 lg:col-span-8">
+      <div>
+        <h3 class="mb-sm text-title-sm font-bold text-deep-moss">
+          {{ key('care_title') | transloco }}
+        </h3>
+        <ul class="grid grid-cols-1 gap-sm text-body-sm text-on-surface-variant md:grid-cols-2">
+          @for (tip of line().tips; track tip.id) {
+            <li
+              class="flex items-start gap-3 rounded border border-outline-variant/30 bg-surface-container-low/50 p-3.5"
+            >
+              <app-care-icon [icon]="tip.icon" [size]="18" class="mt-0.5 text-deep-moss" />
+              <div>
+                <strong class="mb-0.5 block text-body-sm font-bold text-deep-moss">{{
+                  key('tips', tip.id, 'title') | transloco
+                }}</strong>
+                <p class="text-label-sm leading-relaxed">
+                  {{ key('tips', tip.id, 'text') | transloco }}
+                </p>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+      <p
+        class="mt-sm border-t border-outline-variant/40 pt-3 text-label-sm font-medium leading-normal text-secondary"
+      >
+        <strong class="font-bold">{{ tipLabelKey | transloco }}</strong>
+        {{ key('final_tip') | transloco }}
+      </p>
+    </div>
+  </div>
+</article>

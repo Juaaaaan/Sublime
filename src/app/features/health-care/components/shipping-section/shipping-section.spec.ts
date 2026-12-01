@@ -1,0 +1,172 @@
+import { provideZonelessChangeDetection } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+
+import { TRANSLOCO_CONST_CONFIG } from '../../../../shared/consts/translations/transloco.const';
+import { px, renderAt, waitForProjectStyles } from '../../testing/measure';
+import { ShippingSection } from './shipping-section';
+
+describe('ShippingSection', () => {
+  let fixture: ComponentFixture<ShippingSection>;
+
+  const el = () => fixture.nativeElement as HTMLElement;
+  const wrapped = () => `<div class="mx-auto max-w-content px-10">${el().outerHTML}</div>`;
+  const text = () => (el().textContent ?? '').replace(/\s+/g, ' ');
+  // `\s` incluye el espacio duro que `Intl` pone entre la cifra y el simbolo del euro.
+  const normalized = () => text();
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ShippingSection, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [provideZonelessChangeDetection()],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ShippingSection);
+    document.body.appendChild(el());
+    await fixture.whenStable();
+    await waitForProjectStyles();
+  });
+
+  afterEach(() => el().remove());
+
+  describe('content', () => {
+    it('should show the mainland time, fee and free threshold from the data', () => {
+      expect(normalized()).toContain('24 - 72 h');
+      expect(normalized()).toContain('3,99 € (envío gratis en pedidos desde 45 €)');
+    });
+
+    it('should write the amounts in the format of the active language', async () => {
+      TestBed.inject(TranslocoService).setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(text()).toContain('€3.99 (free shipping on orders from €45)');
+      expect(text()).not.toContain('3,99');
+    });
+
+    it('should say the hand delivery is arranged first, and name no place', () => {
+      expect(normalized()).toContain('acordando contigo el punto y el horario');
+      expect(el().querySelectorAll('strong').length).toBe(0);
+      expect(normalized()).not.toMatch(/madrid|perales|tielmes|morata|arganda/i);
+    });
+
+    it('should paint the towns in bold only when the data holds some', async () => {
+      fixture.componentRef.setInput('towns', ['Alpha', 'Beta', 'Gamma']);
+      await fixture.whenStable();
+
+      const strong = el().querySelector('strong') as HTMLElement;
+      expect(strong.textContent).toBe('Alpha, Beta y Gamma');
+      expect(normalized()).toContain('el punto y el horario en Alpha, Beta y Gamma.');
+
+      fixture.componentRef.setInput('towns', []);
+      await fixture.whenStable();
+      expect(el().querySelector('strong')).toBeNull();
+    });
+
+    it('should state the rule for custom pieces', () => {
+      expect(normalized()).toContain(
+        'Las piezas personalizadas no admiten devolución, salvo desperfecto en el transporte.',
+      );
+    });
+
+    it('should have one h2 and three h3, and no control at all', () => {
+      expect(el().querySelectorAll('h2').length).toBe(1);
+      expect(el().querySelectorAll('h3').length).toBe(3);
+      expect(el().querySelectorAll('button, a, [role="dialog"], [tabindex]').length).toBe(0);
+      expect(normalized()).not.toMatch(/pdf|políticas completas/i);
+    });
+
+    it('should promise nothing the shop has not confirmed', () => {
+      expect(normalized()).not.toMatch(/seguimiento|biodegrad|solución inmediata/i);
+    });
+  });
+
+  describe('layout at 1280px', () => {
+    it('should measure the section, the two cards and the returns row', async () => {
+      const { doc, view, dispose } = await renderAt(wrapped(), 1280);
+
+      try {
+        const section = doc.querySelector('section') as HTMLElement;
+        const sectionStyle = view.getComputedStyle(section);
+        expect(section.getBoundingClientRect().width).toBe(1120);
+        expect(sectionStyle.paddingLeft).toBe('48px');
+        expect(sectionStyle.borderTopLeftRadius).toBe('16px');
+
+        const inner = section.firstElementChild as HTMLElement;
+        expect(inner.getBoundingClientRect().width).toBe(896);
+
+        const grid = inner.querySelector('.grid') as HTMLElement;
+        const cards = Array.from(grid.children) as HTMLElement[];
+        expect(cards.length).toBe(2);
+        for (const card of cards) {
+          expect(card.getBoundingClientRect().width).toBe(436);
+          expect(view.getComputedStyle(card).paddingLeft).toBe('24px');
+          expect(view.getComputedStyle(card).borderTopLeftRadius).toBe('8px');
+        }
+        expect(view.getComputedStyle(grid).columnGap).toBe('24px');
+
+        const row = grid.nextElementSibling as HTMLElement;
+        const rowStyle = view.getComputedStyle(row);
+        expect(rowStyle.paddingLeft).toBe('20px');
+        expect(rowStyle.marginTop).toBe('24px');
+        expect(rowStyle.flexDirection).toBe('row');
+        const box = row.firstElementChild as HTMLElement;
+        expect(box.getBoundingClientRect().width).toBe(40);
+        expect(box.getBoundingClientRect().height).toBe(40);
+
+        const figure = cards[0].querySelector('p') as HTMLElement;
+        expect(view.getComputedStyle(figure).fontSize).toBe('32px');
+        const footNote = cards[0].lastElementChild as HTMLElement;
+        expect(view.getComputedStyle(footNote).paddingTop).toBe('12px');
+        expect(view.getComputedStyle(footNote).fontSize).toBe('12px');
+        expect(px(view.getComputedStyle(footNote).lineHeight)).toBeGreaterThan(12);
+      } finally {
+        dispose();
+      }
+    });
+
+    it('should centre the header in a 576px column', async () => {
+      const { doc, view, dispose } = await renderAt(wrapped(), 1280);
+
+      try {
+        const intro = doc.querySelector('h2')!.nextElementSibling as HTMLElement;
+        expect(intro.getBoundingClientRect().width).toBe(576);
+        expect(view.getComputedStyle(intro.parentElement!).textAlign).toBe('center');
+        expect(view.getComputedStyle(doc.querySelector('h2')!).marginBottom).toBe('8px');
+      } finally {
+        dispose();
+      }
+    });
+  });
+
+  describe('layout at 480px', () => {
+    it('should stack the cards and the returns row without overflowing', async () => {
+      const { doc, view, dispose } = await renderAt(wrapped(), 480);
+
+      try {
+        const grid = doc.querySelector('.grid') as HTMLElement;
+        expect(view.getComputedStyle(grid).gridTemplateColumns.split(' ').length).toBe(1);
+        expect(view.getComputedStyle(doc.querySelector('section')!).paddingLeft).toBe('32px');
+        const row = grid.nextElementSibling as HTMLElement;
+        expect(view.getComputedStyle(row).flexDirection).toBe('column');
+        expect(doc.documentElement.scrollWidth).toBeLessThanOrEqual(480);
+      } finally {
+        dispose();
+      }
+    });
+  });
+
+  describe('layout at 800px', () => {
+    it('should keep two cards and put the returns row in a line from sm', async () => {
+      const { doc, view, dispose } = await renderAt(wrapped(), 800);
+
+      try {
+        const grid = doc.querySelector('.grid') as HTMLElement;
+        expect(view.getComputedStyle(grid).gridTemplateColumns.split(' ').length).toBe(2);
+        const row = grid.nextElementSibling as HTMLElement;
+        expect(view.getComputedStyle(row).flexDirection).toBe('row');
+      } finally {
+        dispose();
+      }
+    });
+  });
+});

@@ -133,6 +133,33 @@ Espaciado: `gutter` 24px, `margin-safe` 32px, `container-max` 1200px, `section-g
 | Título | **18px peso 600** → `text-title-sm` |
 | Texto | **14px** → `text-body-sm`, 4px debajo |
 
+### Estructura y espaciado reales del frame (autoridad; sustituye a los resúmenes de arriba si discrepan)
+
+**Por qué existe esta sección.** Las tablas de arriba resumían cada bloque y perdían tres cosas que
+el HTML del frame sí tiene: el `space-y-*` del contenedor padre (que da margen a *cada hijo*), el
+relleno propio de algunos hijos (`pt-2`, `pt-6`) y **la dirección de las filas** (qué va al lado de
+qué). Costó un CTA pegado a la entradilla y dos huecos intercambiados en contacto, con la puerta en
+verde. Lo que sigue está leído del HTML de la pantalla `09d998926bb6412db558fd5451572a06`, hijo por
+hijo. **Si una fila de arriba contradice esta sección, manda esta.**
+
+**Puntos de ruptura.** El frame no usa solo `lg:` (1024px): la cabecera y el mosaico de
+«Botanical Elements», la rejilla de «Latest Release» y los filtros pasan a fila en **`md:` (768px)**;
+el hero, la galería del taller, «Craft as Relaxation» y la tarjeta de garantías en `lg:`. Un
+mosaico que solo cambia en `lg:` se ve apilado entre 768 y 1023px, donde el frame ya está en rejilla.
+
+**Antecabezas (todas).** `label-sm uppercase` con **`tracking-widest`**, que en el Tailwind del frame
+son **0.1em (1,2px a 12px)**, no 0.25em. Es el valor de `tracking-eyebrow`. El token
+`tracking-eyebrow-wide` (0.25em) salió de otra pantalla y **no debe usarse**. Pesos: la del hero
+`font-extrabold` (800), el resto `font-bold` (700).
+
+| Sección | Estructura real |
+| --- | --- |
+| **3 · Botanical Elements** | Sección `py-16`. **Cabecera: `flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8`**: a la izquierda título (antecabeza + h2 con `mt-1`) y **a la derecha, en la misma fila, las píldoras** (`flex flex-wrap gap-2`) alineadas por abajo. Bajo `md:` van apiladas con **16px** entre título y píldoras. 32px hasta el mosaico. Mosaico `grid-cols-1 md:grid-cols-12 gap-6`, tarjetas `md:col-span-7` y `md:col-span-5`. Texto de la tarjeta en un bloque `p-8` con antecabeza → h3 (`mt-1`) → descripción (`mt-1`) → enlace (`mt-4`). |
+| **4 · Latest Release** | Sección `py-16`. Cabecera **siempre en fila** (`flex items-center justify-between mb-8`): título a la izquierda, enlace «ver todas» a la derecha. Rejilla `grid-cols-1 md:grid-cols-3 gap-8`. **La tarjeta no tiene relleno propio** (`flex flex-col`, sin `p-*`): la imagen (`aspect-square`) ocupa **todo el ancho de la columna** y el texto va debajo alineado con sus bordes. Cuerpo `pt-4 flex flex-col space-y-1` (16px arriba, **4px** entre bloques): fila nombre + precio (`flex items-baseline justify-between`), descripción en itálica, y las muestras de acabado con `pt-2`. |
+| **5 · En el taller** | Sección `py-16 lg:py-24`. **Cabecera `flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12`**; el bloque izquierdo es **`space-y-2`: 8px** entre antecabeza, h2 y entradilla (no 24). Entradilla `body-lg` itálica con **`max-w-xl` = 576px** (en el Tailwind del frame; aquí `max-w-xl` compilaría a 80px, hace falta un token propio). Galería `grid-cols-1 gap-6 lg:grid-cols-12`; CTA `mt-12 flex flex-col sm:flex-row items-center justify-center gap-4`. |
+| **6 · Craft as Relaxation** | Sección `py-16`; rejilla `lg:grid-cols-12 gap-12 items-center`. Columna de texto `flex flex-col space-y-6` (24px entre hijos): **[antecabeza + h2 (`mt-1`) + cita (`mt-1`)]**, cuerpo, **lista de proceso `space-y-4 pt-2`** y **enlace `pt-2`**. Huecos reales: cabecera→cuerpo 24, **cuerpo→proceso 32** (24+8), **proceso→enlace 32** (24+8). Cada paso `flex items-start gap-4`: número `pt-0.5`, título 16px/600, texto 14px. |
+| **7 · Garantías** | Sección `pt-12 pb-20`; tarjeta `rounded-xl p-8 lg:p-12`; rejilla `md:grid-cols-3 gap-8`; cada elemento `flex items-start gap-4`: caja de icono 48×48 y bloque con título 18px/600 y texto 14px con `mt-1`. |
+
 ### Lo que el diseño pide y nuestras reglas prohíben
 
 | En el diseño | Por qué no vale | Traducción |

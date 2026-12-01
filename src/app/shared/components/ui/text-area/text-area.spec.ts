@@ -290,6 +290,32 @@ describe('TextArea', () => {
       expect(nativeEl.textContent).toContain('5 / 100');
     });
 
+    it('should keep the counter on one line even beside a long hint in a narrow column', () => {
+      fixture.componentRef.setInput('maxLength', 600);
+      fixture.componentRef.setInput(
+        'hint',
+        'Cuanto más nos cuentes, mejor podremos orientarte con tu idea',
+      );
+      fixture.detectChanges();
+      const host: HTMLElement = fixture.nativeElement;
+      document.body.appendChild(host);
+      host.style.display = 'block';
+      host.style.width = '180px';
+      try {
+        const counter = Array.from(host.querySelectorAll('span')).find((span) =>
+          span.textContent?.includes('/ 600'),
+        ) as HTMLElement;
+        const style = getComputedStyle(counter);
+
+        expect(style.whiteSpace).toBe('nowrap');
+        expect(counter.getBoundingClientRect().height).toBeLessThan(
+          parseFloat(style.lineHeight) * 1.5,
+        );
+      } finally {
+        host.remove();
+      }
+    });
+
     it('should show 0 / maxLength when value is empty', () => {
       fixture.componentRef.setInput('maxLength', 100);
       fixture.detectChanges();

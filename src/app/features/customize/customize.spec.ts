@@ -390,6 +390,22 @@ describe('Customize', () => {
       expect(link.querySelector('.sr-only')?.textContent).toContain('se abre en una pestaña nueva');
     });
 
+    it('should drop the panel when the description or the category changes, so the link never points at an old draft', async () => {
+      await type(DESCRIPTION);
+      await submit();
+      expect(live().querySelector('a')).not.toBeNull();
+
+      await type('Otra idea distinta');
+      expect(live().querySelector('a')).toBeNull();
+      expect(live().textContent).not.toContain('Hemos intentado abrir');
+
+      await submit();
+      expect(live().querySelector('a')).not.toBeNull();
+      radios()[1].click();
+      await fixture.whenStable();
+      expect(live().querySelector('a')).toBeNull();
+    });
+
     it('should keep what the person wrote and chose', async () => {
       radios()[1].click();
       await fixture.whenStable();

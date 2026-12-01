@@ -85,11 +85,17 @@ export class Customize {
     return errors['required'] ? 'customize.errors.descriptionRequired' : 'customize.errors.tooLong';
   });
 
+  /**
+   * Cambiar cualquier campo retira el panel: su enlace reabre el borrador del ultimo envio y no
+   * debe apuntar a algo distinto de lo que muestra el formulario.
+   */
   setCategory(value: string): void {
+    this.draftUrl.set(null);
     this.form.controls.category.setValue(value);
   }
 
   setDescription(value: string): void {
+    this.draftUrl.set(null);
     this.form.controls.description.setValue(value);
   }
 

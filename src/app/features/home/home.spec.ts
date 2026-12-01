@@ -110,6 +110,26 @@ describe('Home', () => {
     expect(el().querySelectorAll('[tabindex]:not(a):not(button)').length).toBe(0);
   });
 
+  /**
+   * El orden de las siete secciones del frame WEB: hero, cita, Elements, Latest Release,
+   * «En el taller», «El oficio como calma» y la banda de garantias.
+   */
+  it('should lay the sections out in the order of the WEB frame', () => {
+    const order = Array.from(el().querySelector('#rc-home')!.children).map((n) =>
+      n.tagName.toLowerCase(),
+    );
+
+    expect(order).toEqual([
+      'app-hero',
+      'app-quote-band',
+      'app-category-tabs',
+      'app-featured-products',
+      'app-workshop',
+      'app-craft-relaxation',
+      'app-guarantees-band',
+    ]);
+  });
+
   // Requirement: The home page says what the shop sells
   // Scenario: Product lines are on the page
   /**

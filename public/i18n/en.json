@@ -74,6 +74,20 @@
     "link": "See the pieces",
     "image_alt": "Dried lavender, pliers and a brush beside two resin pieces with gold leaf, on the workshop table"
   },
+  "guarantees": {
+    "delivery": {
+      "title": "Delivery",
+      "text": "Tell us which piece you like and we will agree how you receive it."
+    },
+    "packaging": {
+      "title": "Packaging",
+      "text": "Each piece is prepared with care for the journey."
+    },
+    "direct": {
+      "title": "Direct contact",
+      "text": "For any question, write to us from the contact page."
+    }
+  },
   "elements": {
     "eyebrow": "The catalogue",
     "title": "Botanicals, piece by piece",

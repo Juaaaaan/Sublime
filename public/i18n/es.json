@@ -74,6 +74,20 @@
     "link": "Ver las piezas",
     "image_alt": "Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre la mesa del taller"
   },
+  "guarantees": {
+    "delivery": {
+      "title": "Entrega",
+      "text": "Cuéntanos qué pieza te interesa y acordamos cómo recibirla."
+    },
+    "packaging": {
+      "title": "Embalaje",
+      "text": "Cada pieza se prepara con cuidado para el viaje."
+    },
+    "direct": {
+      "title": "Trato directo",
+      "text": "Para cualquier duda, escríbenos desde la página de contacto."
+    }
+  },
   "elements": {
     "eyebrow": "El catálogo",
     "title": "Lo botánico, pieza a pieza",

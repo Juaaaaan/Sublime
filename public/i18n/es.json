@@ -150,7 +150,7 @@
     },
     "dataNote": "Al pulsar el botón se abre WhatsApp con tu mensaje ya escrito. Esta web no guarda tus datos.",
     "sent": {
-      "body": "Se ha abierto WhatsApp con tu mensaje escrito. Tu consulta nos llega cuando pulses enviar allí.",
+      "body": "Hemos intentado abrir WhatsApp con tu mensaje escrito. Si no se ha abierto, usa el enlace de abajo. Tu consulta nos llega cuando pulses enviar allí.",
       "again": "Abrir WhatsApp de nuevo"
     },
     "draft": {

@@ -3,8 +3,14 @@
 /**
  * `algo@algo.algo`. Mas estricto que `Validators.email` de Angular, que acepta `a@b`,
  * una direccion que no se puede usar.
+ *
+ * Las etiquetas del dominio **excluyen el punto**, de modo que cada una solo puede terminar
+ * donde hay un punto y la expresion no tiene retroceso cuadratico. La primera version usaba
+ * `[^\s@]+` para el dominio, que incluye el punto: `a@` seguido de 50 000 puntos y un espacio
+ * congelaba el hilo principal 4 segundos, porque el validador corre en cada pulsacion.
+ * Una etiqueta vacia (`a@b..co`) tampoco es una direccion.
  */
-export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 
 /** Separadores que la gente escribe en un telefono y que no son parte del numero. */
 const PHONE_SEPARATORS = /[\s.\-()]/g;
@@ -22,7 +28,9 @@ export function isValidPhone(value: string): boolean {
 }
 
 export function isValidEmail(value: string): boolean {
-  return EMAIL_PATTERN.test(value.trim());
+  const trimmed = value.trim();
+  // El tope va ANTES de la expresion: una cadena pegada de 50 000 caracteres no debe llegar a ella.
+  return trimmed.length <= CONTACT_MAX_LENGTH.email && EMAIL_PATTERN.test(trimmed);
 }
 
 /**

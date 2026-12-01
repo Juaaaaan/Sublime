@@ -41,7 +41,7 @@ Se eligió, entre cuatro, abrir `wa.me` con el mensaje escrito. Quedaron descart
 Al enviar un formulario válido se construye la URL `https://wa.me/<número>?text=<mensaje codificado>` y se abre en una pestaña nueva **desde el propio manejador del envío** (un gesto de la persona, así que el navegador no lo trata como ventana emergente no solicitada). Se abre con `DOCUMENT.defaultView?.open(...)`, nunca con `window` directo: la regla del proyecto, y en servidor `defaultView` es `null`.
 
 `window.open` con `noopener` **devuelve siempre `null`**, así que la página no puede saber si se abrió o se bloqueó. Por eso, tras el envío, aparece un panel con:
-- el texto «se ha abierto WhatsApp; tu consulta llega cuando pulses enviar allí»;
+- el texto «hemos **intentado** abrir WhatsApp con tu mensaje; si no se ha abierto, usa el enlace de abajo; tu consulta llega cuando pulses enviar allí» —«intentado» y no «abierto» porque la página no puede saberlo, y decir lo segundo sería la misma afirmación sin respaldo que se prohíbe en el spec—;
 - **un enlace «Abrir WhatsApp de nuevo»** con la misma URL, para quien tenga bloqueadas las ventanas o no tenga WhatsApp instalado.
 
 El panel es una región `aria-live="polite"`. El formulario **no se vacía**: si algo falla, la persona puede volver a intentarlo sin reescribir.

@@ -59,11 +59,11 @@ Al enviar un formulario válido, la página SHALL abrir WhatsApp dirigido al nú
 
 ### Requirement: The page never claims a message was sent
 
-Tras el envío la página SHALL decir que se ha abierto WhatsApp y que **la consulta llega cuando se pulsa enviar allí**. NO SHALL afirmar en ningún momento que el mensaje se ha enviado, recibido o entregado, porque la página no puede saberlo.
+Tras el envío la página SHALL decir que **ha intentado** abrir WhatsApp, dar un enlace por si no se abrió, y decir que **la consulta llega cuando se pulsa enviar allí**. NO SHALL afirmar que WhatsApp se abrió: con `noopener` la página no puede saberlo, y un bloqueador de ventanas lo haría falso. NO SHALL afirmar en ningún momento que el mensaje se ha enviado, recibido o entregado, porque la página no puede saberlo.
 
 #### Scenario: After submitting
-- **WHEN** se ha abierto WhatsApp tras el envío
-- **THEN** la página muestra un aviso que explica el siguiente paso, y el aviso se anuncia a tecnologías de asistencia
+- **WHEN** se ha intentado abrir WhatsApp tras el envío
+- **THEN** la página muestra un aviso que dice que lo ha intentado, ofrece el enlace para abrirlo de nuevo y explica el siguiente paso, y el aviso se anuncia a tecnologías de asistencia
 
 #### Scenario: No false confirmation
 - **WHEN** se inspecciona cualquier texto que la página muestra tras el envío

@@ -150,7 +150,7 @@
     },
     "dataNote": "Pressing the button opens WhatsApp with your message already written. This site does not store your details.",
     "sent": {
-      "body": "WhatsApp has opened with your message written. Your enquiry reaches us when you press send there.",
+      "body": "We tried to open WhatsApp with your message written. If it did not open, use the link below. Your enquiry reaches us when you press send there.",
       "again": "Open WhatsApp again"
     },
     "draft": {

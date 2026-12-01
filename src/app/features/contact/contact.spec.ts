@@ -411,6 +411,40 @@ describe('Contact', () => {
       expect(errorOf('contact-name')).toBe('Es demasiado largo: el máximo son 80 caracteres.');
     });
 
+    /**
+     * `Validators.required` solo rechaza la cadena vacia: «   » lo cruzaba y se abria WhatsApp con
+     * «Nombre: » y un mensaje en blanco. Se prueba con espacios, con un espacio no separable y con
+     * un salto de linea, que `trim()` quita todos.
+     */
+    it('should treat a name or a message made only of blanks as empty', async () => {
+      for (const blank of ['   ', '\u00a0\u00a0', ' \n ']) {
+        await fillValid();
+        await type('contact-name', blank);
+        await type('contact-message', blank);
+        await submit();
+
+        expect(errorOf('contact-name')).withContext(JSON.stringify(blank)).toBe('Escribe tu nombre.');
+        expect(errorOf('contact-message')).withContext(JSON.stringify(blank)).toBe('Escribe tu mensaje.');
+        expect(openSpy).not.toHaveBeenCalled();
+      }
+    });
+
+    it('should cap the message at exactly 500 characters, in the field and in the validation', async () => {
+      // El campo lo limita para quien escribe...
+      expect(field('contact-message').getAttribute('maxlength')).toBe('500');
+
+      // ...y la validacion, para un valor que no pasa por el teclado (pegado o programatico).
+      await fillValid();
+      await type('contact-message', 'a'.repeat(501));
+      await submit();
+      expect(openSpy).not.toHaveBeenCalled();
+      expect(errorOf('contact-message')).toBe('Es demasiado largo: el máximo son 500 caracteres.');
+
+      await type('contact-message', 'a'.repeat(500));
+      await submit();
+      expect(openSpy).toHaveBeenCalledTimes(1);
+    });
+
     it('should refuse a subject that is not one of the closed options', async () => {
       await fillValid();
       fixture.componentInstance.setValue('subject', 'hacked');
@@ -494,6 +528,22 @@ describe('Contact', () => {
         expect(notice.textContent).toContain('no queda formalizado');
         expect(lastField.compareDocumentPosition(notice) & before).toBeTruthy();
         expect(notice.compareDocumentPosition(button) & before).toBeTruthy();
+      });
+
+      /**
+       * «Esta web no guarda tus datos» es la afirmacion central del change y se comprobaba solo
+       * en espanol: quitarla de `en.json` no rompia nada.
+       */
+      it('should say that the site keeps nothing in English too', async () => {
+        TestBed.inject(TranslocoService).setActiveLang('en');
+        await fixture.whenStable();
+
+        const note = Array.from(formEl().querySelectorAll('p')).find((p) =>
+          p.textContent?.includes('does not store your details'),
+        ) as Element;
+
+        expect(note).toBeTruthy();
+        expect(note.textContent).toContain('opens WhatsApp');
       });
 
       it('should say that WhatsApp opens and that the site keeps nothing, after the button', () => {
@@ -582,7 +632,7 @@ describe('Contact', () => {
 
         const url = openSpy.calls.mostRecent().args[0];
         const link = region.querySelector('a') as HTMLAnchorElement;
-        expect(region.textContent).toContain('Se ha abierto WhatsApp');
+        expect(region.textContent).toContain('Hemos intentado abrir WhatsApp');
         expect(region.textContent).toContain('cuando pulses enviar allí');
         expect(link.getAttribute('href')).toBe(url);
         expect(link.textContent).toContain('Abrir WhatsApp de nuevo');
@@ -608,21 +658,60 @@ describe('Contact', () => {
         // Cubre genero, numero y tiempo («enviada», «enviaron», «ha llegado»): la primera version
         // solo buscaba «enviado» y «consulta enviada» se le escapaba. Los limites de palabra
         // respetan las tildes; «enviar» (la instruccion «pulsa enviar») sigue siendo valido.
+        // Es la red secundaria: la principal es la lista blanca de abajo.
         const forbidden =
-          /(?<![\p{L}])(enviad[oa]s?|envió|enviaron|recibid[oa]s?|recibió|entregad[oa]s?|entregó|llegad[oa]s?|sent|received|delivered|arrived)(?![\p{L}])/iu;
+          /(?<![\p{L}])(enviad[oa]s?|envió|enviaron|recibid[oa]s?|recibió|entregad[oa]s?|entregó|llegad[oa]s?|llegó|llegamos|hecho|listo|gracias|responderemos|sent|received|delivered|arrived|done|thanks?|gone through)(?![\p{L}])/iu;
         await fillValid();
         await submit();
         const region = el.querySelector('[aria-live="polite"]') as HTMLElement;
         const spanish = region.textContent ?? '';
-        expect(spanish).toContain('Se ha abierto');
+        expect(spanish).toContain('Hemos intentado abrir');
 
         TestBed.inject(TranslocoService).setActiveLang('en');
         await fixture.whenStable();
         const english = region.textContent ?? '';
 
-        expect(english).toContain('WhatsApp has opened');
+        expect(english).toContain('We tried to open');
         expect(spanish).not.toMatch(forbidden);
         expect(english).not.toMatch(forbidden);
+      });
+
+      /**
+       * Una lista negra siempre deja pasar la proxima forma de decirlo («tu mensaje llego y te
+       * responderemos» sobrevivio a la primera, y «gone through» a la segunda). Esta es la
+       * principal: el panel solo puede decir **exactamente** esto, y nada mas. Cambiar el texto
+       * obliga a cambiar este caso, que es lo que se quiere de la frase mas delicada de la pagina.
+       *
+       * Y la primera frase no afirma que WhatsApp se abrio: con `noopener`, `open` devuelve
+       * siempre `null`, asi que la pagina no puede saberlo (un bloqueador de ventanas lo haria
+       * falso). Dice que lo intento y da el enlace por si no se abrio.
+       */
+      it('should say exactly what the panel may say, and nothing else, in both languages', async () => {
+        await fillValid();
+        await submit();
+        const panel = el.querySelector('[aria-live="polite"] > div') as HTMLElement;
+
+        const read = () => ({
+          paragraphs: Array.from(panel.querySelectorAll('p')).map((p) => p.textContent!.trim()),
+          link: (panel.querySelector('a')!.textContent ?? '').replace(/\s+/g, ' ').trim(),
+        });
+
+        expect(read()).toEqual({
+          paragraphs: [
+            'Hemos intentado abrir WhatsApp con tu mensaje escrito. Si no se ha abierto, usa el enlace de abajo. Tu consulta nos llega cuando pulses enviar allí.',
+          ],
+          link: 'Abrir WhatsApp de nuevo (se abre en una pestaña nueva)',
+        });
+
+        TestBed.inject(TranslocoService).setActiveLang('en');
+        await fixture.whenStable();
+
+        expect(read()).toEqual({
+          paragraphs: [
+            'We tried to open WhatsApp with your message written. If it did not open, use the link below. Your enquiry reaches us when you press send there.',
+          ],
+          link: 'Open WhatsApp again (opens in a new tab)',
+        });
       });
 
       it('should not throw when there is no window to open, as on the server', async () => {

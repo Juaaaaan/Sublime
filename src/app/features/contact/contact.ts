@@ -40,6 +40,14 @@ const FIELD_IDS: Record<ContactField, string> = {
   message: 'contact-message',
 };
 
+/**
+ * `Validators.required` solo rechaza la cadena vacia: «   » lo cruzaba y abria WhatsApp con
+ * «Nombre: » y un mensaje en blanco. `trim()` quita tambien el espacio no separable y los demas
+ * espacios Unicode. Conserva la clave `required` para que los mensajes de error no cambien.
+ */
+const requiredTrimmed: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
+  String(control.value ?? '').trim() === '' ? { required: true } : null;
+
 const emailValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
   !control.value || isValidEmail(control.value) ? null : { email: true };
 
@@ -79,17 +87,17 @@ export class Contact {
   readonly max = CONTACT_MAX_LENGTH;
 
   readonly form = inject(FormBuilder).nonNullable.group({
-    name: ['', [Validators.required, Validators.maxLength(CONTACT_MAX_LENGTH.name)]],
+    name: ['', [requiredTrimmed, Validators.maxLength(CONTACT_MAX_LENGTH.name)]],
     email: [
       '',
-      [Validators.required, emailValidator, Validators.maxLength(CONTACT_MAX_LENGTH.email)],
+      [requiredTrimmed, emailValidator, Validators.maxLength(CONTACT_MAX_LENGTH.email)],
     ],
     phone: [
       '',
-      [Validators.required, phoneValidator, Validators.maxLength(CONTACT_MAX_LENGTH.phone)],
+      [requiredTrimmed, phoneValidator, Validators.maxLength(CONTACT_MAX_LENGTH.phone)],
     ],
     subject: ['', [Validators.required, subjectValidator]],
-    message: ['', [Validators.required, Validators.maxLength(CONTACT_MAX_LENGTH.message)]],
+    message: ['', [requiredTrimmed, Validators.maxLength(CONTACT_MAX_LENGTH.message)]],
   });
 
   /** Los primitivos no tienen `ControlValueAccessor`: el valor llega a ellos por esta senal. */

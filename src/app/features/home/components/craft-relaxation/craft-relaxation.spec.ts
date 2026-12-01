@@ -215,8 +215,8 @@ describe('CraftRelaxation', () => {
       expect(styles.fontSize).toBe('12px');
       expect(styles.fontWeight).toBe('700');
       expect(styles.textTransform).toBe('uppercase');
-      // tracking ancho: 0.25em sobre 12px
-      expect(parseFloat(styles.letterSpacing)).toBeCloseTo(3, 1);
+      // tracking ancho: 0.1em (tracking-widest del frame) sobre 12px
+      expect(parseFloat(styles.letterSpacing)).toBeCloseTo(1.2, 1);
       expect(channels(styles.color)).toEqual([84, 99, 76]);
     });
 

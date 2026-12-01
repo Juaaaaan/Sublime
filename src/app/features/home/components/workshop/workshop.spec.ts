@@ -168,7 +168,7 @@ describe('Workshop', () => {
       expect(e.fontSize).toBe('12px');
       expect(e.fontWeight).toBe('700');
       expect(e.textTransform).toBe('uppercase');
-      expect(parseFloat(e.letterSpacing)).toBeCloseTo(3, 1);
+      expect(parseFloat(e.letterSpacing)).toBeCloseTo(1.2, 1);
 
       expect(el().querySelectorAll('h2').length).toBe(1);
       const h = getComputedStyle(heading());

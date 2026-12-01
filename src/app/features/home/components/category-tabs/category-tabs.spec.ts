@@ -183,7 +183,7 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       expect(eyebrowStyles.fontSize).toBe('12px');
       expect(eyebrowStyles.fontWeight).toBe('700');
       expect(eyebrowStyles.textTransform).toBe('uppercase');
-      expect(parseFloat(eyebrowStyles.letterSpacing)).toBeCloseTo(3, 1);
+      expect(parseFloat(eyebrowStyles.letterSpacing)).toBeCloseTo(1.2, 1);
 
       expect(el().querySelectorAll('h2').length).toBe(1);
       const headingStyles = getComputedStyle(heading());

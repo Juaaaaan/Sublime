@@ -122,7 +122,7 @@
   --text-label-md: 0.875rem; /* 14px */
   --text-label-md--line-height: 1.2;
 
-  /* 18px SemiBold: titulo de la banda de garantias de la portada (3:2905, seccion 5).
+  /* 18px SemiBold: titulo de la banda de garantias de la portada (frame WEB, seccion 7).
      No es body-lg: ese mismo tamano va en peso 400. El diseno escribe la clase
      `headline-md` y la pisa con `text-[18px]`, que es un 24 corregido a mano. */
   --text-title-sm: 1.125rem; /* 18px */
@@ -139,11 +139,6 @@
   --tracking-label-md: 0.05em;
   --tracking-cta: 0.16em; /* 1.92px sobre 12px — etiqueta de boton */
   --tracking-eyebrow: 0.1em; /* 1.2px sobre 12px — antecabezas */
-  /* 3px sobre 12px — antecabezas de seccion de la portada (3:2905). El frame escribe
-     0.25em en el manifiesto y la rejilla de proceso, y 0.2em en «Creaciones»: dos valores
-     para el mismo elemento, que es inconsistencia del generador y no intencion. Se unifica
-     en 0.25em en vez de acunar dos tokens. */
-  --tracking-eyebrow-wide: 0.25em;
 
   /* ── Border Radius ── */
 
@@ -154,11 +149,6 @@
   --radius-lg: 0.5rem; /* 8px — product cards */
   --radius-xl: 0.75rem; /* 12px */
   --radius-chip: 0.75rem; /* 12px — chips de filtro (Figma) */
-  /* 16px — tarjetas editoriales del hero y del bento (D-7 de home-redesign).
-     La escala se quedaba en 12px y redondear 16 a 8 se ve en una tarjeta de 320px
-     de alto. Ojo: el diseno lo escribe `rounded-2xl`, y su `rounded-full` son 12px,
-     no una pildora: redefine la escala de Tailwind. */
-  --radius-card: 1rem; /* 16px */
   --radius-full: 9999px; /* pill — chips/tags */
 
   /* ── Spacing ── */
@@ -188,8 +178,8 @@
 
   /* ── Proporciones ── */
 
-  /* 4/5 — piezas de la rejilla de proceso de la portada (3:2905, seccion 4).
-     Como token y no como `aspect-[4/5]`: la misma rejilla vuelve en joyeria y tote bags. */
+  /* 4/5 — la foto del hero de la portada (frame WEB, seccion 1). Como token y no como
+     `aspect-4/5` suelto: la misma proporcion vuelve en joyeria y tote bags. */
   --aspect-reel: 4 / 5;
 
   /* ── Layout ── */

@@ -49,6 +49,7 @@ const CHECKS: Check[] = [
   C('1 Hero', 'columna de imagen: ancho (6 de 12)', 'app-hero figure', 'w', 544),
   C('1 Hero', 'antecabeza: tamano', 'app-hero p', 'fontSize', 12),
   C('1 Hero', 'antecabeza: peso', 'app-hero p', 'fontWeight', 800),
+  C('1 Hero', 'antecabeza: tracking (tracking-widest = 0.1em)', 'app-hero p', 'letterSpacing', 1.2),
   C('1 Hero', 'punto: ancho', 'app-hero p > span', 'w', 8),
   C('1 Hero', 'titular: tamano', 'app-hero h1', 'fontSize', 48),
   C('1 Hero', 'titular: peso', 'app-hero h1', 'fontWeight', 700),
@@ -65,15 +66,12 @@ const CHECKS: Check[] = [
     get: 'gapRight',
   }),
   C('1 Hero', 'separacion titular / antecabeza', 'app-hero h1', 'gapAbove', 24),
-  C('1 Hero', 'separacion subtitulo / titular', 'app-hero h1 + p', 'gapAbove', 24),
+  C('1 Hero', 'separacion subtitulo / titular (space-y-3)', 'app-hero h1 + p', 'gapAbove', 12),
   C('1 Hero', 'separacion entradilla / subtitulo', 'app-hero h1 + p + p', 'gapAbove', 24),
-  C('1 Hero', 'separacion CTA / entradilla', 'app-hero h1 + p + p + div', 'gapAbove', 24, {
-    deviation: {
-      got: 8,
-      why: 'design.md pide bloques a 24px y «8px arriba» para el CTA; hay 8px en total, sin los 24px del bloque',
-    },
-  }),
-  C('1 Hero', 'separacion cifras / CTA', 'app-hero .grid-cols-3', 'gapAbove', 24),
+  // 24 de la columna + 8 de `pt-2` propio del CTA
+  C('1 Hero', 'separacion CTA / entradilla', 'app-hero h1 + p + p + div', 'gapAbove', 32),
+  // 24 de la columna + 24 de `pt-6` propio de las cifras
+  C('1 Hero', 'separacion cifras / CTA', 'app-hero .grid-cols-3', 'gapAbove', 48),
   C('1 Hero', 'cifras: columnas', 'app-hero .grid-cols-3', 'cols', 3),
   C('1 Hero', 'cifras: gap', 'app-hero .grid-cols-3', 'columnGap', 16),
   C('1 Hero', 'cifra: tamano', 'app-hero .grid-cols-3 p', 'fontSize', 24),

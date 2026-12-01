@@ -260,7 +260,6 @@ const REQUIRED_TOKENS = [
   '--container-modal-md',
   '--shadow-ambient',
   '--container-content',
-  '--radius-card',
   '--text-title-sm',
   '--aspect-reel',
 ];

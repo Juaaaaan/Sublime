@@ -1,0 +1,79 @@
+<!--
+  Seccion 6 del frame WEB. Medidas de la tabla «6. Craft as Relaxation» de design.md:
+  seccion de 1200px con `px-margin-safe` (32px) y 64px de padding vertical; rejilla de 12
+  columnas **6 y 6** con gap de 48px en `lg`, centrada; bloques separados 24px; antecabeza
+  `label-sm` peso 700 en `text-secondary`; h2 de 48px a 4px de la antecabeza; cita de 24px en
+  italica y peso 300; cuerpo `body-lg` con interlineado holgado; lista de proceso separada
+  16px; foto en 4/3 con radio de 8px y sombra difusa.
+
+  La cita va en `text-sage-leaf` en el frame —2,77:1 sobre marfil, incumple la SC 1.4.3— y
+  aqui en `text-secondary` (6,1:1). Cero cadenas de interfaz en el marcado: todo por Transloco.
+-->
+<section class="mx-auto max-w-content px-margin-safe py-16">
+  <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-lg">
+    <!-- Columna de texto: 6 de 12 -->
+    <!--
+      `flex flex-col space-y-6` del frame: 24px entre hijos, mas el relleno propio de la lista
+      de proceso y del enlace (`pt-2` en el frame, aqui `mt-2`: mismo hueco en la caja), de modo que cuerpo -> proceso y proceso -> enlace son
+      32px. Antecabeza, h2 y cita van agrupados con 4px entre ellos.
+    -->
+    <div class="flex flex-col gap-md lg:col-span-6">
+      <div>
+        <p class="text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
+          {{ 'craft.eyebrow' | transloco }}
+        </p>
+
+        <h2 class="mt-1 text-h1 tracking-h1 text-deep-moss">{{ 'craft.title' | transloco }}</h2>
+
+        <!-- Cita de la tienda, sin comillas y sin firma: la misma regla que la banda (D-10) -->
+        <p class="mt-1 text-lead italic text-secondary">{{ 'craft.quote' | transloco }}</p>
+      </div>
+
+      <p class="text-body-lg leading-relaxed text-on-surface-variant">
+        {{ 'craft.body' | transloco }}
+      </p>
+
+      <!--
+        Lista de proceso numerada. Es un `<ol>` de verdad: el orden de los dos pasos es
+        informacion, y asi un lector de pantalla lo anuncia sin depender de las cifras. Las
+        cifras «01» y «02» van `aria-hidden` justamente por eso, para no leerlas dos veces.
+      -->
+      <ol class="mt-2 flex flex-col gap-sm">
+        @for (step of steps; track step.number) {
+          <li class="flex gap-sm">
+            <span
+              class="pt-0.5 text-label-md font-bold tracking-label-md text-deep-moss"
+              aria-hidden="true"
+            >
+              {{ step.number }}
+            </span>
+            <div>
+              <h3 class="text-body-md font-semibold text-deep-moss">
+                {{ step.titleKey | transloco }}
+              </h3>
+              <p class="mt-1 text-body-sm text-on-surface-variant">
+                {{ step.descriptionKey | transloco }}
+              </p>
+            </div>
+          </li>
+        }
+      </ol>
+
+      <!-- Enlace a una pagina que existe de verdad (D-3). Ver `craft-relaxation.const.ts`. -->
+      <a routerLink="/colecciones" [class]="linkClasses">{{ 'craft.link' | transloco }}</a>
+    </div>
+
+    <!-- Columna de imagen: 6 de 12, 4/3 con radio de 8px y sombra difusa -->
+    <figure
+      class="group relative aspect-4/3 overflow-hidden rounded-lg shadow-ambient lg:col-span-6"
+    >
+      <img
+        ngSrc="images/home/rc-relax.png"
+        fill
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        class="object-cover transition-transform duration-500 group-hover:scale-105"
+        [alt]="'craft.image_alt' | transloco"
+      />
+    </figure>
+  </div>
+</section>

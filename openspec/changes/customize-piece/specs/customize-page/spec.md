@@ -69,6 +69,22 @@ Al enviar un formulario válido, la página SHALL abrir WhatsApp dirigido al nú
 - **WHEN** se pulsa enviar con el formulario inválido
 - **THEN** no se abre ningún destino de envío
 
+### Requirement: The form comes first on narrow screens
+
+Por debajo del punto de ruptura de escritorio la página SHALL mostrar el formulario antes que la foto y la tarjeta de proceso, y en escritorio SHALL conservar la rejilla de dos columnas con la foto y la tarjeta a la izquierda (5 de 12) y el formulario a la derecha (7 de 12). La columna lateral NO SHALL contener ningún control enfocable, de modo que el orden de tabulación coincida con el visual en cualquier ancho.
+
+#### Scenario: Narrow screens put the form first
+- **WHEN** se carga la página en una pantalla estrecha
+- **THEN** el formulario aparece antes que la foto y la tarjeta de proceso, en el orden de lectura, de tabulación y visual, y queda visible en la primera pantalla
+
+#### Scenario: Desktop keeps the two columns
+- **WHEN** se carga la página en una pantalla de escritorio
+- **THEN** la foto y la tarjeta de proceso ocupan 5 columnas a la izquierda, el formulario 7 a la derecha y ambos arrancan en la misma fila
+
+#### Scenario: The side column has no controls
+- **WHEN** se inspecciona la columna lateral
+- **THEN** no contiene enlaces, botones ni campos enfocables
+
 ### Requirement: The page never claims a message was sent
 
 Tras el envío la página SHALL decir que **ha intentado** abrir WhatsApp, dar un enlace por si no se abrió, y decir que **la consulta llega cuando se pulsa enviar allí**. NO SHALL afirmar en ningún momento que el mensaje o el encargo se ha enviado, recibido, entregado o iniciado, porque la página no puede saberlo. El formulario NO SHALL vaciarse.
@@ -80,6 +96,14 @@ Tras el envío la página SHALL decir que **ha intentado** abrir WhatsApp, dar u
 #### Scenario: No false confirmation
 - **WHEN** se inspecciona cualquier texto que la página muestra tras el envío, incluida la etiqueta del botón y el aviso previo
 - **THEN** ninguno afirma que el mensaje ya ha sido enviado, recibido, entregado o que el diseño ya ha comenzado
+
+#### Scenario: Changing the form after sending
+- **WHEN** tras el envío la persona cambia la categoría o la descripción
+- **THEN** el aviso de envío y el enlace para abrir WhatsApp de nuevo desaparecen, de modo que ese enlace nunca reabre un borrador distinto de lo que muestra el formulario
+
+#### Scenario: The panel is brought into view after sending
+- **WHEN** se ha intentado abrir WhatsApp y el aviso de envío queda fuera de la pantalla
+- **THEN** la página lo desplaza a la vista sin animación, respetando la preferencia de movimiento reducido, y el foco no se mueve del control que lo tenía
 
 ### Requirement: Nothing is formalised without talking
 

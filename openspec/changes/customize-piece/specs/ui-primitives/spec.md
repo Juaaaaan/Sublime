@@ -32,3 +32,15 @@ El grupo de radios SHALL ofrecer una variante `card` en la que cada opción es u
 #### Scenario: Existing variant unchanged
 - **WHEN** se renderiza el grupo sin indicar variante
 - **THEN** el marcado y el comportamiento son los de antes de este change
+
+#### Scenario: Fast arrow presses
+- **WHEN** se pulsan dos flechas seguidas, sin esperar a que el valor vuelva a pintarse, en el grupo de radios (en cualquiera de sus variantes)
+- **THEN** la selección avanza dos opciones y no una, y el foco la acompaña
+
+### Requirement: Text area counter stays on one line
+
+El contador de caracteres del área de texto SHALL mostrarse siempre en una sola línea, sin encogerse ni partirse, aunque la pista o el mensaje de error compartan la fila en una columna estrecha.
+
+#### Scenario: Counter beside a long hint
+- **WHEN** el área de texto con límite de longitud muestra una pista larga en una columna estrecha
+- **THEN** el contador («0 / 600») permanece en una sola línea

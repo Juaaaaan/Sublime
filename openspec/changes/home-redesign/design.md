@@ -284,7 +284,14 @@ usa), pero **no se retira aquí**: su capacidad, `openspec/specs/scroll-reveal-d
 **publicada**, y retirar la directiva obliga a decidir qué pasa con esa spec (una delta
 `REMOVED` en este change, o conservarla para un uso futuro). No es evidente y no es una
 decisión de limpieza: la toma quien lleva el producto. Mientras tanto la directiva sigue ahí,
-con su spec y sus tests, y es inerte. **Pendiente de decisión del usuario.**
+con su spec y sus tests, y es inerte.
+
+**Decidido el 2026-12-01 por el usuario: se conserva.** Razón: mantenerla cuesta casi nada y las
+páginas siguientes (joyería, tote bags, talleres) pueden querer el efecto; retirarla exigiría un
+delta `REMOVED` sobre una spec publicada. **Se revisa en el change 16** (accesibilidad y
+`prefers-reduced-motion`), que es el sitio natural: es la directiva que dejaba contenido a
+opacidad 0 y vaciaba las capturas de página completa, y ahí se decide si merece seguir. No
+proponerla para borrado en limpiezas intermedias.
 
 **`MAGIC_NUMBERS.THREE`** sigue vivo (`featured-products.ts`, `products.service.ts`).
 **`rc-most_rings.png`** se borra: tras comprobar el repositorio entero, solo aparecía como

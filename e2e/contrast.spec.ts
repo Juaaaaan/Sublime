@@ -184,14 +184,22 @@ async function measure(page: Page): Promise<Omit<Row, 'viewport'>[]> {
       const { layers, photo, note } = backdrop(el, rect);
       const fgRaw = parse(style.color);
       const opacity = Number(style.opacity);
-      // Sin foto, el lienzo es el marfil de `body` (ya entra en `layers`); `ivory` solo cubre
-      // el caso de que la hoja de estilos no se haya aplicado todavia.
+      // Sin foto y sin ancestro opaco, el fondo es el lienzo de la pagina, y **no es siempre el
+      // mismo**: el fondo del `body` apunta a la variable de tema `background`, que Tailwind
+      // solo emite si algun fichero del repositorio (markdown incluido, el escaner lee todo lo
+      // que no esta en `.gitignore`) contiene su nombre completo. En el arbol limpio no la
+      // emite y el lienzo queda en blanco; con un texto suelto que la nombre, sale el marfil.
+      // Se mide contra los dos y se informa el peor. (Este comentario no escribe el nombre
+      // a proposito: escribirlo arreglaria el lienzo por accidente.)
       const bases: [number, number, number][] = photo
         ? [
             [255, 255, 255],
             [0, 0, 0],
           ]
-        : [[ivory[0], ivory[1], ivory[2]]];
+        : [
+            [ivory[0], ivory[1], ivory[2]],
+            [255, 255, 255],
+          ];
       let worst = Infinity;
       let worstFg: [number, number, number] = [0, 0, 0];
       let worstBg: [number, number, number] = [0, 0, 0];
@@ -291,10 +299,6 @@ test.describe('home contrast, computed with the SC 1.4.3 formula', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/', { waitUntil: 'networkidle' });
       await expect(page.locator('#rc-home article')).toHaveCount(3);
-      // La hoja de estilos se carga con `media="print" onload`: hasta que se aplica, el cuerpo
-      // es transparente y todo se mediria contra blanco. Se espera a que el marfil este puesto.
-      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(248, 250, 240)');
-
       const rows = (await measure(page)).map((r) => ({ ...r, viewport: width }));
       const failing = rows.filter((r) => r.ratio < r.required);
 

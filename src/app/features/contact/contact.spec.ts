@@ -598,7 +598,11 @@ describe('Contact', () => {
       });
 
       it('should never claim the message was sent, received or delivered, in both languages', async () => {
-        const forbidden = /enviado|recibido|entregado|sent|received|delivered/i;
+        // Cubre genero, numero y tiempo («enviada», «enviaron», «ha llegado»): la primera version
+        // solo buscaba «enviado» y «consulta enviada» se le escapaba. Los limites de palabra
+        // respetan las tildes; «enviar» (la instruccion «pulsa enviar») sigue siendo valido.
+        const forbidden =
+          /(?<![\p{L}])(enviad[oa]s?|envió|enviaron|recibid[oa]s?|recibió|entregad[oa]s?|entregó|llegad[oa]s?|sent|received|delivered|arrived)(?![\p{L}])/iu;
         await fillValid();
         await submit();
         const region = el.querySelector('[aria-live="polite"]') as HTMLElement;

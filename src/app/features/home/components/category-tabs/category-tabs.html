@@ -45,7 +45,10 @@
         anunciado como enlace. El cuerpo es el mismo en los dos casos.
       -->
       @if (card.route) {
-        <a [routerLink]="card.route" [class]="card.columnClasses + ' ' + cardClasses">
+        <a
+          [routerLink]="card.route"
+          [class]="card.columnClasses + ' ' + cardClasses + (card.image ? '' : ' ' + bareClasses)"
+        >
           <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
         </a>
       } @else {

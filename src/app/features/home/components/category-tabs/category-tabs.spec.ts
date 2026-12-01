@@ -13,6 +13,7 @@ class StubPage {}
 const testRoutes: Routes = [
   { path: '', component: StubPage },
   { path: 'stock', component: StubPage },
+  { path: 'tote-bags', component: StubPage },
   { path: 'colecciones', component: StubPage },
 ];
 
@@ -293,25 +294,22 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       expect(cards().length).toBe(2);
 
       expect(cards()[0].tagName).toBe('A');
-      // D-3: `/joyeria` y `/tote-bags` no existen todavia (changes 5 y 13), asi que la
-      // tarjeta de pendientes lleva a `/stock`, que si existe.
+      // D-3: `/joyeria` no existe todavia (change 5), asi que la tarjeta de pendientes
+      // lleva a `/stock`, que si existe.
       expect(cards()[0].getAttribute('href')).toBe('/stock');
-      expect(links().length).toBe(1);
+      expect(links().length).toBe(2);
 
-      // La de tote bags no enlaza a nada: un `<div>`, sin `href` ni `routerlink`.
-      expect(cards()[1].tagName).toBe('DIV');
-      expect(cards()[1].hasAttribute('href')).toBeFalse();
-      expect(cards()[1].hasAttribute('routerlink')).toBeFalse();
+      // La de tote bags enlaza a `/tote-bags` (change `tote-bags-page`).
+      expect(cards()[1].tagName).toBe('A');
+      expect(cards()[1].getAttribute('href')).toBe('/tote-bags');
     });
 
-    it('should leave nothing focusable or link-like on the card that does not link', () => {
+    it('should keep the tote bags card readable: Deep Moss, a link label and no nested control', () => {
       const totes = cards()[1];
 
+      expect(channels(getComputedStyle(totes).backgroundColor).slice(0, 3)).toEqual([44, 53, 40]);
+      expect(totes.textContent).toContain('Ver las tote bags');
       expect(totes.querySelectorAll('a, button, input, select, textarea, [tabindex], [role]').length).toBe(0);
-      totes.focus();
-      expect(document.activeElement).not.toBe(totes);
-      // Ni un «Ver…» sobre algo que no se puede pulsar.
-      expect(totes.textContent).not.toMatch(/\bVer\b/);
     });
 
     it('should leave no routerLink on anything that is not an anchor', () => {
@@ -333,17 +331,19 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
      * tarea 7.1.
      */
     it('should be focusable and navigate when activated', async () => {
-      expect(links().length).toBe(1);
+      expect(links().length).toBe(2);
 
-      const card = links()[0];
-      card.focus();
-      expect(document.activeElement).toBe(card);
-      expect(card.className).toContain('focus-visible:outline-2');
+      for (const [index, url] of ['/stock', '/tote-bags'].entries()) {
+        const card = links()[index];
+        card.focus();
+        expect(document.activeElement).toBe(card);
+        expect(card.className).toContain('focus-visible:outline-2');
 
-      card.click();
-      await fixture.whenStable();
+        card.click();
+        await fixture.whenStable();
 
-      expect(router.url).toBe('/stock');
+        expect(router.url).toBe(url);
+      }
     });
 
     it('should keep the heading of each card in the heading tree', () => {

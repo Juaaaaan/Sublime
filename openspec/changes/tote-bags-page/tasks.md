@@ -20,8 +20,8 @@
 
 ## 3. Puntos de entrada (ficheros compartidos: en serie)
 
-- [ ] 3.1 `nav.totes` en `LINKS_NAVBAR` y en i18n, con su test de navegación actualizado. **Verificación**: spec de navbar con el enlace y `aria-current` en `/tote-bags`.
-- [ ] 3.2 La tarjeta de tote de la portada enlaza a `/tote-bags` (`route` y `linkKey` en `botanical-elements.const.ts`, clave `elements.cards.totes.link`), y se actualiza el comentario de `footer.html`. **Verificación**: spec de la portada con el ancla activable con Intro. **Esta sección puede aplazarse al final si el usuario quiere la página sin anunciarla (D-8).**
+- [x] 3.1 `nav.totes` en `LINKS_NAVBAR` y en i18n, con su test de navegación actualizado. **Verificación**: spec de navbar con el enlace y `aria-current` en `/tote-bags`.
+- [x] 3.2 La tarjeta de tote de la portada enlaza a `/tote-bags` (`route` y `linkKey` en `botanical-elements.const.ts`, clave `elements.cards.totes.link`), y se actualiza el comentario de `footer.html`. **Verificación**: spec de la portada con el ancla activable con Intro. **Esta sección puede aplazarse al final si el usuario quiere la página sin anunciarla (D-8).**
 
 ## 4. Puertas de navegador
 

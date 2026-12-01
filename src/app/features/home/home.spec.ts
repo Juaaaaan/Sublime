@@ -160,10 +160,11 @@ describe('Home', () => {
       'Anillos',
       'Tote bags',
     ]);
-    // Dos tarjetas, y solo la que tiene pagina es un enlace: la de tote bags no enlaza a nada.
+    // Dos tarjetas, las dos con pagina: pendientes lleva a /stock y tote bags a /tote-bags.
     expect(elements.querySelectorAll('section > div > *').length).toBe(2);
     expect(Array.from(elements.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
       '/stock',
+      '/tote-bags',
     ]);
     expect(elements.textContent).toContain('Tote bags ilustradas');
     expect(latest.querySelector('a')!.getAttribute('href')).toBe('/stock');

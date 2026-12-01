@@ -4,7 +4,7 @@
 
 Motivación en `proposal.md` → *Why*. Lo que hace falta saber:
 
-- La portada actual implementa el frame **descartado** (`3:2`): `Hero`, `CategoryTabs`, `FeaturedProducts` y `BrandStory` (`src/app/features/home/`). Los 5 `.scss` están a 0 bytes.
+- La portada de partida implementaba el frame **descartado** (`3:2905`, «Nueva Propuesta»; el bueno es `3:2`, la pantalla WEB): `Hero`, `CategoryTabs`, `FeaturedProducts` y `BrandStory` (`src/app/features/home/`). Los 5 `.scss` están a 0 bytes.
 - `CategoryTabs` no usa ninguna clave de i18n y lleva 5 etiquetas y 2 imágenes en duro; `BrandStory` tampoco usa ninguna.
 - `ProductsService.getFeaturedProducts(3)` consulta Supabase y **devuelve `[]` en silencio** ante error (`products.service.ts:27-29`): una caída se ve igual que un catálogo vacío.
 - No hay caché: cada montaje de la sección vuelve a consultar.
@@ -149,14 +149,14 @@ mosaico que solo cambia en `lg:` se ve apilado entre 768 y 1023px, donde el fram
 
 **Antecabezas (todas).** `label-sm uppercase` con **`tracking-widest`**, que en el Tailwind del frame
 son **0.1em (1,2px a 12px)**, no 0.25em. Es el valor de `tracking-eyebrow`. El token
-`tracking-eyebrow-wide` (0.25em) salió de otra pantalla y **no debe usarse**. Pesos: la del hero
+`tracking-eyebrow-wide` (0.25em) salió de otra pantalla y **se eliminó de `tailwind.css`** (2026-12-01). Pesos: la del hero
 `font-extrabold` (800), el resto `font-bold` (700).
 
 | Sección | Estructura real |
 | --- | --- |
 | **3 · Botanical Elements** | Sección `py-16`. **Cabecera: `flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8`**: a la izquierda título (antecabeza + h2 con `mt-1`) y **a la derecha, en la misma fila, las píldoras** (`flex flex-wrap gap-2`) alineadas por abajo. Bajo `md:` van apiladas con **16px** entre título y píldoras. 32px hasta el mosaico. Mosaico `grid-cols-1 md:grid-cols-12 gap-6`, tarjetas `md:col-span-7` y `md:col-span-5`. Texto de la tarjeta en un bloque `p-8` con antecabeza → h3 (`mt-1`) → descripción (`mt-1`) → enlace (`mt-4`). |
 | **4 · Latest Release** | Sección `py-16`. Cabecera **siempre en fila** (`flex items-center justify-between mb-8`): título a la izquierda, enlace «ver todas» a la derecha. Rejilla `grid-cols-1 md:grid-cols-3 gap-8`. **La tarjeta no tiene relleno propio** (`flex flex-col`, sin `p-*`): la imagen (`aspect-square`) ocupa **todo el ancho de la columna** y el texto va debajo alineado con sus bordes. Cuerpo `pt-4 flex flex-col space-y-1` (16px arriba, **4px** entre bloques): fila nombre + precio (`flex items-baseline justify-between`), descripción en itálica, y las muestras de acabado con `pt-2`. |
-| **5 · En el taller** | Sección `py-16 lg:py-24`. **Cabecera `flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12`**; el bloque izquierdo es **`space-y-2`: 8px** entre antecabeza, h2 y entradilla (no 24). Entradilla `body-lg` itálica con **`max-w-xl` = 576px** (en el Tailwind del frame; aquí `max-w-xl` compilaría a 80px, hace falta un token propio). Galería `grid-cols-1 gap-6 lg:grid-cols-12`; CTA `mt-12 flex flex-col sm:flex-row items-center justify-center gap-4`. |
+| **5 · En el taller** | Sección `py-16 lg:py-24`. **Cabecera `flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12`**; el bloque izquierdo es **`space-y-2`: 8px** entre antecabeza, h2 y entradilla (no 24). Entradilla `body-lg` itálica con **`max-w-xl` = 576px** (en el Tailwind del frame; aquí `max-w-xl` compilaría a 80px, hace falta un token propio: `--container-lead-lg`, 36rem, clase `max-w-lead-lg`). Galería `grid-cols-1 gap-6 lg:grid-cols-12`; CTA `mt-12 flex flex-col sm:flex-row items-center justify-center gap-4`. |
 | **6 · Craft as Relaxation** | Sección `py-16`; rejilla `lg:grid-cols-12 gap-12 items-center`. Columna de texto `flex flex-col space-y-6` (24px entre hijos): **[antecabeza + h2 (`mt-1`) + cita (`mt-1`)]**, cuerpo, **lista de proceso `space-y-4 pt-2`** y **enlace `pt-2`**. Huecos reales: cabecera→cuerpo 24, **cuerpo→proceso 32** (24+8), **proceso→enlace 32** (24+8). Cada paso `flex items-start gap-4`: número `pt-0.5`, título 16px/600, texto 14px. |
 | **7 · Garantías** | Sección `pt-12 pb-20`; tarjeta `rounded-xl p-8 lg:p-12`; rejilla `md:grid-cols-3 gap-8`; cada elemento `flex items-start gap-4`: caja de icono 48×48 y bloque con título 18px/600 y texto 14px con `mt-1`. |
 
@@ -203,9 +203,11 @@ bloque. Hay que arreglarlo**, convirtiéndolos en anclas de verdad. Es el único
 revisión que vuelve más trabajo, no menos, y es también el único que arregla un fallo real en
 lugar de esconderlo.
 
-La sección se reconstruye con la maquetación del frame; el modelo `CategoryTab` se conserva.
+La sección se reconstruye con la maquetación del frame. **El modelo `CategoryTab` no se conservó**: sus datos pasaron a `consts/botanical-elements.const.ts` y `models/category.model.ts` está borrado.
 
-### D-2. Hace falta una tarjeta de contenido, y es un primitivo
+### D-2. ~~Hace falta una tarjeta de contenido, y es un primitivo~~ — SUSTITUIDA por D-11
+
+> **Sustituida.** `app-content-card` se creó con esta decisión y se **retiró** al rehacer la portada contra el frame WEB, porque ninguna sección lo usa (D-11). Se deja el razonamiento original por si un change posterior lo necesita de verdad.
 
 «Nuestras Creaciones» son tres tarjetas con imagen, título, descripción y enlace; las de valores del manifiesto son icono, título y texto. Hoy no hay ningún primitivo para eso: `ProductCard` recibe un `Product` y habla con el servicio, `Callout` es un aviso de una sola variante sin título.
 
@@ -233,7 +235,9 @@ Lo que sí entra aquí: `product-card` no tiene manejador de `(error)`, de modo 
 
 Los redactó la IA de Stitch, no Ester (anotado en el roadmap el 2026-11-25). Se implementan porque hace falta algo, van a los dos ficheros de idioma, y entran en la tabla de texto pendiente de revisión. Si alguno **contradice el negocio** —describe algo que la tienda no vende—, se corrige al implementarlo y se anota, en lugar de arrastrarlo por fidelidad.
 
-### D-7. El radio de 16px entra como token propio, `rounded-card`
+### D-7. ~~El radio de 16px entra como token propio, `rounded-card`~~ — SUSTITUIDA: el token se borró
+
+> **Sustituida.** La portada WEB no usa `rounded-2xl` en ningún sitio, así que `--radius-card` quedó sin un solo consumidor y se **eliminó** de `tailwind.css` y de `REQUIRED_TOKENS` (2026-12-01). Si una página futura necesita 16px, se vuelve a añadir con su consumidor delante.
 
 Las tarjetas editoriales del hero y del bento llevan 16px. Nuestra escala llega a 12px
 (`rounded-chip`, y `--radius-xl` que vale lo mismo), así que falta un peldaño.

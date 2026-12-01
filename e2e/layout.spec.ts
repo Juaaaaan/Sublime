@@ -948,51 +948,49 @@ test('/tote-bags at 390px has no horizontal overflow', async ({ page }) => {
 });
 
 /**
- * Hallazgo de QA del change `tote-bags-page` (tarea 4.4): con el septimo enlace de navegacion
- * («Tote bags») la cabecera de **1280px en español** deja de caber en una linea (en ingles cabe). El nombre de la marca
- * pasa a dos lineas, «Cuidados y tiempos» y «Tote bags» se parten, y «Contacto» queda pegado al
- * selector de idioma. En `develop` (476792b) la misma cabecera en español cabia: este es un efecto de
- * anadir el enlace, no un defecto previo.
- *
- * Se marca como fallo esperado (`test.fail`, el mismo recurso que usa `contrast.spec.ts`): si
- * alguien arregla la cabecera, el caso pasa a rojo y avisa de que hay que quitar la marca.
+ * Hallazgo de QA del change `tote-bags-page` (tarea 4.4), ya corregido: con el septimo enlace
+ * («Tote bags») la cabecera de **1280px en español** dejaba de caber en una linea: la marca
+ * pasaba a dos lineas, «Cuidados y tiempos» y «Tote bags» se partian y «Contacto» quedaba pegado
+ * al selector de idioma. Desde `xl` el nav usa `gap-sm` y marca y enlaces son `nowrap`.
  */
-test('the header at 1280px keeps the brand and every link on one line, clear of the language switch', async ({
-  page,
-}) => {
-  test.fail(true, 'seven links overflow the header at 1280px (found while checking /tote-bags)');
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/', { waitUntil: 'networkidle' });
-  // En ingles (el idioma de Playwright) la cabecera cabe; el fallo es de la version en español,
-  // cuyos rotulos son mas largos y es la que ve la clienta.
-  await page.getByRole('button', { name: /switch to spanish|cambiar a espa/i }).click();
-  await expect(
-    page
-      .locator('nav')
-      .first()
-      .getByRole('link', { name: /^colecciones$/i }),
-  ).toBeVisible();
+for (const lang of ['es', 'en'] as const) {
+  test(`the header at 1280px keeps the brand and every link on one line, clear of the language switch (${lang})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    // Playwright arranca en ingles: para `es` se cambia el idioma y se espera a que los rotulos cambien.
+    if (lang === 'es') {
+      await page.getByRole('button', { name: /switch to spanish|cambiar a espa/i }).click();
+      await expect(
+        page
+          .locator('nav')
+          .first()
+          .getByRole('link', { name: /^colecciones$/i }),
+      ).toBeVisible();
+    }
 
-  const header = await page.evaluate(() => {
-    const nav = document.querySelector('nav')!;
-    const bar = nav.parentElement!;
-    const lines = (el: Element): number =>
-      Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
-    const brand = bar.querySelector('a span')!;
-    const links = Array.from(nav.querySelectorAll('a')).filter(
-      (a) => a.getBoundingClientRect().width > 0,
-    );
-    const last = links[links.length - 1].getBoundingClientRect();
-    const firstButton = bar.querySelector('button')!.getBoundingClientRect();
-    return {
-      brandLines: lines(brand),
-      links: links.length,
-      wrapped: links.filter((a) => lines(a) > 1).map((a) => a.textContent!.trim()),
-      gapToSwitch: Math.round(firstButton.left - last.right),
-    };
+    const header = await page.evaluate(() => {
+      const nav = document.querySelector('nav')!;
+      const bar = nav.parentElement!;
+      const lines = (el: Element): number =>
+        Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+      const brand = bar.querySelector('a span')!;
+      const links = Array.from(nav.querySelectorAll('a')).filter(
+        (a) => a.getBoundingClientRect().width > 0,
+      );
+      const last = links[links.length - 1].getBoundingClientRect();
+      const firstButton = bar.querySelector('button')!.getBoundingClientRect();
+      return {
+        brandLines: lines(brand),
+        links: links.length,
+        wrapped: links.filter((a) => lines(a) > 1).map((a) => a.textContent!.trim()),
+        gapToSwitch: Math.round(firstButton.left - last.right),
+      };
+    });
+    expect(header.links, 'no se midieron los siete enlaces').toBe(7);
+    expect(header.brandLines, 'el nombre de la marca ocupa mas de una linea').toBe(1);
+    expect(header.wrapped, 'enlaces partidos en dos lineas').toEqual([]);
+    expect(header.gapToSwitch, 'Contacto pegado al selector de idioma').toBeGreaterThanOrEqual(16);
   });
-  expect(header.links, 'no se midieron los siete enlaces').toBe(7);
-  expect(header.brandLines, 'el nombre de la marca ocupa mas de una linea').toBe(1);
-  expect(header.wrapped, 'enlaces partidos en dos lineas').toEqual([]);
-  expect(header.gapToSwitch, 'Contacto pegado al selector de idioma').toBeGreaterThanOrEqual(16);
-});
+}

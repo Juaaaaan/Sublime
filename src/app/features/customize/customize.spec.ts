@@ -431,6 +431,27 @@ describe('Customize', () => {
       expect(live().querySelector('a')).toBeNull();
     });
 
+    it('should bring the panel into view without moving the focus or animating', async () => {
+      const scroll = spyOn(Element.prototype, 'scrollIntoView');
+      await type(DESCRIPTION);
+      description().focus();
+      await submit();
+
+      const panel = el.querySelector('#customize-sent') as HTMLElement;
+      expect(panel).not.toBeNull();
+      expect(scroll).toHaveBeenCalledTimes(1);
+      expect(scroll.calls.mostRecent().object).toBe(panel);
+      expect(scroll.calls.mostRecent().args[0]).toEqual({ block: 'nearest', behavior: 'instant' });
+      expect(doc().activeElement).toBe(description());
+    });
+
+    it('should not scroll anywhere when the submission is invalid', async () => {
+      const scroll = spyOn(Element.prototype, 'scrollIntoView');
+      await submit();
+
+      expect(scroll).not.toHaveBeenCalled();
+    });
+
     it('should keep what the person wrote and chose', async () => {
       radios()[1].click();
       await fixture.whenStable();

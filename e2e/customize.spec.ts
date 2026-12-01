@@ -119,3 +119,22 @@ test('Enter inside the text area writes a line break and opens nothing', async (
   expect(requested).toHaveLength(0);
   await expect(page.locator('[aria-live="polite"] a')).toHaveCount(0);
 });
+
+test('on a phone the panel scrolls into view after sending and the focus stays on the button', async ({
+  page,
+}) => {
+  await stubWhatsApp(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openCustomize(page);
+
+  await page.locator('#customize-description').fill(DESCRIPTION);
+  await page.locator('button[type="submit"]').focus();
+  // El boton queda pegado al borde inferior: lo que se inserte debajo nace fuera de pantalla.
+  await page.locator('button[type="submit"]').evaluate((b) => b.scrollIntoView({ block: 'end' }));
+  await page.keyboard.press('Enter');
+
+  const panel = page.locator('#customize-sent');
+  await expect(panel).toBeVisible();
+  await expect(panel).toBeInViewport();
+  await expect(page.locator('button[type="submit"]')).toBeFocused();
+});

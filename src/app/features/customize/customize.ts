@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  Injector,
+  signal,
+} from '@angular/core';
 import { DOCUMENT, NgOptimizedImage } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -23,6 +31,9 @@ import { composeCustomizeMessage } from './utils/customize-message';
 /** Id del area de texto, para devolverle el foco tras un envio fallido. */
 const DESCRIPTION_ID = 'customize-description';
 
+/** Id del panel de resultado, para traerlo a la vista tras enviar. */
+const SENT_PANEL_ID = 'customize-sent';
+
 @Component({
   selector: 'app-customize',
   imports: [
@@ -44,7 +55,10 @@ export class Customize {
   private readonly doc = inject(DOCUMENT);
   private readonly transloco = inject(TranslocoService);
 
+  private readonly injector = inject(Injector);
+
   readonly descriptionId = DESCRIPTION_ID;
+  readonly sentPanelId = SENT_PANEL_ID;
   readonly max = CUSTOMIZE_MAX_LENGTH;
 
   readonly form = inject(FormBuilder).nonNullable.group({
@@ -119,5 +133,21 @@ export class Customize {
     // De ahi el panel con el enlace de reserva. En el servidor `defaultView` es `null`.
     this.doc.defaultView?.open(url, '_blank', 'noopener,noreferrer');
     this.draftUrl.set(url);
+    this.revealPanel();
+  }
+
+  /**
+   * En movil el panel nace bajo el borde de la pantalla. Se trae a la vista sin mover el foco y
+   * sin animacion (`instant`), asi que `prefers-reduced-motion` se respeta siempre. `afterNextRender`
+   * no corre en el servidor.
+   */
+  private revealPanel(): void {
+    afterNextRender(
+      () =>
+        this.doc
+          .getElementById(SENT_PANEL_ID)
+          ?.scrollIntoView({ block: 'nearest', behavior: 'instant' }),
+      { injector: this.injector },
+    );
   }
 }

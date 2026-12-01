@@ -31,7 +31,7 @@
         El frame lo pinta en `text-sage-leaf`: 2,77:1 sobre marfil, incumple la SC 1.4.3. Va en
         `text-secondary` (6,1:1), que conserva el verde. Tarea 2.3.
       -->
-      <p class="mt-md text-lead italic text-secondary">
+      <p class="mt-3 text-lead italic text-secondary">
         {{ 'hero.subtitle' | transloco }}
       </p>
 
@@ -40,7 +40,7 @@
         {{ 'hero.intro' | transloco }}
       </p>
 
-      <div class="mt-xs flex flex-col gap-sm sm:flex-row">
+      <div class="mt-8 flex flex-col gap-sm sm:flex-row">
         <a routerLink="/colecciones" [class]="primaryCtaClasses">
           {{ 'hero.cta_collections' | transloco }}
         </a>
@@ -54,7 +54,7 @@
         `div` de agrupacion el HTML exige `<dt>` antes de `<dd>`, y aqui la cifra se lee antes
         que su etiqueta.
       -->
-      <div class="mt-md grid grid-cols-3 gap-sm">
+      <div class="mt-lg grid grid-cols-3 gap-sm">
         @for (stat of stats; track stat.labelKey) {
           <div>
             <p class="text-h3 font-bold text-deep-moss">{{ stat.valueKey | transloco }}</p>

@@ -327,6 +327,32 @@ describe('Hero', () => {
       expect(parseFloat(styles.lineHeight) / 48).toBeCloseTo(1.08, 2);
     });
 
+    /**
+     * Los huecos verticales entre bloques del frame: la columna es `space-y-6` (24px) y dos
+     * bloques llevan relleno propio (`pt-2` el de los CTA, `pt-6` el de las cifras), de modo
+     * que entre la entradilla y los CTA hay 32px y entre los CTA y las cifras, 48. El titulo y
+     * el subtitulo van agrupados en un `space-y-3`: 12px.
+     *
+     * Ningun caso medía esto, y los CTA estuvieron a 8px de la entradilla con la puerta en
+     * verde: la tabla de `design.md` decia «CTA 8px arriba» y omitia los 24px de la columna.
+     */
+    it('should space the text blocks as the frame does, not just pad them', () => {
+      const column = el().querySelector('h1')!.parentElement as HTMLElement;
+      const [eyebrow, title, subtitle, lead, ctaBox, stats] = Array.from(
+        column.children,
+      ) as HTMLElement[];
+      expect(column.children.length).toBe(6);
+
+      const gap = (above: HTMLElement, below: HTMLElement) =>
+        below.getBoundingClientRect().top - above.getBoundingClientRect().bottom;
+
+      expect(gap(eyebrow, title)).toBeCloseTo(24, 0);
+      expect(gap(title, subtitle)).toBeCloseTo(12, 0);
+      expect(gap(subtitle, lead)).toBeCloseTo(24, 0);
+      expect(gap(lead, ctaBox)).toBeCloseTo(32, 0);
+      expect(gap(ctaBox, stats)).toBeCloseTo(48, 0);
+    });
+
     it('should render the new subtitle at 24px italic weight 300', () => {
       const subtitle = paragraphs()[1];
       const styles = getComputedStyle(subtitle);

@@ -7,8 +7,8 @@
 
 ## 1. Lógica del formulario, sin maquetar
 
-- [ ] 1.1 Crear `features/contact/consts/contact-form.const.ts` con el patrón de correo, la normalización y el patrón del teléfono (D-4), los topes de longitud (D-3) y la lista cerrada de asuntos por clave. Verificación: un spec con tabla de casos válidos e inválidos —`612 345 678`, `+34 612 345 678`, `612-345-678`, `abc`, `1234`, `a@b`, `a@b.c`— y cobertura ≥80 %.
-- [ ] 1.2 Crear la función pura que compone el mensaje y la URL de `wa.me` (D-2, D-3), con el número recibido como argumento, **nunca escrito dentro**. Verificación: un spec comprueba que con `&`, `#`, saltos de línea, acentos y emojis la URL decodifica de vuelta al texto original; que empieza por `https://wa.me/` + el número recibido; y **que el test muerde**: quitando la codificación, el caso con `&` falla.
+- [x] 1.1 Crear `features/contact/consts/contact-form.const.ts` con el patrón de correo, la normalización y el patrón del teléfono (D-4), los topes de longitud (D-3) y la lista cerrada de asuntos por clave. Verificación: un spec con tabla de casos válidos e inválidos —`612 345 678`, `+34 612 345 678`, `612-345-678`, `abc`, `1234`, `a@b`, `a@b.c`— y cobertura ≥80 %.
+- [x] 1.2 Crear la función pura que compone el mensaje y la URL de `wa.me` (D-2, D-3), con el número recibido como argumento, **nunca escrito dentro**. Verificación: un spec comprueba que con `&`, `#`, saltos de línea, acentos y emojis la URL decodifica de vuelta al texto original; que empieza por `https://wa.me/` + el número recibido; y **que el test muerde**: quitando la codificación, el caso con `&` falla.
 
 ## 2. Página: estructura, cabecera y columna lateral
 

@@ -21,6 +21,7 @@ const STATIC_KEYS = [
   'hero.eyebrow',
   'hero.title',
   'hero.intro',
+  'hero.lead_times',
   'highlights.title',
   ...['craft', 'time', 'pack'].flatMap((id) => [`highlights.${id}.title`, `highlights.${id}.text`]),
   'lines.time_label',

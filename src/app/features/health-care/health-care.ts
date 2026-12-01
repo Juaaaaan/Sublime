@@ -25,4 +25,5 @@ export class HealthCare {
   protected readonly eyebrowKey = careKey('hero', 'eyebrow');
   protected readonly titleKey = careKey('hero', 'title');
   protected readonly introKey = careKey('hero', 'intro');
+  protected readonly leadTimesKey = careKey('hero', 'lead_times');
 }

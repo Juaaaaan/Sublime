@@ -132,6 +132,8 @@ function checksFor(width: number): Check[] {
     C('h1: peso (font-extrabold)', H1, 'fontWeight', 800),
     C('h1 -> entradilla: 20px (mb-5)', H1, 'gapTo', 20, { to: LEAD }),
     C('entradilla: tamano', LEAD, 'fontSize', e.md ? 18 : 16),
+    C('nota de plazos: 14px y 16px bajo la entradilla (mt-sm)', `${HERO} > p + p`, 'fontSize', 14),
+    C('nota de plazos: hueco bajo la entradilla', LEAD, 'gapTo', 16, { to: `${HERO} > p + p` }),
     C('entradilla: ancho = el de la cabecera', LEAD, 'w', Math.min(768, e.content)),
     C('entradilla: interlineado mayor que el cuerpo', LEAD, 'lineH', e.md ? 28 : 24, { min: true }),
 

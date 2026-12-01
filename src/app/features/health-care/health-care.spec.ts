@@ -76,6 +76,14 @@ describe('HealthCare', () => {
     });
   });
 
+  it('should say the lead times are indicative and when they start counting', () => {
+    const note = el().querySelectorAll('section > p')[1];
+
+    expect(note.textContent?.trim()).toBe(
+      'Plazos orientativos: empiezan a contar cuando hablamos y confirmas el pago.',
+    );
+  });
+
   it('should render three lines and the two shipping cards from data', () => {
     expect(el().querySelectorAll('app-craft-line').length).toBe(3);
     expect(el().querySelectorAll('app-shipping-section h3').length).toBe(3);

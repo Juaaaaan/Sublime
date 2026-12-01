@@ -63,7 +63,7 @@ describe('CraftLine', () => {
       el().remove();
 
       await render(CARE_LINES[2]);
-      expect(el().textContent).toContain('(hasta 7 días laborables según disponibilidad técnica)');
+      expect(el().textContent).toContain('(hasta 7 días laborables según disponibilidad)');
     });
 
     it('should take the days from the data and not from the translation', async () => {

@@ -189,7 +189,8 @@
     "hero": {
       "eyebrow": "Hecho con calma y dedicación",
       "title": "Cuidados y tiempos de creación",
-      "intro": "Cada pieza se elabora a mano, respetando los tiempos de curado, grabado y confección. Aquí encontrarás recomendaciones para que tus piezas te acompañen intactas durante mucho tiempo."
+      "intro": "Cada pieza se elabora a mano, respetando los tiempos de curado, grabado y confección. Aquí encontrarás recomendaciones para que tus piezas te acompañen intactas durante mucho tiempo.",
+      "lead_times": "Plazos orientativos: empiezan a contar cuando hablamos y confirmas el pago."
     },
     "highlights": {
       "title": "Lo que nos define",
@@ -209,7 +210,7 @@
     "lines": {
       "time_label": "Tiempo de fabricación",
       "unit": "días laborables",
-      "max_note": "(hasta {{days}} días laborables según disponibilidad técnica)",
+      "max_note": "(hasta {{days}} días laborables según disponibilidad)",
       "tip_label": "Consejo del taller:",
       "resin": {
         "badge": "Línea artesanal",

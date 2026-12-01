@@ -5,6 +5,22 @@
 ## 0. Comprobar antes de construir
 
 - [x] 0.1 **Compilar los supuestos de `design.md`** con un fichero de prueba dentro del proyecto (borrarlo después) y pegar la salida en el informe: `rounded-2xl` → 16px; `max-w-3xl` y `max-w-4xl` → 48rem y 56rem (no un `spacing`); `max-w-lead-lg` → 36rem; `bg-on-primary/10`, `border-on-primary/15`, `text-on-primary/70`, `bg-secondary-container/70`, `border-secondary-fixed`, `text-forest-mist/90` emiten CSS; `px-3.5`, `p-3.5`, `md:px-10`, `pb-24`, `mb-0.5` emiten; **y que `text-label-sm leading-relaxed` da un interlineado de 19,5px y no 12px** (riesgo 2: si el orden de la hoja deja ganar al token, la maquetación cambia). `npm run lint:tokens` pasa con todas. Si falta un token (`rounded-2xl`), se añade a `src/tailwind.css` y a `REQUIRED_TOKENS` en un commit propio, con su consumidor delante, y se anota. Verificación: salida pegada; sin tocar nada más hasta saberlo.
+  - Salida de la compilación (spec temporal en Chrome, ya borrado):
+
+    | Clase | Medida en Chrome |
+    | --- | --- |
+    | `rounded-2xl` | 16px |
+    | `rounded` | 4px |
+    | `max-w-3xl` / `max-w-4xl` / `max-w-lead-lg` | 768px / 896px / 576px |
+    | `px-3.5` / `p-3.5` | 14px |
+    | `pb-24` | 96px |
+    | `mb-0.5` | 2px |
+    | `md:px-10` | emite (0px en la ventana de Karma, por debajo de `md`) |
+    | `text-label-sm` solo / `leading-relaxed` / `leading-normal` | interlineado 12px / **19,5px** / 18px (el riesgo 2 se resuelve: `leading-*` gana al token) |
+    | `bg-on-primary/10`, `border-on-primary/15`, `text-on-primary/70`, `bg-secondary-container/70`, `border-secondary-fixed`, `text-forest-mist/90` | emiten CSS (colores oklab con alfa 0,1 / 0,15 / 0,7 / 0,7 / opaco / 0,9) |
+    | `tracking-eyebrow` / `tracking-label` / `tracking-label-md` | 1,2px / 0,6px / 0,7px |
+
+    `npm run lint:tokens` pasa con todas. No faltó ningún token; no se tocó `src/tailwind.css`. Los 16px de `rounded-2xl` los mide explícitamente `e2e/care.spec.ts` («envio: radio (rounded-2xl = 16)») y el spec unitario de `shipping-section`.
 
 ## 1. Datos, iconos y claves de i18n (sin maquetar)
 
@@ -32,7 +48,37 @@
 - [x] 5.1 **Caso de Playwright `e2e/care.spec.ts`**: la página **medida** en el navegador a **1280, 800 y 390px** contra `design.md` (columnas, huecos, relleno, tamaños y pesos de los textos, radios, ancho de `max-w-3xl`/`max-w-4xl`/`max-w-lead-lg`) en los dos idiomas, **sin desbordamiento horizontal** a 390 y con la altura de cada párrafo de 12px mayor que su `font-size` (riesgo 2). Cada fila con `deviation` afirma lo que hay de verdad y su motivo, como `layout.spec.ts`. Verificación: `npx playwright test e2e/care.spec.ts` en verde; muerde: cambiar `md:grid-cols-3` por `lg:grid-cols-3` rompe el caso de 800px.
 - [x] 5.2 **Contraste calculado** con la fórmula de la SC 1.4.3 sobre el color computado, componiendo los fondos translúcidos de los ancestros (el patrón de `e2e/contrast.spec.ts`), de todos los textos de la página a 1280 y 390, en estado inicial y con los dos idiomas. Umbrales: 4,5:1 texto, 3:1 icono con significado y límites. Verificación: tabla de ratios en el informe; los peores esperados son `on-secondary-container` sobre la etiqueta de cabecera (**4,99**) y `forest-mist/90` sobre la tarjeta oscura (**5,72**), y una variación de `text-sage-leaf` sobre un fondo claro **rompe** el caso.
 - [x] 5.3 **Teclado y hidratación**. Caso de Playwright: ningún elemento del contenido de `/cuidados` es enfocable ni tiene rol de botón, enlace o diálogo (spec «A read-only page»), `Tab` desde el principio pasa directo a la navegación y al pie, y **no hay avisos de consola**. Después `npm run build:dev` y `npm run test:e2e:hydration` con `/cuidados` incluida: sin `NG0500`/`NG0505` (la página no depende de nada que difiera entre servidor y cliente; los importes salen de `Intl` con el idioma de la ruta). Verificación: ambos en verde; muerde: un `<button>` añadido a la sección oscura rompe el caso de teclado.
-- [ ] 5.4 **Comparación visual** con la pantalla WEB (`67ff104bf45a45a0ae64d1a9a53cb1e6` / Figma `3:356`) a 1280 y 390px, con capturas. Verificación: tabla de desviaciones respecto a `design.md`, o la constatación de que no hay. Esperadas: ancho de página (**-40px**, D-1), cifras de 32px en lugar de 30/36, `h1` móvil de 32 en lugar de 30, pie oscuro de 12 en lugar de 11, título de cuidados de 18 en lugar de 20 en `md:`, y los ~20 iconos descartados. Si la sesión no puede abrir el frame, **se dice** y la comparación es contra `design.md`.
+- [x] 5.4 **Comparación visual** con la pantalla WEB (`67ff104bf45a45a0ae64d1a9a53cb1e6` / Figma `3:356`) a 1280 y 390px, con capturas. Verificación: tabla de desviaciones respecto a `design.md`, o la constatación de que no hay. Esperadas: ancho de página (**-40px**, D-1), cifras de 32px en lugar de 30/36, `h1` móvil de 32 en lugar de 30, pie oscuro de 12 en lugar de 11, título de cuidados de 18 en lugar de 20 en `md:`, y los ~20 iconos descartados. Si la sesión no puede abrir el frame, **se dice** y la comparación es contra `design.md`.
+  - Resultado: Frame Figma 3:356 abierto (captura 1280×3188), idéntico a la pantalla Stitch 67ff104b…; comparación a 1280, 1024, 768, 390 y 320 px en es y en; sin desviaciones nuevas. Tabla en `design.md` → «Resultado de la comparación visual (5.4)».
+
+| Elemento | Frame | Implementado | Estado |
+  | --- | --- | --- | --- |
+  | Ancho de página | 1240 (contenido 1160) | 1200 (contenido 1120) −40 px (D-1) | aceptada |
+  | h1 | 30→48, 800, «&» | 48/800 en 1280, interlineado 51,84, «y» | aceptada (móvil 32, sin escalón) |
+  | Hero, etiqueta | icono `spa` | sin icono | aceptada (D-5) |
+  | Hero, entradilla | primera persona | voz de tienda es/en | aceptada (D-9, P-8) |
+  | Banda de valores | 3 col, caja 2 `sage-leaf` | 3 col, caja 2 `secondary` (más oscura) | aceptada (contraste) |
+  | Segunda banda al final | duplicada | no está | aceptada (D-2) |
+  | Texto de la banda | «biodegradable» | «protegido y listo para regalar» | aceptada (D-9) |
+  | Tarjetas de línea | 12 col, 4/8, filete en `lg:` | 4/8 a 1280, apiladas a 1024 y menos, filete abajo | fiel |
+  | Gap entre tarjetas | 64 | 64 (24 en móvil) | fiel |
+  | Dark section tras líneas | 80 | 80 | fiel |
+  | Cifras 3-5 / 2-4 / 2-3 | 30 | 32, tracking-normal | aceptada |
+  | Insignias y títulos de cuidados | icono | sin iconos | aceptada (D-5) |
+  | Subtítulo de línea | «Hilo de Metal, Acero, Latón & Baños Nobles» | «Hilo de metal y acero inoxidable» | aceptada (D-9) |
+  | Descripción del alambre | «fornituras hipoalergénicas» | quitado | aceptada |
+  | Título de cuidados | 20 en `md:` | 18 | aceptada |
+  | Consejos | 2 col desde `md:`, 18 px, rounded 4 | iguales a 768 y 1280 | fiel |
+  | Consejo final | «Consejo de mi taller», icono 16 | «Consejo del taller:», sin icono | aceptada |
+  | Dark section, radio | 16 | 16 | fiel |
+  | Etiqueta oscura | «Viaje seguro y sostenible» | «Viaje seguro y cuidado» | aceptada |
+  | Entradilla oscura | «100 % biodegradable» | «empaqueta con cuidado» | aceptada |
+  | Tarjeta Entrega en mano | «Sureste de Madrid» + municipios | título «Entrega en mano», titular «A convenir», sin zona | aceptada (P-4) |
+  | Plazo según modalidad | «estándar o urgente» | «modalidad elegida» | aceptada |
+  | Pie de envío | «Número de seguimiento…» | «El pedido sale del taller cuando la pieza está lista» | aceptada |
+  | Fila de devoluciones | «solución inmediata» y dos botones | solo texto | aceptada (D-4, D-6) |
+  | Pie oscuro | 11 px | 12 px | aceptada |
+  | Hueco final | 80 más 96 | solo 96 (sin mb-20) | aceptada |
 - [x] 5.5 Puerta final: `npm run lint`, `npm run lint:tokens`, `npm run test:coverage` (≥80 % por fichero), `npm run build`, `npm run test:ssr`, `npm run test:e2e` y `npm run test:e2e:hydration` (con `build:dev`). Verificación: todos con código 0. Después, `graphify update .` (CLAUDE.md).
 
 ## 6. Revisión por la clienta (no bloquea la PR)

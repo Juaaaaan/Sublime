@@ -331,6 +331,45 @@ h1  Cuidados y tiempos de creación
 
 Un único `<h1>`, ningún salto de nivel. Cierra la fila del roadmap «`/cuidados` y `/contacto` tienen 0 `<h1>`» **para esta página** (la de `/contacto` la cerró su change).
 
+## Resultado de la comparación visual (5.4)
+
+Frame Figma 3:356 abierto (captura 1280×3188), idéntico a la pantalla Stitch 67ff104b…; comparación a 1280, 1024, 768, 390 y 320 px en es y en; sin desviaciones nuevas.
+
+| Elemento | Frame | Implementado | Estado |
+| --- | --- | --- | --- |
+| Ancho de página | 1240 (contenido 1160) | 1200 (contenido 1120) −40 px (D-1) | aceptada |
+| h1 | 30→48, 800, «&» | 48/800 en 1280, interlineado 51,84, «y» | aceptada (móvil 32, sin escalón) |
+| Hero, etiqueta | icono `spa` | sin icono | aceptada (D-5) |
+| Hero, entradilla | primera persona | voz de tienda es/en | aceptada (D-9, P-8) |
+| Banda de valores | 3 col, caja 2 `sage-leaf` | 3 col, caja 2 `secondary` (más oscura) | aceptada (contraste) |
+| Segunda banda al final | duplicada | no está | aceptada (D-2) |
+| Texto de la banda | «biodegradable» | «protegido y listo para regalar» | aceptada (D-9) |
+| Tarjetas de línea | 12 col, 4/8, filete en `lg:` | 4/8 a 1280, apiladas a 1024 y menos, filete abajo | fiel |
+| Gap entre tarjetas | 64 | 64 (24 en móvil) | fiel |
+| Dark section tras líneas | 80 | 80 | fiel |
+| Cifras 3-5 / 2-4 / 2-3 | 30 | 32, tracking-normal | aceptada |
+| Insignias y títulos de cuidados | icono | sin iconos | aceptada (D-5) |
+| Subtítulo de línea | «Hilo de Metal, Acero, Latón & Baños Nobles» | «Hilo de metal y acero inoxidable» | aceptada (D-9) |
+| Descripción del alambre | «fornituras hipoalergénicas» | quitado | aceptada |
+| Título de cuidados | 20 en `md:` | 18 | aceptada |
+| Consejos | 2 col desde `md:`, 18 px, rounded 4 | iguales a 768 y 1280 | fiel |
+| Consejo final | «Consejo de mi taller», icono 16 | «Consejo del taller:», sin icono | aceptada |
+| Dark section, radio | 16 | 16 | fiel |
+| Etiqueta oscura | «Viaje seguro y sostenible» | «Viaje seguro y cuidado» | aceptada |
+| Entradilla oscura | «100 % biodegradable» | «empaqueta con cuidado» | aceptada |
+| Tarjeta Entrega en mano | «Sureste de Madrid» + municipios | título «Entrega en mano», titular «A convenir», sin zona | aceptada (P-4) |
+| Plazo según modalidad | «estándar o urgente» | «modalidad elegida» | aceptada |
+| Pie de envío | «Número de seguimiento…» | «El pedido sale del taller cuando la pieza está lista» | aceptada |
+| Fila de devoluciones | «solución inmediata» y dos botones | solo texto | aceptada (D-4, D-6) |
+| Pie oscuro | 11 px | 12 px | aceptada |
+| Hueco final | 80 más 96 | solo 96 (sin mb-20) | aceptada |
+
+**Seguimiento de design-qa (fuera de este change):**
+- El icono de la plancha se reconoce poco (se lee como media cúpula).
+- «24-72 h» no dice «laborables».
+- El pie del sitio dice «Cuidados y envíos» y la cabecera «Cuidados y tiempos»: unificar en el change 15.
+- La fila de devoluciones queda para Ester y el change 14 (puede leerse como recorte de derechos).
+
 ## Risks / Trade-offs
 
 1. **Esta propuesta no pudo abrir Stitch ni Figma**: las medidas salen del HTML de la pantalla que se le entregó, copiado arriba. Nadie ha visto la captura del frame al escribirla. La comparación visual de la tarea 5.4 debe hacerse contra el frame real (Stitch o Figma `3:356`) si la sesión de implementación puede abrirlo, y si no, contra este documento, diciéndolo.

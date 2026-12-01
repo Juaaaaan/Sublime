@@ -97,6 +97,14 @@ La página NO SHALL afirmar ningún lugar, certificación, material de empaqueta
 - **WHEN** se inspecciona el texto de la página
 - **THEN** no promete número de seguimiento, solución inmediata ni el contenido concreto del paquete
 
+#### Scenario: Lead times are indicative and say when they start
+- **WHEN** se lee la cabecera de la página
+- **THEN** una línea dice que los plazos son orientativos y que empiezan a contar cuando se ha hablado con la tienda y la clienta ha confirmado el pago
+
+#### Scenario: Hand delivery is not presented as free without a zone
+- **WHEN** no hay ninguna zona de entrega en mano confirmada
+- **THEN** el título y el titular de la tarjeta de entrega en mano son neutros, no la presentan como gratuita ni nombran lugar alguno
+
 ### Requirement: The layout follows the design at each breakpoint
 
 La banda de tres valores SHALL mostrarse en tres columnas desde el ancho medio y apilada por debajo. La tarjeta de cada línea SHALL partirse en dos columnas con reparto de un tercio y dos tercios desde el ancho grande y apilarse por debajo, y sus consejos SHALL ir en dos columnas desde el ancho medio. Las dos tarjetas de envío SHALL ir en dos columnas desde el ancho medio.
@@ -112,6 +120,10 @@ La banda de tres valores SHALL mostrarse en tres columnas desde el ancho medio y
 #### Scenario: Medium layout
 - **WHEN** la ventana mide 800px de ancho
 - **THEN** la banda de valores tiene tres columnas, los consejos van en dos columnas y las dos columnas de la tarjeta de línea siguen apiladas
+
+#### Scenario: Closing space under the dark section
+- **WHEN** se mide el espacio entre la sección oscura de envío y el final de la página
+- **THEN** son 96px, sin margen adicional, porque no hay un bloque posterior que separar
 
 #### Scenario: Clearance under the header
 - **WHEN** se carga la página

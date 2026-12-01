@@ -58,7 +58,7 @@ Una función pura compone el texto a partir de los valores y de las etiquetas tr
 
 Reactive Forms con `FormBuilder`, todos los campos `nonNullable` y `Validators.required`.
 
-- **Correo**: un patrón propio `algo@algo.algo`. `Validators.email` de Angular acepta `a@b`, que no es una dirección usable.
+- **Correo**: un patrón propio `algo@algo.algo`, con la última parte de **dos letras o más** (no existen TLD de una). `Validators.email` de Angular acepta `a@b`, que no es una dirección usable.
 - **Teléfono**: se quitan espacios, guiones, puntos y paréntesis y se exige `^\+?\d{9,15}$`. Tolerante a propósito: el diseño pone «612 345 678» de ejemplo, pero la tienda puede recibir consultas desde fuera de España. **Pendiente de confirmar con Ester.**
 - Los primitivos **no emiten el evento de pérdida de foco**, así que no hay «tocado»: los errores aparecen **tras el primer intento de envío** y se corrigen en vivo a partir de entonces. Es lo que el spec pide (los errores explican por qué no se envió) y evita regañar mientras se escribe.
 - Al fallar el envío, el foco pasa al primer campo inválido, buscándolo por su `id` a través de `DOCUMENT`.

@@ -40,7 +40,7 @@ describe('contact form constants', () => {
       ['hola@sublimecraftart.es', true],
       ['  a@b.co  ', true],
       ['a@b', false],
-      ['a@b.c', true],
+      ['a@b.c', false], // un TLD de una letra no existe
       ['a b@c.de', false],
       ['@b.co', false],
       ['a@.co', false],

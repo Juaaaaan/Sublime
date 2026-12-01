@@ -4,7 +4,7 @@
  * `algo@algo.algo`. Mas estricto que `Validators.email` de Angular, que acepta `a@b`,
  * una direccion que no se puede usar.
  */
-export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Separadores que la gente escribe en un telefono y que no son parte del numero. */
 const PHONE_SEPARATORS = /[\s.\-()]/g;

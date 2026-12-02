@@ -662,6 +662,31 @@
       "image_alt": "Resin curing under a lamp in the Sublime workshop"
     }
   },
+  "stock": {
+    "hero": {
+      "title": "Available stock",
+      "lead": "Handmade resin pieces, polished and prepared with care."
+    },
+    "shelf": {
+      "title": "Available pieces"
+    },
+    "states": {
+      "loading": "Loading the available pieces…",
+      "empty": "There are no pieces available right now.",
+      "emptyHint": "Check back soon or ask for a piece made to your measure.",
+      "error": "We could not load the pieces. Please try again in a few minutes."
+    },
+    "band": {
+      "title": "Can't find what you're looking for?",
+      "text": "Besides these pieces, we make custom commissions around your idea and colour palette.",
+      "cta": "Start a commission",
+      "image_alt": "Resin curing under a lamp in the Sublime workshop"
+    }
+  },
+  "product": {
+    "image_missing": "Photo coming soon",
+    "image_alt": "Photo of the piece \"{{name}}\""
+  },
   "seo": {
     "workshops": {
       "title": "Workshops | Sublime",
@@ -681,7 +706,7 @@
     },
     "stock": {
       "title": "In stock | Sublime",
-      "description": "Resin jewelry already made and available without the crafting wait."
+      "description": "Handmade resin pieces available now at the Sublime shop."
     },
     "contact": {
       "title": "Contact | Sublime",

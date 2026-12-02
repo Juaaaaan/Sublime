@@ -662,6 +662,31 @@
       "image_alt": "Resina curándose bajo una lámpara en el taller de Sublime"
     }
   },
+  "stock": {
+    "hero": {
+      "title": "Stock disponible",
+      "lead": "Piezas de resina hechas a mano, pulidas y preparadas con mimo."
+    },
+    "shelf": {
+      "title": "Piezas disponibles"
+    },
+    "states": {
+      "loading": "Cargando las piezas disponibles…",
+      "empty": "No hay piezas disponibles en este momento.",
+      "emptyHint": "Vuelve pronto o pide una pieza a tu medida.",
+      "error": "No hemos podido cargar las piezas. Inténtalo de nuevo en unos minutos."
+    },
+    "band": {
+      "title": "¿No encuentras lo que buscas?",
+      "text": "Además de estas piezas, hacemos encargos a medida con tu idea y tu paleta de colores.",
+      "cta": "Empezar un encargo",
+      "image_alt": "Resina curándose bajo una lámpara en el taller de Sublime"
+    }
+  },
+  "product": {
+    "image_missing": "Foto próxima",
+    "image_alt": "Foto de la pieza «{{name}}»"
+  },
   "seo": {
     "workshops": {
       "title": "Talleres | Sublime",
@@ -681,7 +706,7 @@
     },
     "stock": {
       "title": "Piezas en stock | Sublime",
-      "description": "Joyas de resina ya fabricadas y disponibles sin esperar a su elaboración."
+      "description": "Piezas de resina hechas a mano, disponibles ahora en la tienda de Sublime."
     },
     "contact": {
       "title": "Contacto | Sublime",

@@ -118,7 +118,10 @@ export class ProductsService {
     if (error) {
       throw new Error(error.message);
     }
-    return data as unknown as StockItem[];
+    return (data as unknown as StockItem[]).map((item) => ({
+      ...item,
+      product: this.normalizeProduct(item.product),
+    }));
   }
 
   private normalizeProduct(p: Product): Product {

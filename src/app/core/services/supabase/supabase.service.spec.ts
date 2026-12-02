@@ -17,4 +17,11 @@ describe('SupabaseService', () => {
   it('should get browser platform', () => {
     expect(service.isBrowser).toBeTruthy();
   });
+
+  it('should create the client once and reuse it', () => {
+    const client = service.client;
+
+    expect(client).toBeTruthy();
+    expect(service.client).toBe(client);
+  });
 });

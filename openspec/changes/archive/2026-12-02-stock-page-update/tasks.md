@@ -20,8 +20,8 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 `ROADMAP.md`: fila 6 con su estado, decisiones D13–D15 aceptadas (tarjeta compartida reescrita y API retirada, banda a `/personaliza`, D12 también aquí), claves nuevas en «texto pendiente de revisión» y deuda `max-w-[1200px]` saldada. Verificación: el diff de `ROADMAP.md` está en el commit de la propuesta (decisiones) y en el cierre (estado).
-- [ ] 4.2 Pasada final: `npm run test:coverage` (≥ 80 % por fichero tocado), `npm run lint`, `npm run lint:tokens`, `npm run build`, `npm run test:ssr`, `npm run test:e2e`, y `build:dev` + `test:e2e:hydration`; `graphify update .`. Verificación: salida de cada comando en verde.
+- [x] 4.1 `ROADMAP.md`: fila 6 con su estado, decisiones D13–D15 aceptadas (tarjeta compartida reescrita y API retirada, banda a `/personaliza`, D12 también aquí), claves nuevas en «texto pendiente de revisión» y deuda `max-w-[1200px]` saldada. Verificación: el diff de `ROADMAP.md` está en el commit de la propuesta (decisiones) y en el cierre (estado).
+- [x] 4.2 Pasada final: `npm run test:coverage` (≥ 80 % por fichero tocado), `npm run lint`, `npm run lint:tokens`, `npm run build`, `npm run test:ssr`, `npm run test:e2e`, y `build:dev` + `test:e2e:hydration`; `graphify update .`. Verificación: salida de cada comando en verde. **Evidencia (commit 7901bae + merge de `develop`):** lint y lint:tokens ok; test:coverage 1100 en verde (stock.ts, product-card.ts y products.service.ts al 100 %); build ok (aviso de presupuesto: 526,13 kB frente a 500); test:ssr ok en todas las rutas (`/stock` 43 018 bytes); `test:e2e` completo 142/142; `build:dev` + `test:e2e:hydration` 2/2; `graphify update .`.
 
 ## Vuelta 1 de correcciones (tras qa y design-qa)
 

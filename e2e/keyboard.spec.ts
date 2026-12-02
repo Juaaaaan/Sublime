@@ -153,7 +153,7 @@ test.describe('home keyboard tour', () => {
     expect(home.map((s) => s.href)).toEqual([
       '/colecciones',
       '/contacto',
-      '/stock',
+      '/joyeria',
       '/tote-bags',
       '/stock',
       '/contacto',
@@ -213,7 +213,7 @@ test.describe('home keyboard tour', () => {
       nodes.map((node) => ({ tag: node.tagName, href: node.getAttribute('href') })),
     );
     expect(kinds).toEqual([
-      { tag: 'A', href: '/stock' },
+      { tag: 'A', href: '/joyeria' },
       { tag: 'A', href: '/tote-bags' },
     ]);
   });

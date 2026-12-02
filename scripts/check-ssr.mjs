@@ -45,6 +45,8 @@ const ROUTES = [
   { path: '/talleres', markers: ['Experiencias y talleres creativos', 'Sin experiencia previa'] },
   // El <h1> y el párrafo de presentación: los dos de i18n, ninguno de la base de datos.
   { path: '/joyeria', markers: ['Filtrar por categoría', 'escríbenos por WhatsApp para pedirla'] },
+  // El <h1> y el párrafo de presentación: los dos de i18n (`stock.hero.*`), ninguno de la base.
+  { path: '/stock', markers: ['Stock disponible', 'pulidas y preparadas con mimo'] },
   { path: '/contacto', markers: ['Hablemos', 'Escríbenos por WhatsApp'] },
   // El <h1> y el título de la sección de envío: dos secciones distintas, las dos de i18n.
   { path: '/cuidados', markers: ['Cuidados y tiempos de creación', 'Tiempos de envío y empaquetado'] },

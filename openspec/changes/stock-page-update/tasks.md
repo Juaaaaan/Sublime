@@ -14,9 +14,9 @@
 
 ## 3. Comprobaciones
 
-- [ ] 3.1 `scripts/check-ssr.mjs`: añadir `/stock` con marcadores tomados de `stock.hero.*` en español (nunca de la base). Verificación: `npm run build && npm run test:ssr` lista `/stock` como renderizada en servidor.
-- [ ] 3.2 `e2e/stock-layout.spec.ts`: mide a 1440, 1024 y 390 px (contenedor y padding, columnas 4/3/1, CTA de 44 px, h1 de 48/32 px, sin desbordamiento horizontal), el recorrido con Tab y el estado de error, interceptando `rest/v1/stock_items`. Verificación: el test pasa y **falla** contra una versión con la CTA a 20 px.
-- [ ] 3.3 Specs afectados: `seo.service.spec.ts` si cambia lo que afirma de `/stock`, y `catalog-fixtures.guard.spec.ts` con los bundles de `stock.spec` y `product-card.spec` si usan datos de pieza. Verificación: `npm test` completo en verde.
+- [x] 3.1 `scripts/check-ssr.mjs`: añadir `/stock` con marcadores tomados de `stock.hero.*` en español (nunca de la base). Verificación: `npm run build && npm run test:ssr` lista `/stock` como renderizada en servidor.
+- [x] 3.2 `e2e/stock-layout.spec.ts`: mide a 1440, 1024 y 390 px (contenedor y padding, columnas 4/3/1, CTA de 44 px, h1 de 48/32 px, sin desbordamiento horizontal), el recorrido con Tab y el estado de error, interceptando `rest/v1/stock_items`. Verificación: el test pasa y **falla** contra una versión con la CTA a 20 px.
+- [x] 3.3 Specs afectados: `seo.service.spec.ts` si cambia lo que afirma de `/stock`, y `catalog-fixtures.guard.spec.ts` con los bundles de `stock.spec` y `product-card.spec` si usan datos de pieza. Verificación: `npm test` completo en verde.
 
 ## 4. Cierre
 

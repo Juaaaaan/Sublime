@@ -638,6 +638,9 @@
       "title": "Joyería",
       "lead": "Piezas de resina hechas a mano, una a una. Elige la que te guste y escríbenos por WhatsApp para pedirla."
     },
+    "shelf": {
+      "title": "Piezas"
+    },
     "filter": {
       "label": "Filtrar por categoría",
       "all": "Todos"

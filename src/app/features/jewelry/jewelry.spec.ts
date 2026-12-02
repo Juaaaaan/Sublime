@@ -193,6 +193,20 @@ describe('Jewelry', () => {
   it('should keep controls operable by keyboard as native buttons', async () => {
     await mount(() => Promise.resolve(PIECES));
     expect(chips().every((c) => c.type === 'button')).toBeTrue();
+
+    // A native button turns Enter/Space into a click, so pressing it is the keyboard path.
+    chips()[1].focus();
+    chips()[1].click();
+    fixture.detectChanges();
+    expect(chips()[1].getAttribute('aria-pressed')).toBe('true');
+    expect(chips()[0].getAttribute('aria-pressed')).toBe('false');
+    expect(cards().length).toBe(2);
+
+    chips()[2].click();
+    fixture.detectChanges();
+    expect(chips()[2].getAttribute('aria-pressed')).toBe('true');
+    expect(chips()[1].getAttribute('aria-pressed')).toBe('false');
+    expect(cards().length).toBe(1);
   });
 
   it('should say a category is empty, not an error, when it has no pieces', async () => {
@@ -229,6 +243,11 @@ describe('Jewelry', () => {
   it('should have a single h1 and an intro paragraph without shipping claims', async () => {
     await mount(() => Promise.resolve(PIECES));
     expect(el().querySelectorAll('h1').length).toBe(1);
+    // h1 -> h2 (shelf) -> h3 (cards): the shelf heading is sr-only and always present.
+    const headings = Array.from(el().querySelectorAll('h1, h2, h3')).map((h) => h.tagName);
+    expect(headings.slice(0, 2)).toEqual(['H1', 'H2']);
+    expect(el().querySelector('h2.sr-only')!.textContent).toContain('Piezas');
+    expect(headings.indexOf('H3')).toBeGreaterThan(headings.indexOf('H2'));
     const lead = el().querySelector('h1 + p')!.textContent!.toLowerCase();
     expect(lead.length).toBeGreaterThan(0);
     expect(el().textContent!.toLowerCase()).not.toMatch(
@@ -243,6 +262,7 @@ describe('Jewelry', () => {
     await fixture.whenStable();
 
     expect(el().querySelector('h1')!.textContent).toContain('Jewellery');
+    expect(el().querySelector('h2.sr-only')!.textContent).toContain('Pieces');
     expect(chips()[0].textContent!.trim()).toBe('All');
   });
 
@@ -258,6 +278,7 @@ describe('Jewelry', () => {
       fixture.detectChanges();
       const band = el().querySelector('section')!;
       expect(band.querySelector('h2')).not.toBeNull();
+      expect(el().querySelectorAll('h2').length).toBe(2);
       expect(band.querySelector('a')!.getAttribute('href')).toBe('/contacto');
     });
   }

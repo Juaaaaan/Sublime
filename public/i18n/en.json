@@ -638,6 +638,9 @@
       "title": "Jewellery",
       "lead": "Handmade resin pieces, made one at a time. Pick the one you like and message us on WhatsApp to order it."
     },
+    "shelf": {
+      "title": "Pieces"
+    },
     "filter": {
       "label": "Filter by category",
       "all": "All"

@@ -5,15 +5,16 @@ import { NavLink } from '../../models/nav/nav.model';
  *
  * Misma regla que `LINKS_NAVBAR` (decision D-1 del change `layout-navbar-footer`): el
  * texto no vive aqui, sino en `labelKey`, y **solo entran secciones con pagina**. Del nodo
- * quedan fuera Joyeria, Tote Bags y Talleres, que llegan con los changes 5, 13 y 12:
+ * quedan fuera Joyeria y Talleres, que llegan con los changes 5 y 12:
  * enlazarlas hoy seria mandar a la portada por el comodin de `app.routes.ts`. `/personaliza`
- * ya tiene pagina (change `customize-piece`) y entra tras `stock`.
+ * y `/tote-bags` ya tienen pagina (changes `customize-piece` y `tote-bags-page`) y entran tras `stock`.
  */
 export const LINKS_FOOTER: NavLink[] = [
   { labelKey: 'footer.links.collections', route: '/colecciones' },
   { labelKey: 'footer.links.care', route: '/cuidados' },
   { labelKey: 'footer.links.stock', route: '/stock' },
   { labelKey: 'footer.links.customize', route: '/personaliza' },
+  { labelKey: 'footer.links.totes', route: '/tote-bags' },
 ];
 
 /** Enlace de contacto de la columna «Conexion», la unica seccion del nodo con pagina. */

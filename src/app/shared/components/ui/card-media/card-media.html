@@ -1,0 +1,53 @@
+@if (hasImage()) {
+  <!-- `priority` no se puede cambiar tras crear la imagen (NG02953): ramas, no un binding. -->
+  @if (fixedSize()) {
+    @if (priority()) {
+      <img
+        [ngSrc]="url()"
+        [width]="width()"
+        [height]="height()"
+        priority
+        [sizes]="sizes()"
+        [alt]="alt()"
+        [class]="imageClass()"
+        (error)="onImageError()"
+      />
+    } @else {
+      <img
+        [ngSrc]="url()"
+        [width]="width()"
+        [height]="height()"
+        [sizes]="sizes()"
+        [alt]="alt()"
+        [class]="imageClass()"
+        (error)="onImageError()"
+      />
+    }
+  } @else {
+    @if (priority()) {
+      <img
+        [ngSrc]="url()"
+        fill
+        priority
+        [sizes]="sizes()"
+        [alt]="alt()"
+        [class]="imageClass()"
+        (error)="onImageError()"
+      />
+    } @else {
+      <img
+        [ngSrc]="url()"
+        fill
+        [sizes]="sizes()"
+        [alt]="alt()"
+        [class]="imageClass()"
+        (error)="onImageError()"
+      />
+    }
+  }
+} @else {
+  <span [class]="'absolute inset-0 flex items-center justify-center ' + fallbackClass()">{{
+    fallback()
+  }}</span>
+}
+<ng-content />

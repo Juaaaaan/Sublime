@@ -632,6 +632,26 @@
       "piece": "Piece",
       "category": "Category",
       "price": "Price"
+    },
+    "hero": {
+      "title": "Jewellery",
+      "lead": "Handmade resin pieces, made one at a time. Pick the one you like and message us on WhatsApp to order it."
+    },
+    "filter": {
+      "label": "Filter by category",
+      "all": "All"
+    },
+    "states": {
+      "loading": "Loading the pieces…",
+      "empty": "There are no pieces to show right now. Check back soon or write to us.",
+      "error": "We could not load the pieces. Please try again in a few minutes.",
+      "emptyCategory": "There are no pieces in this category for now."
+    },
+    "band": {
+      "title": "Cannot find what you are looking for?",
+      "body": "Tell us what you have in mind and we will talk it through: we can make a piece to your measure.",
+      "cta": "Write to us",
+      "image_alt": "Resin curing under a lamp in the Sublime workshop"
     }
   },
   "seo": {

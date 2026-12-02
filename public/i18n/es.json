@@ -632,6 +632,26 @@
       "piece": "Pieza",
       "category": "Categoría",
       "price": "Precio"
+    },
+    "hero": {
+      "title": "Joyería",
+      "lead": "Piezas de resina hechas a mano, una a una. Elige la que te guste y escríbenos por WhatsApp para pedirla."
+    },
+    "filter": {
+      "label": "Filtrar por categoría",
+      "all": "Todos"
+    },
+    "states": {
+      "loading": "Cargando las piezas…",
+      "empty": "Ahora mismo no hay piezas para mostrar. Vuelve pronto o escríbenos.",
+      "error": "No hemos podido cargar las piezas. Inténtalo de nuevo en unos minutos.",
+      "emptyCategory": "No hay piezas en esta categoría por ahora."
+    },
+    "band": {
+      "title": "¿No encuentras lo que buscas?",
+      "body": "Cuéntanos qué tienes en mente y lo hablamos: podemos crear una pieza a tu medida.",
+      "cta": "Escríbenos",
+      "image_alt": "Resina curándose bajo una lámpara en el taller de Sublime"
     }
   },
   "seo": {

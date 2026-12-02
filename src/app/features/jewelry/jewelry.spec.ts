@@ -1,0 +1,271 @@
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+
+import { ProductsService } from '../../core/services/products/products.service';
+import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
+import { Category, Product } from '../../shared/models/products/products.model';
+import { Jewelry } from './jewelry';
+
+function piece(id: string, slug: string | null, overrides: Partial<Product> = {}): Product {
+  return {
+    id,
+    name: `Pieza ${id}`,
+    slug: `pieza-${id}`,
+    description: '',
+    price: 12,
+    is_customizable: false,
+    badge: null,
+    category: slug ? { name: `Base ${slug}`, slug } : null,
+    collection: null,
+    images: [{ url: '/test-piece.jpg', is_primary: true, sort_order: 1 }],
+    ...overrides,
+  };
+}
+
+const CATEGORIES: Category[] = [
+  { name: 'Pendientes', slug: 'pendientes', sort_order: 10 },
+  { name: 'Colgantes', slug: 'colgantes', sort_order: 20 },
+  { name: 'Pulseras', slug: 'pulseras', sort_order: 30 },
+  { name: 'Ear cuffs', slug: 'earcuff', sort_order: 40 },
+  { name: 'Chokers', slug: 'chokers', sort_order: 50 },
+  { name: 'Anillos', slug: 'anillos', sort_order: 60 },
+  { name: 'Llaveros', slug: 'llaveros', sort_order: 70 },
+];
+
+const PIECES: Product[] = [
+  piece('a', 'pendientes'),
+  piece('b', 'pendientes'),
+  piece('c', 'colgantes'),
+  piece('d', 'anillos'),
+];
+
+describe('Jewelry', () => {
+  let fixture: ComponentFixture<Jewelry>;
+  const el = () => fixture.nativeElement as HTMLElement;
+  const chips = () => Array.from(el().querySelectorAll('app-chip button')) as HTMLButtonElement[];
+  const cards = () => el().querySelectorAll('app-jewelry-card');
+
+  async function mount(
+    getAllProducts: () => Promise<Product[]>,
+    getCategories: () => Promise<Category[]> = () => Promise.resolve(CATEGORIES),
+  ): Promise<void> {
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [Jewelry, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        {
+          provide: ProductsService,
+          useValue: {
+            getAllProducts,
+            getCategories,
+            getPrimaryImage: (p: Product) => p.images[0]?.url ?? '',
+          },
+        },
+      ],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Jewelry);
+    fixture.detectChanges();
+    // `Promise.all` y el rechazo tardan varios microtareas: un macrotarea las vacia todas.
+    await new Promise((resolve) => setTimeout(resolve));
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  beforeEach(() => registerLocaleData(localeEs));
+
+  // Requirement: Loading, empty and failed states are distinguishable
+  it('should show the loading placeholder and not the empty message while loading', async () => {
+    await mount(() => new Promise<Product[]>(() => undefined));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.state()).toBe('loading');
+    expect(el().querySelector('[aria-hidden="true"]')).not.toBeNull();
+    expect(el().textContent).not.toContain('No hay piezas');
+    expect(cards().length).toBe(0);
+  });
+
+  it('should announce the wait in a status region that stays in the tree', async () => {
+    await mount(() => new Promise<Product[]>(() => undefined));
+    const region = el().querySelector('[role="status"]')!;
+    expect(region.textContent!.trim()).toBe('Cargando las piezas…');
+
+    fixture.componentInstance.state.set('ready');
+    fixture.detectChanges();
+    expect(el().querySelector('[role="status"]')).toBe(region);
+    expect(region.textContent!.trim()).toBe('');
+  });
+
+  it('should render one card per active piece once loaded', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    expect(cards().length).toBe(4);
+    expect(el().querySelector('[role="alert"]')).toBeNull();
+    expect(el().querySelector('[role="status"]')!.textContent!.trim()).toBe('');
+  });
+
+  it('should show the empty message, not the error, when there are no pieces', async () => {
+    await mount(() => Promise.resolve([]));
+    fixture.detectChanges();
+
+    expect(el().textContent).toContain('no hay piezas para mostrar');
+    expect(el().querySelector('[role="alert"]')).toBeNull();
+  });
+
+  it('should show an alert, not the empty message, when reading pieces fails', async () => {
+    await mount(() => Promise.reject(new Error('boom')));
+    fixture.detectChanges();
+
+    expect(el().querySelector('[role="alert"]')).not.toBeNull();
+    expect(el().textContent).not.toContain('no hay piezas para mostrar');
+    expect(el().textContent).not.toContain('boom');
+    expect(el().querySelector('h1')).not.toBeNull();
+    expect(el().querySelector('a[href="/contacto"]')).not.toBeNull();
+  });
+
+  it('should show an alert when reading categories fails even if pieces load', async () => {
+    await mount(
+      () => Promise.resolve(PIECES),
+      () => Promise.reject(new Error('boom')),
+    );
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.state()).toBe('error');
+    expect(el().querySelector('[role="alert"]')).not.toBeNull();
+    expect(cards().length).toBe(0);
+  });
+
+  // Requirement: The shelf can be filtered by category
+  it('should offer All plus the five jewellery categories in order, and no rings or keyrings', async () => {
+    await mount(() => Promise.resolve(PIECES));
+
+    expect(chips().map((c) => c.textContent!.trim())).toEqual([
+      'Todos',
+      'Pendientes',
+      'Colgantes',
+      'Pulseras',
+      'Ear cuffs',
+      'Chokers',
+    ]);
+    expect(el().textContent).not.toMatch(/Anillos|Llaveros/);
+  });
+
+  it('should have All active on entry', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    expect(chips()[0].getAttribute('aria-pressed')).toBe('true');
+    expect(chips()[1].getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('should filter by a category and mark its control as active', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    chips()[1].click();
+    fixture.detectChanges();
+
+    expect(cards().length).toBe(2);
+    expect(chips()[1].getAttribute('aria-pressed')).toBe('true');
+    expect(chips()[0].getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('should return to every piece with All, including those of an unlisted category', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    chips()[2].click();
+    fixture.detectChanges();
+    expect(cards().length).toBe(1);
+
+    chips()[0].click();
+    fixture.detectChanges();
+    expect(cards().length).toBe(4);
+  });
+
+  it('should not read data again when the filter changes', async () => {
+    const getAll = jasmine.createSpy('getAll').and.resolveTo(PIECES);
+    await mount(getAll);
+    chips()[1].click();
+    chips()[0].click();
+    expect(getAll).toHaveBeenCalledTimes(1);
+  });
+
+  it('should keep controls operable by keyboard as native buttons', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    expect(chips().every((c) => c.type === 'button')).toBeTrue();
+  });
+
+  it('should say a category is empty, not an error, when it has no pieces', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    chips()[3].click();
+    fixture.detectChanges();
+
+    expect(cards().length).toBe(0);
+    expect(el().textContent).toContain('No hay piezas en esta categoría');
+    expect(el().querySelector('[role="alert"]')).toBeNull();
+  });
+
+  // Requirement: The jewellery page exists and is reachable
+  it('should have a single h1 and an intro paragraph without shipping claims', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    expect(el().querySelectorAll('h1').length).toBe(1);
+    const lead = el().querySelector('h1 + p')!.textContent!.toLowerCase();
+    expect(lead.length).toBeGreaterThan(0);
+    expect(el().textContent!.toLowerCase()).not.toMatch(
+      /entrega inmediata|listo para env|24 horas/,
+    );
+  });
+
+  it('should switch the texts to English', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(el().querySelector('h1')!.textContent).toContain('Jewellery');
+    expect(chips()[0].textContent!.trim()).toBe('All');
+  });
+
+  // Requirement: The page offers a way to ask for something it does not show
+  for (const [name, load] of [
+    ['loading', () => new Promise<Product[]>(() => undefined)],
+    ['empty', () => Promise.resolve([] as Product[])],
+    ['error', () => Promise.reject(new Error('x'))],
+    ['ready', () => Promise.resolve(PIECES)],
+  ] as const) {
+    it(`should show the contact band while ${name}`, async () => {
+      await mount(load);
+      fixture.detectChanges();
+      const band = el().querySelector('section')!;
+      expect(band.querySelector('h2')).not.toBeNull();
+      expect(band.querySelector('a')!.getAttribute('href')).toBe('/contacto');
+    });
+  }
+
+  it('should give the band image alternative text, dimensions and no heavy shadow', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    const image = el().querySelector('section img') as HTMLImageElement;
+    expect(image.alt.length).toBeGreaterThan(0);
+    expect(image.getAttribute('src')).toContain('images/home/rc-relax.png');
+    expect(image.getAttribute('width')).toBe('512');
+    expect(el().innerHTML).not.toContain('shadow-lg');
+  });
+
+  it('should send the band link to /contacto', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    const router = TestBed.inject(Router);
+    const spy = spyOn(router, 'navigateByUrl').and.resolveTo(true);
+    (el().querySelector('section a') as HTMLAnchorElement).click();
+    expect(spy.calls.mostRecent().args[0].toString()).toBe('/contacto');
+  });
+
+  // Requirement: The page is operable on every viewport
+  it('should lay the pieces out in a 1 to 4 column grid', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    const grid = cards()[0].parentElement!;
+    expect(grid.className).toContain('grid-cols-1');
+    expect(grid.className).toContain('sm:grid-cols-2');
+    expect(grid.className).toContain('lg:grid-cols-3');
+    expect(grid.className).toContain('xl:grid-cols-4');
+    expect(grid.className).toContain('gap-gutter');
+  });
+});

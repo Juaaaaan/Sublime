@@ -1,0 +1,107 @@
+<!--
+  Pagina de joyeria. Medidas de la tabla de design.md (change `jewelry-page`): contenedor de
+  1200 con 32px laterales; cabecera, fila de filtros, rejilla de 1 a 4 columnas y banda final.
+  Nada de «entrega inmediata» ni plazos de envio (D-5).
+-->
+<div class="mx-auto max-w-content px-margin-safe pb-xl pt-lg">
+  <header class="mb-lg flex flex-col gap-md text-center md:text-left">
+    <h1 class="text-h2 tracking-h2 text-deep-moss md:text-h1 md:tracking-h1">
+      {{ 'jewelry.hero.title' | transloco }}
+    </h1>
+    <p class="max-w-2xl text-body-lg text-on-surface-variant">
+      {{ 'jewelry.hero.lead' | transloco }}
+    </p>
+  </header>
+
+  <div
+    class="mb-lg flex flex-wrap items-center justify-center gap-xs border-b border-outline-variant pb-sm md:justify-start"
+    role="group"
+    [attr.aria-label]="'jewelry.filter.label' | transloco"
+  >
+    <app-chip [interactive]="true" [selected]="selected() === null" (selectedChange)="select(null)">
+      {{ 'jewelry.filter.all' | transloco }}
+    </app-chip>
+    @for (category of filters(); track category.slug) {
+      <app-chip
+        [interactive]="true"
+        [selected]="selected() === category.slug"
+        (selectedChange)="select(category.slug)"
+      >
+        {{ 'jewelry.categories.' + category.slug | transloco }}
+      </app-chip>
+    }
+  </div>
+
+  <!-- Region viva persistente y vacia al inicio: se rellena solo tras pintar. -->
+  <p class="sr-only" role="status">
+    @if (announcingLoad()) {
+      {{ 'jewelry.states.loading' | transloco }}
+    }
+  </p>
+
+  @switch (state()) {
+    @case ('loading') {
+      <div
+        class="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        aria-hidden="true"
+      >
+        @for (placeholder of [1, 2, 3, 4]; track placeholder) {
+          <div class="flex animate-pulse flex-col gap-sm rounded-lg bg-surface-container-lowest p-xs">
+            <div class="aspect-4/5 rounded-lg bg-surface-container-low"></div>
+            <div class="h-6 w-3/4 rounded-lg bg-surface-container-low"></div>
+            <div class="h-4 w-1/3 rounded-lg bg-surface-container-low"></div>
+          </div>
+        }
+      </div>
+    }
+
+    @case ('error') {
+      <p role="alert" class="py-lg text-center text-body-md text-on-surface-variant">
+        {{ 'jewelry.states.error' | transloco }}
+      </p>
+    }
+
+    @default {
+      @if (isEmpty()) {
+        <p class="py-lg text-center text-body-md text-on-surface-variant">
+          {{ 'jewelry.states.empty' | transloco }}
+        </p>
+      } @else if (isCategoryEmpty()) {
+        <p class="py-lg text-center text-body-md text-on-surface-variant">
+          {{ 'jewelry.states.emptyCategory' | transloco }}
+        </p>
+      } @else {
+        <div class="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          @for (piece of visiblePieces(); track piece.id) {
+            <app-jewelry-card [piece]="piece" />
+          }
+        </div>
+      }
+    }
+  }
+
+  <!-- Banda final: visible en todos los estados. -->
+  <section
+    class="mt-xl flex flex-col items-center gap-lg rounded-lg bg-deep-moss p-md text-on-primary-container md:flex-row md:p-lg"
+  >
+    <div class="flex flex-1 flex-col items-start gap-md">
+      <h2 class="text-h2-mobile tracking-h2 text-ivory-surface md:text-h2">
+        {{ 'jewelry.band.title' | transloco }}
+      </h2>
+      <p class="text-body-md text-forest-mist">{{ 'jewelry.band.body' | transloco }}</p>
+      <a
+        routerLink="/contacto"
+        class="inline-flex min-h-11 items-center justify-center rounded-field bg-ivory-surface px-cta-x py-cta-y font-sans text-cta uppercase tracking-cta text-deep-moss transition-all duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory-surface"
+      >
+        {{ 'jewelry.band.cta' | transloco }}
+      </a>
+    </div>
+    <img
+      ngSrc="images/home/rc-relax.png"
+      width="512"
+      height="512"
+      class="aspect-square w-full rounded-lg object-cover md:w-1/3"
+      [alt]="'jewelry.band.image_alt' | transloco"
+    />
+  </section>
+</div>

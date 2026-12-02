@@ -186,9 +186,137 @@
     }
   },
   "care": {
-    "title_section": {
-      "title": "Care & Handcrafting Times",
-      "subtitle": "Artistry requires patience and intentionality. Each piece is a journey from liquid resin to a wearable treasure."
+    "hero": {
+      "eyebrow": "Made with calm and care",
+      "title": "Care and making times",
+      "intro": "Every piece is made by hand, respecting the time it needs to cure, engrave and come together. Here you will find recommendations so your pieces stay intact for a long time.",
+      "lead_times": "Lead times are indicative: they start once we have spoken and you have confirmed payment."
+    },
+    "highlights": {
+      "title": "What defines us",
+      "craft": {
+        "title": "One of a kind",
+        "text": "Pieces made by hand, one at a time, never mass-produced."
+      },
+      "time": {
+        "title": "Natural timing",
+        "text": "Curing and drying times are respected for lasting durability."
+      },
+      "pack": {
+        "title": "Care in every parcel",
+        "text": "Protected packaging, ready to give as a gift."
+      }
+    },
+    "lines": {
+      "time_label": "Making time",
+      "unit": "business days",
+      "max_note": "(up to {{days}} business days depending on availability)",
+      "tip_label": "Workshop tip:",
+      "resin": {
+        "badge": "Handmade line",
+        "title": "Resin jewellery",
+        "subtitle": "UV resin and epoxy resin",
+        "description": "Layers poured by hand with botanical and mineral inclusions, light-curing and hand polishing.",
+        "detail": "48 h cure + hand polishing",
+        "care_title": "How to care for your resin jewellery",
+        "final_tip": "Keep it in a small pouch, away from other pieces, metals or keys, to avoid scratches.",
+        "tips": {
+          "sun": {
+            "title": "Avoid long direct sun",
+            "text": "Keep it away from continuous sunlight and heat to preserve its clarity."
+          },
+          "chemicals": {
+            "title": "Away from perfume and chemicals",
+            "text": "Put it on after applying perfume, creams or hairspray: chemicals dull the shine."
+          },
+          "water": {
+            "title": "Do not submerge it",
+            "text": "Avoid showering, or swimming in the pool or sea, while wearing it."
+          },
+          "cleaning": {
+            "title": "Clean with a soft microfibre cloth",
+            "text": "Wipe with a dry cloth, or one slightly dampened in warm water. No abrasives."
+          }
+        }
+      },
+      "wire": {
+        "badge": "Flexible metalwork",
+        "title": "Wire and findings",
+        "subtitle": "Metal wire and stainless steel",
+        "description": "Hand-shaped and braided with fine-tipped pliers to create light, delicate silhouettes.",
+        "detail": "Hand shaping, precise setting and secure fastening",
+        "care_title": "How to care for your wire pieces",
+        "final_tip": "Keep them in a dry, closed drawer: ambient humidity speeds up the oxidation of metals.",
+        "tips": {
+          "pull": {
+            "title": "Handle gently, no tugging",
+            "text": "They are malleable structures made by hand. Avoid pulling and crushing."
+          },
+          "sleep": {
+            "title": "Take them off to sleep and shower",
+            "text": "This keeps their shine and stops them from warping."
+          },
+          "humidity": {
+            "title": "Protect them from humidity",
+            "text": "Store them somewhere dry, away from bathroom steam."
+          },
+          "polish": {
+            "title": "A special jewellery cloth",
+            "text": "Wipe them now and then with a soft cloth to bring back their lustre."
+          }
+        }
+      },
+      "totes": {
+        "badge": "Sewing and illustration",
+        "title": "Custom tote bags",
+        "subtitle": "DTF technique and cotton",
+        "description": "Original illustrations printed in high-resolution DTF and heat-set onto cotton.",
+        "detail": "Digital preparation, DTF heat pressing and handmade quality control",
+        "care_title": "How to wash and care for your tote bag",
+        "final_tip": "Cotton likes to dry flat, which keeps its shape without deep creases.",
+        "tips": {
+          "inside_out": {
+            "title": "Always wash it inside out",
+            "text": "Cold water (max. 30 °C) on a short or delicate cycle to protect the print."
+          },
+          "detergent": {
+            "title": "Mild detergent, no bleach",
+            "text": "Use a neutral soap. No bleach and no harsh spinning."
+          },
+          "air_dry": {
+            "title": "Air dry, no tumble dryer",
+            "text": "Hang it in the shade. The dryer warps the fabric."
+          },
+          "iron": {
+            "title": "Iron with protection",
+            "text": "Iron it inside out, or with a cloth or baking paper over the print."
+          }
+        }
+      }
+    },
+    "shipping": {
+      "eyebrow": "A safe, careful journey",
+      "title": "Shipping and packaging times",
+      "intro": "Every order is packed with care once the piece is finished.",
+      "mainland": {
+        "title": "Mainland Spain",
+        "time": "{{min}} - {{max}} h",
+        "rate": "{{fee}} (free shipping on orders from {{threshold}})",
+        "text": "The time depends on the shipping method you choose and starts once the piece is finished.",
+        "foot": "The order leaves the workshop when the piece is ready."
+      },
+      "hand": {
+        "title": "Hand delivery",
+        "figure": "To be arranged",
+        "text": "Hand delivery or pick-up, agreeing the place and time with you.",
+        "towns_before": "Hand delivery or pick-up, agreeing the place and time with you in ",
+        "towns_after": ".",
+        "foot": "Arranged beforehand by WhatsApp or message."
+      },
+      "returns": {
+        "title": "Custom pieces and returns",
+        "text": "Custom pieces cannot be returned, unless they are damaged in transit."
+      }
     }
   },
   "contact": {

@@ -42,6 +42,8 @@ const ROUTES = [
   { path: '/', markers: ['Intención hecha a mano', 'El oficio como calma'] },
   { path: '/personaliza', markers: ['Personaliza tu pieza', 'Proceso artesanal'] },
   { path: '/contacto', markers: ['Hablemos', 'Escríbenos por WhatsApp'] },
+  // El <h1> y el título de la sección de envío: dos secciones distintas, las dos de i18n.
+  { path: '/cuidados', markers: ['Cuidados y tiempos de creación', 'Tiempos de envío y empaquetado'] },
 ];
 
 const failures = [];

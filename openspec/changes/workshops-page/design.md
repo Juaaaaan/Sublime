@@ -388,3 +388,7 @@ create policy "public reads published sessions"
 7. **Hidratación**: `<details open>`, un `<select>` con `[value]` y un número de personas son estáticos o idénticos en servidor y cliente; se comprueba igualmente con `test:e2e:hydration` (necesita `build:dev`).
 8. **Conflictos de fusión** en `es.json`, `en.json` y `app.routes.ts`, que otra rama puede tocar a la vez (por ejemplo `feat/home-redesign` o la de tote bags). Los bloques son nuevos (`workshops.*`, `seo.workshops`), pero una clave nueva en `nav` y en `footer.links` es vecina de claves ajenas.
 9. **El frame y Figma pueden diferir.** El roadmap da `3:1741` para Talleres y no se ha podido abrir; el HTML de Stitch es lo que se tomó. Si Figma dice otra cosa, manda Figma en estructura.
+
+## Espaciado entre secciones (decisión 2026-12-02)
+
+La fuente es la pantalla de Stitch «Talleres» (`8a1bb137…`): hero→banda `mt-14` (56 px), pilares→reserva `mt-xl` (80 px) y reserva→FAQ `mt-xl` (80 px). Se descartó el valor de 32 px que se había tomado del frame de Figma 3:1741, que no se pudo volver a comprobar (límite del plan de Figma).

@@ -25,5 +25,27 @@
         }
       </ul>
     </header>
+
+    <app-home-band />
+
+    <section class="mt-xl" aria-labelledby="workshops-catalog-title">
+      <header class="mb-8 flex flex-col gap-xs">
+        <p class="text-label-sm font-semibold tracking-eyebrow uppercase text-deep-moss">
+          {{ t('workshops.catalog.eyebrow') }}
+        </p>
+        <h2 id="workshops-catalog-title" class="text-h2-mobile text-deep-moss md:text-h2">
+          {{ t('workshops.catalog.title') }}
+        </h2>
+      </header>
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        @for (workshop of workshops; track workshop.id) {
+          <app-workshop-card [workshop]="workshop" />
+        }
+      </div>
+    </section>
+
+    <app-pillars />
+
+    <app-faq />
   </div>
 </ng-container>

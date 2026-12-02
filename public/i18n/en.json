@@ -296,6 +296,92 @@
         "groups": "Small groups",
         "experience": "No experience needed"
       }
+    },
+    "home": {
+      "eyebrow": "Nomadic experiences and bespoke events",
+      "title": "Celebrating a birthday, a hen party or an afternoon with friends?",
+      "body": "We bring the workshop to the space you choose, with all the materials needed, so you only have to enjoy, create and connect.",
+      "features": {
+        "material": "All materials included",
+        "groups": "Private groups, made to measure",
+        "advice": "Personal guidance"
+      },
+      "cta": "Ask for a proposal at your home"
+    },
+    "catalog": {
+      "eyebrow": "Catalogue",
+      "title": "Our single-subject workshops"
+    },
+    "items": {
+      "badge": "Studio and at your home",
+      "reserve": "Book or ask about dates",
+      "labels": {
+        "duration": "Duration",
+        "level": "Level",
+        "includes": "Includes",
+        "takeaway": "What you take home"
+      },
+      "wire": {
+        "title": "Wire work and jewellery",
+        "description": "You can choose between making a choker or a cap. All the materials and tools needed are included (wire, stones, beads and decorative elements).",
+        "duration": "About 2-2.5 h",
+        "level": "Beginner / all levels",
+        "includes": "Wire, stones, findings and pliers",
+        "takeaway": "A finished wire piece"
+      },
+      "uv-resin": {
+        "title": "UV resin jewellery",
+        "description": "Dive into the world of UV resin, pigments, gold leaf and colour combinations. You will learn UV lamp curing, bubble control, layering and hand polishing to create exclusive designs.",
+        "duration": "About 3 hours",
+        "level": "All levels",
+        "includes": "UV resin, lamps, pigments and moulds",
+        "takeaway": "A handmade pendant and encapsulated earrings, ready to wear"
+      },
+      "totes": {
+        "title": "DTF tote bags",
+        "description": "Includes a tote bag for each person, plenty of designs and DTF stickers to personalise it, and all the materials and tools needed. You can choose a theme to personalise it.",
+        "duration": "About 1.5-2 h",
+        "level": "Easy and creative",
+        "includes": "Canvas bag, designs and DTF stickers",
+        "takeaway": "A fully personalised tote bag"
+      }
+    },
+    "pillars": {
+      "eyebrow": "Sublime philosophy and quality",
+      "title": "The Sublime Craft Art experience",
+      "lead": "Every session is designed as a refuge of mindful creativity and digital disconnection.",
+      "materials": {
+        "title": "Professional materials and tools",
+        "text": "You do not need to buy anything: we prepare everything for you."
+      },
+      "guidance": {
+        "title": "Close, guided attention",
+        "text": "Careful attention and an unhurried pace, in small groups, so every technique is solved on the spot while we guide you step by step."
+      },
+      "home": {
+        "title": "At-home option",
+        "text": "We bring the experience to your space, with all the materials needed."
+      },
+      "pieces": {
+        "title": "Pieces ready and well packed",
+        "text": "You take home your finished creations, carefully packed and ready to wear or to give."
+      }
+    },
+    "faq": {
+      "eyebrow": "Frequently asked",
+      "title": "Questions about the workshops",
+      "experience": {
+        "question": "Do I need previous craft experience?",
+        "answer": "No. We will teach you everything you need to know. All it takes is patience, creativity and a will to learn."
+      },
+      "home": {
+        "question": "What does an at-home workshop need?",
+        "answer": "The minimum group size and the budget are agreed when you ask for the proposal."
+      },
+      "gift": {
+        "question": "Can the experience be given as a gift?",
+        "answer": "Write to us and we will go through the options."
+      }
     }
   },
   "common": {

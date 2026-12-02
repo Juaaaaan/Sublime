@@ -1,0 +1,36 @@
+<ng-container *transloco="let t">
+  <section
+    class="rounded-lg border border-outline-variant bg-surface-container-lowest p-margin-safe pt-16 shadow-raised md:p-lg"
+    aria-labelledby="workshops-pillars-title"
+  >
+    <header class="mx-auto mb-lg max-w-lead-lg text-center">
+      <p class="mb-xs text-label-sm font-semibold tracking-eyebrow uppercase text-deep-moss">
+        {{ t('workshops.pillars.eyebrow') }}
+      </p>
+      <h2 id="workshops-pillars-title" class="text-h2-mobile text-deep-moss md:text-h2">
+        {{ t('workshops.pillars.title') }}
+      </h2>
+      <p class="mt-xs text-body-sm text-on-surface-variant">{{ t('workshops.pillars.lead') }}</p>
+    </header>
+
+    <div class="grid grid-cols-1 gap-md md:grid-cols-2 xl:grid-cols-4">
+      @for (pillar of pillars; track pillar.key; let i = $index) {
+        <div
+          class="flex flex-col gap-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-md"
+        >
+          <div
+            class="flex size-10 items-center justify-center rounded-full bg-forest-mist text-deep-moss"
+          >
+            <app-workshop-icon [name]="pillar.icon" class="size-5" />
+          </div>
+          <h3 class="text-body-md font-bold text-deep-moss">
+            {{ i + 1 }}. {{ t('workshops.pillars.' + pillar.key + '.title') }}
+          </h3>
+          <p class="text-body-sm text-on-surface-variant">
+            {{ t('workshops.pillars.' + pillar.key + '.text') }}
+          </p>
+        </div>
+      }
+    </div>
+  </section>
+</ng-container>

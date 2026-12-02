@@ -98,6 +98,31 @@ describe('Stock', () => {
     expect(el().querySelector('[role="alert"]')).toBeNull();
   });
 
+  // stock-page, scenario «Items keep their database order»
+  it('should keep the order received, without reordering or filtering', async () => {
+    const received = ['e', 'a', 'd', 'b'].map(unit);
+    await mount(() => Promise.resolve(received));
+
+    const names = Array.from(cards()).map((c) => c.querySelector('h3')!.textContent!.trim());
+    expect(names).toEqual(['Pieza e', 'Pieza a', 'Pieza d', 'Pieza b']);
+  });
+
+  // stock-page, scenario «Failure leaves no stale items»
+  it('should drop the earlier items when a later read fails', async () => {
+    const load = jasmine.createSpy('load').and.resolveTo(UNITS);
+    await mount(load);
+    expect(cards().length).toBe(5);
+
+    load.and.rejectWith(new Error('boom'));
+    await fixture.componentInstance.ngOnInit();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.state()).toBe('error');
+    expect(cards().length).toBe(0);
+    expect(el().querySelector('[role="alert"]')).not.toBeNull();
+  });
+
   it('should lay the pieces out in a 1 to 4 column grid', async () => {
     await mount(() => Promise.resolve(UNITS));
     const grid = cards()[0].parentElement!;

@@ -68,6 +68,22 @@ describe('SeoService', () => {
     expect(document.documentElement.lang).toBe('en');
   });
 
+  // stock-page, scenario «Language follows the visitor»: title and description
+  it('should switch the /stock title and description when the language changes', async () => {
+    await router.navigateByUrl('/stock');
+    expect(TestBed.inject(Title).getTitle()).toBe(es.seo.stock.title);
+    expect(TestBed.inject(Meta).getTag('name="description"')?.content).toBe(
+      es.seo.stock.description,
+    );
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+
+    expect(TestBed.inject(Title).getTitle()).toBe(en.seo.stock.title);
+    expect(TestBed.inject(Meta).getTag('name="description"')?.content).toBe(
+      en.seo.stock.description,
+    );
+  });
+
   // jewelry-page, scenario «Document title and description follow the language»
   it('should switch the /joyeria title and description when the language changes', async () => {
     await router.navigateByUrl('/joyeria');

@@ -147,7 +147,21 @@ describe('NavbarComponent', () => {
     const routesInMenu = LINKS_NAVBAR.map((link) => link.route);
 
     expect(routesInMenu).not.toContain('/joyeria');
-    expect(routesInMenu).not.toContain('/talleres');
+  });
+
+  it('should link /talleres, translated in both languages, and mark it as current there', async () => {
+    const link = () => navLinks().find((a) => a.getAttribute('href') === '/talleres');
+
+    expect(link()?.textContent?.trim()).toBe('Talleres');
+    expect(link()?.getAttribute('aria-current')).toBeNull();
+
+    await router.navigateByUrl('/talleres');
+    await settle();
+    expect(link()?.getAttribute('aria-current')).toBe('page');
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    await settle();
+    expect(link()?.textContent?.trim()).toBe('Workshops');
   });
 
   it('should link /personaliza after stock and before contact, translated in both languages', async () => {

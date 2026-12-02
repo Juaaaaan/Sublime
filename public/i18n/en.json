@@ -8,6 +8,7 @@
     "stock": "Stock",
     "customize": "Customise",
     "contact": "Contact",
+    "workshops": "Workshops",
     "cart": {
       "empty": "Shopping cart",
       "one": "Cart, 1 piece",
@@ -285,6 +286,18 @@
       "description": "Description"
     }
   },
+  "workshops": {
+    "hero": {
+      "badge": "In person and at your home",
+      "title": "Creative experiences and workshops",
+      "lead": "Learn the art of making with your own hands in a calm setting, surrounded by care, delicacy and creativity. Find the rhythm of craft.",
+      "traits": {
+        "materials": "Fine materials",
+        "groups": "Small groups",
+        "experience": "No experience needed"
+      }
+    }
+  },
   "common": {
     "close": "Close"
   },
@@ -314,6 +327,7 @@
     },
     "links": {
       "collections": "Collections",
+      "workshops": "Workshops",
       "care": "Care and shipping",
       "stock": "Stock",
       "customize": "Customise",
@@ -321,6 +335,10 @@
     }
   },
   "seo": {
+    "workshops": {
+      "title": "Workshops | Sublime",
+      "description": "Wire, UV resin and tote bag workshops, for groups or at your home. Ask for a place or a proposal on WhatsApp."
+    },
     "home": {
       "title": "Sublime | Handmade resin jewelry",
       "description": "Handcrafted jewelry in UV resin, epoxy resin and stainless steel. Ready-made or made-to-order pieces."

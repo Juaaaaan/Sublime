@@ -110,9 +110,19 @@ describe('FooterComponent', () => {
       expect(link()?.textContent?.trim()).toBe('Customise');
     });
 
+    it('should link /talleres with its label translated in both languages', async () => {
+      const link = () => anchors().find((a) => a.getAttribute('href') === '/talleres');
+
+      expect(link()?.textContent?.trim()).toBe('Talleres');
+
+      transloco.setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(link()?.textContent?.trim()).toBe('Workshops');
+    });
+
     it('should not link to sections without a page', () => {
       expect(routeHrefs()).not.toContain('/joyeria');
-      expect(routeHrefs()).not.toContain('/talleres');
       expect(routeHrefs()).not.toContain('/privacidad');
       expect(routeHrefs()).not.toContain('/terminos');
     });

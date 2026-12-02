@@ -8,6 +8,7 @@
     "stock": "Stock",
     "customize": "Personaliza",
     "contact": "Contacto",
+    "workshops": "Talleres",
     "cart": {
       "empty": "Carrito de compra",
       "one": "Carrito, 1 pieza",
@@ -285,6 +286,18 @@
       "description": "Descripción"
     }
   },
+  "workshops": {
+    "hero": {
+      "badge": "Presencial y a domicilio",
+      "title": "Experiencias y talleres creativos",
+      "lead": "Aprende el arte de crear con tus propias manos en un ambiente tranquilo, rodeado de mimo, delicadeza y creatividad. Descubre el ritmo del arte.",
+      "traits": {
+        "materials": "Materiales nobles",
+        "groups": "Grupos reducidos",
+        "experience": "Sin experiencia previa"
+      }
+    }
+  },
   "common": {
     "close": "Cerrar"
   },
@@ -314,6 +327,7 @@
     },
     "links": {
       "collections": "Colecciones",
+      "workshops": "Talleres",
       "care": "Cuidados y envíos",
       "stock": "Stock",
       "customize": "Personaliza",
@@ -321,6 +335,10 @@
     }
   },
   "seo": {
+    "workshops": {
+      "title": "Talleres | Sublime",
+      "description": "Talleres de alambrismo, resina UV y tote bags, en grupo o a domicilio. Pide tu plaza o una propuesta por WhatsApp."
+    },
     "home": {
       "title": "Sublime | Joyas hechas a mano en resina",
       "description": "Joyas artesanales en resina UV, resina epoxi y acero inoxidable. Piezas hechas a mano, en stock o por encargo."

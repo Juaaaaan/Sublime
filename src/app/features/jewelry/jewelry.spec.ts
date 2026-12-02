@@ -8,6 +8,7 @@ import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { ProductsService } from '../../core/services/products/products.service';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
 import { Category, Product } from '../../shared/models/products/products.model';
+import { routes } from '../../app.routes';
 import { Jewelry } from './jewelry';
 
 function piece(id: string, slug: string | null, overrides: Partial<Product> = {}): Product {
@@ -205,6 +206,26 @@ describe('Jewelry', () => {
   });
 
   // Requirement: The jewellery page exists and is reachable
+  it('should declare the joyeria route with its own SEO key, and no longer fall to the wildcard', async () => {
+    const route = routes[0].children!.find((r) => r.path === 'joyeria')!;
+    expect(route).toBeTruthy();
+    expect(route.pathMatch).toBe('full');
+    expect(route.data).toEqual({ seo: 'jewelry' });
+    expect((await (route.loadComponent as () => Promise<unknown>)()) as unknown).toBe(Jewelry);
+  });
+
+  it('should have a title and description per language without shipping claims', async () => {
+    await mount(() => Promise.resolve([]));
+    const transloco = TestBed.inject(TranslocoService);
+    for (const lang of ['es', 'en']) {
+      const title = transloco.translate('seo.jewelry.title', {}, lang);
+      const description = transloco.translate('seo.jewelry.description', {}, lang);
+      expect(title).not.toBe('seo.jewelry.title');
+      expect(description).not.toBe('seo.jewelry.description');
+      expect(description.toLowerCase()).not.toMatch(/env[ií]o|shipping|24 h|inmediata|immediate/);
+    }
+  });
+
   it('should have a single h1 and an intro paragraph without shipping claims', async () => {
     await mount(() => Promise.resolve(PIECES));
     expect(el().querySelectorAll('h1').length).toBe(1);

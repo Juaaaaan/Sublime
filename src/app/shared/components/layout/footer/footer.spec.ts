@@ -136,8 +136,11 @@ describe('FooterComponent', () => {
       expect(link()?.textContent?.trim()).toBe('Workshops');
     });
 
+    it('should link /joyeria, which has a page, from the footer', () => {
+      expect(routeHrefs()).toContain('/joyeria');
+    });
+
     it('should not link to sections without a page', () => {
-      expect(routeHrefs()).not.toContain('/joyeria');
       expect(routeHrefs()).not.toContain('/privacidad');
       expect(routeHrefs()).not.toContain('/terminos');
     });

@@ -21,10 +21,10 @@
 
 ## 4. Ruta y puntos de entrada
 
-- [ ] 4.1 Ruta lazy `joyeria` en `app.routes.ts` con `data: { seo: 'jewelry' }` y `seo.jewelry.title` y `seo.jewelry.description` en es y en (sin plazos ni envío). Verificación: spec de rutas y de `SeoService` en verde; `/joyeria` ya no redirige a la portada.
-- [ ] 4.2 Pie: `footer.links.jewelry` en es y en y entrada en `LINKS_FOOTER`; **no** en `LINKS_NAVBAR`. Se invierten los dos `not.toContain('/joyeria')` (`navbar.spec.ts` L150, `footer.spec.ts` L140) para afirmar «sí en el pie, no en la cabecera», y se actualizan los comentarios de `navbar.const.ts`, `footer.const.ts` y `footer.html`. Verificación: specs de navbar y footer en verde, incluido el de «la cabecera cabe en una línea».
-- [ ] 4.3 Portada: `ELEMENT_CARDS` apunta sus tarjetas de joyería a `/joyeria` en lugar de `/stock`, y se actualiza su comentario; `category-tabs.spec.ts` y `home.spec.ts` esperan la ruta nueva. Verificación: specs de portada en verde; ningún enlace de la portada apunta a una ruta sin declarar.
-- [ ] 4.4 `scripts/check-ssr.mjs` con `/joyeria` y dos marcadores de i18n (el `h1` y el párrafo, nunca datos de la base), `public/sitemap.xml` con `https://www.sublimecraftart.es/joyeria` y `e2e/routes.ts` con `{ path: '/joyeria', name: 'joyeria' }` (y su comentario de recuento). Verificación: `npm run build && npm run test:ssr` en verde con `/joyeria` en la lista.
+- [x] 4.1 Ruta lazy `joyeria` en `app.routes.ts` con `data: { seo: 'jewelry' }` y `seo.jewelry.title` y `seo.jewelry.description` en es y en (sin plazos ni envío). Verificación: spec de rutas y de `SeoService` en verde; `/joyeria` ya no redirige a la portada.
+- [x] 4.2 Pie: `footer.links.jewelry` en es y en y entrada en `LINKS_FOOTER`; **no** en `LINKS_NAVBAR`. Se invierten los dos `not.toContain('/joyeria')` (`navbar.spec.ts` L150, `footer.spec.ts` L140) para afirmar «sí en el pie, no en la cabecera», y se actualizan los comentarios de `navbar.const.ts`, `footer.const.ts` y `footer.html`. Verificación: specs de navbar y footer en verde, incluido el de «la cabecera cabe en una línea».
+- [x] 4.3 Portada: `ELEMENT_CARDS` apunta sus tarjetas de joyería a `/joyeria` en lugar de `/stock`, y se actualiza su comentario; `category-tabs.spec.ts` y `home.spec.ts` esperan la ruta nueva. Verificación: specs de portada en verde; ningún enlace de la portada apunta a una ruta sin declarar.
+- [x] 4.4 `scripts/check-ssr.mjs` con `/joyeria` y dos marcadores de i18n (el `h1` y el párrafo, nunca datos de la base), `public/sitemap.xml` con `https://www.sublimecraftart.es/joyeria` y `e2e/routes.ts` con `{ path: '/joyeria', name: 'joyeria' }` (y su comentario de recuento). Verificación: `npm run build && npm run test:ssr` en verde con `/joyeria` en la lista.
 
 ## 5. Verificación de navegador y cierre
 

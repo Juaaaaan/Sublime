@@ -596,6 +596,7 @@
       "stock": "Stock",
       "customize": "Personaliza",
       "totes": "Tote bags",
+      "jewelry": "Joyería",
       "contact": "Contacto de Estudio"
     }
   },
@@ -686,6 +687,10 @@
     "toteBags": {
       "title": "Tote bags | Sublime",
       "description": "Tote bags de algodón con estampado DTF de Sublime."
+    },
+    "jewelry": {
+      "title": "Joyería | Sublime",
+      "description": "Joyas de resina hechas a mano: pendientes, colgantes, pulseras, ear cuffs y chokers. Pide tu pieza por WhatsApp."
     }
   }
 }

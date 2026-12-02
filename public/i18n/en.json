@@ -596,6 +596,7 @@
       "stock": "Stock",
       "customize": "Customise",
       "totes": "Tote bags",
+      "jewelry": "Jewellery",
       "contact": "Studio Contact"
     }
   },
@@ -686,6 +687,10 @@
     "toteBags": {
       "title": "Tote bags | Sublime",
       "description": "Cotton tote bags with Sublime's DTF print."
+    },
+    "jewelry": {
+      "title": "Jewellery | Sublime",
+      "description": "Handmade resin jewellery: earrings, pendants, bracelets, ear cuffs and chokers. Order your piece on WhatsApp."
     }
   }
 }

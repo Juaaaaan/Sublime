@@ -160,10 +160,10 @@ describe('Home', () => {
       'Anillos',
       'Tote bags',
     ]);
-    // Dos tarjetas, las dos con pagina: pendientes lleva a /stock y tote bags a /tote-bags.
+    // Dos tarjetas, las dos con pagina: pendientes lleva a /joyeria y tote bags a /tote-bags.
     expect(elements.querySelectorAll('section > div > *').length).toBe(2);
     expect(Array.from(elements.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
-      '/stock',
+      '/joyeria',
       '/tote-bags',
     ]);
     expect(elements.textContent).toContain('Tote bags ilustradas');

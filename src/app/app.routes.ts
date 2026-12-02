@@ -49,6 +49,13 @@ export const routes: Routes = [
       },
 
       {
+        path: 'joyeria',
+        pathMatch: 'full',
+        data: { seo: 'jewelry' },
+        loadComponent: () => import('./features/jewelry/jewelry').then((m) => m.Jewelry),
+      },
+
+      {
         path: 'talleres',
         pathMatch: 'full',
         data: { seo: 'workshops' },

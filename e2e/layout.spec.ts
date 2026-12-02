@@ -951,7 +951,8 @@ test('/tote-bags at 390px has no horizontal overflow', async ({ page }) => {
  * Hallazgo de QA del change `tote-bags-page` (tarea 4.4), ya corregido: con el septimo enlace
  * («Tote bags») la cabecera de **1280px en español** dejaba de caber en una linea: la marca
  * pasaba a dos lineas, «Cuidados y tiempos» y «Tote bags» se partian y «Contacto» quedaba pegado
- * al selector de idioma. Desde `xl` el nav usa `gap-sm` y marca y enlaces son `nowrap`.
+ * al selector de idioma. Con la marca en 18px y `xl:gap-4.5` (18px) todo cabe, y desde `xl`
+ * marca y enlaces son `nowrap`.
  */
 for (const lang of ['es', 'en'] as const) {
   test(`the header at 1280px keeps the brand and every link on one line, clear of the language switch (${lang})`, async ({

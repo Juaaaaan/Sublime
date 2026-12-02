@@ -83,31 +83,21 @@
             <article
               class="flex flex-col rounded-lg bg-surface-container-lowest transition-shadow duration-300 hover:shadow-raised"
             >
-              <div class="relative aspect-square overflow-hidden rounded-lg bg-surface-container-low">
-                @if (hasImage(product)) {
-                  <img
-                    [ngSrc]="imageUrl(product)"
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    class="object-cover"
-                    [alt]="product.name"
-                    (error)="onImageError(product)"
-                  />
-                } @else {
-                  <!-- D-4: una foto que no carga dice que no hay foto, no deja un hueco. -->
-                  <span
-                    class="absolute inset-0 flex items-center justify-center text-label-sm font-semibold uppercase tracking-label text-on-surface-variant"
-                  >
-                    {{ 'latest.image_missing' | transloco }}
-                  </span>
-                }
-
+              <!-- D-4: una foto que no carga dice que no hay foto, no deja un hueco. -->
+              <app-card-media
+                class="rounded-lg bg-surface-container-low"
+                aspect="square"
+                [src]="imageUrl(product)"
+                [alt]="product.name"
+                [fallback]="'latest.image_missing' | transloco"
+                sizes="(min-width: 768px) 33vw, 100vw"
+              >
                 @if (product.collection; as collection) {
                   <!-- El distintivo es dato: el nombre de la coleccion, no una etiqueta
                        escrita a mano del tipo «mas vendido». -->
                   <span class="absolute left-3 top-3"><app-chip>{{ collection.name }}</app-chip></span>
                 }
-              </div>
+              </app-card-media>
 
               <!-- Cuerpo del frame: `pt-4 flex flex-col space-y-1`, 16px arriba y 4px entre bloques. -->
               <div class="flex flex-col space-y-1 pt-4">

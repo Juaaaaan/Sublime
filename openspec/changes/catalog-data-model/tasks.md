@@ -9,13 +9,13 @@
 
 ## 2. Modelo de datos en Angular
 
-- [ ] 2.1 Actualizar `products.model.ts`: exportar `Category` y `Collection`, añadir `Category.sort_order` y `Product.badge: string | null` (los dobles de prueba llevan `badge: null` salvo donde se pruebe la insignia). Verificación: `npm run build` y `npm test` en verde; ningún `any`.
+- [x] 2.1 Actualizar `products.model.ts`: exportar `Category` y `Collection`, añadir `Category.sort_order` y `Product.badge: string | null` (los dobles de prueba llevan `badge: null` salvo donde se pruebe la insignia). Verificación: `npm run build` y `npm test` en verde; ningún `any`.
 
 ## 3. Servicio
 
-- [ ] 3.1 `ProductsService`: sustituir `*` por columnas explícitas (incluida `badge`; `normalizeProduct` la devuelve como `null` si falta), añadir `getProductsByCategory(slug, limit?)` y `getCategories()` (ordenadas por `sort_order`). `getProductsByCategory` solo conoce categorías de joyería; no existe categoría de tote bags. Verificación: specs con cliente simulado que comprueban el filtro por slug y `is_active`, el orden, que una categoría sin piezas devuelve `[]` y que un error de Supabase **lanza**. Cobertura ≥80 %.
-- [ ] 3.2 `getAvailableStock()` pasa a lanzar ante error y `normalizeProduct` copia antes de ordenar. Verificación: el spec «should return an empty array when supabase returns an error» se cambia a «should throw…»; un spec comprueba que ordenar las imágenes no muta el array de entrada.
-- [ ] 3.3 `features/stock/stock.ts` captura el error y deja un estado mínimo (`hasError`) en lugar de romper la página. Verificación: spec de `Stock` con servicio que rechaza: no lanza y `isLoading` termina en `false`. *Se fusiona aquí, no en el change 6, para que ningún commit deje `/stock` rota.*
+- [x] 3.1 `ProductsService`: sustituir `*` por columnas explícitas (incluida `badge`; `normalizeProduct` la devuelve como `null` si falta), añadir `getProductsByCategory(slug, limit?)` y `getCategories()` (ordenadas por `sort_order`). `getProductsByCategory` solo conoce categorías de joyería; no existe categoría de tote bags. Verificación: specs con cliente simulado que comprueban el filtro por slug y `is_active`, el orden, que una categoría sin piezas devuelve `[]` y que un error de Supabase **lanza**. Cobertura ≥80 %.
+- [x] 3.2 `getAvailableStock()` pasa a lanzar ante error y `normalizeProduct` copia antes de ordenar. Verificación: el spec «should return an empty array when supabase returns an error» se cambia a «should throw…»; un spec comprueba que ordenar las imágenes no muta el array de entrada.
+- [x] 3.3 `features/stock/stock.ts` captura el error y deja un estado mínimo (`hasError`) en lugar de romper la página. Verificación: spec de `Stock` con servicio que rechaza: no lanza y `isLoading` termina en `false`. *Se fusiona aquí, no en el change 6, para que ningún commit deje `/stock` rota.*
 
 ## 4. Tests sin red y escenarios del spec
 

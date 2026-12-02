@@ -17,6 +17,7 @@ describe('CartService', () => {
       description: 'Handmade resin pendant',
       price,
       is_customizable: false,
+      badge: null,
       category: null,
       collection: null,
       images: [],

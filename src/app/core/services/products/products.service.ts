@@ -53,6 +53,25 @@ export class ProductsService {
   }
 
   /**
+   * Todas las piezas activas, de cualquier categoria, de la mas reciente a la mas antigua.
+   * Misma consulta y normalizacion que `getProductsByCategory`, sin el filtro de categoria
+   * (`category` es un `left join`, asi que una pieza sin categoria tambien aparece).
+   * Una tienda sin piezas devuelve `[]`; un fallo de Supabase **lanza**.
+   */
+  async getAllProducts(): Promise<Product[]> {
+    const { data, error } = await this.supabase
+      .from('products')
+      .select(this.PRODUCT_QUERY)
+      .eq('is_active', true)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+    return (data as unknown as Product[]).map(this.normalizeProduct);
+  }
+
+  /**
    * Piezas activas de una categoria de joyeria, por slug. Una categoria sin piezas devuelve `[]`;
    * un fallo de Supabase **lanza**. No existe categoria de tote bags (son una constante de la web).
    */

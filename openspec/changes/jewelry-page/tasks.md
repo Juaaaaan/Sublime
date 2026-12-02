@@ -4,9 +4,9 @@
 
 ## 1. Datos y mensaje de pedido
 
-- [ ] 1.1 `ProductsService`: método que devuelve **todas las piezas activas** con la misma consulta y normalización que `getProductsByCategory`, sin filtro de categoría, y que **lanza** ante error. Verificación: specs con cliente simulado que comprueban el filtro `is_active`, el orden, que sin piezas devuelve `[]`, que un error de Supabase lanza y que no muta el array de entrada; cobertura ≥80 %.
-- [ ] 1.2 Utilidad pura `composePieceMessage(labels, piece)` en `features/jewelry/utils/` (patrón de `customize-message.ts`): saludo, nombre, categoría y precio ya formateado, unidos por saltos de línea. Verificación: spec con acentos, `&`, `#` y salto de línea que sobreviven a `buildWhatsAppUrl` en ida y vuelta; no usa `window`.
-- [ ] 1.3 Constantes de la feature: lista blanca de slugs de categoría en orden (`pendientes`, `colgantes`, `pulseras`, `earcuff`, `chokers`) y clases del CTA-ancla (`jewelry-cta.const.ts`). Verificación: spec que comprueba que ningún slug de la lista es `anillos` ni `llaveros`, y que las clases no contienen hex ni valores arbitrarios (`npm run lint:tokens`).
+- [x] 1.1 `ProductsService`: método que devuelve **todas las piezas activas** con la misma consulta y normalización que `getProductsByCategory`, sin filtro de categoría, y que **lanza** ante error. Verificación: specs con cliente simulado que comprueban el filtro `is_active`, el orden, que sin piezas devuelve `[]`, que un error de Supabase lanza y que no muta el array de entrada; cobertura ≥80 %.
+- [x] 1.2 Utilidad pura `composePieceMessage(labels, piece)` en `features/jewelry/utils/` (patrón de `customize-message.ts`): saludo, nombre, categoría y precio ya formateado, unidos por saltos de línea. Verificación: spec con acentos, `&`, `#` y salto de línea que sobreviven a `buildWhatsAppUrl` en ida y vuelta; no usa `window`.
+- [x] 1.3 Constantes de la feature: lista blanca de slugs de categoría en orden (`pendientes`, `colgantes`, `pulseras`, `earcuff`, `chokers`) y clases del CTA-ancla (`jewelry-cta.const.ts`). Verificación: spec que comprueba que ningún slug de la lista es `anillos` ni `llaveros`, y que las clases no contienen hex ni valores arbitrarios (`npm run lint:tokens`).
 
 ## 2. Tarjeta de pieza
 

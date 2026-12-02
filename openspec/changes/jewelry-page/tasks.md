@@ -10,8 +10,8 @@
 
 ## 2. Tarjeta de pieza
 
-- [ ] 2.1 Claves `jewelry.*` en `public/i18n/es.json` y `en.json` para la tarjeta (`card.order`, `newTab`, `image_missing`, `image_alt`, `draft.*`) con paridad. Verificación: el spec de paridad (`translations.spec.ts`) en verde.
-- [ ] 2.2 `JewelryCard` (`app-jewelry-card`, OnPush, `input()`): foto 4:5 con `NgOptimizedImage` y hueco traducido si falta o falla, `app-badge` solo si `badge`, nombre, categoría, descripción solo si existe, precio con `currency:'EUR':'symbol':'1.2-2'` en el idioma activo, y ancla «Pedir por WhatsApp» (`target="_blank"`, `rel="noopener noreferrer"`, aviso de pestaña nueva, 44 px de alto). Verificación: spec que cubre los escenarios «con insignia», «sin insignia», «formato de precio», «foto rota», «sin afirmaciones de envío» (el texto no contiene «entrega inmediata» ni «listo para envío») y el contenido del mensaje; sin SVG ni hex inline.
+- [x] 2.1 Claves `jewelry.*` en `public/i18n/es.json` y `en.json` para la tarjeta (`card.order`, `newTab`, `image_missing`, `image_alt`, `draft.*`) con paridad. Verificación: el spec de paridad (`translations.spec.ts`) en verde.
+- [x] 2.2 `JewelryCard` (`app-jewelry-card`, OnPush, `input()`): foto 4:5 con `NgOptimizedImage` y hueco traducido si falta o falla, `app-badge` solo si `badge`, nombre, categoría, descripción solo si existe, precio con `currency:'EUR':'symbol':'1.2-2'` en el idioma activo, y ancla «Pedir por WhatsApp» (`target="_blank"`, `rel="noopener noreferrer"`, aviso de pestaña nueva, 44 px de alto). Verificación: spec que cubre los escenarios «con insignia», «sin insignia», «formato de precio», «foto rota», «sin afirmaciones de envío» (el texto no contiene «entrega inmediata» ni «listo para envío») y el contenido del mensaje; sin SVG ni hex inline.
 
 ## 3. Página
 

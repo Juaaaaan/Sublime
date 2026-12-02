@@ -613,6 +613,27 @@
       "special": "Edición especial"
     }
   },
+  "jewelry": {
+    "card": {
+      "order": "Pedir por WhatsApp"
+    },
+    "newTab": "(se abre en una pestaña nueva)",
+    "image_missing": "Foto próxima",
+    "image_alt": "Foto de la pieza «{{name}}»",
+    "categories": {
+      "pendientes": "Pendientes",
+      "colgantes": "Colgantes",
+      "pulseras": "Pulseras",
+      "earcuff": "Ear cuffs",
+      "chokers": "Chokers"
+    },
+    "draft": {
+      "greeting": "Hola, os escribo desde la web de Sublime porque me interesa una pieza.",
+      "piece": "Pieza",
+      "category": "Categoría",
+      "price": "Precio"
+    }
+  },
   "seo": {
     "workshops": {
       "title": "Talleres | Sublime",

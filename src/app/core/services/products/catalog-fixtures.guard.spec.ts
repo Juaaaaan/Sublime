@@ -28,6 +28,7 @@ const CATALOG_SPEC_BUNDLES: readonly string[] = [
   'features-home-components-featured-products-featured-products',
   'shared-components-product-card-product-card',
   'shared-components-cart-drawer-cart-drawer',
+  'features-jewelry-components-jewelry-card-jewelry-card',
 ];
 
 async function readBundle(name: string): Promise<string | null> {

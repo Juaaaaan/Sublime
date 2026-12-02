@@ -1,0 +1,59 @@
+<!--
+  Tarjeta de la tabla de medidas de design.md: borde decorativo a color pleno, foto 4:5 con
+  zoom lento solo si la visitante no pide menos movimiento, texto con `gap-1`, precio en Deep
+  Moss y ancla de 44 px. No se pinta «entrega inmediata» ni «listo para envio» (D-5).
+-->
+<article
+  class="flex h-full flex-col gap-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-xs"
+>
+  <div class="group relative aspect-4/5 overflow-hidden rounded-lg bg-surface-container-low">
+    @if (hasImage()) {
+      <img
+        [ngSrc]="imageUrl()"
+        fill
+        sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        class="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+        [alt]="'jewelry.image_alt' | transloco: { name: piece().name }"
+        (error)="onImageError()"
+      />
+    } @else {
+      <span
+        class="absolute inset-0 flex items-center justify-center text-label-sm font-semibold uppercase tracking-label text-on-surface-variant"
+      >
+        {{ 'jewelry.image_missing' | transloco }}
+      </span>
+    }
+
+    @if (piece().badge; as badge) {
+      <span class="absolute left-sm top-sm">
+        <app-badge variant="secondary" size="sm">{{ badge }}</app-badge>
+      </span>
+    }
+  </div>
+
+  <div class="flex flex-1 flex-col gap-1 px-xs pb-xs">
+    <h3 class="text-body-lg font-semibold text-on-surface">{{ piece().name }}</h3>
+
+    @if (categoryLabel(); as category) {
+      <p class="text-label-sm font-semibold uppercase tracking-label text-on-surface-variant">
+        {{ category }}
+      </p>
+    }
+
+    @if (piece().description; as description) {
+      <p class="text-body-sm italic text-on-surface-variant">{{ description }}</p>
+    }
+
+    <p class="text-body-md font-semibold text-deep-moss">{{ priceLabel() }}</p>
+
+    <a
+      [href]="orderUrl()"
+      target="_blank"
+      rel="noopener noreferrer"
+      [class]="ctaClasses + ' mt-sm self-start'"
+    >
+      {{ 'jewelry.card.order' | transloco }}
+      <span class="sr-only">: {{ piece().name }} {{ 'jewelry.newTab' | transloco }}</span>
+    </a>
+  </div>
+</article>

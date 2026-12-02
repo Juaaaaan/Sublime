@@ -613,6 +613,27 @@
       "special": "Special edition"
     }
   },
+  "jewelry": {
+    "card": {
+      "order": "Order on WhatsApp"
+    },
+    "newTab": "(opens in a new tab)",
+    "image_missing": "Photo coming soon",
+    "image_alt": "Photo of the piece \"{{name}}\"",
+    "categories": {
+      "pendientes": "Earrings",
+      "colgantes": "Pendants",
+      "pulseras": "Bracelets",
+      "earcuff": "Ear cuffs",
+      "chokers": "Chokers"
+    },
+    "draft": {
+      "greeting": "Hi, I'm writing from the Sublime website because I'm interested in a piece.",
+      "piece": "Piece",
+      "category": "Category",
+      "price": "Price"
+    }
+  },
   "seo": {
     "workshops": {
       "title": "Workshops | Sublime",

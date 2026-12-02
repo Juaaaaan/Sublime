@@ -25,7 +25,7 @@ La propuesta implementa la **estructura** del frame, con **marcadores** donde fa
 - **Formulario de reserva** en un panel oscuro, con los primitivos del sistema y Reactive Forms. **El envío abre WhatsApp con el mensaje escrito**, reutilizando el flujo de `contact-update`: panel honesto «hemos intentado abrir WhatsApp» con `aria-live` y enlace de respaldo, sin guardar nada y sin decir nunca «enviado». Los datos de contacto salen de `environment.contact`.
 - **Preguntas frecuentes** con `<details>` nativo.
 - **Iconos como SVG en línea** (13), con un componente pequeño de la propia página, en lugar de la fuente Material Symbols.
-- **Extracción mínima** de lo que `contact` y `talleres` comparten (validador `requiredTrimmed`, validador de correo y `buildWhatsAppUrl`) a `shared/`, para no copiarlo; los tests de `contact` siguen en verde sin cambios de comportamiento.
+- **Reutiliza** lo que `contact` ya comparte desde `shared/` (`requiredTrimmed`, `buildWhatsAppUrl`); no hay nada que extraer y `contact` no se toca.
 - Todo el texto por Transloco en `es.json` y `en.json`, con la lista «texto pendiente de revisión» en `design.md`.
 
 ## Capabilities
@@ -61,7 +61,7 @@ La propuesta implementa la **estructura** del frame, con **marcadores** donde fa
 Dependen de la clienta o del usuario. **No se resuelven en esta propuesta.** Cada una lleva su recomendación en `design.md` (sección «Decisiones abiertas»):
 
 - **D5 (roadmap)**: precios, fechas, aforo y qué hace el formulario. Esta propuesta **asume WhatsApp** para el formulario (decisión ya tomada para `/contacto`) y deja el resto como marcadores.
-- **O-1** Si se mantiene o se retira el correo como campo obligatorio, ya que la conversación ocurre en WhatsApp.
+- **O-1** (cerrada 2026-12-02) El correo se retira del formulario. Ver la tabla de decisiones de `design.md`.
 - **O-2** Qué dice la frase sobre el tamaño del grupo a domicilio, que el frame cifra en «6-8».
 - **O-3** Si Ester quiere un dossier; hasta entonces no hay enlace.
 - **O-4** Si «a domicilio» y «en el estudio» son modalidades que ofrece de verdad.

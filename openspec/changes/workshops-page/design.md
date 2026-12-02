@@ -8,13 +8,13 @@ Qué hay para reutilizar, tras `ui-primitives-sublime` y `contact-update`:
 
 | Pieza | Para qué sirve aquí |
 | --- | --- |
-| `app-input` (`type` admite `text`, `email`, `number`…, con `error`, `hint`, `required`) | nombre, correo, número de personas. **No tiene** `min`, `max` ni `inputmode`: los límites se validan en código |
+| `app-input` (`type` admite `text`, `email`, `number`…, con `error`, `hint`, `required`) | nombre y número de personas. **No tiene** `min`, `max` ni `inputmode`: los límites se validan en código |
 | `app-select` (`options`, `placeholder`, `error`, `required`) | taller y modalidad |
 | `app-text-area` (`rows`, `maxLength`) | fecha deseada o comentarios. El `NG0500` que tenía se arregló en `contact-update` |
 | `app-button` (`variant`, `fullWidth`, `type`, `clicked`) | envío, CTA de la banda y botón de cada tarjeta. **No sabe ser un enlace** (hallazgo abierto del roadmap): por eso ningún CTA de esta página es un `<a>` |
 | `app-callout` | el aviso «no se reserva hasta hablar» |
 | `environment.contact` (`whatsappNumber`, `whatsappDisplay`, `email`) | **única** fuente de contacto |
-| Flujo WhatsApp de `contact` | `composeContactMessage`, `buildWhatsAppUrl`, `requiredTrimmed`, panel `aria-live`, `DOCUMENT.defaultView?.open(url, '_blank', 'noopener,noreferrer')` |
+| Flujo WhatsApp de `contact` | `buildWhatsAppUrl` y `requiredTrimmed` (ya en `shared/`), panel `aria-live`, `DOCUMENT.defaultView?.open(url, '_blank', 'noopener,noreferrer')` |
 
 El `<main class="pt-header">` ya lo pone el layout: **el `pt-20` de `<main>` del frame no se implementa** (son los 80px de la cabecera fija).
 
@@ -59,19 +59,19 @@ Todo lo de `contact-update` D-2 aplica igual: el envío se abre **desde el manej
 
 Lo que **no** se copia: el frame pinta `¡Gracias {nombre}! Hemos recibido tu consulta…`, que es falso (el `<form>` no tiene `action` y `handleFormSubmit` solo hace `classList.remove('hidden')`). Un test de la página falla si ese texto o equivalente existe.
 
-### D-3. Código compartido con `/contacto`: extraer tres símbolos, no copiarlos
+### D-3. Código compartido con `/contacto`: ya está en `shared/` (revisado al implementar)
 
-`requiredTrimmed` y `emailValidator` están **dentro de `contact.ts`** (no exportados), y `buildWhatsAppUrl` y `EMAIL_PATTERN`/`isValidEmail` viven en `features/contact/`. Importarlos desde otra *feature* crea un acoplamiento de página a página; copiarlos duplica un patrón que ya tuvo un bug de rendimiento (`a@` + 50 000 puntos congelaba el hilo 4 s). Se extraen a `shared/utils/forms/` (`required-trimmed.ts`, `email.ts`) y `shared/utils/whatsapp/` (`build-whatsapp-url.ts`), **moviendo sus specs con ellos**, y `contact` pasa a importarlos. **Cero cambio de comportamiento**: los 50+ tests de `contact` y `contact-form.const.spec.ts` siguen pasando sin tocar sus aserciones (solo cambia la ruta del `import`). `composeContactMessage` **no** se generaliza: cada página compone su borrador con sus etiquetas.
+Al empezar se comprobó que **no hay nada que extraer**: `requiredTrimmed` ya vive en `shared/validators/required-trimmed.ts` y `buildWhatsAppUrl` en `shared/utils/whatsapp/whatsapp-url.ts` (con sus specs), y `talleres` los importa de allí. Con la decisión O-1 (sin campo de correo) tampoco hace falta el validador de correo, que **se queda en `features/contact/`** porque nada más lo comparte. `composeContactMessage` **no** se generaliza: cada página compone su borrador con sus etiquetas. `contact` no se toca.
 
 *Alternativa descartada*: hacer genérico el formulario de contacto y reutilizarlo con otra lista de campos. Los dos formularios divergen en campos, validaciones y copy; un componente configurable acabaría con más ramas que líneas.
 
 ### D-4. El mensaje, en el idioma activo
 
-`features/talleres/utils/workshop-message.ts` (función pura): saludo; taller (etiqueta traducida, no el `id`); modalidad; personas; nombre; correo; y, solo si no está vacío, el texto libre. Topes de longitud en `consts/workshop-form.const.ts` (nombre 80, correo 120, texto 500: **los mismos que `contact`**, con el mismo aviso de que no son un límite documentado de WhatsApp). Personas: entero de 1 a 99. **99 es un tope técnico, no un aforo**: el frame ofrece `max=25`, que sería una afirmación de aforo (D5). El error dice «escribe un número entre 1 y 99», no «el máximo es…».
+`features/talleres/utils/workshop-message.ts` (función pura): saludo; taller (etiqueta traducida, no el `id`); modalidad; personas; nombre; y, solo si no está vacío, el texto libre. **Sin correo** (O-1). Topes de longitud en `consts/workshop-form.const.ts` (nombre 80, texto 500: **los mismos que `contact`**, con el mismo aviso de que no son un límite documentado de WhatsApp). Personas: entero de 1 a 99. **99 es un tope técnico, no un aforo**: el frame ofrece `max=25`, que sería una afirmación de aforo (D5). El error dice «escribe un número entre 1 y 99», no «el máximo es…».
 
 ### D-5. Validación, con las reglas de `contact`
 
-Reactive Forms con `FormBuilder.nonNullable`. Correo: el patrón estricto compartido. Los primitivos no emiten blur: **los errores salen tras el primer intento de envío** y se corrigen en vivo después. Con el formulario inválido no se abre nada y el foco va al primer campo inválido (búsqueda por `id` a través de `DOCUMENT`). `requiredTrimmed` en nombre y correo: «   » no pasa. El texto libre **no es obligatorio** (el frame no lo marca).
+Reactive Forms con `FormBuilder.nonNullable`. Los primitivos no emiten blur: **los errores salen tras el primer intento de envío** y se corrigen en vivo después. Con el formulario inválido no se abre nada y el foco va al primer campo inválido (búsqueda por `id` a través de `DOCUMENT`). `requiredTrimmed` en el nombre: «   » no pasa. El texto libre **no es obligatorio** (el frame no lo marca). No hay campo de correo (O-1).
 
 Taller y modalidad son obligatorios y de lista cerrada (un validador comprueba que el valor es de la lista, porque `app-select` entrega la cadena del `<option>`).
 
@@ -163,7 +163,7 @@ Otros pares de la página, para completar la tabla: `text-secondary` #54634c sob
 
 Fuente: HTML de la pantalla `8a1bb137d241406ca3f3dbab93de95fb` (copia literal). Medidas con la escala del propio frame (Tailwind CDN; `spacing` por defecto de 4px; `rounded-lg`=4, `xl`=8, `full`=12, `2xl`=16, `3xl`=24). «Aquí» es nuestra traducción; **a 1280px** salvo que se diga otra cosa.
 
-> **No se pudo abrir Stitch** al escribir esto: cada fila sale de las clases, no de una captura. La tarea 5.6 mide el resultado en el navegador y la tarea 5.7 lo contrasta con una captura del frame; las diferencias entran en una tabla de desviaciones.
+> **Sin captura de Stitch** (nadie en los subagentes accede a Stitch): cada fila sale de las clases de la copia del HTML. La tarea 5.6 mide el resultado en el navegador; la comparación visual con Figma `3:1741` la hace el orquestador.
 
 ### 0. Contenedor y ritmo vertical
 
@@ -298,7 +298,7 @@ Rejilla `grid grid-cols-1 lg:grid-cols-3 gap-8`: a 1280, (1104 − 2·32) / 3 = 
 
 | Clave | Estado | Qué dice / por qué |
 | --- | --- | --- |
-| `hero.badge` | copiada, **O-4** | «Presencial y a domicilio» (frame: «Modalidad Presencial y A Domicilio»). Afirma dos modalidades |
+| `hero.badge` | copiada, **O-4** (marcador para Ester) | «Presencial y a domicilio» (frame: «Modalidad Presencial y A Domicilio»). Afirma dos modalidades |
 | `hero.title`, `hero.lead` | copiada | «Experiencias y talleres creativos»; la entradilla del frame («Aprende el arte de crear con tus propias manos…») en plural |
 | `hero.traits.*` (3) | copiada | «Materiales nobles», «Grupos reducidos», «Sin experiencia previa». «Reducidos» y «sin experiencia» son promesas cualitativas |
 | `home.eyebrow`, `home.title` | copiada, **voz** | «Experiencias nómadas y eventos a medida»; «¿Celebras un cumpleaños, despedida o tarde entre amigas?» |
@@ -320,12 +320,12 @@ Rejilla `grid grid-cols-1 lg:grid-cols-3 gap-8`: a 1280, (1104 − 2·32) / 3 = 
 | `pillars.pieces.*` | **reescrita** | «Piezas listas y bien empaquetadas» (frame: «estuches artesanales **biodegradables**»: afirmación de producto) |
 | `booking.badge`, `booking.title`, `booking.lead` | copiada / **reescrita** | «Contacto y grupos privados»; «Diseñemos tu taller perfecto»; «¿Quieres reservar plaza para un taller o prefieres organizar una sesión privada en tu domicilio? Escríbenos directamente o déjanos un mensaje» (frame: «**en mi estudio**»: un lugar) |
 | `booking.whatsapp`, `booking.whatsappDraft` | nueva | «WhatsApp directo»; «Hola, me gustaría información sobre los talleres» (el del frame, con número real) |
-| `booking.form.*` | copiada / nueva | «Solicitud de reserva / fechas»; etiquetas «Taller de interés», «Modalidad», «Nº de personas», «Nombre completo», «Email de contacto», «Fecha deseada o comentarios»; placeholders; opciones «En el estudio», «A domicilio», «Experiencia personalizada» |
+| `booking.form.*` | copiada / nueva | «Solicitud de reserva / fechas»; etiquetas «Taller de interés», «Modalidad», «Nº de personas», «Nombre completo», «Fecha deseada o comentarios»; placeholders; opciones «En el estudio», «A domicilio», «Experiencia personalizada» |
 | `booking.notice` | nueva | «Enviar esta solicitud no reserva plaza: la reserva queda acordada cuando hablemos» |
 | `booking.privacy` | nueva, **legal** | «Al enviar se abre WhatsApp con tu solicitud y esta web no guarda tus datos». Igual que en contacto: sin política de privacidad aún (change 14) |
 | `booking.submit` | nueva | «Abrir WhatsApp con mi solicitud» |
 | `booking.sent.*` | nueva | panel honesto de D-2 y «Abrir WhatsApp de nuevo» |
-| `booking.errors.*` | nueva | nombre, correo (vacío y formato), taller, modalidad, personas (vacío, no entero, fuera de rango) |
+| `booking.errors.*` | nueva | nombre, taller, modalidad, personas (vacío, no entero, fuera de rango) |
 | `booking.draft.*` | nueva | etiquetas del mensaje de WhatsApp |
 | `faq.eyebrow`, `faq.title` | copiada | «Dudas frecuentes»; «Preguntas sobre los talleres» |
 | `faq.experience.*` | copiada | «¿Es necesario tener experiencia previa en artesanía?» / «No. Te enseñaremos todo lo que necesitas saber. Solo hace falta paciencia, creatividad y ganas de aprender» |
@@ -364,20 +364,20 @@ create policy "public reads published sessions"
 
 ## Decisiones abiertas
 
-Cada una con la recomendación de esta propuesta. **Se cierran durante la revisión**; las respuestas se anotan aquí y en `tasks.md` (tarea 0.1) antes de maquetar.
+**Cerradas por el usuario el 2026-12-02**, al aprobar la propuesta. Cada fila lleva su respuesta; las que dicen «marcador» se implementan como texto provisional y entran en la tabla de texto pendiente para que Ester las confirme.
 
-| Id | Pregunta | Recomendación |
+| Id | Pregunta | Respuesta (2026-12-02) |
 | --- | --- | --- |
-| **D5** (roadmap) | Precios, fechas, aforo y qué hace el formulario | **Formulario: WhatsApp** (es lo ya decidido para contacto). **Precios, fechas y aforo: seguir sin mostrarlos** hasta que Ester los dicte; entonces se añaden a `workshops.const.ts` y una línea en la tarjeta |
-| O-1 | ¿Se mantiene el correo como campo obligatorio? | **Quitarlo.** La conversación ocurre en WhatsApp, donde Ester ya tiene el número de quien escribe; el correo es un dato personal que se pide sin necesidad. Si Ester lo quiere como respaldo, dejarlo **opcional**. Esta propuesta lo implementa **obligatorio como el frame** hasta que se decida |
-| O-2 | ¿Qué dice la FAQ sobre el tamaño del grupo a domicilio? | Texto sin cifra («se acuerda al pedir la propuesta»). Si Ester confirma «6-8», es una cadena |
-| O-3 | ¿Hay dossier? | **No: omitirlo.** Si lo quiere, es un PDF en `public/` y una tarea |
-| O-4 | ¿Son reales las modalidades «a domicilio» y «en el estudio»? | **Confirmarlo.** Hoy la página las afirma como marcadores. Si solo hay una, se retira la otra del desplegable, de la banda y de los pilares (cadenas y una constante) |
-| O-5 | Duración y nivel de cada taller | Dejar los del frame como marcadores y marcarlos para Ester |
-| O-6 | ¿Radios de 16 y 24px? | **No.** Mantener `rounded-lg`; añadir tokens es tocar `tailwind.css` y el sistema dice 8px para tarjetas |
-| O-7 | ¿«Talleres» entra ya en la navegación? | **Sí**, con este change: los comentarios de `navbar.const.ts` y `footer.const.ts` lo anuncian y `/contacto` ya ofrece «Talleres». Si se prefiere esperar a D5, se omite la tarea 2.2 y la página queda accesible solo por URL |
-| O-8 | Apuntar los CTA de la banda «En el taller» de la portada a `/talleres` | **Sí, en un change pequeño aparte**: cambia textos de otra página y los marcadores de `check-ssr` |
-| O-9 | Los marcos de imagen son marcadores de color; ¿fotos de taller? | D8. Mientras tanto, marcador sin foto, como «En el taller» |
+| **D5** (roadmap) | Precios, fechas, aforo y qué hace el formulario | **Formulario: WhatsApp.** Precios, fechas y aforo **no se muestran**; marcadores `TODO(D5)` en `workshops.const.ts` |
+| O-1 | ¿Se mantiene el correo como campo obligatorio? | **Quitado**: ni obligatorio ni opcional. Ajustados spec, D-3/D-4/D-5 y tareas 1.2, 1.3 y 4.2 |
+| O-2 | ¿Qué dice la FAQ sobre el tamaño del grupo a domicilio? | **Sin cifra**: «se acuerda al pedir la propuesta» |
+| O-3 | ¿Hay dossier? | **No**: omitido |
+| O-4 | ¿Son reales las modalidades «a domicilio» y «en el estudio»? | **Marcador**: se implementan y se anotan en la tabla de texto pendiente para que Ester las confirme |
+| O-5 | Duración y nivel de cada taller | **Marcador** con los valores del frame, marcados para Ester |
+| O-6 | ¿Radios de 16 y 24px? | **No**: `rounded-lg` |
+| O-7 | ¿«Talleres» entra ya en la navegación? | **Sí** (tarea 2.2), en cabecera y pie. La rama `feat/tote-bags-page` edita los mismos ficheros: cambio mínimo, en serie |
+| O-8 | CTA de «En el taller» de la portada a `/talleres` | **Fuera de este change** |
+| O-9 | ¿Fotos de taller? | **No**: marcadores sin foto |
 
 ## Riesgos / Trade-offs
 

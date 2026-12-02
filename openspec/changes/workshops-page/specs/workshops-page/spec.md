@@ -75,7 +75,7 @@ Cada tarjeta SHALL ofrecer un botón que lleve a la persona al formulario con es
 
 ### Requirement: The reservation form asks for what the shop needs
 
-El formulario SHALL pedir taller (conjunto cerrado), modalidad (conjunto cerrado), número de personas, nombre, correo y un campo libre para fecha deseada o comentarios. Cada campo SHALL tener una etiqueta visible asociada y SHALL transmitir que es obligatorio a tecnologías de asistencia. El número de personas SHALL ser un entero positivo con un tope técnico que no se presente como aforo.
+El formulario SHALL pedir taller (conjunto cerrado), modalidad (conjunto cerrado), número de personas, nombre y un campo libre para fecha deseada o comentarios. El formulario NO SHALL pedir correo, ni obligatorio ni opcional (decisión O-1: la conversación ocurre en WhatsApp). Cada campo SHALL tener una etiqueta visible asociada y SHALL transmitir que es obligatorio a tecnologías de asistencia. El número de personas SHALL ser un entero positivo con un tope técnico que no se presente como aforo.
 
 #### Scenario: Labelled and required
 - **WHEN** se inspecciona el formulario
@@ -93,17 +93,13 @@ El formulario NO SHALL enviarse mientras algún campo sea inválido. Cada error 
 - **WHEN** se pulsa enviar con campos obligatorios vacíos, incluidos los que solo contienen espacios
 - **THEN** no se abre ningún destino de envío, cada campo inválido muestra su error y el foco pasa al primero
 
-#### Scenario: Malformed email
-- **WHEN** el correo no tiene forma de dirección
-- **THEN** el campo muestra un error específico de correo y no se envía
-
 ### Requirement: Sending opens WhatsApp with the message written
 
-Al enviar un formulario válido, la página SHALL abrir WhatsApp dirigido al número de la tienda con un mensaje que incluya taller, modalidad, personas, nombre, correo y el texto libre. El número SHALL salir de la configuración de la tienda, nunca del diseño ni de un valor escrito en la página. El mensaje SHALL estar en el idioma activo.
+Al enviar un formulario válido, la página SHALL abrir WhatsApp dirigido al número de la tienda con un mensaje que incluya taller, modalidad, personas, nombre y el texto libre. El número SHALL salir de la configuración de la tienda, nunca del diseño ni de un valor escrito en la página. El mensaje SHALL estar en el idioma activo.
 
 #### Scenario: A valid submission
 - **WHEN** se envía el formulario completo y válido
-- **THEN** se abre una conversación de WhatsApp con el número de la tienda y un mensaje que contiene los seis datos introducidos, bien codificados aunque incluyan `&`, `#`, acentos o saltos de línea
+- **THEN** se abre una conversación de WhatsApp con el número de la tienda y un mensaje que contiene los cinco datos introducidos, bien codificados aunque incluyan `&`, `#`, acentos o saltos de línea
 
 #### Scenario: The message cannot overflow the link
 - **WHEN** la persona escribe más de lo que un enlace admite
@@ -131,7 +127,7 @@ La página SHALL avisar, junto al formulario y antes del botón de enviar, de qu
 
 ### Requirement: The page does not keep what people write
 
-La página NO SHALL almacenar ni transmitir a ningún servicio propio o de terceros —salvo la conversación de WhatsApp que abre la propia persona— el nombre, el correo ni el texto escrito, y SHALL decirlo junto al botón de enviar.
+La página NO SHALL almacenar ni transmitir a ningún servicio propio o de terceros —salvo la conversación de WhatsApp que abre la propia persona— el nombre ni el texto escrito, y SHALL decirlo junto al botón de enviar.
 
 #### Scenario: No data leaves by itself
 - **WHEN** se envía un formulario válido

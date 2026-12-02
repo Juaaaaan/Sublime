@@ -160,7 +160,8 @@ describe('NavbarComponent', () => {
     const labels = () => navLinks().map((a) => a.textContent!.trim());
 
     expect(hrefs().indexOf('/personaliza')).toBe(hrefs().indexOf('/stock') + 1);
-    expect(hrefs().indexOf('/contacto')).toBe(hrefs().indexOf('/personaliza') + 1);
+    expect(hrefs().indexOf('/tote-bags')).toBe(hrefs().indexOf('/personaliza') + 1);
+    expect(hrefs().indexOf('/contacto')).toBe(hrefs().indexOf('/tote-bags') + 1);
     expect(labels()).toContain('Personaliza');
 
     transloco.setActiveLang('en');
@@ -271,6 +272,22 @@ describe('NavbarComponent', () => {
     const stockLink = navLinks().find((a) => a.getAttribute('href') === '/stock')!;
     expect(stockLink.getAttribute('aria-current')).toBe('page');
     expect(stockLink.className).toContain('underline');
+  });
+
+  // Requirement: The tote bags page exists and is reachable
+  // Scenario: Entering from the navigation
+  it('should link /tote-bags, translated, and mark it as the current page there', async () => {
+    const link = () => navLinks().find((a) => a.getAttribute('href') === '/tote-bags')!;
+    expect(link().textContent!.trim()).toBe('Tote bags');
+
+    await router.navigateByUrl('/tote-bags');
+    await settle();
+
+    expect(link().getAttribute('aria-current')).toBe('page');
+
+    transloco.setActiveLang('en');
+    await settle();
+    expect(link().textContent!.trim()).toBe('Tote bags');
   });
 
   // Requirement: The current section is identifiable

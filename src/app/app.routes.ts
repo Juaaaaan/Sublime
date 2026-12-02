@@ -42,6 +42,13 @@ export const routes: Routes = [
       },
 
       {
+        path: 'tote-bags',
+        pathMatch: 'full',
+        data: { seo: 'toteBags' },
+        loadComponent: () => import('./features/tote-bags/tote-bags').then((m) => m.ToteBags),
+      },
+
+      {
         path: 'talleres',
         pathMatch: 'full',
         data: { seo: 'workshops' },

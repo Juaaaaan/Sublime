@@ -5,6 +5,7 @@ export const ROUTES = [
   { path: '/cuidados', name: 'cuidados' },
   { path: '/stock', name: 'stock' },
   { path: '/personaliza', name: 'personaliza' },
+  { path: '/tote-bags', name: 'tote-bags' },
   { path: '/contacto', name: 'contacto' },
   { path: '/talleres', name: 'talleres' },
 ] as const;

@@ -114,6 +114,17 @@ describe('FooterComponent', () => {
       expect(link()?.textContent?.trim()).toBe('Customise');
     });
 
+    it('should link /tote-bags with its label in both languages', async () => {
+      const link = () => anchors().find((a) => a.getAttribute('href') === '/tote-bags');
+
+      expect(link()?.textContent?.trim()).toBe('Tote bags');
+
+      transloco.setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(link()?.textContent?.trim()).toBe('Tote bags');
+    });
+
     it('should link /talleres with its label translated in both languages', async () => {
       const link = () => anchors().find((a) => a.getAttribute('href') === '/talleres');
 

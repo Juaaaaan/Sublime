@@ -60,8 +60,8 @@ const FIXTURE = [
   ...p,
 }));
 
-async function measure(page: Page): Promise<Omit<Row, 'viewport'>[]> {
-  return page.evaluate(() => {
+async function measure(page: Page, root = '#rc-home'): Promise<Omit<Row, 'viewport'>[]> {
+  return page.evaluate((rootSelector) => {
     type RGBA = [number, number, number, number];
     const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
 
@@ -92,7 +92,7 @@ async function measure(page: Page): Promise<Omit<Row, 'viewport'>[]> {
     const hex = (c: [number, number, number]): string =>
       '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
 
-    const home = document.querySelector('#rc-home')!;
+    const home = document.querySelector(rootSelector)!;
     const contains = (outer: DOMRect, inner: DOMRect): boolean =>
       outer.left <= inner.left + 1 &&
       outer.right >= inner.right - 1 &&
@@ -270,7 +270,7 @@ async function measure(page: Page): Promise<Omit<Row, 'viewport'>[]> {
       });
     }
     return rows;
-  });
+  }, root);
 }
 
 test.describe('home contrast, computed with the SC 1.4.3 formula', () => {
@@ -321,6 +321,89 @@ test.describe('home contrast, computed with the SC 1.4.3 formula', () => {
         failing.map((r) => `${r.ratio.toFixed(2)}:1 «${r.sample}» ${r.fg} sobre ${r.bg}`),
         'pares por debajo del umbral',
       ).toEqual([]);
+    });
+  }
+});
+
+/**
+ * Tarea 4.2 del change `tote-bags-page`: el contraste de `/tote-bags` en es y en, con la misma
+ * medicion que la portada. Incluye la insignia (SC 1.4.3, 12px normal: 4,5:1), la descripcion,
+ * el precio, el parrafo y los encabezados. El borde de la tarjeta (`outline-variant` al 40 %)
+ * es **decorativo**: delimita una tarjeta blanca sobre blanco, no identifica un control, de modo
+ * que no cae bajo la SC 1.4.11; se mide y se muestra para que el numero quede a la vista, y se
+ * afirma que la tarjeta no contiene ningun control.
+ */
+test.describe('/tote-bags contrast, computed with the SC 1.4.3 formula', () => {
+  for (const lang of ['es', 'en'] as const) {
+    test(`every text of /tote-bags passes in ${lang}`, async ({ page }) => {
+      await page.goto('/tote-bags', { waitUntil: 'networkidle' });
+      // Playwright navega con `Accept-Language: en-US`: el sitio sale en ingles de partida.
+      if (lang === 'es') {
+        await page.getByRole('button', { name: /switch to spanish|cambiar a espa/i }).click();
+      }
+      await expect(page.locator('app-tote-bags h1 + p')).toContainText(
+        lang === 'es' ? 'Bolsas de algodón' : 'Cotton bags',
+      );
+      await expect(page.locator('app-tote-bag-card')).toHaveCount(11);
+
+      const rows = await measure(page, 'app-tote-bags');
+      const failing = rows.filter((r) => r.ratio < r.required);
+      console.log(
+        `Contraste de /tote-bags en ${lang} (${rows.length} medidas, ${failing.length} bajo umbral):\n` +
+          rows
+            .filter(
+              (r, i, all) => all.findIndex((o) => o.sample === r.sample && o.fg === r.fg) === i,
+            )
+            .map(
+              (r) =>
+                `${r.ratio.toFixed(2).padStart(6)}:1 (>=${r.required}) ${r.ratio < r.required ? 'FALLA' : 'ok   '} ` +
+                `${r.fg}/${r.bg} ${String(r.sizePx).padStart(4)}px w${r.weight} «${r.sample}»`,
+            )
+            .join('\n'),
+      );
+
+      // Un recorrido que no ve textos pasaria en verde sin medir nada: h1, parrafo, h2 y, por
+      // cada una de las 11 tarjetas, nombre, descripcion y precio, mas las insignias.
+      const texts = rows.filter((r) => r.kind === 'text');
+      expect(texts.length, 'no se midieron los textos esperados').toBeGreaterThanOrEqual(
+        3 + 33 + 7,
+      );
+
+      // La insignia, por separado: es el unico texto sobre un fondo de color.
+      const badgeLabel = lang === 'es' ? 'Estampado DTF' : 'DTF print';
+      const badge = texts.find((r) => r.sample === badgeLabel);
+      expect(badge, `no se midio la insignia «${badgeLabel}»`).toBeDefined();
+      expect(badge!.bg, 'la insignia no se midio sobre su fondo de sage').toBe('#d4e5c8');
+      expect(badge!.ratio, 'contraste de la insignia').toBeGreaterThanOrEqual(4.5);
+
+      expect(
+        failing.map((r) => `${r.ratio.toFixed(2)}:1 «${r.sample}» ${r.fg} sobre ${r.bg}`),
+        'pares por debajo del umbral',
+      ).toEqual([]);
+
+      // Borde de la tarjeta: decorativo. Se muestra el numero y se afirma que no hay controles.
+      const border = await page.evaluate(() => {
+        const card = document.querySelector('app-tote-bag-card article')!;
+        const ctx = document
+          .createElement('canvas')
+          .getContext('2d', { willReadFrequently: true })!;
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, 1, 1);
+        ctx.fillStyle = getComputedStyle(card).borderTopColor;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+        const lin = (c: number): number => {
+          const v = c / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        const l = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+        return {
+          ratio: 1.05 / (l + 0.05),
+          controls: card.querySelectorAll('a, button, input, select, textarea, [tabindex]').length,
+        };
+      });
+      console.log(`Borde de la tarjeta (decorativo): ${border.ratio.toFixed(2)}:1 sobre blanco`);
+      expect(border.controls, 'una tarjeta con controles ya no es decorativa').toBe(0);
     });
   }
 });

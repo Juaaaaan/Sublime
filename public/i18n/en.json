@@ -7,6 +7,7 @@
     "care": "Care & Times",
     "stock": "Stock",
     "customize": "Customise",
+    "totes": "Tote bags",
     "contact": "Contact",
     "cart": {
       "empty": "Shopping cart",
@@ -111,7 +112,8 @@
       "totes": {
         "eyebrow": "Textile",
         "title": "Illustrated tote bags",
-        "description": "Cotton bags illustrated by hand, made for everyday use."
+        "description": "Cotton bags illustrated by hand, made for everyday use.",
+        "link": "See the tote bags"
       }
     }
   },
@@ -593,7 +595,22 @@
       "care": "Care and shipping",
       "stock": "Stock",
       "customize": "Customise",
+      "totes": "Tote bags",
       "contact": "Studio Contact"
+    }
+  },
+  "totes": {
+    "title": "Tote bags",
+    "intro": "Cotton bags with a DTF print, illustrated and made by Sublime.",
+    "catalogue": {
+      "title": "Our tote bags"
+    },
+    "image_missing": "Photo coming soon",
+    "image_alt": "Tote bag \"{{name}}\"",
+    "badges": {
+      "dtf": "DTF print",
+      "bestSeller": "Best seller",
+      "special": "Special edition"
     }
   },
   "seo": {
@@ -624,6 +641,10 @@
     "customize": {
       "title": "Customise your piece | Sublime",
       "description": "Tell us which resin piece you would like: pick a category, describe it and open WhatsApp with your idea already written."
+    },
+    "toteBags": {
+      "title": "Tote bags | Sublime",
+      "description": "Cotton tote bags with Sublime's DTF print."
     }
   }
 }

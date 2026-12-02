@@ -7,6 +7,7 @@
     "care": "Cuidados y Tiempos",
     "stock": "Stock",
     "customize": "Personaliza",
+    "totes": "Tote bags",
     "contact": "Contacto",
     "cart": {
       "empty": "Carrito de compra",
@@ -111,7 +112,8 @@
       "totes": {
         "eyebrow": "Textil",
         "title": "Tote bags ilustradas",
-        "description": "Bolsas de algodón ilustradas a mano, pensadas para el día a día."
+        "description": "Bolsas de algodón ilustradas a mano, pensadas para el día a día.",
+        "link": "Ver las tote bags"
       }
     }
   },
@@ -593,7 +595,22 @@
       "care": "Cuidados y envíos",
       "stock": "Stock",
       "customize": "Personaliza",
+      "totes": "Tote bags",
       "contact": "Contacto de Estudio"
+    }
+  },
+  "totes": {
+    "title": "Tote bags",
+    "intro": "Bolsas de algodón con estampado DTF, ilustradas y hechas por Sublime.",
+    "catalogue": {
+      "title": "Nuestras tote bags"
+    },
+    "image_missing": "Foto próxima",
+    "image_alt": "Tote bag «{{name}}»",
+    "badges": {
+      "dtf": "Estampado DTF",
+      "bestSeller": "Más vendida",
+      "special": "Edición especial"
     }
   },
   "seo": {
@@ -624,6 +641,10 @@
     "customize": {
       "title": "Personaliza tu pieza | Sublime",
       "description": "Cuéntanos qué pieza de resina quieres: elige una categoría, descríbela y abre WhatsApp con tu idea ya escrita."
+    },
+    "toteBags": {
+      "title": "Tote bags | Sublime",
+      "description": "Tote bags de algodón con estampado DTF de Sublime."
     }
   }
 }

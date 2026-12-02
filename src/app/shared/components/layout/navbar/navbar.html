@@ -36,7 +36,7 @@
     -->
     <a
       routerLink="/"
-      class="flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      class="flex flex-col xl:shrink-0 xl:whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       (click)="closeMenu()"
     >
       <span class="text-h3 tracking-h1 text-deep-moss">SUBLIME CRAFT ART</span>
@@ -49,9 +49,15 @@
       </span>
     </a>
 
-    <!-- Links desktop -->
+    <!--
+      Links desktop. A 1280px en español los siete enlaces con `gap-gutter` (24px) no caben:
+      la marca pasaba a dos lineas, «Cuidados y Tiempos» y «Tote bags» se partian y «Contacto»
+      quedaba pegado al selector de idioma (hallazgo de QA de `tote-bags-page`). Desde `xl`
+      el gap baja a `gap-sm` y marca y enlaces no se parten ni se encogen (mide 20px de aire
+      hasta el selector). Por debajo de `xl` no se toca nada: la cabecera es del change 15.
+    -->
     <nav
-      class="hidden md:flex items-center gap-gutter"
+      class="hidden md:flex items-center gap-gutter xl:gap-sm"
       [attr.aria-label]="'nav.primary' | transloco"
     >
       @for (link of links; track link.route) {
@@ -60,7 +66,7 @@
           routerLinkActive="text-deep-moss underline underline-offset-4"
           [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
           ariaCurrentWhenActive="page"
-          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="xl:whitespace-nowrap text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {{ link.labelKey | transloco }}
         </a>

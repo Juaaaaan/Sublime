@@ -148,3 +148,24 @@ test('the header does not wrap or overflow at 1280 and 1440 with the Talleres li
     expect(r.navLeft, 'la marca solapa los enlaces').toBeGreaterThanOrEqual(r.brandRight);
   }
 });
+
+/**
+ * Hallazgo de `design-qa` del change `workshops-page`: a 390px los enlaces de WhatsApp y de
+ * correo de la reserva medían 20px de alto, por debajo de los 44px de un objetivo tactil comodo.
+ */
+for (const width of [1280, 390]) {
+  test(`the booking contact links are at least 44px tall at ${width}px`, async ({ page }) => {
+    await stubVercelInsights(page);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/talleres', { waitUntil: 'networkidle' });
+    const heights = await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLElement>('#reserva ul a')).map((a) =>
+        Math.round(a.getBoundingClientRect().height),
+      ),
+    );
+    expect(heights.length, 'faltan los enlaces de WhatsApp y de correo').toBe(2);
+    for (const h of heights) {
+      expect(h, 'enlace de contacto de la reserva por debajo de 44px').toBeGreaterThanOrEqual(44);
+    }
+  });
+}

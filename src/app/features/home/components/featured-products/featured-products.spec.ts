@@ -246,7 +246,7 @@ describe('FeaturedProducts — «Latest Release»', () => {
     });
 
     it('should show a square photograph through NgOptimizedImage', () => {
-      const frameBox = cards()[0].querySelector('div') as HTMLElement;
+      const frameBox = cards()[0].querySelector('app-card-media') as HTMLElement;
       const box = frameBox.getBoundingClientRect();
 
       expect(box.width / box.height).toBeCloseTo(1, 2);

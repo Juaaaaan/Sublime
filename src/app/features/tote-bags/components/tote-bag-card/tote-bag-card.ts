@@ -1,6 +1,7 @@
-import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { CardMedia } from '../../../../shared/components/ui/card-media/card-media';
 import { ToteBag } from '../../models/tote-bag.model';
 
 /**
@@ -9,7 +10,7 @@ import { ToteBag } from '../../models/tote-bag.model';
  */
 @Component({
   selector: 'app-tote-bag-card',
-  imports: [CurrencyPipe, NgOptimizedImage, TranslocoPipe],
+  imports: [CardMedia, CurrencyPipe, TranslocoPipe],
   templateUrl: './tote-bag-card.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

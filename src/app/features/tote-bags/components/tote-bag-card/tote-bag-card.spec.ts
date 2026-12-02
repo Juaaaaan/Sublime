@@ -48,7 +48,7 @@ describe('ToteBagCard', () => {
 
   it('should not paint an empty badge when the bag has none', () => {
     render({ ...BAG, badge: undefined });
-    expect(el().querySelector('.absolute')).toBeNull();
+    expect(el().querySelector('.left-4')).toBeNull();
   });
 
   it('should show the missing-photo box and no img without a photo', () => {

@@ -21,6 +21,7 @@ const mockProduct: Product = {
   description: 'A resin ring',
   price: 25,
   is_customizable: false,
+  badge: null,
   category: null,
   collection: null,
   images: [],

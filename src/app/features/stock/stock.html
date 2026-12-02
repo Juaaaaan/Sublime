@@ -15,6 +15,8 @@
           class="w-8 h-8 border-2 border-outline-variant border-t-primary rounded-full animate-spin"
         ></div>
       </div>
+    } @else if (hasError()) {
+      <!-- Minimal error state: no empty-shelf claim. Copy and redesign belong to change 6. -->
     } @else if (items().length === 0) {
       <div class="text-center py-xl">
         <p class="text-body-lg font-sans text-on-surface-variant">

@@ -28,6 +28,7 @@ function makeProduct(overrides: Partial<Product> = {}): Product {
     description: 'Una margarita seca dentro de resina transparente.',
     price: 48,
     is_customizable: false,
+    badge: null,
     category: null,
     collection: { name: 'Pétalos', slug: 'petalos' },
     images: [{ url: 'images/home/rc-most_earrings.png', is_primary: true, sort_order: 1 }],

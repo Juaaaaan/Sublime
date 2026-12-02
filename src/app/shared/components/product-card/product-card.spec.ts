@@ -16,6 +16,7 @@ const mockProduct: Product = {
   description: 'A beautiful tray',
   price: 45.5,
   is_customizable: true,
+  badge: null,
   category: { name: 'Trays', slug: 'trays' },
   collection: { name: 'Ethereal Series', slug: 'ethereal-series' },
   images: [{ url: 'https://example.com/img.jpg', is_primary: true, sort_order: 0 }],

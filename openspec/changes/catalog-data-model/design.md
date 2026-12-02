@@ -57,27 +57,27 @@ Ninguna de las tablas tocadas por el catálogo (`categories`, `collections`, `pr
 ## Goals / Non-Goals
 
 **Goals:**
-- Que el esquema soporte, sin más cambios, `/joyeria` por categoría, la página de stock, un carrito multipieza por WhatsApp y las 11 tarjetas de tote bags.
+- Que el esquema soporte, sin más cambios, `/joyeria` por categoría, la página de stock y un carrito multipieza por WhatsApp. Los tote bags quedan fuera de la base (D-1).
 - Que toda propuesta de esquema sea **texto revisable** y reversible, no aplicada.
 - Cerrar los hallazgos S1–S3 y P1 con SQL pequeño y de bajo riesgo.
 - Un `ProductsService` tipado, con error visible y sin `select *`.
 
 **Non-Goals:**
-- Aplicar migraciones. Pagos online. Regla de descuentos. Catálogo real de tote bags. Cambiar fotos. Las páginas de los changes 5, 6, 7 y 13.
+- Aplicar migraciones. Pagos online. Regla de descuentos. Catálogo de tote bags en la base (D6: constante estática). Cambiar fotos. Las páginas de los changes 5, 6, 7 y 13.
 
 ## Decisiones
 
-### D-1. Los tote bags son filas de `products`, sin `stock_items`
+### D-1. Los tote bags son un catálogo estático en una constante tipada, no filas de la base
 
-Una categoría `tote-bags` en `products` reutiliza `ProductCard`, `ProductsService` y el carrito sin código nuevo. Las 11 tarjetas del diseño caben en `name`, `description` (descripción corta), `price`, una imagen principal en `product_images` y una **insignia nueva**. Como son estampados DTF bajo demanda, **no llevan unidades en `stock_items`**: no aparecen en la página de stock y no se pueden «vender dos veces». Alternativa descartada: catálogo estático en el código, que duplicaría precios fuera de la base y rompería el carrito. **Depende de D6**: hasta que Ester confirme, las filas son marcadores (ver «Decisiones abiertas»).
+Decisión del usuario (D6, 2026-12-01): los tote bags son **marcadores en una constante** (`TOTE_BAGS` en `src/app/features/tote-bags/consts/`, rama `feat/tote-bags-page`), sin acción al hacer clic y sin nombres de marca dentro del marcador, **hasta que Ester confirme** catálogo, precios y fotos. Por tanto este change **no** crea la categoría `tote-bags`, **no** siembra tote bags y **no** hace que `getFeaturedProducts`, `getProductsByCategory` ni el stock los vean: la base solo contiene joyería. Al ser estampados DTF bajo demanda tampoco tendrían `stock_items`. Si D6 se reabre para pasar a Supabase, será un **change posterior** con su propia categoría, semilla, imágenes y spec; nada de este change lo impide (las categorías se añaden con un `INSERT`).
 
-### D-2. La insignia es texto libre corto, no enumeración
+### D-2. La insignia (`badge`) queda como opción, condicionada al change 5
 
-`products.badge text null` con `CHECK (char_length(badge) <= 24)`. Tres valores hoy («DTF Premium», «Best Seller», «Edición Especial») que es probable que cambien; una enumeración o tabla aparte obligaría a una migración por cada cambio de rótulo. Consecuencia: el texto está en la base, **no pasa por Transloco**. Es aceptable mientras sean nombres de marca; si Ester pide inglés, se pasa a clave de traducción (`badge_key`). Se anota en decisiones abiertas.
+Los tres valores conocidos («DTF Premium», «Best Seller», «Edición Especial») salían de las tarjetas de tote bags, que ya no son filas de la base. **No se ha podido comprobar en Figma** (frames `3:750` y `3:3361`) que la joyería muestre insignia, así que **no se implementa ahora**: sin columna `badge`, sin campo en `Product` y sin spec de contrato. El SQL 1b queda como opción **condicionada a change 5**: si la joyería la necesita, el change 5 lo promueve (columna `text null` con `CHECK (char_length(badge) between 1 and 24)`, campo `badge: string | null` y su escenario). Si se promueve, el texto estará en la base y no pasará por Transloco (o se usará `badge_key`).
 
 ### D-3. Categorías con orden y alta, no borrado
 
-Se añaden `earcuff`, `chokers` y `tote-bags` y una columna `sort_order`. `anillos` y `llaveros` se **conservan** (hay dos productos en ellas); el diseño no las muestra, así que `/joyeria` decidirá si las enseña (change 5). Los textos visibles de la categoría (`name`) vienen de la base; si hace falta es/en, `name` pasa a clave de traducción y la web traduce por `slug`. Recomendación: traducir **por slug** en el cliente (`catalog.category.<slug>`), y que `name` quede como respaldo.
+Se añaden `earcuff` y `chokers` y una columna `sort_order`. `anillos` y `llaveros` se **conservan** (hay dos productos en ellas); el diseño no las muestra, así que `/joyeria` decidirá si las enseña (change 5). Los textos visibles de la categoría (`name`) vienen de la base; si hace falta es/en, `name` pasa a clave de traducción y la web traduce por `slug`. Recomendación: traducir **por slug** en el cliente (`catalog.category.<slug>`), y que `name` quede como respaldo.
 
 ### D-4. Imagen principal única, por índice parcial
 
@@ -97,7 +97,7 @@ Ver D4 en «Decisiones abiertas». Se deja un esbozo de tabla `discounts` (SQL 5
 
 ### D-8. Cliente: columnas explícitas, errores propagados, categoría por slug
 
-- `PRODUCT_QUERY` pasa de `*` a la lista de columnas que el modelo usa (`id, name, slug, description, price, is_customizable, badge`) más las relaciones.
+- `PRODUCT_QUERY` pasa de `*` a la lista de columnas que el modelo usa (`id, name, slug, description, price, is_customizable`) más las relaciones.
 - Nuevo `getProductsByCategory(slug: string, limit?: number): Promise<Product[]>`, con filtro `categories!inner(slug)` y `is_active`; **lanza** ante error, como destacados.
 - `getAvailableStock()` pasa a lanzar y la página de stock decide cómo mostrarlo (el estado de error de la página es del change 6). Esto cambia un comportamiento y su test (`should return an empty array when supabase returns an error`).
 - `normalizeProduct` no ordena en el sitio (`sort` muta el array recibido): copia antes de ordenar.
@@ -111,7 +111,7 @@ El spec actual ya simula el cliente. Se añade un spec-guardián que lee los fic
 
 > **Todo lo de esta sección es texto para revisar. No se ha ejecutado ni se ejecutará desde este change.** Lo aplica el usuario, por partes, con copia de seguridad o rama de Supabase.
 
-### SQL 1. Categorías, insignia y orden — PROPUESTA, no aplicada
+### SQL 1. Categorías y orden — PROPUESTA, no aplicada
 
 ```sql
 -- Vuelta atrás: ver al final del bloque
@@ -122,20 +122,24 @@ insert into public.categories (name, slug, sort_order) values
   ('Colgantes',  'colgantes',  20),
   ('Pulseras',   'pulseras',   30),
   ('Earcuff',    'earcuff',    40),
-  ('Chokers',    'chokers',    50),
-  ('Tote bags',  'tote-bags',  60)
+  ('Chokers',    'chokers',    50)
 on conflict (slug) do update set sort_order = excluded.sort_order;
 
-update public.categories set sort_order = 70 where slug = 'anillos';
-update public.categories set sort_order = 80 where slug = 'llaveros';
-
-alter table public.products add column if not exists badge text
-  check (badge is null or (char_length(badge) between 1 and 24));
+update public.categories set sort_order = 60 where slug = 'anillos';
+update public.categories set sort_order = 70 where slug = 'llaveros';
 
 -- Vuelta atrás:
---   alter table public.products drop column badge;
---   delete from public.categories where slug in ('earcuff','chokers','tote-bags');  -- solo si no tienen productos
+--   delete from public.categories where slug in ('earcuff','chokers');  -- solo si no tienen productos
 --   alter table public.categories drop column sort_order;
+```
+
+### SQL 1b. Insignia — OPCIONAL, condicionada a change 5, no aplicada
+
+```sql
+-- Solo si la joyería (change 5) muestra insignia. Hasta entonces no se guarda en supabase/migrations/.
+alter table public.products add column if not exists badge text
+  check (badge is null or (char_length(badge) between 1 and 24));
+-- Vuelta atrás: alter table public.products drop column badge;
 ```
 
 ### SQL 2. Integridad e índices — PROPUESTA, no aplicada
@@ -202,35 +206,7 @@ revoke execute on function public.rls_auto_enable() from public, anon, authentic
 
 Nota: `to anon, authenticated` en lugar del `public` actual deja la lectura igual para la web (que usa la clave `anon`). Las políticas antiguas se llamaban igual; el `drop ... if exists` + `create` es idempotente.
 
-### SQL 4. Semilla de tote bags (marcadores, **depende de D6**) — PROPUESTA, no aplicada
-
-```sql
--- Solo si D6 se resuelve como «filas de products». Precios y nombres del diseño de Stitch,
--- que es texto de relleno (ver ROADMAP, «el texto del Figma es relleno»). Sin imágenes reales (D8).
-insert into public.products (name, slug, description, price, category_id, badge, is_customizable)
-select v.name, v.slug, v.descr, v.price, c.id, v.badge, false
-from (values
-  ('Harry Potter',     'tote-harry-potter',    'Estampado DTF de alta definición, 100% algodón', 13.95, 'DTF Premium'),
-  ('But first, coffee','tote-but-first-coffee','Estampado DTF duradero, 100% algodón',           12.95, 'DTF Premium'),
-  ('Tarde, pero yendo','tote-tarde-pero-yendo','Estampado DTF tipográfico, 100% algodón',       13.95, 'DTF Premium'),
-  ('SUBLIME',          'tote-sublime',         'Diseño Sublime DTF, 100% algodón',               9.95, 'Edición Especial'),
-  ('The Matcha Club',  'tote-matcha-club',     'Ilustración matcha en DTF, 100% algodón',       13.95, 'DTF Premium'),
-  ('MADRIZ',           'tote-madriz',          'Estampado DTF con silueta de oso, 100% algodón',15.95, 'Best Seller'),
-  ('Voy ardiendo',     'tote-voy-ardiendo',    'Estampado DTF tipográfico y llama, 100% algodón',12.95,'DTF Premium'),
-  ('Las malas vibras', 'tote-malas-vibras',    'Estampado DTF de alta definición, 100% algodón',15.95, 'DTF Premium'),
-  ('MORE AMOR',        'tote-more-amor',       'Estampado DTF de alta definición, 100% algodón',15.95, 'DTF Premium'),
-  ('LOVE',             'tote-love',            'Estampado DTF de alta definición, 100% algodón',15.95, 'DTF Premium'),
-  ('Picante',          'tote-picante',         'Estampado DTF de alta definición, 100% algodón',15.95, 'DTF Premium')
-) as v(name, slug, descr, price, badge)
-join public.categories c on c.slug = 'tote-bags'
-on conflict (slug) do nothing;
-
--- Vuelta atrás: delete from public.products where slug like 'tote-%';
-```
-
-Se usa «100% algodón» y no «orgánico»: el diseño dice «orgánico» en nueve y solo «algodón» en una, y la página de Cuidados dice «natural». Texto a confirmar con Ester.
-
-### SQL 5. Pedidos multipieza y descuentos — ESBOZO, condicionado a D4 y D7, no recomendado aplicarlo aún
+### SQL 4. Pedidos multipieza y descuentos — ESBOZO, condicionado a D4 y D7, no recomendado aplicarlo aún
 
 ```sql
 -- Solo si el carrito acaba GUARDANDO pedidos en Supabase (hoy se recomienda que no).
@@ -258,11 +234,11 @@ create index order_items_order_idx on public.order_items (order_id);
 
 | Fichero | Cambio |
 | --- | --- |
-| `shared/models/products/products.model.ts` | `badge: string \| null`; exportar `Category` y `Collection`; `Category` con `sort_order` |
+| `shared/models/products/products.model.ts` | exportar `Category` y `Collection`; `Category` con `sort_order`. **Sin `badge`** (condicionado a change 5) |
 | `core/services/products/products.service.ts` | `PRODUCT_QUERY` explícito, `getProductsByCategory`, `getCategories`, `getAvailableStock` lanza, `normalizeProduct` sin mutar |
 | `core/services/products/products.service.spec.ts` | casos nuevos; el de «error devuelve []» pasa a «lanza» |
 | `features/stock/stock.ts` | captura el error de `getAvailableStock` (estado mínimo; el rediseño es del change 6) |
-| `features/**` que construyan `Product` de prueba | añadir `badge: null` en los dobles |
+| `features/tote-bags/consts/` | **No se toca**: `TOTE_BAGS` sigue siendo una constante; no usa `ProductsService` |
 | `shared/consts/products/` | `StockStatus` se mantiene |
 
 ## Riesgos / Trade-offs
@@ -270,8 +246,8 @@ create index order_items_order_idx on public.order_items (order_id);
 1. **Aplicar SQL sobre producción.** Aunque pequeño, el índice único parcial y el `REVOKE` pueden fallar o romper algo inesperado. Mitigación: aplicarlo en una rama de Supabase o por bloques, con la comprobación de solo lectura de cada uno y la vuelta atrás escrita.
 2. **`REVOKE EXECUTE` sobre `rls_auto_enable`.** Si algo la llama como `anon`/`authenticated` (no se ha encontrado uso en el repo), dejaría de funcionar. Comprobar su cuerpo antes.
 3. **Cambiar `getAvailableStock` para que lance** puede dejar `/stock` en blanco si la página no captura el error. Por eso la captura mínima va en el mismo change (tarea 3.3).
-4. **Tote bags como filas de `products`** mezclan en `stock-page`/destacados si no se filtra por categoría: `getFeaturedProducts` mostraría tote bags en «Latest Release». Mitigación: el parámetro de categoría (tarea 3.1) y decidir en el change 3/13 si se excluyen.
-5. **Insignia fuera de Transloco.** Aceptado mientras sean nombres de marca (D-2).
+4. **Dos fuentes de catálogo** (base para joyería, constante para tote bags): si D6 se reabre habrá que migrar la constante a la base en un change propio. Nada aquí lo bloquea.
+5. **Insignia aplazada.** Si el change 5 la necesita, hay que promover el SQL 1b y el campo del modelo en ese change (D-2).
 6. **Datos de producción son marcadores** (`picsum.photos`, nombres inventados). Nada de lo que se construya debe afirmar sobre ellos.
 
 ## Decisiones abiertas
@@ -279,9 +255,10 @@ create index order_items_order_idx on public.order_items (order_id);
 | Id | Pregunta | Recomendación |
 | --- | --- | --- |
 | **D4** | Tipos de descuento, cuándo aplican y si se calculan en cliente o en Supabase | **Cliente**, una constante tipada en el change 7 y sin tabla. El pedido se cierra hablando por WhatsApp: el descuento es una cotización que la clienta confirma, no un cobro automático. La tabla `discounts` (SQL 5) solo se justifica si hay códigos canjeables con control de uso |
-| **D6** | Tote bags: ¿filas de `products` o catálogo estático? Precios, fotos y nombres definitivos | **Filas de `products`** con categoría `tote-bags` e insignia (D-1), marcadores hasta que Ester confirme. Si la clienta decide no gestionarlos desde la base, el change 13 los define como constante tipada y SQL 4 no se aplica |
+| **D6** | Tote bags: ¿filas de `products` o catálogo estático? | **Decidida (2026-12-01): catálogo estático en constante tipada** (`TOTE_BAGS`), marcadores hasta que Ester confirme precios, fotos y nombres. Sin categoría ni semilla en la base. Si se reabre para pasar a Supabase, será un change posterior |
+| **B1** | ¿La joyería (change 5, frames `3:750`/`3:3361`) muestra insignia? No comprobado en Figma | Mantener `badge` como opción (SQL 1b) y decidirlo en el change 5; no se implementa aquí |
 | **D7** | ¿Se elimina Stripe del proyecto? | **Sí**, en un change posterior: quitar `stripe_session` y `'card'` y añadir `'revolut'`. Aquí no se toca |
-| — | ¿El stock vive en `stock_items`? | **Sí para joyería** (unidades únicas, ya modelado). **No para tote bags** (bajo demanda) |
+| — | ¿El stock vive en `stock_items`? | **Sí para joyería** (unidades únicas, ya modelado). **Los tote bags no están en la base** (D6) |
 | — | ¿El carrito guarda pedidos en Supabase? | **No** en el change 7; mensaje de WhatsApp únicamente. SQL 5 queda como opción |
 | — | ¿Se muestran `anillos` y `llaveros` en `/joyeria`? | El diseño no las lista. **Conservarlas en la base** y que el change 5 decida con Ester |
-| — | ¿Traducción de nombres de categoría y de insignias? | Categorías **por slug en el cliente**; insignias como texto de la base hasta que se pida inglés |
+| — | ¿Traducción de nombres de categoría y de insignias? | Categorías **por slug en el cliente**; la insignia, si llega (B1), como texto de la base hasta que se pida inglés |

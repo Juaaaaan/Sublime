@@ -1,13 +1,13 @@
 # Spec Delta
 
 ## Purpose
-Define qué garantiza el catálogo de Sublime (categorías, productos, imágenes y disponibilidad) y cómo lo lee la web, de modo que las páginas de joyería, stock, carrito y tote bags se apoyen en un modelo íntegro y seguro.
+Define qué garantiza el catálogo de Sublime (categorías, productos, imágenes y disponibilidad) y cómo lo lee la web, de modo que las páginas de joyería, stock y carrito se apoyen en un modelo íntegro y seguro.
 
 ## ADDED Requirements
 
 ### Requirement: The catalogue covers every category the design shows
 
-El catálogo SHALL contener las categorías `pendientes`, `colgantes`, `pulseras`, `earcuff`, `chokers` y `tote-bags`, cada una con un `slug` único y un orden de presentación. Las categorías existentes que el diseño no muestra (`anillos`, `llaveros`) SHALL conservarse, no borrarse.
+El catálogo SHALL contener las categorías `pendientes`, `colgantes`, `pulseras`, `earcuff` y `chokers`, cada una con un `slug` único y un orden de presentación. Las categorías existentes que el diseño no muestra (`anillos`, `llaveros`) SHALL conservarse, no borrarse.
 
 #### Scenario: A jewellery category is requested by slug
 - **WHEN** el servicio pide los productos de la categoría `earcuff`
@@ -17,17 +17,9 @@ El catálogo SHALL contener las categorías `pendientes`, `colgantes`, `pulseras
 - **WHEN** se listan las categorías
 - **THEN** salen en el orden de presentación definido, no en el de inserción
 
-### Requirement: A product can carry a badge
-
-Un producto SHALL poder llevar una insignia de texto corto opcional («DTF Premium», «Best Seller», «Edición Especial»). Un producto sin insignia SHALL representarse con ausencia de valor, no con cadena vacía.
-
-#### Scenario: Product with badge
-- **WHEN** se lee un tote bag con insignia
-- **THEN** el modelo expone la insignia tal cual está almacenada
-
-#### Scenario: Product without badge
-- **WHEN** se lee una joya sin insignia
-- **THEN** el modelo expone la insignia como `null`
+#### Scenario: Tote bags are not catalogue rows
+- **WHEN** se piden las categorías o los productos destacados
+- **THEN** no aparece ninguna categoría `tote-bags` ni producto de tote bag, porque ese catálogo es una constante de la web
 
 ### Requirement: Product data is internally consistent
 

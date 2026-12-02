@@ -11,7 +11,7 @@ const QUESTIONS = ['experience', 'home', 'gift'] as const;
   templateUrl: './faq.html',
   styleUrl: './faq.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'mx-auto mt-xl block max-w-3xl' },
+  host: { class: 'mx-auto mt-margin-safe block max-w-3xl' },
 })
 export class Faq {
   readonly questions = QUESTIONS;

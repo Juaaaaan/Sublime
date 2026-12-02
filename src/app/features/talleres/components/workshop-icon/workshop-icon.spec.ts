@@ -17,6 +17,10 @@ const NAMES = [
   'chat',
   'mail',
   'expand_more',
+  'eco',
+  'check_circle',
+  'cottage',
+  'calendar_month',
 ] as const satisfies readonly IconName[];
 
 @Component({
@@ -28,9 +32,9 @@ class Host {
 }
 
 describe('WorkshopIcon', () => {
-  it('should offer exactly the thirteen icons of the page', () => {
+  it('should offer exactly the seventeen icons of the page', () => {
     expect(Object.keys(WORKSHOP_ICONS).sort()).toEqual([...NAMES].sort());
-    expect(NAMES.length).toBe(13);
+    expect(NAMES.length).toBe(17);
   });
 
   for (const name of NAMES) {

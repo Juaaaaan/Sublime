@@ -52,7 +52,7 @@ const WORKSHOP_KEYS = buildWorkshopOptionKeys(WORKSHOPS);
   ],
   templateUrl: './booking.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'mt-xl block' },
+  host: { class: 'mt-margin-safe block' },
 })
 export class WorkshopBooking {
   private readonly doc = inject(DOCUMENT);

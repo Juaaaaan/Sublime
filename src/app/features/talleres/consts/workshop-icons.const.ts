@@ -1,5 +1,5 @@
 /**
- * Trazos propios de los 13 iconos de la pagina, dibujados sobre una rejilla de 24px con linea
+ * Trazos propios de los 17 iconos de la pagina, dibujados sobre una rejilla de 24px con linea
  * de 1,5px. Cada valor es el atributo `d` de un unico `<path>`. No se copia ninguna libreria
  * (D-9): anadir un icono es anadir una linea aqui.
  */
@@ -21,6 +21,10 @@ export const WORKSHOP_ICONS = {
   chat: 'M4 5h16v11H9l-5 4V5z',
   mail: 'M3 5h18v14H3zM3 7l9 6 9-6',
   expand_more: 'M6 9l6 6 6-6',
+  eco: 'M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19c2-5 5-8 9-10',
+  check_circle: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6',
+  cottage: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5',
+  calendar_month: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01',
 } as const;
 
 export type IconName = keyof typeof WORKSHOP_ICONS;

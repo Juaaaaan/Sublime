@@ -8,7 +8,6 @@
     "stock": "Stock",
     "customize": "Customise",
     "contact": "Contact",
-    "workshops": "Workshops",
     "cart": {
       "empty": "Shopping cart",
       "one": "Cart, 1 piece",
@@ -472,7 +471,7 @@
   "seo": {
     "workshops": {
       "title": "Workshops | Sublime",
-      "description": "Wire, UV resin and tote bag workshops, for groups or at your home. Ask for a place or a proposal on WhatsApp."
+      "description": "Wire, UV resin and tote bag workshops, for groups or at your home. Check availability and ask for a proposal on WhatsApp."
     },
     "home": {
       "title": "Sublime | Handmade resin jewelry",

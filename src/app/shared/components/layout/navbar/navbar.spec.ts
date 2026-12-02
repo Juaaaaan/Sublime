@@ -149,19 +149,9 @@ describe('NavbarComponent', () => {
     expect(routesInMenu).not.toContain('/joyeria');
   });
 
-  it('should link /talleres, translated in both languages, and mark it as current there', async () => {
-    const link = () => navLinks().find((a) => a.getAttribute('href') === '/talleres');
-
-    expect(link()?.textContent?.trim()).toBe('Talleres');
-    expect(link()?.getAttribute('aria-current')).toBeNull();
-
-    await router.navigateByUrl('/talleres');
-    await settle();
-    expect(link()?.getAttribute('aria-current')).toBe('page');
-
-    TestBed.inject(TranslocoService).setActiveLang('en');
-    await settle();
-    expect(link()?.textContent?.trim()).toBe('Workshops');
+  it('should not link /talleres: it lives only in the footer until change 15', () => {
+    expect(LINKS_NAVBAR.map((link) => link.route)).not.toContain('/talleres');
+    expect(navLinks().some((a) => a.getAttribute('href') === '/talleres')).toBeFalse();
   });
 
   it('should link /personaliza after stock and before contact, translated in both languages', async () => {

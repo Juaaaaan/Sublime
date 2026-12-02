@@ -94,25 +94,23 @@ El frame trae `hola@sublimecraftart.com`, un `wa.me/?text=…` **sin número** y
 - **`<dialog id="dialog-info">`: se omite.** Nada lo abre (ni `showModal()` ni un botón), así que es marcado muerto. **No se pliega en la FAQ**: sus tres pasos prometen «una señal de reserva» (un cobro) y «llegamos 20 minutos antes», dos afirmaciones de servicio sin confirmar. Si se quiere explicar el proceso a domicilio, es una pregunta más de la FAQ cuando haya texto confirmado.
 - **FAQ con `<details>` nativo: se mantiene.** Es accesible de serie (teclado, estado expuesto, sin JS). Cambios: el título de sección del frame es un `<h3>` sin `<h2>` previo → **`<h2>`**; el marcador triangular de Safari se oculta con `summary::-webkit-details-marker` en el `.scss` del componente (no existe utilidad Tailwind sin variante arbitraria); el icono es un SVG con `transition-transform duration-300` y rotación con `group-open:rotate-180`; el resumen mide ≥44px (`p-5` + línea de 14px/1,43 = 60px). El primero lleva `open`, como en el frame: es un atributo estático, igual en servidor y cliente (no hay riesgo de hidratación).
 
-### D-9. Iconos: 13 SVG en línea, con un componente pequeño
+### D-9. Iconos: 17 SVG en línea, con un componente pequeño
 
-El frame usa 21 nombres de Material Symbols (una fuente que no cargamos). Se **mantienen 13** (los que aportan estructura) y se **omiten 8**:
+El frame usa 21 nombres de Material Symbols (una fuente que no cargamos). Se **mantienen 17** (13 de estructura más `eco`, `check_circle`, `cottage` y `calendar_month`, recuperados por decisión del usuario como en el frame) y se **omiten 4**:
 
-| Se implementa (13) | Dónde |
+| Se implementa (13 + 4 recuperados) | Dónde |
 | --- | --- |
 | `palette`, `spa`, `directions_car`, `redeem`* | 4 pilares |
 | `local_shipping`, `group`, `favorite` | 3 rasgos de la banda |
 | `schedule`, `workspace_premium`, `inventory_2` | filas de cada tarjeta |
 | `chat`, `mail` | enlaces directos |
 | `expand_more` | FAQ |
+| `eco` (píldora de cabecera), `check_circle` (3 rasgos), `cottage` (antecabeza de la banda), `calendar_month` (etiqueta del panel oscuro) | recuperados por decisión del usuario |
 
 \* `featured_seasonal_and_gifts` en el frame; un icono de regalo sirve igual.
 
-| Se omiten (8) | Por qué |
+| Se omiten (4) | Por qué |
 | --- | --- |
-| `eco` (etiqueta de cabecera), `calendar_month` (etiqueta del panel oscuro) | adorno dentro de un texto que ya lo dice |
-| `check_circle` (línea de rasgos) | la lista de tres frases funciona sin icono |
-| `cottage` (antecabeza de la banda) | ídem |
 | `arrow_forward` (CTA), `event` (botón de tarjeta), `send` (envío) | adorno en botones; `app-button` no los necesita |
 | `download`, `picture_as_pdf` | el dossier no existe |
 
@@ -331,8 +329,8 @@ Rejilla `grid grid-cols-1 lg:grid-cols-3 gap-8`: a 1280, (1104 − 2·32) / 3 = 
 | `faq.experience.*` | copiada | «¿Es necesario tener experiencia previa en artesanía?» / «No. Te enseñaremos todo lo que necesitas saber. Solo hace falta paciencia, creatividad y ganas de aprender» |
 | `faq.home.*` | **reescrita**, **O-2** | «¿Qué hace falta para un taller a domicilio?» / «El tamaño mínimo del grupo y el presupuesto se acuerdan al pedir la propuesta» (frame: «un mínimo de 6-8 personas… el presupuesto variará») |
 | `faq.gift.*` | **reescrita** | «¿Se puede regalar la experiencia?» / «Escríbenos y vemos las opciones» (frame: «**tarjeta regalo**… por supuesto»: promete un producto que quizá no existe) |
-| `seo.workshops.*`, `nav.workshops`, `footer.links.workshops` | nueva | título y descripción de la pestaña; «Talleres» |
-| **Omitidas** | — | «Descargar Dossier (PDF)» ×2 y su cuadro; «Te respondo en menos de 24h laborables»; el `<dialog>` completo; la cifra «6-8 personas» y `max=25`; los precios; el mensaje «¡Gracias {nombre}! Hemos recibido tu consulta…» (falso) |
+| `seo.workshops.*`, `footer.links.workshops` | nueva | título y descripción de la pestaña («Consulta disponibilidad y pide una propuesta por WhatsApp»); «Talleres». `nav.workshops` se retiró: Talleres vive solo en el pie hasta el change 15 |
+| **Omitidas** | — | «Descargar Dossier (PDF)» ×2 y su cuadro; «Te respondo en menos de 24h laborables» (desviación aprobada: es un plazo de servicio sin confirmar); el `<dialog>` completo; la cifra «6-8 personas» y `max=25`; los precios; el mensaje «¡Gracias {nombre}! Hemos recibido tu consulta…» (falso) |
 
 ## Datos: recomendación del agente `data` (solo propuesta)
 

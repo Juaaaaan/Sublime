@@ -99,6 +99,10 @@ describe('FooterComponent', () => {
       expect(routeHrefs()).toContain(component.contact.route);
     });
 
+    it('should link /talleres, which the navbar does not carry', () => {
+      expect(routeHrefs()).toContain('/talleres');
+    });
+
     it('should link /personaliza with its label translated in both languages', async () => {
       const link = () => anchors().find((a) => a.getAttribute('href') === '/personaliza');
 

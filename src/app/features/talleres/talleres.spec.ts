@@ -41,8 +41,10 @@ describe('Talleres', () => {
     it('should show the badge, the lead and three traits, with the bullets hidden from assistive tech', () => {
       expect(el.querySelector('header > p')?.textContent?.trim()).toBe('Presencial y a domicilio');
       expect(el.querySelectorAll('header ul li').length).toBe(3);
-      const bullets = el.querySelectorAll('header ul [aria-hidden="true"]');
+      const bullets = el.querySelectorAll('header ul span[aria-hidden="true"]');
       expect(bullets.length).toBe(2);
+      expect(el.querySelectorAll('header ul svg[aria-hidden="true"]').length).toBe(3);
+      expect(el.querySelectorAll('header > p svg').length).toBe(1);
     });
 
     it('should follow the active language', async () => {
@@ -201,9 +203,8 @@ describe('Talleres', () => {
       }
     });
 
-    it('should carry the SEO, navigation and footer keys in both languages', () => {
+    it('should carry the SEO and footer keys in both languages', () => {
       for (const dict of [es, en]) {
-        expect(dict.nav.workshops.length).toBeGreaterThan(0);
         expect(dict.footer.links.workshops.length).toBeGreaterThan(0);
       }
     });

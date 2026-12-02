@@ -9,8 +9,11 @@
     ></div>
 
     <div class="relative z-10 max-w-2xl space-y-sm">
-      <p class="text-label-sm font-semibold tracking-eyebrow uppercase text-deep-moss">
-        {{ t('workshops.home.eyebrow') }}
+      <p
+        class="flex items-center gap-xs text-label-sm font-semibold tracking-eyebrow uppercase text-deep-moss"
+      >
+        <app-workshop-icon name="cottage" class="size-4" />
+        <span>{{ t('workshops.home.eyebrow') }}</span>
       </p>
       <h2 id="workshops-home-title" class="text-h2-mobile text-deep-moss md:text-h2">
         {{ t('workshops.home.title') }}

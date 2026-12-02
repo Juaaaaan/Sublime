@@ -8,7 +8,6 @@
     "stock": "Stock",
     "customize": "Personaliza",
     "contact": "Contacto",
-    "workshops": "Talleres",
     "cart": {
       "empty": "Carrito de compra",
       "one": "Carrito, 1 pieza",
@@ -472,7 +471,7 @@
   "seo": {
     "workshops": {
       "title": "Talleres | Sublime",
-      "description": "Talleres de alambrismo, resina UV y tote bags, en grupo o a domicilio. Pide tu plaza o una propuesta por WhatsApp."
+      "description": "Talleres de alambrismo, resina UV y tote bags, en grupo o a domicilio. Consulta disponibilidad y pide una propuesta por WhatsApp."
     },
     "home": {
       "title": "Sublime | Joyas hechas a mano en resina",

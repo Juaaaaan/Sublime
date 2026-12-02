@@ -20,7 +20,7 @@ const FEATURES: readonly HomeFeature[] = [
   imports: [TranslocoDirective, ButtonComponent, WorkshopIcon],
   templateUrl: './home-band.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'mt-14 block' },
+  host: { class: 'mt-margin-safe block' },
 })
 export class HomeBand {
   readonly features = FEATURES;

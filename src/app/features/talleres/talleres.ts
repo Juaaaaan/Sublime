@@ -4,6 +4,7 @@ import { WorkshopBooking } from './components/booking/booking';
 import { Faq } from './components/faq/faq';
 import { HomeBand } from './components/home-band/home-band';
 import { Pillars } from './components/pillars/pillars';
+import { WorkshopIcon } from './components/workshop-icon/workshop-icon';
 import { WorkshopCard } from './components/workshop-card/workshop-card';
 import { CUSTOM_WORKSHOP_KEY } from './consts/workshop-form.const';
 import { Workshop, WORKSHOPS } from './consts/workshops.const';
@@ -13,7 +14,7 @@ const HERO_TRAITS = ['materials', 'groups', 'experience'] as const;
 
 @Component({
   selector: 'app-talleres',
-  imports: [TranslocoDirective, HomeBand, WorkshopCard, Pillars, WorkshopBooking, Faq],
+  imports: [TranslocoDirective, HomeBand, WorkshopCard, Pillars, WorkshopBooking, Faq, WorkshopIcon],
   templateUrl: './talleres.html',
   styleUrl: './talleres.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

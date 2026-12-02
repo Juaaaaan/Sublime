@@ -150,6 +150,51 @@ describe('ProductsService', () => {
     });
   });
 
+  describe('getAllProducts', () => {
+    it('should read active products newest first, with no category filter', async () => {
+      const service = createService({ data: [mockProduct, mockProduct], error: null });
+
+      const products = await service.getAllProducts();
+
+      const builder = lastClient.from.calls.mostRecent().returnValue as {
+        eq: jasmine.Spy;
+        order: jasmine.Spy;
+        limit: jasmine.Spy;
+      };
+      expect(lastClient.from).toHaveBeenCalledWith('products');
+      expect(builder.eq).toHaveBeenCalledTimes(1);
+      expect(builder.eq).toHaveBeenCalledWith('is_active', true);
+      expect(builder.order).toHaveBeenCalledWith('created_at', { ascending: false });
+      expect(builder.limit).not.toHaveBeenCalled();
+      expect(products.length).toBe(2);
+    });
+
+    it('should return an empty array when there are no pieces', async () => {
+      const service = createService({ data: [], error: null });
+
+      expect(await service.getAllProducts()).toEqual([]);
+    });
+
+    it('should throw when supabase returns an error', async () => {
+      const service = createService({ data: null, error: { message: 'test error' } });
+
+      await expectAsync(service.getAllProducts()).toBeRejectedWithError('test error');
+    });
+
+    it('should sort images without mutating the array it receives', async () => {
+      const images = [
+        { url: 'b.jpg', is_primary: false, sort_order: 2 },
+        { url: 'a.jpg', is_primary: false, sort_order: 1 },
+      ];
+      const service = createService({ data: [{ ...mockProduct, images }], error: null });
+
+      const [product] = await service.getAllProducts();
+
+      expect(product.images.map((i) => i.url)).toEqual(['a.jpg', 'b.jpg']);
+      expect(images.map((i) => i.url)).toEqual(['b.jpg', 'a.jpg']);
+    });
+  });
+
   describe('getProductsByCategory', () => {
     it('should filter by active products and by category slug', async () => {
       const service = createService({ data: [mockProduct], error: null });

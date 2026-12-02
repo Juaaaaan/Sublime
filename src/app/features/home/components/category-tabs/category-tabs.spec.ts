@@ -13,6 +13,7 @@ class StubPage {}
 const testRoutes: Routes = [
   { path: '', component: StubPage },
   { path: 'stock', component: StubPage },
+  { path: 'joyeria', component: StubPage },
   { path: 'tote-bags', component: StubPage },
   { path: 'colecciones', component: StubPage },
 ];
@@ -294,9 +295,8 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       expect(cards().length).toBe(2);
 
       expect(cards()[0].tagName).toBe('A');
-      // D-3: `/joyeria` no existe todavia (change 5), asi que la tarjeta de pendientes
-      // lleva a `/stock`, que si existe.
-      expect(cards()[0].getAttribute('href')).toBe('/stock');
+      // La tarjeta de pendientes lleva a `/joyeria` (change `jewelry-page`).
+      expect(cards()[0].getAttribute('href')).toBe('/joyeria');
       expect(links().length).toBe(2);
 
       // La de tote bags enlaza a `/tote-bags` (change `tote-bags-page`).
@@ -333,7 +333,7 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
     it('should be focusable and navigate when activated', async () => {
       expect(links().length).toBe(2);
 
-      for (const [index, url] of ['/stock', '/tote-bags'].entries()) {
+      for (const [index, url] of ['/joyeria', '/tote-bags'].entries()) {
         const card = links()[index];
         card.focus();
         expect(document.activeElement).toBe(card);

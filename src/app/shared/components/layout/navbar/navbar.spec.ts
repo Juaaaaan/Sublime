@@ -143,11 +143,12 @@ describe('NavbarComponent', () => {
   });
 
   // Requirement: Navigation only offers pages that exist
-  // Scenario: A section not yet built is absent
-  it('should not link to sections without a page', () => {
+  // Scenario: Jewellery lives in the footer, not in the header
+  it('should not link /joyeria: it lives only in the footer until change 15', () => {
     const routesInMenu = LINKS_NAVBAR.map((link) => link.route);
 
     expect(routesInMenu).not.toContain('/joyeria');
+    expect(navLinks().some((a) => a.getAttribute('href') === '/joyeria')).toBeFalse();
   });
 
   it('should not link /talleres: it lives only in the footer until change 15', () => {

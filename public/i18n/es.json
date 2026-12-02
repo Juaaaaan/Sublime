@@ -596,6 +596,7 @@
       "stock": "Stock",
       "customize": "Personaliza",
       "totes": "Tote bags",
+      "jewelry": "Joyería",
       "contact": "Contacto de Estudio"
     }
   },
@@ -611,6 +612,54 @@
       "dtf": "Estampado DTF",
       "bestSeller": "Más vendida",
       "special": "Edición especial"
+    }
+  },
+  "jewelry": {
+    "card": {
+      "order": "Pedir por WhatsApp"
+    },
+    "newTab": "(se abre en una pestaña nueva)",
+    "image_missing": "Foto próxima",
+    "image_alt": "Foto de la pieza «{{name}}»",
+    "categories": {
+      "pendientes": "Pendientes",
+      "colgantes": "Colgantes",
+      "pulseras": "Pulseras",
+      "earcuff": "Ear cuffs",
+      "chokers": "Chokers"
+    },
+    "draft": {
+      "greeting": "Hola, os escribo desde la web de Sublime porque me interesa una pieza.",
+      "piece": "Pieza",
+      "category": "Categoría",
+      "price": "Precio"
+    },
+    "hero": {
+      "title": "Joyería",
+      "lead": "Piezas de resina hechas a mano, una a una. Elige la que te guste y escríbenos por WhatsApp para pedirla."
+    },
+    "shelf": {
+      "title": "Piezas"
+    },
+    "filter": {
+      "label": "Filtrar por categoría",
+      "all": "Todos"
+    },
+    "states": {
+      "loading": "Cargando las piezas…",
+      "empty": "Ahora mismo no hay piezas para mostrar. Vuelve pronto o escríbenos.",
+      "error": "No hemos podido cargar las piezas. Inténtalo de nuevo en unos minutos.",
+      "emptyCategory": "No hay piezas en esta categoría por ahora.",
+      "count": {
+        "one": "Se muestra 1 pieza.",
+        "many": "Se muestran {{count}} piezas."
+      }
+    },
+    "band": {
+      "title": "¿No encuentras lo que buscas?",
+      "body": "Cuéntanos qué tienes en mente y lo hablamos: podemos crear una pieza a tu medida.",
+      "cta": "Escríbenos",
+      "image_alt": "Resina curándose bajo una lámpara en el taller de Sublime"
     }
   },
   "seo": {
@@ -645,6 +694,10 @@
     "toteBags": {
       "title": "Tote bags | Sublime",
       "description": "Tote bags de algodón con estampado DTF de Sublime."
+    },
+    "jewelry": {
+      "title": "Joyería | Sublime",
+      "description": "Joyas de resina hechas a mano: pendientes, colgantes, pulseras, ear cuffs y chokers. Pide tu pieza por WhatsApp."
     }
   }
 }

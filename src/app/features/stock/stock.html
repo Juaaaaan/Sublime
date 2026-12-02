@@ -1,55 +1,90 @@
-<section class="py-xl">
-  <div class="max-w-[1200px] mx-auto px-gutter">
-    <header class="text-center mb-lg">
-      <span
-        class="text-label-sm font-sans font-semibold tracking-label uppercase text-on-surface-variant mb-sm inline-block"
-      >
-        Colección disponible
-      </span>
-      <h1 class="text-h1 tracking-h1 text-on-surface">Stock</h1>
-    </header>
+<!--
+  Pagina de stock. Medidas de la tabla de design.md (change `stock-page-update`): contenedor de
+  1200 con 32px laterales, cabecera, rejilla de 1 a 4 columnas y banda final clara.
+  Nada de «entrega inmediata», «listo para envio» ni plazos (D12).
+-->
+<div class="mx-auto max-w-content px-margin-safe pb-xl pt-lg">
+  <header class="mb-lg flex flex-col gap-md text-center md:text-left">
+    <h1 class="text-h2 tracking-h2 text-deep-moss md:text-h1 md:tracking-h1">
+      {{ 'stock.hero.title' | transloco }}
+    </h1>
+    <p class="max-w-2xl text-body-lg text-on-surface-variant">
+      {{ 'stock.hero.lead' | transloco }}
+    </p>
+  </header>
 
-    @if (isLoading()) {
-      <div class="flex justify-center items-center py-xl">
-        <div
-          class="w-8 h-8 border-2 border-outline-variant border-t-primary rounded-full animate-spin"
-        ></div>
-      </div>
-    } @else if (hasError()) {
-      <!-- Minimal error state: no empty-shelf claim. Copy and redesign belong to change 6. -->
-    } @else if (items().length === 0) {
-      <div class="text-center py-xl">
-        <p class="text-body-lg font-sans text-on-surface-variant">
-          No hay piezas disponibles en este momento.
-        </p>
-        <p class="text-body-md font-sans text-on-surface-variant mt-sm">
-          Vuelve pronto o solicita un encargo personalizado.
-        </p>
-      </div>
-    } @else {
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-        @for (item of items(); track item.id) {
-          <app-product-card [product]="item.product" [stockStatus]="item.status" />
+  <!-- Region viva persistente y vacia al inicio: se rellena solo tras pintar. -->
+  <p class="sr-only" role="status">
+    @if (announcingLoad()) {
+      {{ 'stock.states.loading' | transloco }}
+    }
+  </p>
+
+  <h2 class="sr-only">{{ 'stock.shelf.title' | transloco }}</h2>
+
+  @switch (state()) {
+    @case ('loading') {
+      <div
+        class="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        aria-hidden="true"
+      >
+        @for (placeholder of [1, 2, 3, 4]; track placeholder) {
+          <div
+            class="flex animate-pulse flex-col gap-sm rounded-lg bg-surface-container-lowest p-xs"
+          >
+            <div class="aspect-4/5 rounded-lg bg-surface-container-low"></div>
+            <div class="h-6 w-3/4 rounded-lg bg-surface-container-low"></div>
+            <div class="h-4 w-1/3 rounded-lg bg-surface-container-low"></div>
+          </div>
         }
       </div>
     }
-  </div>
-</section>
 
-<section class="py-xl bg-surface-container">
-  <div class="max-w-[1200px] mx-auto px-gutter text-center">
-    <h2 class="text-h2 tracking-h2 text-on-surface mb-md">
-      ¿Buscas algo único?
-    </h2>
-    <p class="text-body-lg font-sans text-on-surface-variant mb-lg max-w-[600px] mx-auto">
-      Cada pieza puede ser personalizada según tus preferencias. Cuéntanos tu idea y crearemos algo
-      exclusivo para ti.
-    </p>
-    <a
-      routerLink="/contacto"
-      class="bg-on-surface text-surface rounded px-sm py-xs transition-all duration-300 hover:opacity-90 inline-block"
-    >
-      SOLICITAR ENCARGO
-    </a>
-  </div>
-</section>
+    @case ('error') {
+      <p role="alert" class="py-lg text-center text-body-md text-on-surface-variant">
+        {{ 'stock.states.error' | transloco }}
+      </p>
+    }
+
+    @default {
+      @if (isEmpty()) {
+        <div class="flex flex-col gap-xs py-lg text-center">
+          <p class="text-body-lg text-on-surface-variant">{{ 'stock.states.empty' | transloco }}</p>
+          <p class="text-body-md text-on-surface-variant">
+            {{ 'stock.states.emptyHint' | transloco }}
+          </p>
+        </div>
+      } @else {
+        <div class="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          @for (item of items(); track item.id) {
+            <app-product-card [product]="item.product" [priority]="$index < priorityCount" />
+          }
+        </div>
+      }
+    }
+  }
+
+  <!-- Banda final: visible en todos los estados. Clara, no Deep Moss. -->
+  <section
+    class="mt-xl flex flex-col items-center gap-lg rounded-lg border border-outline-variant bg-surface-container p-md md:flex-row md:p-lg"
+  >
+    <div class="flex flex-1 flex-col items-start gap-md">
+      <h2 class="text-h2-mobile tracking-h2 text-on-surface md:text-h2">
+        {{ 'stock.band.title' | transloco }}
+      </h2>
+      <p class="max-w-prose text-body-md text-on-surface-variant">
+        {{ 'stock.band.text' | transloco }}
+      </p>
+      <a routerLink="/personaliza" [class]="ctaClasses">
+        {{ 'stock.band.cta' | transloco }}
+      </a>
+    </div>
+    <img
+      ngSrc="images/home/rc-relax.png"
+      width="512"
+      height="512"
+      class="aspect-square w-full rounded-lg object-cover md:w-1/3"
+      [alt]="'stock.band.image_alt' | transloco"
+    />
+  </section>
+</div>

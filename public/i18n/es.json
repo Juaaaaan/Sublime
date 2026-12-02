@@ -413,6 +413,153 @@
       "description": "Descripción"
     }
   },
+  "workshops": {
+    "hero": {
+      "badge": "Presencial y a domicilio",
+      "title": "Experiencias y talleres creativos",
+      "lead": "Aprende el arte de crear con tus propias manos en un ambiente tranquilo, rodeado de mimo, delicadeza y creatividad. Descubre el ritmo del arte.",
+      "traits": {
+        "materials": "Materiales nobles",
+        "groups": "Grupos reducidos",
+        "experience": "Sin experiencia previa"
+      }
+    },
+    "home": {
+      "eyebrow": "Experiencias nómadas y eventos a medida",
+      "title": "¿Celebras un cumpleaños, despedida o tarde entre amigas?",
+      "body": "Llevamos el taller al espacio que elijas, con todo el material necesario, para que solo te ocupes de disfrutar, crear y conectar.",
+      "features": {
+        "material": "Todo el material incluido",
+        "groups": "Grupos privados a medida",
+        "advice": "Asesoría individualizada"
+      },
+      "cta": "Pedir propuesta a domicilio"
+    },
+    "catalog": {
+      "eyebrow": "Catálogo",
+      "title": "Nuestros talleres monográficos"
+    },
+    "items": {
+      "badge": "Estudio y a domicilio",
+      "reserve": "Reservar o consultar fechas",
+      "labels": {
+        "duration": "Duración",
+        "level": "Nivel",
+        "includes": "Incluye",
+        "takeaway": "Qué te llevas"
+      },
+      "wire": {
+        "title": "Alambrismo y joyería",
+        "description": "Podrás elegir entre crear un choker o elaborar un casquete. Incluye todos los materiales y herramientas necesarios (alambre, piedras, abalorios y elementos decorativos).",
+        "duration": "2-2,5 h aprox.",
+        "level": "Iniciación / todos los niveles",
+        "includes": "Alambre, piedras, fornituras y alicates",
+        "takeaway": "Una pieza terminada en alambre"
+      },
+      "uv-resin": {
+        "title": "Joyería en resina UV",
+        "description": "Sumérgete en el universo de la resina UV, pigmentos, pan de oro y combinaciones de color. Aprenderás el curado con lámpara UV, control de burbujas, capas y pulido artesanal para crear diseños exclusivos.",
+        "duration": "3 horas aprox.",
+        "level": "Todos los niveles",
+        "includes": "Resina UV, lámparas, pigmentos y moldes",
+        "takeaway": "Un colgante artesanal y pendientes encapsulados, listos para lucir"
+      },
+      "totes": {
+        "title": "Tote bags DTF",
+        "description": "Incluye una tote bag para cada uno, un montón de diseños y stickers DTF para personalizarla, todos los materiales y herramientas necesarios. Posibilidad de elegir temática para personalizar.",
+        "duration": "1,5-2 h aprox.",
+        "level": "Fácil y creativo",
+        "includes": "Bolsa de lona, diseños y stickers DTF",
+        "takeaway": "Una tote bag totalmente personalizada"
+      }
+    },
+    "pillars": {
+      "eyebrow": "Filosofía y calidad Sublime",
+      "title": "La experiencia Sublime Craft Art",
+      "lead": "Cada sesión está concebida como un refugio de creatividad consciente y desconexión digital.",
+      "materials": {
+        "title": "Materiales y herramientas profesionales",
+        "text": "No tienes que comprar nada: preparamos todo para ti."
+      },
+      "guidance": {
+        "title": "Trato cercano y guiado",
+        "text": "Atención meticulosa y ritmo sosegado, en grupos reducidos, para que cada técnica se resuelva al instante acompañándote paso a paso."
+      },
+      "home": {
+        "title": "Modalidad a domicilio",
+        "text": "Llevamos la experiencia a tu espacio, con todo el material necesario."
+      },
+      "pieces": {
+        "title": "Piezas listas y bien empaquetadas",
+        "text": "Te llevas tus creaciones terminadas y empaquetadas con cuidado, listas para lucir o regalar."
+      }
+    },
+    "faq": {
+      "eyebrow": "Dudas frecuentes",
+      "title": "Preguntas sobre los talleres",
+      "experience": {
+        "question": "¿Es necesario tener experiencia previa en artesanía?",
+        "answer": "No. Te enseñaremos todo lo que necesitas saber. Solo hace falta paciencia, creatividad y ganas de aprender."
+      },
+      "home": {
+        "question": "¿Qué hace falta para un taller a domicilio?",
+        "answer": "El tamaño mínimo del grupo y el presupuesto se acuerdan al pedir la propuesta."
+      },
+      "gift": {
+        "question": "¿Se puede regalar la experiencia?",
+        "answer": "Escríbenos y vemos las opciones."
+      }
+    },
+    "booking": {
+      "badge": "Contacto y grupos privados",
+      "title": "Diseñemos tu taller perfecto",
+      "lead": "¿Quieres reservar plaza para un taller o prefieres organizar una sesión privada en tu domicilio? Escríbenos directamente o déjanos un mensaje.",
+      "whatsapp": "WhatsApp directo",
+      "whatsappDraft": "Hola, me gustaría información sobre los talleres",
+      "email": "Escríbenos por correo",
+      "newTab": "(se abre en una pestaña nueva)",
+      "notice": "Enviar esta solicitud no reserva plaza: la reserva queda acordada cuando hablemos.",
+      "privacy": "Al enviar se abre WhatsApp con tu solicitud y esta web no guarda tus datos.",
+      "submit": "Abrir WhatsApp con mi solicitud",
+      "form": {
+        "title": "Solicitud de reserva / fechas",
+        "workshop": "Taller de interés",
+        "workshopPlaceholder": "Elige un taller",
+        "workshopCustom": "Experiencia personalizada",
+        "mode": "Modalidad",
+        "modePlaceholder": "Elige",
+        "modes": {
+          "studio": "En el estudio",
+          "home": "A domicilio"
+        },
+        "people": "Nº de personas",
+        "name": "Nombre completo",
+        "namePlaceholder": "Tu nombre",
+        "notes": "Fecha deseada o comentarios",
+        "notesPlaceholder": "Fin de semana preferido, localidad si es a domicilio…"
+      },
+      "errors": {
+        "workshopRequired": "Elige un taller.",
+        "modeRequired": "Elige una modalidad.",
+        "peopleRequired": "Indica el número de personas.",
+        "peopleInvalid": "Escribe un número entero entre {{min}} y {{max}}.",
+        "nameRequired": "Escribe tu nombre.",
+        "tooLong": "El texto es demasiado largo: máximo {{max}} caracteres."
+      },
+      "sent": {
+        "body": "Hemos intentado abrir WhatsApp con tu solicitud. Si no se ha abierto, usa el enlace de abajo. Tu solicitud nos llega cuando pulses enviar allí.",
+        "again": "Abrir WhatsApp de nuevo"
+      },
+      "draft": {
+        "greeting": "Hola, quiero reservar plaza o pedir información sobre un taller.",
+        "workshop": "Taller",
+        "mode": "Modalidad",
+        "people": "Personas",
+        "name": "Nombre",
+        "notes": "Fecha deseada o comentarios"
+      }
+    }
+  },
   "common": {
     "close": "Cerrar"
   },
@@ -442,6 +589,7 @@
     },
     "links": {
       "collections": "Colecciones",
+      "workshops": "Talleres",
       "care": "Cuidados y envíos",
       "stock": "Stock",
       "customize": "Personaliza",
@@ -449,6 +597,10 @@
     }
   },
   "seo": {
+    "workshops": {
+      "title": "Talleres | Sublime",
+      "description": "Talleres de alambrismo, resina UV y tote bags, en grupo o a domicilio. Consulta disponibilidad y pide una propuesta por WhatsApp."
+    },
     "home": {
       "title": "Sublime | Joyas hechas a mano en resina",
       "description": "Joyas artesanales en resina UV, resina epoxi y acero inoxidable. Piezas hechas a mano, en stock o por encargo."

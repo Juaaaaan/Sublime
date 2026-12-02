@@ -413,6 +413,153 @@
       "description": "Description"
     }
   },
+  "workshops": {
+    "hero": {
+      "badge": "In person and at your home",
+      "title": "Creative experiences and workshops",
+      "lead": "Learn the art of making with your own hands in a calm setting, surrounded by care, delicacy and creativity. Find the rhythm of craft.",
+      "traits": {
+        "materials": "Fine materials",
+        "groups": "Small groups",
+        "experience": "No experience needed"
+      }
+    },
+    "home": {
+      "eyebrow": "Nomadic experiences and bespoke events",
+      "title": "Celebrating a birthday, a hen party or an afternoon with friends?",
+      "body": "We bring the workshop to the space you choose, with all the materials needed, so you only have to enjoy, create and connect.",
+      "features": {
+        "material": "All materials included",
+        "groups": "Private groups, made to measure",
+        "advice": "Personal guidance"
+      },
+      "cta": "Ask for a proposal at your home"
+    },
+    "catalog": {
+      "eyebrow": "Catalogue",
+      "title": "Our single-subject workshops"
+    },
+    "items": {
+      "badge": "Studio and at your home",
+      "reserve": "Book or ask about dates",
+      "labels": {
+        "duration": "Duration",
+        "level": "Level",
+        "includes": "Includes",
+        "takeaway": "What you take home"
+      },
+      "wire": {
+        "title": "Wire work and jewellery",
+        "description": "You can choose between making a choker or a cap. All the materials and tools needed are included (wire, stones, beads and decorative elements).",
+        "duration": "About 2-2.5 h",
+        "level": "Beginner / all levels",
+        "includes": "Wire, stones, findings and pliers",
+        "takeaway": "A finished wire piece"
+      },
+      "uv-resin": {
+        "title": "UV resin jewellery",
+        "description": "Dive into the world of UV resin, pigments, gold leaf and colour combinations. You will learn UV lamp curing, bubble control, layering and hand polishing to create exclusive designs.",
+        "duration": "About 3 hours",
+        "level": "All levels",
+        "includes": "UV resin, lamps, pigments and moulds",
+        "takeaway": "A handmade pendant and encapsulated earrings, ready to wear"
+      },
+      "totes": {
+        "title": "DTF tote bags",
+        "description": "Includes a tote bag for each person, plenty of designs and DTF stickers to personalise it, and all the materials and tools needed. You can choose a theme to personalise it.",
+        "duration": "About 1.5-2 h",
+        "level": "Easy and creative",
+        "includes": "Canvas bag, designs and DTF stickers",
+        "takeaway": "A fully personalised tote bag"
+      }
+    },
+    "pillars": {
+      "eyebrow": "Sublime philosophy and quality",
+      "title": "The Sublime Craft Art experience",
+      "lead": "Every session is designed as a refuge of mindful creativity and digital disconnection.",
+      "materials": {
+        "title": "Professional materials and tools",
+        "text": "You do not need to buy anything: we prepare everything for you."
+      },
+      "guidance": {
+        "title": "Close, guided attention",
+        "text": "Careful attention and an unhurried pace, in small groups, so every technique is solved on the spot while we guide you step by step."
+      },
+      "home": {
+        "title": "At-home option",
+        "text": "We bring the experience to your space, with all the materials needed."
+      },
+      "pieces": {
+        "title": "Pieces ready and well packed",
+        "text": "You take home your finished creations, carefully packed and ready to wear or to give."
+      }
+    },
+    "faq": {
+      "eyebrow": "Frequently asked",
+      "title": "Questions about the workshops",
+      "experience": {
+        "question": "Do I need previous craft experience?",
+        "answer": "No. We will teach you everything you need to know. All it takes is patience, creativity and a will to learn."
+      },
+      "home": {
+        "question": "What does an at-home workshop need?",
+        "answer": "The minimum group size and the budget are agreed when you ask for the proposal."
+      },
+      "gift": {
+        "question": "Can the experience be given as a gift?",
+        "answer": "Write to us and we will go through the options."
+      }
+    },
+    "booking": {
+      "badge": "Contact and private groups",
+      "title": "Let's design your perfect workshop",
+      "lead": "Would you like to book a place on a workshop, or organise a private session at your home? Write to us directly or leave us a message.",
+      "whatsapp": "Direct WhatsApp",
+      "whatsappDraft": "Hello, I would like some information about the workshops",
+      "email": "Write to us by email",
+      "newTab": "(opens in a new tab)",
+      "notice": "Sending this request does not book a place: the booking is agreed once we have spoken.",
+      "privacy": "On sending, WhatsApp opens with your request and this site stores none of your data.",
+      "submit": "Open WhatsApp with my request",
+      "form": {
+        "title": "Booking request / dates",
+        "workshop": "Workshop of interest",
+        "workshopPlaceholder": "Choose a workshop",
+        "workshopCustom": "Custom experience",
+        "mode": "Format",
+        "modePlaceholder": "Choose",
+        "modes": {
+          "studio": "At the studio",
+          "home": "At your home"
+        },
+        "people": "No. of people",
+        "name": "Full name",
+        "namePlaceholder": "Your name",
+        "notes": "Preferred date or comments",
+        "notesPlaceholder": "Preferred weekend, town if it is at your home…"
+      },
+      "errors": {
+        "workshopRequired": "Choose a workshop.",
+        "modeRequired": "Choose a format.",
+        "peopleRequired": "Enter the number of people.",
+        "peopleInvalid": "Enter a whole number between {{min}} and {{max}}.",
+        "nameRequired": "Enter your name.",
+        "tooLong": "The text is too long: {{max}} characters at most."
+      },
+      "sent": {
+        "body": "We tried to open WhatsApp with your request. If it did not open, use the link below. We get your request when you press send there.",
+        "again": "Open WhatsApp again"
+      },
+      "draft": {
+        "greeting": "Hello, I would like to book a place or ask about a workshop.",
+        "workshop": "Workshop",
+        "mode": "Format",
+        "people": "People",
+        "name": "Name",
+        "notes": "Preferred date or comments"
+      }
+    }
+  },
   "common": {
     "close": "Close"
   },
@@ -442,6 +589,7 @@
     },
     "links": {
       "collections": "Collections",
+      "workshops": "Workshops",
       "care": "Care and shipping",
       "stock": "Stock",
       "customize": "Customise",
@@ -449,6 +597,10 @@
     }
   },
   "seo": {
+    "workshops": {
+      "title": "Workshops | Sublime",
+      "description": "Wire, UV resin and tote bag workshops, for groups or at your home. Check availability and ask for a proposal on WhatsApp."
+    },
     "home": {
       "title": "Sublime | Handmade resin jewelry",
       "description": "Handcrafted jewelry in UV resin, epoxy resin and stainless steel. Ready-made or made-to-order pieces."

@@ -28,3 +28,39 @@ describe('waitForProjectStyles', () => {
     await expectAsync(waitForProjectStyles()).toBeResolved();
   });
 });
+
+describe('waitForProjectStyles, when the stylesheet is slow or missing', () => {
+  const fake = (applied: boolean) =>
+    ({
+      maxWidth: applied ? '1200px' : '',
+      paddingLeft: applied ? '32px' : '',
+      fontSize: applied ? '18px' : '',
+    }) as CSSStyleDeclaration;
+
+  it('should keep polling until the styles show up', async () => {
+    const real = window.getComputedStyle.bind(window);
+    let calls = 0;
+    spyOn(window, 'getComputedStyle').and.callFake((el: Element, pseudo?: string | null) => {
+      calls++;
+      return el.className === 'max-w-content px-margin-safe text-body-lg'
+        ? fake(calls > 3)
+        : real(el, pseudo);
+    });
+    await expectAsync(waitForProjectStyles()).toBeResolved();
+    expect(calls).toBeGreaterThan(3);
+  });
+
+  it('should fail loudly, and clean its probe up, when the styles never arrive', async () => {
+    const real = window.getComputedStyle.bind(window);
+    spyOn(window, 'getComputedStyle').and.callFake((el: Element, pseudo?: string | null) =>
+      el.className === 'max-w-content px-margin-safe text-body-lg' ? fake(false) : real(el, pseudo),
+    );
+    const timers = spyOn(window, 'setTimeout').and.callFake(((fn: () => void) => {
+      fn();
+      return 0;
+    }) as unknown as typeof setTimeout);
+    await expectAsync(waitForProjectStyles()).toBeRejectedWithError(/hoja de estilos/);
+    expect(timers).toHaveBeenCalledTimes(200);
+    expect(document.querySelector('.max-w-content.px-margin-safe.text-body-lg')).toBeNull();
+  });
+});

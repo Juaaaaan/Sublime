@@ -186,28 +186,28 @@ const CHECKS: Check[] = [
     get: 'parentGap',
   }),
   C('4 Latest', 'tarjeta: radio', 'app-featured-products article', 'borderTopLeftRadius', 8),
-  C('4 Latest', 'imagen: proporcion cuadrada', 'app-featured-products article > div', 'ratio', 1, {
+  C('4 Latest', 'imagen: proporcion cuadrada', 'app-featured-products article > app-card-media', 'ratio', 1, {
     tol: 0.01,
   }),
-  C('4 Latest', 'imagen: radio', 'app-featured-products article > div', 'borderTopLeftRadius', 8),
+  C('4 Latest', 'imagen: radio', 'app-featured-products article > app-card-media', 'borderTopLeftRadius', 8),
   C(
     '4 Latest',
     'distintivo: margen izquierdo',
-    'app-featured-products article > div > span:last-child',
+    'app-featured-products article > app-card-media > span:last-child',
     'left',
     12,
     {
-      rel: 'app-featured-products article > div',
+      rel: 'app-featured-products article > app-card-media',
     },
   ),
   C(
     '4 Latest',
     'distintivo: margen superior',
-    'app-featured-products article > div > span:last-child',
+    'app-featured-products article > app-card-media > span:last-child',
     'top',
     12,
     {
-      rel: 'app-featured-products article > div',
+      rel: 'app-featured-products article > app-card-media',
     },
   ),
   C('4 Latest', 'nombre: tamano', 'app-featured-products article h3', 'fontSize', 24),
@@ -423,7 +423,7 @@ const CHECKS: Check[] = [
   C(
     '4 Latest',
     'imagen: ocupa todo el ancho de la columna',
-    'app-featured-products article > div:first-child',
+    'app-featured-products article > app-card-media:first-child',
     'w',
     357.33,
     { tol: 0.1 },
@@ -456,7 +456,7 @@ const CHECKS: Check[] = [
     'left',
     0,
     {
-      rel: 'app-featured-products article > div:first-child',
+      rel: 'app-featured-products article > app-card-media:first-child',
     },
   ),
 
@@ -555,7 +555,7 @@ const CHECKS_800: Check[] = [
   C(
     '4 Latest',
     'imagen: ocupa todo el ancho de la columna',
-    'app-featured-products article > div:first-child',
+    'app-featured-products article > app-card-media:first-child',
     'w',
     224,
     { tol: 0.1 },
@@ -743,9 +743,9 @@ const TOTE_ROOT = 'app-tote-bags > div';
 const TOTE_HEAD = 'app-tote-bags section:first-child';
 const TOTE_GRID = 'app-tote-bags section:last-child > div:last-child';
 const TOTE_CARD = 'app-tote-bag-card:first-child article';
-const TOTE_PHOTO = 'app-tote-bag-card:first-child article > div:first-child';
-const TOTE_BADGE_BOX = 'app-tote-bag-card:first-child article > div:first-child .absolute';
-const TOTE_BADGE = 'app-tote-bag-card:first-child article > div:first-child .absolute > span';
+const TOTE_PHOTO = 'app-tote-bag-card:first-child article > app-card-media:first-child';
+const TOTE_BADGE_BOX = 'app-tote-bag-card:first-child article > app-card-media:first-child .left-4';
+const TOTE_BADGE = 'app-tote-bag-card:first-child article > app-card-media:first-child .left-4 > span';
 
 const CHECKS_TOTES: Check[] = [
   // `main` del frame: 1200 de caja con borde y 24 de relleno desde md

@@ -1,4 +1,4 @@
-import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -11,6 +11,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import { CardMedia } from '../../../../shared/components/ui/card-media/card-media';
 import { Chip } from '../../../../shared/components/ui/chip/chip';
 import { ProductsService } from '../../../../core/services/products/products.service';
 import { Product } from '../../../../shared/models/products/products.model';
@@ -46,7 +47,7 @@ export type FeaturedProductsState = 'loading' | 'ready' | 'error';
  */
 @Component({
   selector: 'app-featured-products',
-  imports: [Chip, CurrencyPipe, NgOptimizedImage, RouterLink, TranslocoPipe],
+  imports: [CardMedia, Chip, CurrencyPipe, RouterLink, TranslocoPipe],
   templateUrl: './featured-products.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -55,15 +56,6 @@ export class FeaturedProducts implements OnInit {
 
   readonly products = signal<readonly Product[]>([]);
   readonly state = signal<FeaturedProductsState>('loading');
-
-  /**
-   * Los identificadores de los productos cuya foto no ha podido cargarse.
-   *
-   * La portada ensena fotos de catalogo y hoy las URL firmadas estan rotas (D-4: la causa
-   * es el modelo de almacenamiento y pertenece al change 4). Sin esto, un 403 deja un hueco
-   * sin explicacion; con esto, la tarjeta dice que no hay imagen.
-   */
-  private readonly brokenImages = signal<ReadonlySet<string>>(new Set<string>());
 
   /**
    * `true` una vez pintada la seccion en el navegador. La region viva del estado de carga
@@ -97,14 +89,5 @@ export class FeaturedProducts implements OnInit {
   /** La foto principal del producto, ya normalizada por el servicio. */
   imageUrl(product: Product): string {
     return this.productsService.getPrimaryImage(product);
-  }
-
-  /** `false` cuando el producto no tiene foto o cuando la que tiene no ha cargado. */
-  hasImage(product: Product): boolean {
-    return this.imageUrl(product).length > 0 && !this.brokenImages().has(product.id);
-  }
-
-  onImageError(product: Product): void {
-    this.brokenImages.update((broken) => new Set(broken).add(product.id));
   }
 }

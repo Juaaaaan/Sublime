@@ -17,7 +17,7 @@ Reglas del repo (OnPush, `input()`, sin `standalone`, tokens sin hex ni valores 
 ## Tareas
 - [x] 1. Crear `app-card-media` con spec (foto, sin foto, foto rota que se reintenta al cambiar `src`, `priority` sin NG02953 al cambiar, insignia proyectada, alt). Verificación: spec en verde, cobertura 100 % del fichero.
 - [x] 2. Migrar `JewelryCard` y `ProductCard` (stock). Verificación: sus specs y `e2e/jewelry-layout.spec.ts` y e2e de stock siguen en verde sin editar aserciones de medidas.
-- [ ] 3. Migrar la tarjeta de `FeaturedProducts` y `ToteBagCard`. Verificación: sus specs, `e2e/contrast.spec.ts` y el e2e de tote-bags sin editar medidas.
+- [x] 3. Migrar la tarjeta de `FeaturedProducts` y `ToteBagCard`. Verificación: sus specs, `e2e/contrast.spec.ts` y el e2e de tote-bags sin editar medidas.
 - [ ] 4. Pasada final: `npm run lint`, `lint:tokens`, `test:coverage`, `build`, `test:ssr`, `test:e2e`, `graphify update .`. Medir en navegador que la caja de la foto de las cuatro páginas es idéntica a `develop` (ancho/alto a 1440 y 390).
 
 ## Verificación / progreso

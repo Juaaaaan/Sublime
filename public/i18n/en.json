@@ -382,6 +382,55 @@
         "question": "Can the experience be given as a gift?",
         "answer": "Write to us and we will go through the options."
       }
+    },
+    "booking": {
+      "badge": "Contact and private groups",
+      "title": "Let's design your perfect workshop",
+      "lead": "Would you like to book a place on a workshop, or organise a private session at your home? Write to us directly or leave us a message.",
+      "whatsapp": "Direct WhatsApp",
+      "whatsappDraft": "Hello, I would like some information about the workshops",
+      "email": "Write to us by email",
+      "newTab": "(opens in a new tab)",
+      "notice": "Sending this request does not book a place: the booking is agreed once we have spoken.",
+      "privacy": "On sending, WhatsApp opens with your request and this site stores none of your data.",
+      "submit": "Open WhatsApp with my request",
+      "form": {
+        "title": "Booking request / dates",
+        "workshop": "Workshop of interest",
+        "workshopPlaceholder": "Choose a workshop",
+        "workshopCustom": "Custom experience",
+        "mode": "Format",
+        "modePlaceholder": "Choose a format",
+        "modes": {
+          "studio": "At the studio",
+          "home": "At your home"
+        },
+        "people": "No. of people",
+        "name": "Full name",
+        "namePlaceholder": "Your name",
+        "notes": "Preferred date or comments",
+        "notesPlaceholder": "Preferred weekend, town if it is at your home…"
+      },
+      "errors": {
+        "workshopRequired": "Choose a workshop.",
+        "modeRequired": "Choose a format.",
+        "peopleRequired": "Enter the number of people.",
+        "peopleInvalid": "Enter a whole number between {{min}} and {{max}}.",
+        "nameRequired": "Enter your name.",
+        "tooLong": "The text is too long: {{max}} characters at most."
+      },
+      "sent": {
+        "body": "We tried to open WhatsApp with your request. If it did not open, use the link below. We get your request when you press send there.",
+        "again": "Open WhatsApp again"
+      },
+      "draft": {
+        "greeting": "Hello, I would like to book a place or ask about a workshop.",
+        "workshop": "Workshop",
+        "mode": "Format",
+        "people": "People",
+        "name": "Name",
+        "notes": "Preferred date or comments"
+      }
     }
   },
   "common": {

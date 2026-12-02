@@ -382,6 +382,55 @@
         "question": "¿Se puede regalar la experiencia?",
         "answer": "Escríbenos y vemos las opciones."
       }
+    },
+    "booking": {
+      "badge": "Contacto y grupos privados",
+      "title": "Diseñemos tu taller perfecto",
+      "lead": "¿Quieres reservar plaza para un taller o prefieres organizar una sesión privada en tu domicilio? Escríbenos directamente o déjanos un mensaje.",
+      "whatsapp": "WhatsApp directo",
+      "whatsappDraft": "Hola, me gustaría información sobre los talleres",
+      "email": "Escríbenos por correo",
+      "newTab": "(se abre en una pestaña nueva)",
+      "notice": "Enviar esta solicitud no reserva plaza: la reserva queda acordada cuando hablemos.",
+      "privacy": "Al enviar se abre WhatsApp con tu solicitud y esta web no guarda tus datos.",
+      "submit": "Abrir WhatsApp con mi solicitud",
+      "form": {
+        "title": "Solicitud de reserva / fechas",
+        "workshop": "Taller de interés",
+        "workshopPlaceholder": "Elige un taller",
+        "workshopCustom": "Experiencia personalizada",
+        "mode": "Modalidad",
+        "modePlaceholder": "Elige una modalidad",
+        "modes": {
+          "studio": "En el estudio",
+          "home": "A domicilio"
+        },
+        "people": "Nº de personas",
+        "name": "Nombre completo",
+        "namePlaceholder": "Tu nombre",
+        "notes": "Fecha deseada o comentarios",
+        "notesPlaceholder": "Fin de semana preferido, localidad si es a domicilio…"
+      },
+      "errors": {
+        "workshopRequired": "Elige un taller.",
+        "modeRequired": "Elige una modalidad.",
+        "peopleRequired": "Indica el número de personas.",
+        "peopleInvalid": "Escribe un número entero entre {{min}} y {{max}}.",
+        "nameRequired": "Escribe tu nombre.",
+        "tooLong": "El texto es demasiado largo: máximo {{max}} caracteres."
+      },
+      "sent": {
+        "body": "Hemos intentado abrir WhatsApp con tu solicitud. Si no se ha abierto, usa el enlace de abajo. Tu solicitud nos llega cuando pulses enviar allí.",
+        "again": "Abrir WhatsApp de nuevo"
+      },
+      "draft": {
+        "greeting": "Hola, quiero reservar plaza o pedir información sobre un taller.",
+        "workshop": "Taller",
+        "mode": "Modalidad",
+        "people": "Personas",
+        "name": "Nombre",
+        "notes": "Fecha deseada o comentarios"
+      }
     }
   },
   "common": {

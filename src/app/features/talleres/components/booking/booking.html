@@ -1,0 +1,145 @@
+<ng-container *transloco="let t">
+  <section
+    id="reserva"
+    class="relative scroll-mt-header rounded-lg bg-deep-moss p-margin-safe text-ivory-surface shadow-ambient md:p-14"
+    aria-labelledby="workshops-booking-title"
+  >
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="space-y-5 lg:col-span-7">
+        <p
+          class="inline-flex rounded-chip bg-forest-mist/20 px-sm py-1 text-label-sm font-semibold tracking-eyebrow uppercase text-forest-mist"
+        >
+          {{ t('workshops.booking.badge') }}
+        </p>
+        <h2 id="workshops-booking-title" class="text-h2-mobile text-ivory-surface md:text-h2">
+          {{ t('workshops.booking.title') }}
+        </h2>
+        <p class="text-body-md text-forest-mist">{{ t('workshops.booking.lead') }}</p>
+
+        <ul class="flex flex-wrap items-center gap-md pt-3 text-body-sm font-semibold">
+          <li>
+            <a
+              [href]="directUrl(t('workshops.booking.whatsappDraft'))"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-xs text-ivory-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"
+            >
+              <app-workshop-icon name="chat" class="size-5" />
+              <span>{{ t('workshops.booking.whatsapp') }}</span>
+              <span class="sr-only">{{ t('workshops.booking.newTab') }}</span>
+            </a>
+          </li>
+          <li class="text-sage-leaf" aria-hidden="true">&bull;</li>
+          <li>
+            <a
+              [href]="mailtoUrl"
+              class="inline-flex items-center gap-xs text-ivory-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"
+            >
+              <app-workshop-icon name="mail" class="size-5" />
+              <span>{{ t('workshops.booking.email') }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div
+        class="rounded-lg bg-surface-container-lowest p-md text-on-surface md:p-margin-safe lg:col-span-5"
+      >
+        <h3 class="mb-sm text-title-sm text-deep-moss">{{ t('workshops.booking.form.title') }}</h3>
+
+        <form class="flex flex-col gap-sm" [formGroup]="form" (ngSubmit)="onSubmit()">
+          @let workshopError = errorKeys().workshop;
+          @let modeError = errorKeys().mode;
+          @let peopleError = errorKeys().people;
+          @let nameError = errorKeys().name;
+          @let notesError = errorKeys().notes;
+
+          <app-select
+            [id]="ids.workshop"
+            [label]="t('workshops.booking.form.workshop')"
+            [placeholder]="t('workshops.booking.form.workshopPlaceholder')"
+            [options]="workshopOptions()"
+            [required]="true"
+            [value]="values().workshop ?? ''"
+            [error]="workshopError && t(workshopError)"
+            (valueChange)="setValue('workshop', $event)"
+          />
+
+          <div class="grid grid-cols-1 gap-sm sm:grid-cols-2">
+            <app-select
+              [id]="ids.mode"
+              [label]="t('workshops.booking.form.mode')"
+              [placeholder]="t('workshops.booking.form.modePlaceholder')"
+              [options]="modeOptions()"
+              [required]="true"
+              [value]="values().mode ?? ''"
+              [error]="modeError && t(modeError)"
+              (valueChange)="setValue('mode', $event)"
+            />
+            <app-input
+              [id]="ids.people"
+              type="number"
+              [label]="t('workshops.booking.form.people')"
+              [required]="true"
+              [value]="values().people ?? ''"
+              [error]="peopleError && t(peopleError, { min: range.min, max: range.max })"
+              (valueChange)="setValue('people', $event)"
+            />
+          </div>
+
+          <app-input
+            [id]="ids.name"
+            [label]="t('workshops.booking.form.name')"
+            [placeholder]="t('workshops.booking.form.namePlaceholder')"
+            [required]="true"
+            [value]="values().name ?? ''"
+            [error]="nameError && t(nameError, { max: max.name })"
+            (valueChange)="setValue('name', $event)"
+          />
+
+          <app-text-area
+            [id]="ids.notes"
+            [label]="t('workshops.booking.form.notes')"
+            [placeholder]="t('workshops.booking.form.notesPlaceholder')"
+            [rows]="3"
+            [maxLength]="max.notes"
+            [value]="values().notes ?? ''"
+            [error]="notesError && t(notesError, { max: max.notes })"
+            (valueChange)="setValue('notes', $event)"
+          />
+
+          <app-callout>{{ t('workshops.booking.notice') }}</app-callout>
+
+          <app-button type="submit" [fullWidth]="true">
+            {{ t('workshops.booking.submit') }}
+          </app-button>
+
+          <!--
+            La region viva envuelve la linea de datos: una region vacia sola seria un hijo mas del
+            flex y su hueco dejaria espacio de mas bajo la ultima linea. Lo que se anuncia al
+            enviar es solo el panel, que es lo unico que se inserta.
+          -->
+          <div class="flex flex-col gap-sm" aria-live="polite">
+            <p class="text-label-sm text-on-surface-variant">
+              {{ t('workshops.booking.privacy') }}
+            </p>
+            @if (draftUrl(); as url) {
+              <div class="flex flex-col gap-xs border-t border-outline-variant pt-sm">
+                <p class="text-body-sm text-on-surface">{{ t('workshops.booking.sent.body') }}</p>
+                <a
+                  [href]="url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="self-start text-body-sm font-semibold text-secondary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {{ t('workshops.booking.sent.again') }}
+                  <span class="sr-only">{{ t('workshops.booking.newTab') }}</span>
+                </a>
+              </div>
+            }
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</ng-container>

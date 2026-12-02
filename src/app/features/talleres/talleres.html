@@ -26,7 +26,7 @@
       </ul>
     </header>
 
-    <app-home-band />
+    <app-home-band (proposal)="askProposal()" />
 
     <section class="mt-xl" aria-labelledby="workshops-catalog-title">
       <header class="mb-8 flex flex-col gap-xs">
@@ -39,12 +39,14 @@
       </header>
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
         @for (workshop of workshops; track workshop.id) {
-          <app-workshop-card [workshop]="workshop" />
+          <app-workshop-card [workshop]="workshop" (reserve)="reserve($event)" />
         }
       </div>
     </section>
 
     <app-pillars />
+
+    <app-workshop-booking />
 
     <app-faq />
   </div>

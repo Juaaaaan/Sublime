@@ -1,22 +1,13 @@
 <article class="flex flex-col group cursor-pointer">
-  <div class="aspect-4/5 bg-surface-container mb-md relative overflow-hidden">
-    @if (showImage()) {
-      <img
-        [ngSrc]="imageUrl()"
-        [alt]="product().name"
-        fill
-        (error)="onImageError()"
-        class="object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-    } @else {
-      <div class="w-full h-full flex items-center justify-center bg-surface-container-high">
-        <span
-          class="text-label-sm font-semibold tracking-label uppercase text-on-surface-variant/40"
-          >Sin imagen</span
-        >
-      </div>
-    }
-
+  <!-- D-4: una foto que no carga muestra el respaldo «Sin imagen» en vez de dejar un hueco. -->
+  <app-card-media
+    class="bg-surface-container mb-md"
+    [src]="mediaSrc()"
+    [alt]="product().name"
+    fallback="Sin imagen"
+    fallbackClass="bg-surface-container-high text-label-sm font-semibold tracking-label uppercase text-on-surface-variant/40"
+    imageClass="object-cover transition-transform duration-500 group-hover:scale-105"
+  >
     @if (isNew()) {
       <div class="absolute top-sm right-sm">
         <app-badge variant="primary" size="sm">NEW</app-badge>
@@ -37,7 +28,7 @@
         AÑADIR AL CARRITO
       </button>
     }
-  </div>
+  </app-card-media>
 
   <h4 class="text-h3 text-on-surface mb-xs">{{ product().name }}</h4>
 

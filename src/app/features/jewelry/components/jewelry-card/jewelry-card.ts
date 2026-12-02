@@ -1,5 +1,5 @@
-import { formatCurrency, getCurrencySymbol, NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { formatCurrency, getCurrencySymbol } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
@@ -7,6 +7,7 @@ import { environment } from '../../../../../environments/environment';
 import { LangDetectorService } from '../../../../core/services/transloco/lang-detector.service';
 import { ProductsService } from '../../../../core/services/products/products.service';
 import { Badge } from '../../../../shared/components/ui/badge/badge';
+import { CardMedia } from '../../../../shared/components/ui/card-media/card-media';
 import { Product } from '../../../../shared/models/products/products.model';
 import { buildWhatsAppUrl } from '../../../../shared/utils/whatsapp/whatsapp-url';
 import { JEWELRY_CTA_CLASSES } from '../../consts/jewelry-cta.const';
@@ -20,7 +21,7 @@ import { composePieceMessage } from '../../utils/piece-message';
  */
 @Component({
   selector: 'app-jewelry-card',
-  imports: [Badge, NgOptimizedImage, TranslocoPipe],
+  imports: [Badge, CardMedia, TranslocoPipe],
   templateUrl: './jewelry-card.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -50,13 +51,7 @@ export class JewelryCard {
 
   protected readonly ctaClasses = JEWELRY_CTA_CLASSES;
 
-  /** La URL cuya carga ha fallado: si la pieza cambia de foto, vuelve a intentarse. */
-  private readonly brokenUrl = signal<string | null>(null);
-
   protected readonly imageUrl = computed(() => this.productsService.getPrimaryImage(this.piece()));
-  protected readonly hasImage = computed(
-    () => this.imageUrl().length > 0 && this.brokenUrl() !== this.imageUrl(),
-  );
 
   /** Traduccion de la lista blanca; fuera de ella, el nombre que guarda la base (sin pedir claves). */
   protected readonly categoryLabel = computed(() => {
@@ -92,8 +87,4 @@ export class JewelryCard {
     );
     return buildWhatsAppUrl(environment.contact.whatsappNumber, text);
   });
-
-  protected onImageError(): void {
-    this.brokenUrl.set(this.imageUrl());
-  }
 }

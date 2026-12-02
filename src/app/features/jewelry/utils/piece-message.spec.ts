@@ -29,6 +29,17 @@ describe('composePieceMessage', () => {
     ]);
   });
 
+  it('should leave out the category line when the piece has none', () => {
+    const text = composePieceMessage(LABELS, {
+      name: 'Prueba',
+      categoryLabel: '',
+      priceLabel: '12,00 €',
+    });
+
+    expect(text.split('\n')).toEqual([LABELS.greeting, '', 'Pieza: Prueba', 'Precio: 12,00 €']);
+    expect(text).not.toContain('Categoría');
+  });
+
   it('should round-trip awkward names through the WhatsApp URL unchanged', () => {
     const names = ['Aro & luna', 'Pieza #2', 'Línea uno\nlínea dos', 'Con flores ✨ y oro'];
 

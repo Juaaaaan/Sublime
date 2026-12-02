@@ -33,3 +33,14 @@
 - [x] 5.3 Escenarios del spec: un test con el nombre de cada `#### Scenario` aplicable. Verificación: tabla escenario → test en el informe de cierre; los de medidas los cubre 5.1.
 - [ ] 5.4 `ROADMAP.md`: fila 5 y decisiones nuevas (cabecera solo en el pie hasta el change 15, categorías mostradas, afirmaciones de envío omitidas), la deuda de tarjeta compartida y de `app-button` modo ancla, y las claves de texto pendientes de revisión de Ester. Verificación: el diff de `ROADMAP.md` está en el mismo commit que la propuesta (decisiones) y en el cierre (estado).
 - [ ] 5.5 (pendiente: `test:e2e` falla `contrast.spec.ts` de la portada a 390px, texto sobre foto, ajeno a `/joyeria`; el resto en verde) Pasada final: `npm run test:coverage` (≥80 % por fichero tocado), `npm run lint`, `npm run lint:tokens`, `npm run build`, `npm run test:ssr` y `npm run test:e2e`. Verificación: salida de cada comando en verde; `graphify update .`.
+
+## Vuelta 1 de correcciones (design-qa)
+
+- CTA «Pedir por WhatsApp»: `px-sm` y `whitespace-nowrap` en `JEWELRY_CTA_CLASSES`; ya no se parte en dos líneas a 1280/1440 px (de 60 a 44 px). El e2e exige 44 px a 1440, 1280, 1024 y 390.
+- Botones alineados al pie: la tarjeta es columna a toda altura y el ancla lleva `mt-auto` (el precio lleva `pb-sm` como separación mínima). e2e con nombres de longitud distinta.
+- NG02955: `priority` en las imágenes de la primera fila (4 tarjetas, `$index < priorityCount`), no solo la primera: con la base real la primera pieza no carga su foto y el LCP es la siguiente. `NgOptimizedImage` no admite cambiar `priority` tras crearse, así que la tarjeta usa dos ramas `@if`.
+- Etiquetas de categoría y borrador por `selectTranslateObject` (siguen al idioma y a la llegada tardía del JSON); fuera de la lista blanca se usa `category.name` sin pedir clave (adiós al aviso «Missing translation … anillos»).
+- Nombre accesible del CTA sin espacio antes de los dos puntos.
+- `composePieceMessage` omite la línea `Categoría:` si no hay categoría.
+- Región viva: tras pulsar un filtro anuncia `jewelry.states.count.one|many` o `emptyCategory`; no anuncia nada al entrar.
+- Pendiente ajeno: `console.spec.ts` sigue fallando con NG02955 en `/stock`, `/personaliza` y `/contacto` (no tocan `/joyeria`).

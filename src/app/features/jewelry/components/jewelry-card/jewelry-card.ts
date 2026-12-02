@@ -1,5 +1,6 @@
 import { formatCurrency, getCurrencySymbol, NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { environment } from '../../../../../environments/environment';
@@ -9,6 +10,7 @@ import { Badge } from '../../../../shared/components/ui/badge/badge';
 import { Product } from '../../../../shared/models/products/products.model';
 import { buildWhatsAppUrl } from '../../../../shared/utils/whatsapp/whatsapp-url';
 import { JEWELRY_CTA_CLASSES } from '../../consts/jewelry-cta.const';
+import { JEWELRY_CATEGORY_SLUGS } from '../../consts/jewelry-categories.const';
 import { composePieceMessage } from '../../utils/piece-message';
 
 /**
@@ -29,6 +31,23 @@ export class JewelryCard {
 
   readonly piece = input.required<Product>();
 
+  /** La primera tarjeta de la rejilla lleva la imagen LCP: se carga con prioridad. */
+  readonly priority = input(false);
+
+  /**
+   * Textos de la categoria y del borrador. `selectTranslateObject` emite cuando el JSON del
+   * idioma ya esta cargado y en cada cambio de idioma, asi que ni la categoria ni el `href`
+   * se quedan con claves crudas si el idioma llega tarde.
+   */
+  private readonly categoryLabels = toSignal(
+    this.transloco.selectTranslateObject<Record<string, string>>('jewelry.categories'),
+    { initialValue: {} as Record<string, string> },
+  );
+  private readonly draft = toSignal(
+    this.transloco.selectTranslateObject<Record<string, string>>('jewelry.draft'),
+    { initialValue: {} as Record<string, string> },
+  );
+
   protected readonly ctaClasses = JEWELRY_CTA_CLASSES;
 
   /** La URL cuya carga ha fallado: si la pieza cambia de foto, vuelve a intentarse. */
@@ -39,16 +58,14 @@ export class JewelryCard {
     () => this.imageUrl().length > 0 && this.brokenUrl() !== this.imageUrl(),
   );
 
-  /** `jewelry.categories.<slug>` si existe; si no, el nombre que guarda la base. */
+  /** Traduccion de la lista blanca; fuera de ella, el nombre que guarda la base (sin pedir claves). */
   protected readonly categoryLabel = computed(() => {
-    this.lang();
     const category = this.piece().category;
     if (!category) {
       return '';
     }
-    const key = `jewelry.categories.${category.slug}`;
-    const translated = this.transloco.translate(key);
-    return translated === key ? category.name : translated;
+    const known = (JEWELRY_CATEGORY_SLUGS as readonly string[]).includes(category.slug);
+    return (known ? this.categoryLabels()[category.slug] : undefined) ?? category.name;
   });
 
   /** «12,00 €» con el formato del idioma activo (la misma salida que el pipe `currency`). */
@@ -63,8 +80,8 @@ export class JewelryCard {
   );
 
   protected readonly orderUrl = computed(() => {
-    this.lang();
-    const t = (key: string) => this.transloco.translate(`jewelry.draft.${key}`);
+    const draft = this.draft();
+    const t = (key: string) => draft[key] ?? '';
     const text = composePieceMessage(
       { greeting: t('greeting'), piece: t('piece'), category: t('category'), price: t('price') },
       {

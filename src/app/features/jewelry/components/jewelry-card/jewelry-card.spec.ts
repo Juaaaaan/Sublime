@@ -2,10 +2,18 @@ import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+import {
+  provideTransloco,
+  Translation,
+  TranslocoLoader,
+  TranslocoService,
+  TranslocoTestingModule,
+} from '@jsverse/transloco';
+import { Observable, Subject } from 'rxjs';
 
 import { ProductsService } from '../../../../core/services/products/products.service';
 import { Product } from '../../../../shared/models/products/products.model';
+import es from '../../../../../../public/i18n/es.json';
 import { TRANSLOCO_CONST_CONFIG } from '../../../../shared/consts/translations/transloco.const';
 import { JewelryCard } from './jewelry-card';
 
@@ -72,7 +80,8 @@ describe('JewelryCard', () => {
     render({ ...PIECE, category: null });
 
     expect(el().querySelector('p.uppercase')).toBeNull();
-    expect(messageOf(link())).toContain('Categoría: ');
+    expect(messageOf(link())).not.toContain('Categoría');
+    expect(messageOf(link())).toContain('Precio: ');
   });
 
   it('should show the badge text when the piece has one', () => {
@@ -141,6 +150,32 @@ describe('JewelryCard', () => {
     expect(text).not.toContain('24 horas');
   });
 
+  describe('image priority', () => {
+    it('should not prioritise the photo by default', () => {
+      render(PIECE);
+
+      expect(el().querySelector('img')!.getAttribute('fetchpriority')).not.toBe('high');
+    });
+
+    it('should prioritise the photo when it is the first card', () => {
+      fixture = TestBed.createComponent(JewelryCard);
+      fixture.componentRef.setInput('piece', PIECE);
+      fixture.componentRef.setInput('priority', true);
+      fixture.detectChanges();
+
+      expect(el().querySelector('img')!.getAttribute('fetchpriority')).toBe('high');
+    });
+
+    it('should not fail when the first piece has no photo', () => {
+      fixture = TestBed.createComponent(JewelryCard);
+      fixture.componentRef.setInput('piece', { ...PIECE, images: [] });
+      fixture.componentRef.setInput('priority', true);
+      fixture.detectChanges();
+
+      expect(el().querySelector('img')).toBeNull();
+    });
+  });
+
   describe('order link', () => {
     it('should open WhatsApp in a new tab, safely and announced', () => {
       render(PIECE);
@@ -152,10 +187,36 @@ describe('JewelryCard', () => {
       expect(link().textContent).toContain('se abre en una pestaña nueva');
     });
 
-    it('should ask for at least 44px of height', () => {
+    it('should ask for at least 44px of height and never wrap its label', () => {
       render(PIECE);
 
       expect(link().classList).toContain('min-h-11');
+      expect(link().classList).toContain('whitespace-nowrap');
+    });
+
+    it('should sit at the foot of a full-height card', () => {
+      render(PIECE);
+
+      expect(el().querySelector('article')!.classList).toContain('h-full');
+      expect(link().classList).toContain('mt-auto');
+      expect(link().classList).not.toContain('self-start');
+    });
+
+    it('should name the link without a space before the colon', () => {
+      render(PIECE);
+
+      expect(link().textContent!.replace(/\s+/g, ' ').trim()).toBe(
+        'Pedir por WhatsApp: Aro de prueba (se abre en una pestaña nueva)',
+      );
+    });
+
+    it('should follow a language change after rendering', () => {
+      render(PIECE);
+      TestBed.inject(TranslocoService).setActiveLang('en');
+      fixture.detectChanges();
+
+      expect(messageOf(link())).toContain('Category: Earrings');
+      expect(el().textContent).toContain('Earrings');
     });
 
     it('should write name, category and price into the message', () => {
@@ -188,6 +249,47 @@ describe('JewelryCard', () => {
       render(PIECE);
 
       expect(el().querySelector('button')).toBeNull();
+    });
+  });
+
+  describe('when the language file arrives late', () => {
+    it('should fill the category and the message once it loads, never with raw keys', () => {
+      const file = new Subject<Translation>();
+      class LateLoader implements TranslocoLoader {
+        getTranslation(): Observable<Translation> {
+          return file;
+        }
+      }
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [JewelryCard],
+        providers: [
+          provideZonelessChangeDetection(),
+          provideTransloco({
+            config: {
+              availableLangs: ['es'],
+              defaultLang: 'es',
+              missingHandler: { logMissingKey: false },
+            },
+            loader: LateLoader,
+          }),
+          {
+            provide: ProductsService,
+            useValue: { getPrimaryImage: () => '' },
+          },
+        ],
+      });
+      render({ ...PIECE, images: [] });
+
+      expect(messageOf(link())).not.toContain('jewelry.');
+      expect(el().textContent).not.toContain('jewelry.categories');
+
+      file.next(es as unknown as Translation);
+      fixture.detectChanges();
+
+      expect(el().textContent).toContain('Pendientes');
+      expect(messageOf(link())).toContain('Categoría: Pendientes');
+      expect(messageOf(link())).toContain('Hola, os escribo');
     });
   });
 });

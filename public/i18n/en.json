@@ -646,7 +646,11 @@
       "loading": "Loading the pieces…",
       "empty": "There are no pieces to show right now. Check back soon or write to us.",
       "error": "We could not load the pieces. Please try again in a few minutes.",
-      "emptyCategory": "There are no pieces in this category for now."
+      "emptyCategory": "There are no pieces in this category for now.",
+      "count": {
+        "one": "Showing 1 piece.",
+        "many": "Showing {{count}} pieces."
+      }
     },
     "band": {
       "title": "Cannot find what you are looking for?",

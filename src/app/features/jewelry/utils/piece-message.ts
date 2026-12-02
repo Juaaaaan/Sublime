@@ -15,7 +15,7 @@ export interface PieceMessageData {
 
 /**
  * Compone el mensaje de «Pedir por WhatsApp»: un saludo y una linea por dato (pieza,
- * categoria, precio), unidos por saltos de linea. Pura: sin `window` ni red; la URL se arma
+ * categoria, precio), unidos por saltos de linea. Sin categoria no se escribe su linea. Pura: sin `window` ni red; la URL se arma
  * aparte con `buildWhatsAppUrl`.
  */
 export function composePieceMessage(labels: PieceMessageLabels, piece: PieceMessageData): string {
@@ -23,7 +23,7 @@ export function composePieceMessage(labels: PieceMessageLabels, piece: PieceMess
     labels.greeting,
     '',
     `${labels.piece}: ${piece.name}`,
-    `${labels.category}: ${piece.categoryLabel}`,
+    ...(piece.categoryLabel ? [`${labels.category}: ${piece.categoryLabel}`] : []),
     `${labels.price}: ${piece.priceLabel}`,
   ].join('\n');
 }

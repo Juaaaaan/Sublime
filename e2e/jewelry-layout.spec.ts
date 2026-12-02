@@ -57,7 +57,11 @@ async function serve(page: Page, pieces = PIECES): Promise<void> {
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(pieces) }),
   );
   await page.route('**/rest/v1/categories*', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(CATEGORIES) }),
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(CATEGORIES),
+    }),
   );
 }
 
@@ -103,6 +107,7 @@ function measure(page: Page) {
 
 for (const [width, cols] of [
   [1440, 4],
+  [1280, 4],
   [1024, 3],
   [390, 1],
 ] as const) {
@@ -119,7 +124,8 @@ for (const [width, cols] of [
     expect(m.chipCount, 'Todos + 5 categorias de la lista; sin anillos').toBe(6);
     expect(m.chipMinH, 'filtros >= 24px (SC 2.5.8)').toBeGreaterThanOrEqual(24);
     expect(m.ctaHeights.length).toBe(PIECES.length);
-    for (const h of m.ctaHeights) expect(h, 'alto de «Pedir por WhatsApp»').toBeGreaterThanOrEqual(44);
+    // Exactamente 44: a 1280px la etiqueta se partia en dos lineas y el boton medía 60.
+    for (const h of m.ctaHeights) expect(h, 'alto de «Pedir por WhatsApp»').toBeCloseTo(44, 0);
     expect(m.bandHeight, 'alto del enlace de la banda').toBeGreaterThanOrEqual(44);
     expect(m.h1Count).toBe(1);
 
@@ -135,6 +141,37 @@ for (const [width, cols] of [
     }
   });
 }
+
+test('/joyeria aligns the order buttons to the foot of the cards whatever the text above', async ({
+  page,
+}) => {
+  const uneven = [
+    { ...piece(1, 'pendientes'), name: 'A', description: '' },
+    {
+      ...piece(2, 'pendientes'),
+      name: 'Un nombre de pieza bastante largo que ocupa varias lineas de la tarjeta',
+      description: 'Descripcion larga '.repeat(8),
+    },
+    { ...piece(3, 'pendientes'), name: 'Nombre medio de pieza', description: 'Corta' },
+    { ...piece(4, 'pendientes'), name: 'B', description: '' },
+  ];
+  for (const width of [1440, 1280, 1024]) {
+    await open(page, width, uneven);
+    const rows = await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLElement>('app-jewelry-card')).map((card) => {
+        const a = card.querySelector('a')!.getBoundingClientRect();
+        const article = card.querySelector('article')!.getBoundingClientRect();
+        return { top: Math.round(article.top), a: a.bottom, article: article.bottom };
+      }),
+    );
+    const firstRow = rows.filter((r) => r.top === rows[0].top);
+    expect(firstRow.length, `tarjetas en la primera fila a ${width}px`).toBeGreaterThan(1);
+    for (const r of firstRow) {
+      expect(r.a, `boton en la misma altura a ${width}px`).toBeCloseTo(firstRow[0].a, 0);
+      expect(r.article - r.a, 'el boton queda al pie de la tarjeta').toBeLessThanOrEqual(20);
+    }
+  }
+});
 
 test('/joyeria at 390px keeps the filters at least 8px apart', async ({ page }) => {
   await open(page, 390);
@@ -186,7 +223,9 @@ test('/joyeria filters: aria-pressed, filtering and back to «Todos»', async ({
   await expect(cards).toHaveCount(PIECES.length);
 });
 
-test('/joyeria shows a visible focus ring on every filter and link when tabbing', async ({ page }) => {
+test('/joyeria shows a visible focus ring on every filter and link when tabbing', async ({
+  page,
+}) => {
   await open(page, 1440);
   const seen = new Map<string, { style: string; width: number }>();
   for (let i = 0; i < 80; i++) {
@@ -216,13 +255,19 @@ test('/joyeria shows a visible focus ring on every filter and link when tabbing'
   }
 });
 
-test('/joyeria keeps the header, error alert and contact band when the read fails', async ({ page }) => {
+test('/joyeria keeps the header, error alert and contact band when the read fails', async ({
+  page,
+}) => {
   await stubVercelInsights(page);
   await page.route('**/rest/v1/products*', (route) =>
     route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"boom"}' }),
   );
   await page.route('**/rest/v1/categories*', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(CATEGORIES) }),
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(CATEGORIES),
+    }),
   );
   await page.goto('/joyeria', { waitUntil: 'networkidle' });
   await expect(page.getByRole('alert')).toBeVisible();
@@ -231,7 +276,9 @@ test('/joyeria keeps the header, error alert and contact band when the read fail
   await expect(page.locator('app-jewelry section a')).toHaveAttribute('href', '/contacto');
 });
 
-test('/joyeria with the real database has no console errors nor horizontal scroll', async ({ page }) => {
+test('/joyeria with the real database has no console errors nor horizontal scroll', async ({
+  page,
+}) => {
   await stubVercelInsights(page);
   const errors: string[] = [];
   const failures: string[] = [];

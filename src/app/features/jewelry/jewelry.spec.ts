@@ -289,4 +289,75 @@ describe('Jewelry', () => {
     expect(grid.className).toContain('xl:grid-cols-4');
     expect(grid.className).toContain('gap-gutter');
   });
+
+  // Hallazgo 3: la primera fila de imagenes es el LCP
+  it('should give priority only to the first row of card photos', async () => {
+    const five = [...PIECES, piece('e', 'pulseras')];
+    await mount(() => Promise.resolve(five));
+    const imgs = Array.from(el().querySelectorAll('app-jewelry-card img'));
+
+    expect(imgs.map((i) => i.getAttribute('fetchpriority') === 'high')).toEqual([
+      true,
+      true,
+      true,
+      true,
+      false,
+    ]);
+  });
+
+  // Hallazgo 7: resultado del filtro en la region viva
+  describe('filter announcements', () => {
+    const status = () => el().querySelector('[role="status"]')!.textContent!.trim();
+
+    it('should announce nothing on entry', async () => {
+      await mount(() => Promise.resolve(PIECES));
+      expect(status()).toBe('');
+    });
+
+    it('should announce how many pieces a filter shows', async () => {
+      await mount(() => Promise.resolve(PIECES));
+      chips()[1].click();
+      fixture.detectChanges();
+      expect(status()).toBe('Se muestran 2 piezas.');
+
+      chips()[2].click();
+      fixture.detectChanges();
+      expect(status()).toBe('Se muestra 1 pieza.');
+    });
+
+    it('should announce that a category is empty', async () => {
+      await mount(() => Promise.resolve(PIECES));
+      chips()[3].click();
+      fixture.detectChanges();
+
+      expect(status()).toBe('No hay piezas en esta categoría por ahora.');
+    });
+
+    it('should announce in English with the same keys', async () => {
+      await mount(() => Promise.resolve(PIECES));
+      TestBed.inject(TranslocoService).setActiveLang('en');
+      chips()[1].click();
+      fixture.detectChanges();
+
+      expect(status()).toBe('Showing 2 pieces.');
+    });
+
+    it('should count all pieces when returning to All', async () => {
+      await mount(() => Promise.resolve(PIECES));
+      chips()[1].click();
+      chips()[0].click();
+      fixture.detectChanges();
+
+      expect(status()).toBe('Se muestran 4 piezas.');
+    });
+  });
+
+  // Hallazgo 4: etiquetas siguen al idioma
+  it('should translate the filters again when the language changes', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    fixture.detectChanges();
+
+    expect(chips().map((c) => c.textContent!.trim())).toContain('Earrings');
+  });
 });

@@ -646,7 +646,11 @@
       "loading": "Cargando las piezas…",
       "empty": "Ahora mismo no hay piezas para mostrar. Vuelve pronto o escríbenos.",
       "error": "No hemos podido cargar las piezas. Inténtalo de nuevo en unos minutos.",
-      "emptyCategory": "No hay piezas en esta categoría por ahora."
+      "emptyCategory": "No hay piezas en esta categoría por ahora.",
+      "count": {
+        "one": "Se muestra 1 pieza.",
+        "many": "Se muestran {{count}} piezas."
+      }
     },
     "band": {
       "title": "¿No encuentras lo que buscas?",

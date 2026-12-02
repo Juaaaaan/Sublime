@@ -8,8 +8,9 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { ProductsService } from '../../core/services/products/products.service';
 import { Chip } from '../../shared/components/ui/chip/chip';
@@ -37,6 +38,23 @@ export type JewelryState = 'loading' | 'ready' | 'error';
 })
 export class Jewelry implements OnInit {
   private readonly productsService = inject(ProductsService);
+  private readonly transloco = inject(TranslocoService);
+
+  /** Etiquetas de los filtros y avisos: siguen al idioma y a la llegada tardia de su JSON. */
+  private readonly categoryLabels = toSignal(
+    this.transloco.selectTranslateObject<Record<string, string>>('jewelry.categories'),
+    { initialValue: {} as Record<string, string> },
+  );
+  private readonly stateTexts = toSignal(
+    this.transloco.selectTranslateObject<{ emptyCategory: string }>('jewelry.states'),
+    { initialValue: null },
+  );
+
+  /**
+   * Tarjetas con imagen prioritaria: la primera fila de escritorio. Solo la primera no basta: si
+   * su foto falta o falla, el LCP es la siguiente y Angular avisa (NG02955).
+   */
+  readonly priorityCount = 4;
 
   readonly pieces = signal<readonly Product[]>([]);
   readonly categories = signal<readonly Category[]>([]);
@@ -63,6 +81,25 @@ export class Jewelry implements OnInit {
       : this.pieces().filter((piece) => piece.category?.slug === slug);
   });
 
+  /** Solo true tras pulsar un filtro: al entrar no se anuncia nada. */
+  private readonly filtered = signal(false);
+
+  /** Resultado de filtrar para la region viva: cuantas piezas hay, o que la categoria esta vacia. */
+  readonly announcement = computed(() => {
+    const texts = this.stateTexts();
+    if (!this.filtered() || this.state() !== 'ready' || !texts) {
+      return '';
+    }
+    const total = this.visiblePieces().length;
+    if (total === 0) {
+      return this.pieces().length > 0 ? texts.emptyCategory : '';
+    }
+    // `texts` ya emitio: el JSON del idioma esta cargado, asi que `translate` no devuelve claves.
+    return total === 1
+      ? this.transloco.translate('jewelry.states.count.one')
+      : this.transloco.translate('jewelry.states.count.many', { count: total });
+  });
+
   readonly isEmpty = computed(() => this.state() === 'ready' && this.pieces().length === 0);
   readonly isCategoryEmpty = computed(
     () => this.state() === 'ready' && this.pieces().length > 0 && this.visiblePieces().length === 0,
@@ -87,6 +124,12 @@ export class Jewelry implements OnInit {
   }
 
   select(slug: string | null): void {
+    this.filtered.set(true);
     this.selected.set(slug);
+  }
+
+  /** Nombre traducido de un filtro de la lista blanca; el de la base si faltara la clave. */
+  filterLabel(category: Category): string {
+    return this.categoryLabels()[category.slug] ?? category.name;
   }
 }

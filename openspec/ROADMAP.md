@@ -75,6 +75,9 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | D7  | Pagos: el diseño ofrece Bizum, Revolut y transferencia tras hablar con la clienta. ¿Se elimina Stripe del proyecto?                              |
 | D8  | Logo y fotos reales: pendientes. Hasta entonces, usar marcadores de posición con `NgOptimizedImage`                                              |
 | D9  | Móvil: nadie lo ha revisado. Se hace en el change 15 a partir de DESIGN.md                                                                       |
+| D10 | **PROPUESTA 2026-12-02 (change 5, pendiente de aprobar).** `/joyeria` vive **solo en el pie** hasta el change 15 (la cabecera ya tiene siete enlaces y con ocho el logo se parte), y la portada la enlaza desde sus tarjetas de categoría. Pantalla de Stitch confirmada por el usuario: «Joyería - Sublime Craft Art» (`250aad3d…`); la «Carrito Interactivo» (`a43f8925…`, Figma `3:750`) es del change 7 |
+| D11 | **PROPUESTA 2026-12-02 (change 5).** Filtros de `/joyeria`: «Todos» + pendientes, colgantes, pulseras, earcuff y chokers. Anillos, llaveros y «Tocados y diademas» (que no existe como categoría) **no se muestran** hasta que Ester decida |
+| D12 | **PROPUESTA 2026-12-02 (change 5).** La pantalla dice «Entrega inmediata», «listas para enviar en 24 horas» y «Listo para envío» en las 23 tarjetas: **no se implementan** hasta que Ester los confirme. La tarjeta pinta solo `product.badge` de la base |
 
 ## Hallazgos abiertos fuera de alcance
 
@@ -89,6 +92,8 @@ Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 | `footer.ts:8` declara `standalone: true`; `footer.ts` e `intro-page-section.ts` sin `OnPush` | Change 2 |
 | `max-w-[1200px]` arbitrario en `contact.html` y `stock.html` donde existe `max-w-content`; `bg-white`, `drop-shadow-sm` y espaciado numérico en `features/**` | Change de cada página |
 | El chip accionable no tiene hover: en táctil no se distingue de una etiqueta estática | Change que lo adopte (3 o 5) |
+| Hay cuatro tarjetas de producto (`ProductCard`, la inline de `FeaturedProducts`, `ToteBagCard` y `JewelryCard`) y tres copias de las clases del CTA-ancla (`hero.const.ts`, `workshop.const.ts`, `jewelry-cta.const.ts`); `app-button` no sabe ser un enlace | Change de refactor propio tras el 5: tarjeta compartida y modo ancla en el primitivo |
+| El chip `app-chip` mide 24 px de alto: cumple SC 2.5.8 pero no los 44 px recomendados en táctil | Change 15 (móvil) |
 | `contact.html:55-75` tiene un aviso a mano que debería ser `app-callout` | Change 7 o 10 |
 | Áreas táctiles por debajo de 44px: botón `sm` (28px) y fila de opción de radio (~20px) | Change 15 (móvil) |
 | `/contacto` mezcla idiomas: H1 «Let's connect» sobre formulario en español | Decisión D2 |

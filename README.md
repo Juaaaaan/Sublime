@@ -1,59 +1,46 @@
 # Sublime
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.15.
+**Joyería artesanal hecha a mano en resina UV, resina epoxi y acero inoxidable.**
 
-## Development server
+Sublime es la tienda online de una artesana autodidacta que aprendió a trabajar estos materiales por su cuenta y convirtió lo que empezó como una forma de desconectar del trabajo en una marca propia. Esta web es su escaparate: un lugar donde mostrar las piezas, comprar las que están listas y encargar las que se hacen a medida.
 
-To start a local development server, run:
+🌐 **[www.sublimecraftart.es](https://www.sublimecraftart.es)**
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## ¿Para qué sirve este proyecto?
 
-## Code scaffolding
+Una joyería artesanal no funciona como una tienda convencional. Casi todo se hace por encargo, hay pocas piezas en stock y cada pedido empieza con una conversación. Sublime está pensada para ese modo de trabajar:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Enseñar el trabajo** con una web cuidada, minimalista y fácil de recorrer, donde las fotos de las piezas son las protagonistas.
+- **Vender lo que ya está hecho.** Las piezas disponibles se pueden comprar y enviar al momento, sin esperar a la fabricación, y el stock se mantiene actualizado.
+- **Encargar piezas a medida.** Un cuestionario guía al cliente para elegir tipo de pieza, colores, tamaño y acabados, y le deja explicar con sus palabras lo que imagina.
+- **Mantener el trato personal.** Ningún pedido se empieza hasta que la artesana habla directamente con el cliente por email o WhatsApp y se confirma el pago.
+- **Dar confianza.** Se explican los tiempos de fabricación, secado y envío, y cómo cuidar cada pieza para que dure.
 
-```bash
-ng generate component component-name
-```
+## Qué encontrarás en la web
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Inicio:** la marca, las novedades y accesos a cada tipo de pieza.
+- **Joyería y colecciones:** pendientes, colgantes, pulseras y más, organizados por categoría y colección.
+- **Stock:** las piezas disponibles para envío inmediato.
+- **Personaliza tu pieza:** el cuestionario para encargar una pieza única.
+- **Tote bags y talleres.**
+- **Cuidados y tiempos:** cómo conservar las piezas y cuánto tarda cada fase.
+- **Contacto:** formulario, email y WhatsApp.
 
-```bash
-ng generate --help
-```
+Está disponible en **español e inglés**.
 
-## Building
+## Cómo está pensada
 
-To build the project run:
+- **Diseño sobrio y elegante**, de lectura limpia y navegación sencilla, que llama la atención de forma sutil.
+- **Rápida y bien posicionada en buscadores**, para que las piezas se encuentren y la página cargue sin esperas.
+- **Accesible y adaptada a cualquier pantalla.**
+- **Fácil de gestionar por una sola persona:** el catálogo y el stock se actualizan sin necesidad de un panel complejo.
 
-```bash
-ng build
-```
+## Tecnología
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Construida con Angular, Tailwind CSS y Supabase, y publicada en Vercel.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+© Sublime. Todos los derechos reservados. El código, los textos y las imágenes de este repositorio no pueden copiarse ni reutilizarse sin permiso.

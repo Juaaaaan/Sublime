@@ -4,7 +4,7 @@
 
 ## 1. SQL revisable, fuera del código
 
-- [ ] 1.1 Guardar el SQL 1, 1b, 2 y 3 de `design.md` como ficheros fechados en `supabase/migrations/` (un fichero por bloque, con su vuelta atrás en comentario) **sin ejecutarlos**. El 1b (`products.badge`) va en su propio fichero, posterior al 1. Verificación: `git diff --stat` solo muestra ficheros `.sql` nuevos; ninguna llamada a `apply_migration` ni `execute_sql` de escritura en el historial de la sesión.
+- [x] 1.1 Guardar el SQL 1, 1b, 2 y 3 de `design.md` como ficheros fechados en `supabase/migrations/` (un fichero por bloque, con su vuelta atrás en comentario) **sin ejecutarlos**. El 1b (`products.badge`) va en su propio fichero, posterior al 1. Verificación: `git diff --stat` solo muestra ficheros `.sql` nuevos; ninguna llamada a `apply_migration` ni `execute_sql` de escritura en el historial de la sesión.
 - [ ] 1.2 Listar en el cuerpo de la PR las comprobaciones de solo lectura previas a cada bloque (imágenes principales duplicadas, cuerpo de `rls_auto_enable`) y quién aplica cada bloque. Verificación: la PR contiene la lista y el usuario confirma por escrito cuáles aplica.
 
 ## 2. Modelo de datos en Angular

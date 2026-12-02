@@ -146,13 +146,15 @@ test.describe('home keyboard tour', () => {
       'hay algo enfocable en la portada que no es un enlace',
     ).toEqual([]);
 
-    // Los destinos, en el orden en que aparecen en pantalla: hero (2 CTA), mosaico (la
-    // tarjeta con pagina), «ver todas», los dos CTA del taller y el enlace de «El oficio».
+    // Los destinos, en el orden en que aparecen en pantalla: hero (2 CTA), mosaico (las dos
+    // tarjetas con pagina: pendientes y tote bags), «ver todas», los dos CTA del taller y el
+    // enlace de «El oficio».
     // Las piezas de «Latest Release» no son enlaces: no hay ficha de producto todavia.
     expect(home.map((s) => s.href)).toEqual([
       '/colecciones',
       '/contacto',
-      '/stock',
+      '/joyeria',
+      '/tote-bags',
       '/stock',
       '/contacto',
       '/stock',
@@ -180,8 +182,9 @@ test.describe('home keyboard tour', () => {
   test('the static pieces of the home offer nothing to focus', async ({ page }) => {
     // Las cinco pildoras de «The Botanical Elements» son estaticas a proposito: `/stock` no
     // lee ningun parametro de categoria y una pildora accionable prometeria un filtro que
-    // no existe. La tarjeta de tote bags no tiene pagina (change 13), y los marcos de
-    // «En el taller» son marcadores `aria-hidden` sin foto.
+    // no existe, y los marcos de «En el taller» son marcadores `aria-hidden` sin foto. La
+    // tarjeta de tote bags **ya tiene pagina** (change `tote-bags-page`) y es un enlace: se
+    // afirma mas abajo y en el recorrido de `/tote-bags`.
     const chips = page.locator('app-category-tabs ul li');
     await expect(chips).toHaveCount(5);
 
@@ -195,7 +198,6 @@ test.describe('home keyboard tour', () => {
       'a, button, input, select, textarea, [tabindex], [contenteditable], [role="button"], [role="link"]';
     for (const [name, scope] of [
       ['pildoras', chips],
-      ['tarjeta de tote bags', mosaic.nth(1)],
       ['marcos del taller', frames],
     ] as const) {
       const inside = await scope.evaluateAll(
@@ -211,8 +213,8 @@ test.describe('home keyboard tour', () => {
       nodes.map((node) => ({ tag: node.tagName, href: node.getAttribute('href') })),
     );
     expect(kinds).toEqual([
-      { tag: 'A', href: '/stock' },
-      { tag: 'DIV', href: null },
+      { tag: 'A', href: '/joyeria' },
+      { tag: 'A', href: '/tote-bags' },
     ]);
   });
 
@@ -220,8 +222,8 @@ test.describe('home keyboard tour', () => {
     const hrefs = await page
       .locator('#rc-home a[href]')
       .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')));
-    // Siete anclas: si hay menos, alguna tarjeta ha dejado de serlo.
-    expect(hrefs).toHaveLength(7);
+    // Ocho anclas: si hay menos, alguna tarjeta ha dejado de serlo.
+    expect(hrefs).toHaveLength(8);
 
     for (let index = 0; index < hrefs.length; index++) {
       await page.goto('/', { waitUntil: 'networkidle' });
@@ -239,5 +241,170 @@ test.describe('home keyboard tour', () => {
       await page.waitForURL((url) => url.pathname === hrefs[index], { timeout: 5000 });
       expect(new URL(page.url()).pathname, `Intro no navego a ${hrefs[index]}`).toBe(hrefs[index]);
     }
+  });
+});
+
+/**
+ * Tarea 4.3 del change `tote-bags-page`: teclado en `/tote-bags` y en los dos puntos de entrada.
+ *
+ * Las tarjetas de tote bags son **contenido estatico** (design D-5): pulsarlas no hace nada, asi
+ * que no pueden recibir el foco ni parecer enlaces. Se afirma de las dos maneras que importan:
+ * con Tab real (ninguna parada cae dentro de una tarjeta) y por estructura (ninguna tarjeta
+ * contiene nada enfocable). Lo contrario era el defecto de la portada original.
+ */
+test.describe('/tote-bags keyboard tour', () => {
+  test('Tab never lands on a card, and the page offers only the site chrome to focus', async ({
+    page,
+  }) => {
+    await page.goto('/tote-bags', { waitUntil: 'networkidle' });
+    await expect(page.locator('app-tote-bag-card')).toHaveCount(11);
+
+    const stops: { tag: string; inCard: boolean; inPage: boolean; text: string }[] = [];
+    for (let i = 0; i < 60; i++) {
+      await page.keyboard.press('Tab');
+      const stop = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        if (!el || el === document.body) return null;
+        return {
+          tag: el.tagName,
+          inCard: !!el.closest('app-tote-bag-card'),
+          inPage: !!el.closest('app-tote-bags'),
+          text: (el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 30),
+        };
+      });
+      if (!stop) break;
+      stops.push(stop);
+    }
+    console.log('Foco en /tote-bags:\n  ' + stops.map((s) => `${s.tag} «${s.text}»`).join('\n  '));
+
+    // Un recorrido sin paradas no probaria nada: la navegacion y el pie si son enfocables.
+    expect(stops.length, 'el recorrido con Tab no avanza').toBeGreaterThan(5);
+    expect(
+      stops.filter((s) => s.inCard).map((s) => `${s.tag} «${s.text}»`),
+      'una tarjeta recibio el foco',
+    ).toEqual([]);
+    expect(
+      stops.filter((s) => s.inPage).map((s) => `${s.tag} «${s.text}»`),
+      'la pagina de tote bags no ofrece nada enfocable propio',
+    ).toEqual([]);
+  });
+
+  test('no card contains anything focusable or announces itself as a control', async ({ page }) => {
+    await page.goto('/tote-bags', { waitUntil: 'networkidle' });
+    const cards = page.locator('app-tote-bag-card');
+    await expect(cards).toHaveCount(11);
+
+    const focusable =
+      'a, button, input, select, textarea, [tabindex], [contenteditable], [role="button"], [role="link"]';
+    const offenders = await cards.evaluateAll(
+      (nodes, selector) =>
+        nodes.flatMap((n, i) =>
+          n.matches(selector) || n.querySelector(selector) ? [`tarjeta ${i + 1}`] : [],
+        ),
+      focusable,
+    );
+    expect(offenders, 'tarjetas con algo enfocable').toEqual([]);
+
+    const cursors = await cards.evaluateAll((nodes) =>
+      nodes.map((n) => getComputedStyle(n.querySelector('article')!).cursor),
+    );
+    expect(new Set(cursors), 'una tarjeta con cursor de enlace promete una accion').toEqual(
+      new Set(['auto']),
+    );
+  });
+
+  test('the Tote bags link of the navigation is reached with Tab and opens the page with Enter', async ({
+    page,
+  }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const link = page.locator('nav').first().locator('a[href="/tote-bags"]').first();
+
+    // `Tab` real hasta llegar: no se llama a `focus()`, que se saltaria justo la comprobacion.
+    for (let i = 0; i < 30; i++) {
+      await page.keyboard.press('Tab');
+      if (await link.evaluate((el) => el === document.activeElement)) break;
+    }
+    await expect(link, 'Tab no llego al enlace de la navegacion').toBeFocused();
+
+    const outline = await link.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
+    });
+    expect(outline.style, 'el enlace enfocado no dibuja contorno').not.toBe('none');
+    expect(outline.width).toBeGreaterThan(0);
+
+    await page.keyboard.press('Enter');
+    await page.waitForURL((url) => url.pathname === '/tote-bags', { timeout: 5000 });
+    await expect(page.locator('app-tote-bags h1')).toBeVisible();
+    await expect(
+      page.locator('nav').first().locator('a[href="/tote-bags"]').first(),
+      'el enlace no queda marcado como pagina actual',
+    ).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('the navigation keeps its order with Tote bags between Customise and Contact', async ({
+    page,
+  }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const hrefs = await page
+      .locator('nav')
+      .first()
+      .locator('a')
+      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')));
+    const order = [
+      '/colecciones',
+      '/cuidados',
+      '/stock',
+      '/personaliza',
+      '/tote-bags',
+      '/contacto',
+    ];
+    expect(hrefs.filter((h) => order.includes(h ?? ''))).toEqual(order);
+  });
+
+  test('the tote bags card of the home is a link: visible focus, ring readable, Enter navigates', async ({
+    page,
+  }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const card = page.locator('app-category-tabs a[href="/tote-bags"]');
+    await expect(card).toHaveCount(1);
+
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      if (await card.evaluate((el) => el === document.activeElement)) break;
+    }
+    await expect(card, 'Tab no llego a la tarjeta de tote bags').toBeFocused();
+
+    // El anillo (outline-2, offset-2) se dibuja **fuera** de la tarjeta, sobre el lienzo blanco,
+    // y no sobre su fondo Deep Moss: se mide contra el lienzo (SC 1.4.11, 3:1).
+    const ring = await card.evaluate((el) => {
+      const s = getComputedStyle(el);
+      const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+      ctx.fillStyle = s.outlineColor;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+      const lin = (c: number): number => {
+        const v = c / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      };
+      const l = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+      return {
+        style: s.outlineStyle,
+        width: parseFloat(s.outlineWidth),
+        offset: parseFloat(s.outlineOffset),
+        ratioOnWhite: 1.05 / (l + 0.05),
+        canvas: getComputedStyle(document.body).backgroundColor,
+      };
+    });
+    console.log(`Anillo de foco de la tarjeta de tote bags: ${JSON.stringify(ring)}`);
+    expect(ring.style).not.toBe('none');
+    expect(ring.width).toBeGreaterThanOrEqual(2);
+    expect(ring.offset, 'con offset 0 el anillo caeria sobre el fondo oscuro').toBeGreaterThan(0);
+    expect(ring.canvas, 'el lienzo bajo el anillo debe ser blanco').toBe('rgb(255, 255, 255)');
+    expect(ring.ratioOnWhite, 'contraste del anillo sobre el lienzo').toBeGreaterThanOrEqual(3);
+
+    await page.keyboard.press('Enter');
+    await page.waitForURL((url) => url.pathname === '/tote-bags', { timeout: 5000 });
+    await expect(page.locator('app-tote-bags h1')).toBeVisible();
   });
 });

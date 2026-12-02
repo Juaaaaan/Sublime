@@ -42,6 +42,27 @@ export const routes: Routes = [
       },
 
       {
+        path: 'tote-bags',
+        pathMatch: 'full',
+        data: { seo: 'toteBags' },
+        loadComponent: () => import('./features/tote-bags/tote-bags').then((m) => m.ToteBags),
+      },
+
+      {
+        path: 'joyeria',
+        pathMatch: 'full',
+        data: { seo: 'jewelry' },
+        loadComponent: () => import('./features/jewelry/jewelry').then((m) => m.Jewelry),
+      },
+
+      {
+        path: 'talleres',
+        pathMatch: 'full',
+        data: { seo: 'workshops' },
+        loadComponent: () => import('./features/talleres/talleres').then((m) => m.Talleres),
+      },
+
+      {
         path: 'contacto',
         pathMatch: 'full',
         data: { seo: 'contact' },

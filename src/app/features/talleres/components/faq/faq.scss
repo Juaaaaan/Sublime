@@ -1,0 +1,4 @@
+/* Safari pinta su propio triangulo en `<summary>`; Tailwind no tiene utilidad sin variante arbitraria. */
+summary::-webkit-details-marker {
+  display: none;
+}

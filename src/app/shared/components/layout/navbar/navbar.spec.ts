@@ -21,6 +21,7 @@ const mockProduct: Product = {
   description: 'A resin ring',
   price: 25,
   is_customizable: false,
+  badge: null,
   category: null,
   collection: null,
   images: [],
@@ -142,12 +143,17 @@ describe('NavbarComponent', () => {
   });
 
   // Requirement: Navigation only offers pages that exist
-  // Scenario: A section not yet built is absent
-  it('should not link to sections without a page', () => {
+  // Scenario: Jewellery lives in the footer, not in the header
+  it('should not link /joyeria: it lives only in the footer until change 15', () => {
     const routesInMenu = LINKS_NAVBAR.map((link) => link.route);
 
     expect(routesInMenu).not.toContain('/joyeria');
-    expect(routesInMenu).not.toContain('/talleres');
+    expect(navLinks().some((a) => a.getAttribute('href') === '/joyeria')).toBeFalse();
+  });
+
+  it('should not link /talleres: it lives only in the footer until change 15', () => {
+    expect(LINKS_NAVBAR.map((link) => link.route)).not.toContain('/talleres');
+    expect(navLinks().some((a) => a.getAttribute('href') === '/talleres')).toBeFalse();
   });
 
   it('should link /personaliza after stock and before contact, translated in both languages', async () => {
@@ -155,7 +161,8 @@ describe('NavbarComponent', () => {
     const labels = () => navLinks().map((a) => a.textContent!.trim());
 
     expect(hrefs().indexOf('/personaliza')).toBe(hrefs().indexOf('/stock') + 1);
-    expect(hrefs().indexOf('/contacto')).toBe(hrefs().indexOf('/personaliza') + 1);
+    expect(hrefs().indexOf('/tote-bags')).toBe(hrefs().indexOf('/personaliza') + 1);
+    expect(hrefs().indexOf('/contacto')).toBe(hrefs().indexOf('/tote-bags') + 1);
     expect(labels()).toContain('Personaliza');
 
     transloco.setActiveLang('en');
@@ -266,6 +273,22 @@ describe('NavbarComponent', () => {
     const stockLink = navLinks().find((a) => a.getAttribute('href') === '/stock')!;
     expect(stockLink.getAttribute('aria-current')).toBe('page');
     expect(stockLink.className).toContain('underline');
+  });
+
+  // Requirement: The tote bags page exists and is reachable
+  // Scenario: Entering from the navigation
+  it('should link /tote-bags, translated, and mark it as the current page there', async () => {
+    const link = () => navLinks().find((a) => a.getAttribute('href') === '/tote-bags')!;
+    expect(link().textContent!.trim()).toBe('Tote bags');
+
+    await router.navigateByUrl('/tote-bags');
+    await settle();
+
+    expect(link().getAttribute('aria-current')).toBe('page');
+
+    transloco.setActiveLang('en');
+    await settle();
+    expect(link().textContent!.trim()).toBe('Tote bags');
   });
 
   // Requirement: The current section is identifiable

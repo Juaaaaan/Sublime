@@ -1,0 +1,42 @@
+<ng-container *transloco="let t">
+  <section
+    class="relative flex flex-col items-center justify-between gap-8 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest p-md shadow-raised md:p-lg lg:flex-row"
+    aria-labelledby="workshops-home-title"
+  >
+    <div
+      class="pointer-events-none absolute -right-12 -bottom-16 size-80 rounded-full bg-forest-mist/20 blur-2xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 max-w-2xl space-y-sm">
+      <p
+        class="flex items-center gap-xs text-label-sm font-semibold tracking-eyebrow uppercase text-deep-moss"
+      >
+        <app-workshop-icon name="cottage" class="size-4" />
+        <span>{{ t('workshops.home.eyebrow') }}</span>
+      </p>
+      <h2 id="workshops-home-title" class="text-h2-mobile text-deep-moss md:text-h2">
+        {{ t('workshops.home.title') }}
+      </h2>
+      <p class="text-body-md text-on-surface-variant">{{ t('workshops.home.body') }}</p>
+      <ul class="grid grid-cols-1 gap-sm pt-xs sm:grid-cols-3">
+        @for (feature of features; track feature.key) {
+          <li class="flex items-start gap-2.5">
+            <app-workshop-icon [name]="feature.icon" class="size-5 text-deep-moss" />
+            <span
+              class="text-label-sm font-semibold leading-snug tracking-label uppercase text-on-surface"
+            >
+              {{ t('workshops.home.features.' + feature.key) }}
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="relative z-10 flex w-full shrink-0 lg:w-auto">
+      <app-button [fullWidth]="true" (clicked)="proposal.emit()">
+        {{ t('workshops.home.cta') }}
+      </app-button>
+    </div>
+  </section>
+</ng-container>

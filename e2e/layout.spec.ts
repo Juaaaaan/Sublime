@@ -634,6 +634,10 @@ async function measureAll(page: Page, checks: Check[]): Promise<(number | string
         case 'gapBelowRel':
           // Distancia entre el borde inferior de `rel` y el superior de `el`, sin ser hermanos.
           return r.top - rr!.bottom;
+        case 'parentMarginBottom':
+          return parseFloat(getComputedStyle(el.parentElement!).marginBottom);
+        case 'parentAlignItems':
+          return getComputedStyle(el.parentElement!).alignItems;
         case 'gapRight':
           // Distancia entre el borde derecho de `rel` y el izquierdo de `el`.
           return r.left - rr!.right;
@@ -726,3 +730,268 @@ test('the home at 390px has no horizontal overflow', async ({ page }) => {
   }));
   expect(scrollWidth, 'la portada es mas ancha que la pantalla').toBeLessThanOrEqual(innerWidth);
 });
+
+/**
+ * Tarea 4.1 del change `tote-bags-page`: `/tote-bags` a 1280px **medida** contra la tabla
+ * «Estructura y espaciado reales del frame» de su `design.md`. La referencia son esas tablas
+ * (sin acceso a Stitch ni a Figma); cada fila lleva el nodo del frame que mide.
+ *
+ * Una fila con `deviation` es una diferencia **conocida y decidida**, con su motivo; la fila
+ * afirma lo que hay, de modo que si alguien la cambia el caso avisa de que la nota sobra.
+ */
+const TOTE_ROOT = 'app-tote-bags > div';
+const TOTE_HEAD = 'app-tote-bags section:first-child';
+const TOTE_GRID = 'app-tote-bags section:last-child > div:last-child';
+const TOTE_CARD = 'app-tote-bag-card:first-child article';
+const TOTE_PHOTO = 'app-tote-bag-card:first-child article > div:first-child';
+const TOTE_BADGE_BOX = 'app-tote-bag-card:first-child article > div:first-child .absolute';
+const TOTE_BADGE = 'app-tote-bag-card:first-child article > div:first-child .absolute > span';
+
+const CHECKS_TOTES: Check[] = [
+  // `main` del frame: 1200 de caja con borde y 24 de relleno desde md
+  C('main', 'caja de 1200 (box-sizing de borde)', TOTE_ROOT, 'w', 1200),
+  C('main', 'relleno lateral (px-gutter en md)', TOTE_ROOT, 'paddingLeft', 24),
+  C('main', 'relleno inferior (pb-section-gap)', TOTE_ROOT, 'paddingBottom', 80),
+  // Cabecera
+  C('cabecera', 'relleno vertical (py-24 desde md)', TOTE_HEAD, 'paddingTop', 96),
+  C('cabecera', 'texto centrado', TOTE_HEAD, 'textAlign', 'center'),
+  C('cabecera', 'h1: tamano', 'app-tote-bags h1', 'fontSize', 48),
+  C('cabecera', 'h1: peso', 'app-tote-bags h1', 'fontWeight', 700),
+  C('cabecera', 'h1: 24 hasta el parrafo (mb-6)', 'app-tote-bags h1', 'marginBottom', 24),
+  C('cabecera', 'parrafo: tamano', 'app-tote-bags h1 + p', 'fontSize', 18),
+  C('cabecera', 'parrafo: ancho maximo 672 (max-w-2xl)', 'app-tote-bags h1 + p', 'w', 672),
+  // Seccion de rejilla
+  C('seccion', '80 de margen inferior (mb-section-gap)', TOTE_GRID, 'parentMarginBottom', 80),
+  C(
+    'seccion',
+    'fila de titulo: 32 hasta la rejilla (mb-8)',
+    'app-tote-bags h2',
+    'parentMarginBottom',
+    32,
+  ),
+  C('seccion', 'h2: tamano', 'app-tote-bags h2', 'fontSize', 32),
+  C('seccion', 'h2: peso', 'app-tote-bags h2', 'fontWeight', 600),
+  C(
+    'seccion',
+    'fila de titulo: alineada por la linea base',
+    'app-tote-bags h2',
+    'parentAlignItems',
+    'baseline',
+  ),
+  C('seccion', '160 hasta el pie (80 de margen + 80 de relleno)', 'footer', 'gapBelowRel', 160, {
+    rel: 'app-tote-bags section:last-child',
+  }),
+  // Rejilla
+  C('rejilla', '3 columnas desde md', TOTE_GRID, 'cols', 3),
+  C('rejilla', 'gap de 24', TOTE_GRID, 'columnGap', 24),
+  C('rejilla', 'ancho de la rejilla (1200 - 2 x 24)', TOTE_GRID, 'w', 1152),
+  // Tarjeta
+  C('tarjeta', 'ancho de columna (1152 - 48) / 3', TOTE_CARD, 'w', 368),
+  C('tarjeta', 'relleno de 12 (p-3)', TOTE_CARD, 'paddingLeft', 12),
+  C('tarjeta', 'borde de 1px', TOTE_CARD, 'borderTopWidth', 1),
+  C('tarjeta', 'fondo blanco', TOTE_CARD, 'backgroundColor', 'rgb(255, 255, 255)'),
+  C('tarjeta', 'radio: el frame pide 4', TOTE_CARD, 'borderTopLeftRadius', 4, {
+    deviation: {
+      got: 8,
+      why: 'rounded-lg del sistema (8px, tarjetas de producto); el frame usa lg = 4px de su propia config',
+    },
+  }),
+  C('tarjeta', 'justify-between', TOTE_CARD, 'justifyContent', 'space-between'),
+  C('tarjeta', 'sin cursor de enlace', TOTE_CARD, 'cursor', 'auto'),
+  // Foto
+  C('foto', 'ancho: design.md dice 344 (368 - 24)', TOTE_PHOTO, 'w', 344, {
+    deviation: {
+      got: 342,
+      why: 'design.md olvida el borde de 1px de la tarjeta: 368 - 2 de borde - 24 de relleno = 342, tambien en el frame (mismo border-box)',
+    },
+  }),
+  C('foto', 'alto: cuadrado como el ancho (aspect-square)', TOTE_PHOTO, 'h', 344, {
+    deviation: { got: 342, why: 'el mismo borde de 1px: cuadrado de 342' },
+  }),
+  C(
+    'foto',
+    'fondo surface-container-low #f3f5eb',
+    TOTE_PHOTO,
+    'backgroundColor',
+    'rgb(243, 245, 235)',
+  ),
+  C('foto', 'radio de 4 (rounded)', TOTE_PHOTO, 'borderTopLeftRadius', 4),
+  C('foto', '16 hasta el texto (mb-4)', TOTE_PHOTO, 'marginBottom', 16),
+  // Insignia (la primera tarjeta lleva insignia `dtf`)
+  C('insignia', 'contenedor a 16 del borde izquierdo de la foto', TOTE_BADGE_BOX, 'left', 16, {
+    rel: TOTE_PHOTO,
+  }),
+  C('insignia', 'contenedor a 16 del borde superior de la foto', TOTE_BADGE_BOX, 'top', 16, {
+    rel: TOTE_PHOTO,
+  }),
+  C('insignia', 'relleno horizontal 12 (px-3)', TOTE_BADGE, 'paddingLeft', 12),
+  C('insignia', 'relleno vertical 4 (py-1)', TOTE_BADGE, 'paddingTop', 4),
+  C('insignia', 'alto: design.md estima 20', TOTE_BADGE, 'h', 20, {
+    deviation: {
+      got: 24,
+      why: 'es un <span> en linea como en el frame: su alto es el area de contenido de la fuente (16) + 8 de relleno; el 20 de design.md era una estimacion',
+    },
+  }),
+  C('insignia', 'radio 12 (rounded-chip)', TOTE_BADGE, 'borderTopLeftRadius', 12),
+  C('insignia', 'tamano 12', TOTE_BADGE, 'fontSize', 12),
+  C('insignia', 'peso 600', TOTE_BADGE, 'fontWeight', 600),
+  C('insignia', 'sin mayusculas (HTML del frame)', TOTE_BADGE, 'textTransform', 'none'),
+  C(
+    'insignia',
+    'fondo secondary-container #d4e5c8',
+    TOTE_BADGE,
+    'backgroundColor',
+    'rgb(212, 229, 200)',
+  ),
+  // Texto de la tarjeta
+  // `align-items` computado sale como `flow-start` en este Chrome: se mide la consecuencia.
+  C(
+    'texto',
+    'fila: el precio empieza a la altura del nombre (items-start)',
+    'app-tote-bag-card:first-child article > div:last-child > span',
+    'top',
+    0,
+    { rel: 'app-tote-bag-card:first-child h3' },
+  ),
+  C(
+    'texto',
+    'fila: gap de 16 entre texto y precio (desviacion defendida)',
+    'app-tote-bag-card:first-child article > div:last-child',
+    'columnGap',
+    16,
+  ),
+  C('texto', 'h3: tamano 18', 'app-tote-bag-card:first-child h3', 'fontSize', 18),
+  C('texto', 'h3: peso 600', 'app-tote-bag-card:first-child h3', 'fontWeight', 600),
+  C(
+    'texto',
+    'h3: 4 hasta la descripcion (mb-1)',
+    'app-tote-bag-card:first-child h3',
+    'marginBottom',
+    4,
+  ),
+  C('texto', 'descripcion: tamano 16', 'app-tote-bag-card:first-child h3 + p', 'fontSize', 16),
+  C(
+    'texto',
+    'precio: tamano 14',
+    'app-tote-bag-card:first-child article > div:last-child > span',
+    'fontSize',
+    14,
+  ),
+  C(
+    'texto',
+    'precio: peso 600',
+    'app-tote-bag-card:first-child article > div:last-child > span',
+    'fontWeight',
+    600,
+  ),
+  C(
+    'texto',
+    'precio: color Deep Moss #2c3528',
+    'app-tote-bag-card:first-child article > div:last-child > span',
+    'color',
+    'rgb(44, 53, 40)',
+  ),
+];
+
+const CHECKS_TOTES_390: Check[] = [
+  C('rejilla', 'una columna', TOTE_GRID, 'cols', 1),
+  C('main', 'relleno lateral 32 (px-margin-safe por debajo de md)', TOTE_ROOT, 'paddingLeft', 32),
+  C('cabecera', 'relleno vertical 64 (py-16 por debajo de md)', TOTE_HEAD, 'paddingTop', 64),
+  C('seccion', 'h2: variante movil de 28', 'app-tote-bags h2', 'fontSize', 28),
+];
+
+async function openTotes(page: Page, width: number): Promise<void> {
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto('/tote-bags', { waitUntil: 'networkidle' });
+  await expect(page.locator('app-tote-bag-card')).toHaveCount(11);
+}
+
+test('/tote-bags at 1280px matches the measurements of its design.md', async ({ page }) => {
+  await openTotes(page, 1280);
+  await expectMeasurements(page, CHECKS_TOTES, 1280);
+});
+
+test('/tote-bags at 390px stacks into one column and uses the mobile scale', async ({ page }) => {
+  await openTotes(page, 390);
+  await expectMeasurements(page, CHECKS_TOTES_390, 390);
+});
+
+test('every tote bag card of a row is as tall as the tallest, and none overflows its column', async ({
+  page,
+}) => {
+  await openTotes(page, 1280);
+  const rows = await page.evaluate(() => {
+    const cards = Array.from(document.querySelectorAll('app-tote-bag-card article')).map((a) => {
+      const r = a.getBoundingClientRect();
+      return { top: Math.round(r.top), h: Math.round(r.height), w: Math.round(r.width) };
+    });
+    const byTop = new Map<number, { h: number; w: number }[]>();
+    for (const c of cards) byTop.set(c.top, [...(byTop.get(c.top) ?? []), c]);
+    return Array.from(byTop.values());
+  });
+  // 11 tarjetas en 3 columnas: 3 + 3 + 3 + 2.
+  expect(rows.map((r) => r.length)).toEqual([3, 3, 3, 2]);
+  for (const row of rows) {
+    expect(new Set(row.map((c) => c.h)).size, 'tarjetas de una fila con alturas distintas').toBe(1);
+    expect(row.every((c) => c.w === 368)).toBe(true);
+  }
+});
+
+test('/tote-bags at 390px has no horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/tote-bags', { waitUntil: 'networkidle' });
+  const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  expect(scrollWidth, '/tote-bags es mas ancha que la pantalla').toBeLessThanOrEqual(innerWidth);
+});
+
+/**
+ * Hallazgo de QA del change `tote-bags-page` (tarea 4.4), ya corregido: con el septimo enlace
+ * («Tote bags») la cabecera de **1280px en español** dejaba de caber en una linea: la marca
+ * pasaba a dos lineas, «Cuidados y tiempos» y «Tote bags» se partian y «Contacto» quedaba pegado
+ * al selector de idioma. Con la marca en 18px y `xl:gap-4.5` (18px) todo cabe, y desde `xl`
+ * marca y enlaces son `nowrap`.
+ */
+for (const lang of ['es', 'en'] as const) {
+  test(`the header at 1280px keeps the brand and every link on one line, clear of the language switch (${lang})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    // Playwright arranca en ingles: para `es` se cambia el idioma y se espera a que los rotulos cambien.
+    if (lang === 'es') {
+      await page.getByRole('button', { name: /switch to spanish|cambiar a espa/i }).click();
+      await expect(
+        page
+          .locator('nav')
+          .first()
+          .getByRole('link', { name: /^colecciones$/i }),
+      ).toBeVisible();
+    }
+
+    const header = await page.evaluate(() => {
+      const nav = document.querySelector('nav')!;
+      const bar = nav.parentElement!;
+      const lines = (el: Element): number =>
+        Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+      const brand = bar.querySelector('a span')!;
+      const links = Array.from(nav.querySelectorAll('a')).filter(
+        (a) => a.getBoundingClientRect().width > 0,
+      );
+      const last = links[links.length - 1].getBoundingClientRect();
+      const firstButton = bar.querySelector('button')!.getBoundingClientRect();
+      return {
+        brandLines: lines(brand),
+        links: links.length,
+        wrapped: links.filter((a) => lines(a) > 1).map((a) => a.textContent!.trim()),
+        gapToSwitch: Math.round(firstButton.left - last.right),
+      };
+    });
+    expect(header.links, 'no se midieron los siete enlaces').toBe(7);
+    expect(header.brandLines, 'el nombre de la marca ocupa mas de una linea').toBe(1);
+    expect(header.wrapped, 'enlaces partidos en dos lineas').toEqual([]);
+    expect(header.gapToSwitch, 'Contacto pegado al selector de idioma').toBeGreaterThanOrEqual(16);
+  });
+}

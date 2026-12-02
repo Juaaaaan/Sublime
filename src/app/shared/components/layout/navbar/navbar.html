@@ -36,10 +36,10 @@
     -->
     <a
       routerLink="/"
-      class="flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      class="flex flex-col xl:shrink-0 xl:whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       (click)="closeMenu()"
     >
-      <span class="text-h3 tracking-h1 text-deep-moss">SUBLIME CRAFT ART</span>
+      <span class="text-body-lg font-semibold tracking-h1 text-deep-moss">SUBLIME CRAFT ART</span>
       <!--
         `text-on-surface-variant` y no `text-secondary`: con la barra translucida sobre una
         foto oscura, el salvia oscuro se queda en 3.80:1 y no llega al 4.5:1 de SC 1.4.3.
@@ -49,9 +49,18 @@
       </span>
     </a>
 
-    <!-- Links desktop -->
+    <!--
+      Links desktop. A 1280px en español los siete enlaces con `gap-gutter` (24px) no cabian con
+      la marca en 24px (`text-h3`): la marca pasaba a dos lineas, «Cuidados y Tiempos» y
+      «Tote bags» se partian y «Contacto» quedaba pegado al selector de idioma (hallazgo de QA
+      de `tote-bags-page`), y el parche fue bajar el gap a `gap-sm` desde `xl`, que dejaba todo
+      muy pegado. Ahora la marca baja a 18px (`text-body-lg`) y el gap sube de 16px a 18px
+      (`xl:gap-4.5`) desde `xl` y vuelve a 24px desde `2xl` (1536px): a 1280px en español con
+      20px el ultimo enlace quedaba a 11px del selector y con 24px a 0px (medido). Marca y
+      enlaces siguen sin partirse. La cabecera completa es del change 15.
+    -->
     <nav
-      class="hidden md:flex items-center gap-gutter"
+      class="hidden md:flex items-center gap-gutter xl:gap-4.5 2xl:gap-gutter"
       [attr.aria-label]="'nav.primary' | transloco"
     >
       @for (link of links; track link.route) {
@@ -60,7 +69,7 @@
           routerLinkActive="text-deep-moss underline underline-offset-4"
           [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
           ariaCurrentWhenActive="page"
-          class="text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="xl:whitespace-nowrap text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {{ link.labelKey | transloco }}
         </a>

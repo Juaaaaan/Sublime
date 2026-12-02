@@ -78,11 +78,10 @@ export interface ElementCard {
  * resina hechas a mano**. Cada tarjeta describe lo que su foto ensena de verdad, sin nombrar
  * colecciones que nadie ha confirmado.
  *
- * **Destinos (D-3)**: `/joyeria` y `/tote-bags` son los changes 5 y 13 y todavia no existen.
- * La tarjeta de pendientes enlaza `/stock`, que si esta en `app.routes.ts`; la de **tote bags
- * no enlaza a nada** hasta el change 13, y tampoco tiene foto: no hay ninguna en el repositorio
- * (D8). Es la misma tarjeta que dibuja el frame —«Tote Bags & Lino»—, con su hueco a la vista,
- * y no una tarjeta de anillos puesta en su lugar: las tote bags son una de las tres lineas de
+ * **Destinos (D-3, D-9 de `jewelry-page`)**: la tarjeta de pendientes enlaza `/joyeria`; la de
+ * **tote bags enlaza `/tote-bags`** (change `tote-bags-page`, cuyo
+ * contenido es marcador hasta D6), y no tiene foto: no hay ninguna en el repositorio (D8). Es
+ * la misma tarjeta que dibuja el frame —«Tote Bags & Lino»—, con su hueco a la vista, y no una tarjeta de anillos puesta en su lugar: las tote bags son una de las tres lineas de
  * negocio y sustituirlas las borraba de la portada sin que nadie lo decidiera.
  * `home.spec.ts` comprueba que ningun enlace de la portada apunta a una ruta sin declarar.
  */
@@ -96,7 +95,7 @@ export const ELEMENT_CARDS: readonly ElementCard[] = [
     titleKey: 'elements.cards.earrings.title',
     descriptionKey: 'elements.cards.earrings.description',
     linkKey: 'elements.cards.earrings.link',
-    route: '/stock',
+    route: '/joyeria',
   },
   {
     id: 'totes',
@@ -106,8 +105,8 @@ export const ELEMENT_CARDS: readonly ElementCard[] = [
     eyebrowKey: 'elements.cards.totes.eyebrow',
     titleKey: 'elements.cards.totes.title',
     descriptionKey: 'elements.cards.totes.description',
-    linkKey: null,
-    route: null,
+    linkKey: 'elements.cards.totes.link',
+    route: '/tote-bags',
   },
 ];
 

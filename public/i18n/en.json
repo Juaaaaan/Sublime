@@ -7,6 +7,7 @@
     "care": "Care & Times",
     "stock": "Stock",
     "customize": "Customise",
+    "totes": "Tote bags",
     "contact": "Contact",
     "cart": {
       "empty": "Shopping cart",
@@ -111,7 +112,8 @@
       "totes": {
         "eyebrow": "Textile",
         "title": "Illustrated tote bags",
-        "description": "Cotton bags illustrated by hand, made for everyday use."
+        "description": "Cotton bags illustrated by hand, made for everyday use.",
+        "link": "See the tote bags"
       }
     }
   },
@@ -186,9 +188,137 @@
     }
   },
   "care": {
-    "title_section": {
-      "title": "Care & Handcrafting Times",
-      "subtitle": "Artistry requires patience and intentionality. Each piece is a journey from liquid resin to a wearable treasure."
+    "hero": {
+      "eyebrow": "Made with calm and care",
+      "title": "Care and making times",
+      "intro": "Every piece is made by hand, respecting the time it needs to cure, engrave and come together. Here you will find recommendations so your pieces stay intact for a long time.",
+      "lead_times": "Lead times are indicative: they start once we have spoken and you have confirmed payment."
+    },
+    "highlights": {
+      "title": "What defines us",
+      "craft": {
+        "title": "One of a kind",
+        "text": "Pieces made by hand, one at a time, never mass-produced."
+      },
+      "time": {
+        "title": "Natural timing",
+        "text": "Curing and drying times are respected for lasting durability."
+      },
+      "pack": {
+        "title": "Care in every parcel",
+        "text": "Protected packaging, ready to give as a gift."
+      }
+    },
+    "lines": {
+      "time_label": "Making time",
+      "unit": "business days",
+      "max_note": "(up to {{days}} business days depending on availability)",
+      "tip_label": "Workshop tip:",
+      "resin": {
+        "badge": "Handmade line",
+        "title": "Resin jewellery",
+        "subtitle": "UV resin and epoxy resin",
+        "description": "Layers poured by hand with botanical and mineral inclusions, light-curing and hand polishing.",
+        "detail": "48 h cure + hand polishing",
+        "care_title": "How to care for your resin jewellery",
+        "final_tip": "Keep it in a small pouch, away from other pieces, metals or keys, to avoid scratches.",
+        "tips": {
+          "sun": {
+            "title": "Avoid long direct sun",
+            "text": "Keep it away from continuous sunlight and heat to preserve its clarity."
+          },
+          "chemicals": {
+            "title": "Away from perfume and chemicals",
+            "text": "Put it on after applying perfume, creams or hairspray: chemicals dull the shine."
+          },
+          "water": {
+            "title": "Do not submerge it",
+            "text": "Avoid showering, or swimming in the pool or sea, while wearing it."
+          },
+          "cleaning": {
+            "title": "Clean with a soft microfibre cloth",
+            "text": "Wipe with a dry cloth, or one slightly dampened in warm water. No abrasives."
+          }
+        }
+      },
+      "wire": {
+        "badge": "Flexible metalwork",
+        "title": "Wire and findings",
+        "subtitle": "Metal wire and stainless steel",
+        "description": "Hand-shaped and braided with fine-tipped pliers to create light, delicate silhouettes.",
+        "detail": "Hand shaping, precise setting and secure fastening",
+        "care_title": "How to care for your wire pieces",
+        "final_tip": "Keep them in a dry, closed drawer: ambient humidity speeds up the oxidation of metals.",
+        "tips": {
+          "pull": {
+            "title": "Handle gently, no tugging",
+            "text": "They are malleable structures made by hand. Avoid pulling and crushing."
+          },
+          "sleep": {
+            "title": "Take them off to sleep and shower",
+            "text": "This keeps their shine and stops them from warping."
+          },
+          "humidity": {
+            "title": "Protect them from humidity",
+            "text": "Store them somewhere dry, away from bathroom steam."
+          },
+          "polish": {
+            "title": "A special jewellery cloth",
+            "text": "Wipe them now and then with a soft cloth to bring back their lustre."
+          }
+        }
+      },
+      "totes": {
+        "badge": "Sewing and illustration",
+        "title": "Custom tote bags",
+        "subtitle": "DTF technique and cotton",
+        "description": "Original illustrations printed in high-resolution DTF and heat-set onto cotton.",
+        "detail": "Digital preparation, DTF heat pressing and handmade quality control",
+        "care_title": "How to wash and care for your tote bag",
+        "final_tip": "Cotton likes to dry flat, which keeps its shape without deep creases.",
+        "tips": {
+          "inside_out": {
+            "title": "Always wash it inside out",
+            "text": "Cold water (max. 30 °C) on a short or delicate cycle to protect the print."
+          },
+          "detergent": {
+            "title": "Mild detergent, no bleach",
+            "text": "Use a neutral soap. No bleach and no harsh spinning."
+          },
+          "air_dry": {
+            "title": "Air dry, no tumble dryer",
+            "text": "Hang it in the shade. The dryer warps the fabric."
+          },
+          "iron": {
+            "title": "Iron with protection",
+            "text": "Iron it inside out, or with a cloth or baking paper over the print."
+          }
+        }
+      }
+    },
+    "shipping": {
+      "eyebrow": "A safe, careful journey",
+      "title": "Shipping and packaging times",
+      "intro": "Every order is packed with care once the piece is finished.",
+      "mainland": {
+        "title": "Mainland Spain",
+        "time": "{{min}} - {{max}} h",
+        "rate": "{{fee}} (free shipping on orders from {{threshold}})",
+        "text": "The time depends on the shipping method you choose and starts once the piece is finished.",
+        "foot": "The order leaves the workshop when the piece is ready."
+      },
+      "hand": {
+        "title": "Hand delivery",
+        "figure": "To be arranged",
+        "text": "Hand delivery or pick-up, agreeing the place and time with you.",
+        "towns_before": "Hand delivery or pick-up, agreeing the place and time with you in ",
+        "towns_after": ".",
+        "foot": "Arranged beforehand by WhatsApp or message."
+      },
+      "returns": {
+        "title": "Custom pieces and returns",
+        "text": "Custom pieces cannot be returned, unless they are damaged in transit."
+      }
     }
   },
   "contact": {
@@ -285,6 +415,153 @@
       "description": "Description"
     }
   },
+  "workshops": {
+    "hero": {
+      "badge": "In person and at your home",
+      "title": "Creative experiences and workshops",
+      "lead": "Learn the art of making with your own hands in a calm setting, surrounded by care, delicacy and creativity. Find the rhythm of craft.",
+      "traits": {
+        "materials": "Fine materials",
+        "groups": "Small groups",
+        "experience": "No experience needed"
+      }
+    },
+    "home": {
+      "eyebrow": "Nomadic experiences and bespoke events",
+      "title": "Celebrating a birthday, a hen party or an afternoon with friends?",
+      "body": "We bring the workshop to the space you choose, with all the materials needed, so you only have to enjoy, create and connect.",
+      "features": {
+        "material": "All materials included",
+        "groups": "Private groups, made to measure",
+        "advice": "Personal guidance"
+      },
+      "cta": "Ask for a proposal at your home"
+    },
+    "catalog": {
+      "eyebrow": "Catalogue",
+      "title": "Our single-subject workshops"
+    },
+    "items": {
+      "badge": "Studio and at your home",
+      "reserve": "Book or ask about dates",
+      "labels": {
+        "duration": "Duration",
+        "level": "Level",
+        "includes": "Includes",
+        "takeaway": "What you take home"
+      },
+      "wire": {
+        "title": "Wire work and jewellery",
+        "description": "You can choose between making a choker or a cap. All the materials and tools needed are included (wire, stones, beads and decorative elements).",
+        "duration": "About 2-2.5 h",
+        "level": "Beginner / all levels",
+        "includes": "Wire, stones, findings and pliers",
+        "takeaway": "A finished wire piece"
+      },
+      "uv-resin": {
+        "title": "UV resin jewellery",
+        "description": "Dive into the world of UV resin, pigments, gold leaf and colour combinations. You will learn UV lamp curing, bubble control, layering and hand polishing to create exclusive designs.",
+        "duration": "About 3 hours",
+        "level": "All levels",
+        "includes": "UV resin, lamps, pigments and moulds",
+        "takeaway": "A handmade pendant and encapsulated earrings, ready to wear"
+      },
+      "totes": {
+        "title": "DTF tote bags",
+        "description": "Includes a tote bag for each person, plenty of designs and DTF stickers to personalise it, and all the materials and tools needed. You can choose a theme to personalise it.",
+        "duration": "About 1.5-2 h",
+        "level": "Easy and creative",
+        "includes": "Canvas bag, designs and DTF stickers",
+        "takeaway": "A fully personalised tote bag"
+      }
+    },
+    "pillars": {
+      "eyebrow": "Sublime philosophy and quality",
+      "title": "The Sublime Craft Art experience",
+      "lead": "Every session is designed as a refuge of mindful creativity and digital disconnection.",
+      "materials": {
+        "title": "Professional materials and tools",
+        "text": "You do not need to buy anything: we prepare everything for you."
+      },
+      "guidance": {
+        "title": "Close, guided attention",
+        "text": "Careful attention and an unhurried pace, in small groups, so every technique is solved on the spot while we guide you step by step."
+      },
+      "home": {
+        "title": "At-home option",
+        "text": "We bring the experience to your space, with all the materials needed."
+      },
+      "pieces": {
+        "title": "Pieces ready and well packed",
+        "text": "You take home your finished creations, carefully packed and ready to wear or to give."
+      }
+    },
+    "faq": {
+      "eyebrow": "Frequently asked",
+      "title": "Questions about the workshops",
+      "experience": {
+        "question": "Do I need previous craft experience?",
+        "answer": "No. We will teach you everything you need to know. All it takes is patience, creativity and a will to learn."
+      },
+      "home": {
+        "question": "What does an at-home workshop need?",
+        "answer": "The minimum group size and the budget are agreed when you ask for the proposal."
+      },
+      "gift": {
+        "question": "Can the experience be given as a gift?",
+        "answer": "Write to us and we will go through the options."
+      }
+    },
+    "booking": {
+      "badge": "Contact and private groups",
+      "title": "Let's design your perfect workshop",
+      "lead": "Would you like to book a place on a workshop, or organise a private session at your home? Write to us directly or leave us a message.",
+      "whatsapp": "Direct WhatsApp",
+      "whatsappDraft": "Hello, I would like some information about the workshops",
+      "email": "Write to us by email",
+      "newTab": "(opens in a new tab)",
+      "notice": "Sending this request does not book a place: the booking is agreed once we have spoken.",
+      "privacy": "On sending, WhatsApp opens with your request and this site stores none of your data.",
+      "submit": "Open WhatsApp with my request",
+      "form": {
+        "title": "Booking request / dates",
+        "workshop": "Workshop of interest",
+        "workshopPlaceholder": "Choose a workshop",
+        "workshopCustom": "Custom experience",
+        "mode": "Format",
+        "modePlaceholder": "Choose",
+        "modes": {
+          "studio": "At the studio",
+          "home": "At your home"
+        },
+        "people": "No. of people",
+        "name": "Full name",
+        "namePlaceholder": "Your name",
+        "notes": "Preferred date or comments",
+        "notesPlaceholder": "Preferred weekend, town if it is at your home…"
+      },
+      "errors": {
+        "workshopRequired": "Choose a workshop.",
+        "modeRequired": "Choose a format.",
+        "peopleRequired": "Enter the number of people.",
+        "peopleInvalid": "Enter a whole number between {{min}} and {{max}}.",
+        "nameRequired": "Enter your name.",
+        "tooLong": "The text is too long: {{max}} characters at most."
+      },
+      "sent": {
+        "body": "We tried to open WhatsApp with your request. If it did not open, use the link below. We get your request when you press send there.",
+        "again": "Open WhatsApp again"
+      },
+      "draft": {
+        "greeting": "Hello, I would like to book a place or ask about a workshop.",
+        "workshop": "Workshop",
+        "mode": "Format",
+        "people": "People",
+        "name": "Name",
+        "notes": "Preferred date or comments"
+      }
+    }
+  },
   "common": {
     "close": "Close"
   },
@@ -314,13 +591,82 @@
     },
     "links": {
       "collections": "Collections",
+      "workshops": "Workshops",
       "care": "Care and shipping",
       "stock": "Stock",
       "customize": "Customise",
+      "totes": "Tote bags",
+      "jewelry": "Jewellery",
       "contact": "Studio Contact"
     }
   },
+  "totes": {
+    "title": "Tote bags",
+    "intro": "Cotton bags with a DTF print, illustrated and made by Sublime.",
+    "catalogue": {
+      "title": "Our tote bags"
+    },
+    "image_missing": "Photo coming soon",
+    "image_alt": "Tote bag \"{{name}}\"",
+    "badges": {
+      "dtf": "DTF print",
+      "bestSeller": "Best seller",
+      "special": "Special edition"
+    }
+  },
+  "jewelry": {
+    "card": {
+      "order": "Order on WhatsApp"
+    },
+    "newTab": "(opens in a new tab)",
+    "image_missing": "Photo coming soon",
+    "image_alt": "Photo of the piece \"{{name}}\"",
+    "categories": {
+      "pendientes": "Earrings",
+      "colgantes": "Pendants",
+      "pulseras": "Bracelets",
+      "earcuff": "Ear cuffs",
+      "chokers": "Chokers"
+    },
+    "draft": {
+      "greeting": "Hi, I'm writing from the Sublime website because I'm interested in a piece.",
+      "piece": "Piece",
+      "category": "Category",
+      "price": "Price"
+    },
+    "hero": {
+      "title": "Jewellery",
+      "lead": "Handmade resin pieces, made one at a time. Pick the one you like and message us on WhatsApp to order it."
+    },
+    "shelf": {
+      "title": "Pieces"
+    },
+    "filter": {
+      "label": "Filter by category",
+      "all": "All"
+    },
+    "states": {
+      "loading": "Loading the pieces…",
+      "empty": "There are no pieces to show right now. Check back soon or write to us.",
+      "error": "We could not load the pieces. Please try again in a few minutes.",
+      "emptyCategory": "There are no pieces in this category for now.",
+      "count": {
+        "one": "Showing 1 piece.",
+        "many": "Showing {{count}} pieces."
+      }
+    },
+    "band": {
+      "title": "Cannot find what you are looking for?",
+      "body": "Tell us what you have in mind and we will talk it through: we can make a piece to your measure.",
+      "cta": "Write to us",
+      "image_alt": "Resin curing under a lamp in the Sublime workshop"
+    }
+  },
   "seo": {
+    "workshops": {
+      "title": "Workshops | Sublime",
+      "description": "Wire, UV resin and tote bag workshops, for groups or at your home. Check availability and ask for a proposal on WhatsApp."
+    },
     "home": {
       "title": "Sublime | Handmade resin jewelry",
       "description": "Handcrafted jewelry in UV resin, epoxy resin and stainless steel. Ready-made or made-to-order pieces."
@@ -344,6 +690,14 @@
     "customize": {
       "title": "Customise your piece | Sublime",
       "description": "Tell us which resin piece you would like: pick a category, describe it and open WhatsApp with your idea already written."
+    },
+    "toteBags": {
+      "title": "Tote bags | Sublime",
+      "description": "Cotton tote bags with Sublime's DTF print."
+    },
+    "jewelry": {
+      "title": "Jewellery | Sublime",
+      "description": "Handmade resin jewellery: earrings, pendants, bracelets, ear cuffs and chokers. Order your piece on WhatsApp."
     }
   }
 }

@@ -28,6 +28,7 @@ describe('SeoService', () => {
         provideRouter([
           { path: 'contacto', component: Page, data: { seo: 'contact' } },
           { path: 'stock', component: Page, data: { seo: 'stock' } },
+          { path: 'joyeria', component: Page, data: { seo: 'jewelry' } },
           { path: 'sin-seo', component: Page },
         ]),
       ],
@@ -65,6 +66,24 @@ describe('SeoService', () => {
 
     expect(TestBed.inject(Title).getTitle()).toBe(en.seo.stock.title);
     expect(document.documentElement.lang).toBe('en');
+  });
+
+  // jewelry-page, scenario «Document title and description follow the language»
+  it('should switch the /joyeria title and description when the language changes', async () => {
+    await router.navigateByUrl('/joyeria');
+    expect(TestBed.inject(Title).getTitle()).toBe(es.seo.jewelry.title);
+    expect(TestBed.inject(Meta).getTag('name="description"')?.content).toBe(
+      es.seo.jewelry.description,
+    );
+    expect(canonical()).toBe(`${environment.appUrl}/joyeria`);
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+
+    expect(TestBed.inject(Title).getTitle()).toBe(en.seo.jewelry.title);
+    expect(TestBed.inject(Meta).getTag('name="description"')?.content).toBe(
+      en.seo.jewelry.description,
+    );
+    expect(en.seo.jewelry.title).not.toBe(es.seo.jewelry.title);
   });
 
   it('should leave the metadata untouched on a route without SEO data', async () => {

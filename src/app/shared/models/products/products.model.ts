@@ -13,8 +13,9 @@ export interface Product {
   description: string;
   price: number;
   is_customizable: boolean;
+  badge: string | null;
   category: Category | null;
-  collection: collection | null;
+  collection: Collection | null;
   images: ProductImage[];
 }
 
@@ -24,12 +25,13 @@ export interface StockItem {
   product: Product;
 }
 
-interface Category {
+export interface Category {
   name: string;
   slug: string;
+  sort_order?: number;
 }
 
-interface collection {
+export interface Collection {
   name: string;
   slug: string;
 }

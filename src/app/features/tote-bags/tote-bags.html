@@ -1,0 +1,21 @@
+<div class="mx-auto max-w-content px-margin-safe pb-section-gap md:px-gutter">
+  <section class="py-16 text-center md:py-24">
+    <h1 class="mb-6 text-h1 tracking-h1 text-deep-moss">{{ 'totes.title' | transloco }}</h1>
+    <p class="mx-auto max-w-2xl text-body-lg text-on-surface-variant">
+      {{ 'totes.intro' | transloco }}
+    </p>
+  </section>
+
+  <section class="mb-section-gap">
+    <div class="mb-8 flex items-baseline justify-between">
+      <h2 class="text-h2-mobile tracking-h2 text-deep-moss md:text-h2">
+        {{ 'totes.catalogue.title' | transloco }}
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 gap-md md:grid-cols-3">
+      @for (bag of bags; track bag.id) {
+        <app-tote-bag-card [bag]="bag" />
+      }
+    </div>
+  </section>
+</div>

@@ -16,6 +16,7 @@ export class Stock {
 
   items = signal<StockItem[]>([]);
   isLoading = signal(true);
+  hasError = signal(false);
 
   constructor() {
     this.loadStock();
@@ -23,8 +24,14 @@ export class Stock {
 
   private async loadStock(): Promise<void> {
     this.isLoading.set(true);
-    const data = await this.productsService.getAvailableStock();
-    this.items.set(data);
-    this.isLoading.set(false);
+    this.hasError.set(false);
+    try {
+      this.items.set(await this.productsService.getAvailableStock());
+    } catch {
+      this.items.set([]);
+      this.hasError.set(true);
+    } finally {
+      this.isLoading.set(false);
+    }
   }
 }

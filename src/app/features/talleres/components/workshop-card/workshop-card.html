@@ -1,0 +1,64 @@
+<ng-container *transloco="let t">
+  @let w = workshop();
+  <article
+    class="group flex h-full flex-col justify-between overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest shadow-raised transition-shadow duration-300 hover:shadow-ambient"
+  >
+    <div>
+      <div class="relative h-72 w-full overflow-hidden bg-forest-mist">
+        <div
+          class="size-full transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+          [class]="w.mediaClass"
+          aria-hidden="true"
+        ></div>
+        <span
+          class="absolute top-sm left-sm rounded-chip bg-surface-container-lowest/95 px-sm py-1 text-label-sm font-semibold tracking-label uppercase text-deep-moss backdrop-blur-sm"
+        >
+          {{ t('workshops.items.badge') }}
+        </span>
+      </div>
+
+      <div class="space-y-sm p-md md:p-7">
+        <h3 class="text-h3 text-deep-moss">{{ t(w.i18nKey + '.title') }}</h3>
+        <p class="text-body-sm text-on-surface-variant">{{ t(w.i18nKey + '.description') }}</p>
+
+        <div class="space-y-2.5 pt-3">
+          <div class="flex items-start gap-3 text-body-sm text-on-surface">
+            <app-workshop-icon name="schedule" class="mt-0.5 size-4 text-secondary" />
+            <span class="min-w-0 break-words">
+              <strong>{{ t('workshops.items.labels.duration') }}:</strong>
+              {{ t(w.i18nKey + '.duration') }}
+            </span>
+          </div>
+          <div class="flex items-start gap-3 text-body-sm text-on-surface">
+            <app-workshop-icon name="workspace_premium" class="mt-0.5 size-4 text-secondary" />
+            <span class="min-w-0 break-words">
+              <strong>{{ t('workshops.items.labels.level') }}:</strong>
+              {{ t(w.i18nKey + '.level') }}
+            </span>
+          </div>
+          <div class="flex items-start gap-3 text-body-sm text-on-surface">
+            <app-workshop-icon name="inventory_2" class="mt-0.5 size-4 text-secondary" />
+            <span class="min-w-0 break-words">
+              <strong>{{ t('workshops.items.labels.includes') }}:</strong>
+              {{ t(w.i18nKey + '.includes') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-xs rounded-field bg-surface-container-low p-sm">
+          <p class="text-label-sm font-semibold tracking-label uppercase text-deep-moss">
+            {{ t('workshops.items.labels.takeaway') }}
+          </p>
+          <p class="text-body-sm text-on-surface-variant">{{ t(w.i18nKey + '.takeaway') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-md pb-md md:px-7 md:pb-7">
+      <app-button [fullWidth]="true" (clicked)="reserve.emit(w.id)">
+        {{ t('workshops.items.reserve') }}
+        <span class="sr-only">{{ t(w.i18nKey + '.title') }}</span>
+      </app-button>
+    </div>
+  </article>
+</ng-container>

@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { SupabaseService } from '../supabase/supabase.service';
-import { Product, ProductImage, StockItem } from '../../../shared/models/products/products.model';
+import { Category, Product, ProductImage, StockItem } from '../../../shared/models/products/products.model';
 import { MAGIC_NUMBERS } from '../../../shared/consts/numbers/numbers.const';
 
 @Injectable({
@@ -9,11 +9,25 @@ import { MAGIC_NUMBERS } from '../../../shared/consts/numbers/numbers.const';
 export class ProductsService {
   private supabase = inject(SupabaseService).client;
 
-  private readonly PRODUCT_QUERY = `
-    *,
-    category:categories(name, slug),
+  private readonly PRODUCT_COLUMNS =
+    'id, name, slug, description, price, is_customizable, badge';
+
+  private readonly PRODUCT_RELATIONS = `
     collection:collections(name, slug),
     images:product_images(url, is_primary, sort_order)
+  `;
+
+  private readonly PRODUCT_QUERY = `
+    ${this.PRODUCT_COLUMNS},
+    category:categories(name, slug),
+    ${this.PRODUCT_RELATIONS}
+  `;
+
+  /** Igual que PRODUCT_QUERY, pero con `!inner` para poder filtrar por el slug de la categoria. */
+  private readonly PRODUCT_BY_CATEGORY_QUERY = `
+    ${this.PRODUCT_COLUMNS},
+    category:categories!inner(name, slug),
+    ${this.PRODUCT_RELATIONS}
   `;
 
   /**
@@ -23,9 +37,6 @@ export class ProductsService {
    * `home-redesign`): mientras devolvia la lista vacia, una caida de Supabase se veia
    * exactamente igual que un catalogo sin piezas, y quien compra no podia saber si volver
    * mas tarde o si es que no hay nada. Quien llama decide como contarlo.
-   *
-   * `getAvailableStock()` sigue devolviendo `[]` ante error a proposito: ese es el mismo
-   * defecto en `/stock` y pertenece a la capacidad de stock, no a este change.
    */
   async getFeaturedProducts(limit = MAGIC_NUMBERS.THREE): Promise<Product[]> {
     const { data, error } = await this.supabase
@@ -38,9 +49,65 @@ export class ProductsService {
     if (error) {
       throw new Error(error.message);
     }
-    return data.map(this.normalizeProduct);
+    return (data as unknown as Product[]).map(this.normalizeProduct);
   }
 
+  /**
+   * Todas las piezas activas, de cualquier categoria, de la mas reciente a la mas antigua.
+   * Misma consulta y normalizacion que `getProductsByCategory`, sin el filtro de categoria
+   * (`category` es un `left join`, asi que una pieza sin categoria tambien aparece).
+   * Una tienda sin piezas devuelve `[]`; un fallo de Supabase **lanza**.
+   */
+  async getAllProducts(): Promise<Product[]> {
+    const { data, error } = await this.supabase
+      .from('products')
+      .select(this.PRODUCT_QUERY)
+      .eq('is_active', true)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+    return (data as unknown as Product[]).map(this.normalizeProduct);
+  }
+
+  /**
+   * Piezas activas de una categoria de joyeria, por slug. Una categoria sin piezas devuelve `[]`;
+   * un fallo de Supabase **lanza**. No existe categoria de tote bags (son una constante de la web).
+   */
+  async getProductsByCategory(slug: string, limit?: number): Promise<Product[]> {
+    let query = this.supabase
+      .from('products')
+      .select(this.PRODUCT_BY_CATEGORY_QUERY)
+      .eq('is_active', true)
+      .eq('category.slug', slug)
+      .order('created_at', { ascending: false });
+
+    if (limit !== undefined) {
+      query = query.limit(limit);
+    }
+
+    const { data, error } = await query;
+    if (error) {
+      throw new Error(error.message);
+    }
+    return (data as unknown as Product[]).map(this.normalizeProduct);
+  }
+
+  /** Categorias en su orden de presentacion (`sort_order`), no en el de insercion. */
+  async getCategories(): Promise<Category[]> {
+    const { data, error } = await this.supabase
+      .from('categories')
+      .select('name, slug, sort_order')
+      .order('sort_order', { ascending: true });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+    return data;
+  }
+
+  /** Unidades disponibles. **Lanza** ante error: una caida no debe verse como «no hay stock». */
   async getAvailableStock(): Promise<StockItem[]> {
     const { data, error } = await this.supabase
       .from('stock_items')
@@ -49,15 +116,16 @@ export class ProductsService {
       .order('created_at', { ascending: false });
 
     if (error) {
-      return [];
+      throw new Error(error.message);
     }
-    return data;
+    return data as unknown as StockItem[];
   }
 
   private normalizeProduct(p: Product): Product {
     return {
       ...p,
-      images: p.images.sort((a: ProductImage, b: ProductImage) => a.sort_order - b.sort_order),
+      badge: p.badge ?? null,
+      images: [...p.images].sort((a: ProductImage, b: ProductImage) => a.sort_order - b.sort_order),
     };
   }
 

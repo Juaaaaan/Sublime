@@ -400,7 +400,7 @@
         "workshopPlaceholder": "Elige un taller",
         "workshopCustom": "Experiencia personalizada",
         "mode": "Modalidad",
-        "modePlaceholder": "Elige una modalidad",
+        "modePlaceholder": "Elige",
         "modes": {
           "studio": "En el estudio",
           "home": "A domicilio"

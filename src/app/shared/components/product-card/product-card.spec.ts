@@ -122,6 +122,12 @@ describe('ProductCard', () => {
       expect(el().querySelector('img')).toBeTruthy();
     });
 
+    it('should push the price to the foot of the card with a minimum gap', () => {
+      const price = el().querySelector('p.text-deep-moss')!;
+      expect(price.classList).toContain('mt-auto');
+      expect(price.classList).toContain('pt-sm');
+    });
+
     it('should not be interactive: no button, link, tabindex or pointer cursor', () => {
       expect(el().querySelector('button, a, [tabindex]')).toBeNull();
       expect(el().innerHTML).not.toContain('cursor-pointer');

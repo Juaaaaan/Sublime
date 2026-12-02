@@ -22,3 +22,10 @@
 
 - [ ] 4.1 `ROADMAP.md`: fila 6 con su estado, decisiones D13–D15 aceptadas (tarjeta compartida reescrita y API retirada, banda a `/personaliza`, D12 también aquí), claves nuevas en «texto pendiente de revisión» y deuda `max-w-[1200px]` saldada. Verificación: el diff de `ROADMAP.md` está en el commit de la propuesta (decisiones) y en el cierre (estado).
 - [ ] 4.2 Pasada final: `npm run test:coverage` (≥ 80 % por fichero tocado), `npm run lint`, `npm run lint:tokens`, `npm run build`, `npm run test:ssr`, `npm run test:e2e`, y `build:dev` + `test:e2e:hydration`; `graphify update .`. Verificación: salida de cada comando en verde.
+
+## Vuelta 1 de correcciones (tras qa y design-qa)
+
+- Precio de `ProductCard` al pie: `mt-auto pt-sm` en el `<p>` del precio; todos los precios de una fila quedan a la misma distancia del borde inferior de su tarjeta. Cubierto por `product-card.spec.ts` y por `e2e/stock-layout.spec.ts` (1440, 1024 y 390 con nombres de distinta longitud y una pieza sin colección), comprobado mordiendo (sin `mt-auto` falla).
+- Esqueleto de carga de `stock.html`: añadido `border border-outline-variant`, mismo marco que la tarjeta real (sin salto de 1px).
+- Colección en dos líneas con `text-label-sm` (`line-height: 1`): **menor aceptado**. `JewelryCard` no usa ningún interlineado en su categoría, así que no hay token compartido en las tarjetas; no se inventa uno y se mantiene idéntica a `/joyeria`.
+- Sin cambios (aceptados): padding móvil de 32 px, insignia sin traducir, centrado del error.

@@ -103,6 +103,56 @@ for (const [width, cols] of [
   });
 }
 
+/**
+ * Piezas con nombres de distinta longitud y una sin coleccion: el precio debe quedar al pie, a
+ * la misma distancia del borde inferior de su tarjeta en todas las tarjetas de una fila.
+ */
+const NAMES = [
+  'Anillo',
+  'Colgante de resina botanica con flores prensadas y un nombre muy largo para varias lineas',
+  'Pendientes de flor',
+  'Pulsera artesanal de resina transparente con helechos',
+  'Broche',
+];
+
+for (const width of [1440, 1024, 390]) {
+  test(`/stock aligns the price at the foot of every card at ${width}px`, async ({ page }) => {
+    const units = NAMES.map((name, i) => {
+      const u = unit(i + 1);
+      u.product.name = name;
+      u.product.collection = i === 0 ? null : u.product.collection;
+      return u;
+    });
+    await serve(page, units);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/stock', { waitUntil: 'networkidle' });
+    await page.locator('app-product-card').first().waitFor();
+
+    const cards = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('app-stock app-product-card')).map((host) => {
+        const card = host.querySelector('article')!.getBoundingClientRect();
+        const price = host.querySelector('p.text-deep-moss')!.getBoundingClientRect();
+        const body = host.querySelector('h3')!.parentElement!.getBoundingClientRect();
+        return {
+          top: Math.round(card.top),
+          fromBottom: Math.round((card.bottom - price.bottom) * 10) / 10,
+          inside: price.top >= body.top && price.bottom <= card.bottom,
+        };
+      }),
+    );
+    console.log(`Precio al pie a ${width}px: ${JSON.stringify(cards)}`);
+
+    expect(cards.length).toBe(NAMES.length);
+    expect(cards.every((c) => c.inside), 'precio dentro de la tarjeta').toBe(true);
+    for (const row of new Set(cards.map((c) => c.top))) {
+      const same = cards.filter((c) => c.top === row);
+      for (const c of same) {
+        expect(c.fromBottom, `fila ${row}`).toBeCloseTo(same[0].fromBottom, 0);
+      }
+    }
+  });
+}
+
 test('/stock tabs straight to the band link and shows a visible focus ring', async ({ page }) => {
   await open(page, 1440);
   const seen: { kind: string; style: string; width: number }[] = [];

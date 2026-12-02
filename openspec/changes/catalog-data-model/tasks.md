@@ -19,8 +19,8 @@
 
 ## 4. Tests sin red y escenarios del spec
 
-- [ ] 4.1 Spec-guardián (`catalog-fixtures.guard.spec.ts`): falla si algún spec de catálogo contiene los nombres de producto del seed de producción, `picsum.photos` o `supabase.co`. Verificación: el guardián **muerde** (añadiendo temporalmente «Pulsera Copper Current» a un spec, falla) y pasa en el árbol actual.
-- [ ] 4.2 Spec de contrato del modelo (`catalog-data-model`): un caso por escenario de «categoría por slug», «tote bags fuera de la base», «pieza con insignia», «pieza sin insignia (`null`)» y «fallo distinguible de estantería vacía». Los de longitud de insignia y de RLS son de base y los comprueba el usuario al aplicar el SQL. Verificación: cada escenario del `spec.md` aplicable al cliente tiene un test con el mismo nombre.
+- [x] 4.1 Spec-guardián (`catalog-fixtures.guard.spec.ts`): falla si algún spec de catálogo contiene los nombres de producto del seed de producción, `picsum.photos` o `supabase.co`. Verificación: el guardián **muerde** (añadiendo temporalmente «Pulsera Copper Current» a un spec, falla) y pasa en el árbol actual.
+- [x] 4.2 Spec de contrato del modelo (`catalog-data-model`): un caso por escenario de «categoría por slug», «tote bags fuera de la base», «pieza con insignia», «pieza sin insignia (`null`)» y «fallo distinguible de estantería vacía». Los de longitud de insignia y de RLS son de base y los comprueba el usuario al aplicar el SQL. Verificación: cada escenario del `spec.md` aplicable al cliente tiene un test con el mismo nombre.
 
 ## 5. Cierre
 

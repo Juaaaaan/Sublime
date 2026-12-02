@@ -33,6 +33,22 @@ La base SHALL rechazar precios negativos, slugs duplicados y más de una imagen 
 - **WHEN** se intenta guardar un producto con precio negativo
 - **THEN** la base lo rechaza
 
+### Requirement: A jewellery piece may carry a badge
+
+Un producto SHALL poder llevar una insignia opcional de entre 1 y 24 caracteres, o ninguna. El modelo de la web SHALL exponerla como `badge: string | null`.
+
+#### Scenario: Piece with a badge
+- **WHEN** el servicio devuelve un producto cuya fila tiene insignia
+- **THEN** el producto expone el texto en `badge`
+
+#### Scenario: Piece without a badge
+- **WHEN** el servicio devuelve un producto cuya fila no tiene insignia
+- **THEN** `badge` es `null`, no `undefined` ni cadena vacía
+
+#### Scenario: Badge outside the allowed length
+- **WHEN** se intenta guardar una insignia vacía o de más de 24 caracteres
+- **THEN** la base lo rechaza
+
 ### Requirement: Availability is stated per unit for unique pieces
 
 La disponibilidad de una pieza única SHALL derivarse de sus unidades en stock con estado `available`. Una unidad `sold` o `reserved` NO SHALL ofrecerse como disponible.

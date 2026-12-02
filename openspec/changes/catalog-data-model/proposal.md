@@ -16,7 +16,7 @@ Las páginas rediseñadas de los changes 5 (`/joyeria`), 6 (stock) y 7 (carrito)
 ## What Changes
 
 - **Spec de capacidad `catalog-data-model`**: qué debe garantizar el catálogo (categorías de joyería, imágenes principales únicas, disponibilidad, lectura pública solo de lo publicado, escritura nunca desde el navegador).
-- **Propuesta de SQL** en `design.md` (no aplicada): categorías nuevas (`earcuff`, `chokers`), columna `sort_order`, restricciones de integridad, índices de clave foránea, endurecimiento de RLS y privilegios, y un esbozo de `order_items` / descuentos **condicionado a D4 y D7**.
+- **Propuesta de SQL** en `design.md` (no aplicada): categorías nuevas (`earcuff`, `chokers`), columna `sort_order`, columna `badge` (insignia de la joyería), restricciones de integridad, índices de clave foránea, endurecimiento de RLS y privilegios, y un esbozo de `order_items` / descuentos **condicionado a D4 y D7**.
 - **Modelo y servicio de Angular** (tras aprobación): tipos `Category` y `Collection` exportados; `ProductsService` con consulta por categoría (`getProductsByCategory(slug)`), selección explícita de columnas en lugar de `select *`, y el error de stock propagado como ya se hace en destacados.
 - **Datos semilla** como `INSERT` propuesto (solo categorías de joyería; **sin tote bags**, D6), para que lo revise y aplique el usuario.
 - **Tests sin red**: un test-centinela comprueba que los specs de `ProductsService` y de las páginas que lo consumen no dependen de nombres ni de datos remotos.
@@ -42,7 +42,7 @@ Frames de Figma que definen qué necesita el catálogo (este change **no impleme
 - **No se aplica ninguna migración ni escritura SQL.** Todo el SQL es texto en `design.md`.
 - No se construyen las páginas `/joyeria`, stock, `/carrito` ni `/tote-bags` (changes 5, 6, 7, 13).
 - No se implementa pago online ni Stripe (D7 queda abierta).
-- No se decide la regla de descuentos (D4) ni el catálogo real de tote bags, que sigue siendo una constante (D6). **Tampoco se implementa `badge`**: opción condicionada a change 5 (D-2).
+- No se decide la regla de descuentos (D4) ni el catálogo real de tote bags, que sigue siendo una constante (D6). La insignia de la joyería (`badge`) **sí** entra aquí (B1 decidida, D-2).
 - No se sustituyen las fotos de `picsum.photos` (D8).
 - No se toca `custom_orders` salvo la nota de RLS (el cuestionario es del change 8).
 
@@ -52,7 +52,7 @@ Resumen; el detalle está en `design.md`, sección «Decisiones abiertas».
 
 - **D4** Descuentos: tipos, cuándo aplican y dónde se calculan. *Recomendación: en cliente, con una constante tipada y sin tabla, en el change 7.*
 - **D6** Tote bags: **decidida**, catálogo estático en constante tipada (marcadores hasta que Ester confirme). Pasar a Supabase sería un change posterior.
-- **B1** ¿La joyería muestra insignia? No comprobado en Figma. *Recomendación: `badge` como opción condicionada a change 5; no se implementa aquí.*
+- **B1** ¿La joyería muestra insignia? **Decidida (2026-12-02): sí.** `products.badge` (texto, nulo, máx. 24 caracteres) y `Product.badge: string | null` entran en este change; el change 5 solo la pinta.
 - **D7** ¿Se elimina Stripe? *Recomendación: sí, pero en un change posterior; aquí solo se señala.*
 - **¿El stock vive en `stock_items`?** *Recomendación: sí para joyería (unidades únicas); los tote bags no están en la base.*
 - **¿El carrito persiste pedidos en Supabase?** *Recomendación: no en el change 7; el pedido se formaliza por WhatsApp.*

@@ -18,10 +18,13 @@ Reglas del repo (OnPush, `input()`, sin `standalone`, tokens sin hex ni valores 
 - [x] 1. Crear `app-card-media` con spec (foto, sin foto, foto rota que se reintenta al cambiar `src`, `priority` sin NG02953 al cambiar, insignia proyectada, alt). Verificación: spec en verde, cobertura 100 % del fichero.
 - [x] 2. Migrar `JewelryCard` y `ProductCard` (stock). Verificación: sus specs y `e2e/jewelry-layout.spec.ts` y e2e de stock siguen en verde sin editar aserciones de medidas.
 - [x] 3. Migrar la tarjeta de `FeaturedProducts` y `ToteBagCard`. Verificación: sus specs, `e2e/contrast.spec.ts` y el e2e de tote-bags sin editar medidas.
-- [ ] 4. Pasada final: `npm run lint`, `lint:tokens`, `test:coverage`, `build`, `test:ssr`, `test:e2e`, `graphify update .`. Medir en navegador que la caja de la foto de las cuatro páginas es idéntica a `develop` (ancho/alto a 1440 y 390).
+- [x] 4. Pasada final: `npm run lint`, `lint:tokens`, `test:coverage`, `build`, `test:ssr`, `test:e2e`, `graphify update .`. Medir en navegador que la caja de la foto de las cuatro páginas es idéntica a `develop` (ancho/alto a 1440 y 390).
 
 ## Verificación / progreso
-Pendiente.
+- Tareas 1-4 hechas. Cobertura del 100 % en `card-media`, `product-card`, `jewelry-card`, `featured-products` y `tote-bag-card`.
+- lint, lint:tokens, test:coverage (1093 tests), build y test:ssr en verde. `test:e2e` (sin @dev): 132 pasan; falla solo `contrast.spec` «home a 390px» (texto sobre foto), que falla igual en `develop`.
+- Medicion en navegador (1440 y 390; /, /stock, /tote-bags, /joyeria) contra un build de `develop`: caja de la foto, radio, fondo, margen y tamaño de la `<img>` identicos. Solo cambia el orden de las clases de la `<img>`.
+- Editado por la estructura (la caja pasa de `div` a `app-card-media`): selectores en `featured-products.spec`, `tote-bag-card.spec` y `e2e/layout.spec.ts`; ninguna medida.
 
 ## Siguiente paso
-Tarea 1.
+Revisar y abrir la PR a `develop`.

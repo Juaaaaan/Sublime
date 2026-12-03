@@ -43,6 +43,7 @@ Fuente de diseño: Stitch, proyecto `3544349756916163070`, pantalla WEB Carrito 
 - `cart-drawer`: totales sin selector de envío; el botón final lleva a la página; accesibilidad de diálogo.
 - `product-card`: deja de ser puramente presentacional cuando se le pide la acción de añadir.
 - `jewelry-page`: las tarjetas añaden a la cesta además de ofrecer WhatsApp.
+- `tote-bags-page`: las tarjetas siguen estáticas mientras sus piezas no se puedan añadir a la cesta.
 - `care-page`: nombra los municipios de la entrega en mano.
 
 ## Impact

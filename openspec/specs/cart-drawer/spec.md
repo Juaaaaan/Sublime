@@ -1,6 +1,6 @@
 ## Purpose
 
-Slide-in sidebar panel that displays the user's shopping cart contents, allows quantity adjustments, shows computed totals with shipping, and provides access to checkout.
+Slide-in modal panel that summarises the cart: lines, quantity changes, subtotal and a link to the cart page, where delivery, total and the order itself live.
 
 ## Requirements
 
@@ -37,13 +37,12 @@ The drawer SHALL display all items from CartService's `items` signal. Each item 
 - **THEN** the checkout button is not displayed
 
 ### Requirement: Quantity editing
-
-The user SHALL be able to increase, decrease, or remove items from the cart directly in the drawer.
+The user SHALL be able to increase and decrease quantities, and remove lines, directly in the drawer. At one unit the decrement control SHALL be `aria-disabled` and do nothing; only the remove control SHALL delete a line. At the maximum of the line the drawer SHALL show the reason, tied to the increment control with `aria-describedby`. Each change SHALL be announced in a live region inside the dialog.
 
 #### Scenario: Increase quantity
-- **WHEN** the user clicks the increment control on a cart item
+- **WHEN** the user clicks the increment control on a cart item below its maximum
 - **THEN** CartService.updateQuantity is called with quantity + 1
-- **THEN** the line total and cart total update reactively
+- **THEN** the line total and cart total update reactively and the change is announced
 
 #### Scenario: Decrease quantity above one
 - **WHEN** the user clicks the decrement control on a cart item with quantity > 1
@@ -51,44 +50,29 @@ The user SHALL be able to increase, decrease, or remove items from the cart dire
 
 #### Scenario: Decrease quantity at one
 - **WHEN** the user clicks the decrement control on a cart item with quantity = 1
-- **THEN** CartService.removeItem is called for that product
+- **THEN** nothing changes and the control is announced as disabled
 
 #### Scenario: Remove item explicitly
 - **WHEN** the user clicks the remove/delete control on a cart item
-- **THEN** CartService.removeItem is called for that product
+- **THEN** CartService.removeItem is called for that product and the removal is announced
 
 ### Requirement: Totals display
-
-The drawer SHALL display subtotal, shipping cost, and grand total. All values SHALL be computed reactively from CartService and ShippingService signals.
+The drawer SHALL display the subtotal computed reactively from CartService, and SHALL state that shipping is calculated on the cart page. It SHALL NOT compute shipping itself.
 
 #### Scenario: Totals with shipping
-- **WHEN** a shipping method is selected and cart has items
-- **THEN** subtotal displays CartService.total
-- **THEN** shipping cost displays the calculated shipping amount
-- **THEN** grand total displays subtotal + shipping cost
+- **WHEN** the cart has items and a shipping method is stored
+- **THEN** the drawer still shows only the subtotal and the note that shipping is calculated on `/carrito`
 
 #### Scenario: Totals without shipping
-- **WHEN** no shipping method is selected
-- **THEN** subtotal displays CartService.total
-- **THEN** shipping line shows a prompt to select shipping method
-- **THEN** grand total equals subtotal
-
-### Requirement: Shipping method selector
-
-The drawer SHALL allow the user to select a shipping method from ShippingService options.
-
-#### Scenario: Select shipping method
-- **WHEN** the user selects a shipping option from the available methods
-- **THEN** CartService.setShipping is called with the selected method
-- **THEN** shipping cost updates in the totals section
+- **WHEN** no shipping method has been changed
+- **THEN** the drawer shows the same subtotal and note
 
 ### Requirement: Checkout access
-
-The drawer SHALL provide a button to proceed to checkout.
+The drawer SHALL offer a link to `/carrito` and close when it is followed.
 
 #### Scenario: Proceed to checkout
-- **WHEN** the user clicks the checkout button
-- **THEN** a checkout event is emitted (checkout flow handled externally)
+- **WHEN** the user activates the checkout link
+- **THEN** the app navigates to `/carrito` and the drawer closes
 
 ### Requirement: Internationalization
 
@@ -106,3 +90,24 @@ The drawer component SHALL not access browser-only APIs (`window`, `document`, `
 - **WHEN** the component renders on the server
 - **THEN** no runtime errors occur
 - **THEN** animation setup is deferred to the browser via platform checks
+
+### Requirement: Opening survives a slow or failed download
+The drawer is downloaded on demand. While it downloads the web SHALL say so, further activations of the cart button SHALL NOT cancel the opening, and if the download fails it SHALL offer a link to `/carrito`.
+
+#### Scenario: Failed download
+- **WHEN** the drawer cannot be downloaded
+- **THEN** an alert offers the cart page
+
+### Requirement: The drawer respects reduced motion
+With `prefers-reduced-motion: reduce` the drawer SHALL open and close without sliding.
+
+#### Scenario: Reduced motion
+- **WHEN** the visitor prefers reduced motion
+- **THEN** no slide animation runs
+
+### Requirement: The drawer behaves as a dialog
+The open drawer SHALL be exposed as a modal dialog with an accessible name, receive focus, keep it inside, close with Escape and return focus to the control that opened it.
+
+#### Scenario: Escape
+- **WHEN** the drawer is open and the user presses Escape
+- **THEN** it closes and focus returns to the cart button

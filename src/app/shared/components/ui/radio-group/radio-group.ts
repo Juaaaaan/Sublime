@@ -47,6 +47,8 @@ export class RadioGroup {
   name = input<string>(this.uid);
   /** `card` ignora `orientation`: la rejilla la pone la propia variante. */
   variant = input<RadioGroupVariant>('list');
+  /** Variante `list`: cada opcion mide al menos 44px (objetivo tactil). */
+  touch = input<boolean>(false);
 
   /** Plantilla de icono proyectada por quien usa el grupo (solo la variante `card` la pinta). */
   readonly iconTemplate = contentChild(RadioCardIcon);

@@ -126,14 +126,105 @@
     "image_missing": "Sin imagen"
   },
   "cart": {
-    "title": "Tu Carrito",
-    "empty": "Tu carrito está vacío.",
+    "title": "Tu cesta",
+    "empty": "Tu cesta está vacía.",
     "subtotal": "Subtotal",
     "shipping": "Envío",
-    "total": "Total",
+    "total": "Total estimado",
     "checkout": "Proceder al Pago",
-    "remove": "Eliminar",
-    "quantity": "Cant."
+    "remove": "Retirar",
+    "quantity": "Cantidad",
+    "free": "Gratis",
+    "line": {
+      "unitPrice": "{{price}} por unidad",
+      "amount": "Importe",
+      "increase": "Sumar una unidad de {{name}}",
+      "decrease": "Quitar una unidad de {{name}}",
+      "limitStock": "No quedan más unidades disponibles de esta pieza.",
+      "limitCatalogue": "Desde la web se pueden pedir hasta {{max}} unidades de cada pieza."
+    }
+  },
+  "cartPage": {
+    "eyebrow": "Taller artesanal",
+    "title": "Tu cesta de pedido",
+    "lead": "Cada pieza se elabora a mano, con calma. Antes de cerrar el pedido acordamos contigo los detalles por WhatsApp.",
+    "continue": "Seguir explorando",
+    "loading": "Cargando tu cesta…",
+    "empty": {
+      "title": "Tu cesta está vacía.",
+      "text": "Mira las piezas disponibles o las de joyería y añade las que te gusten.",
+      "stock": "Ver el stock",
+      "jewelry": "Ver joyería"
+    },
+    "lines": {
+      "title": "Piezas seleccionadas ({{count}})",
+      "clear": "Vaciar cesta"
+    },
+    "notice": {
+      "title": "Envío gratis a la península en pedidos desde {{threshold}}.",
+      "remaining": "Te faltan {{amount}} para el envío gratis.",
+      "reached": "Tu pedido tiene el envío gratis.",
+      "hand": "La entrega en mano es gratuita: el punto y la hora se acuerdan antes."
+    },
+    "delivery": {
+      "title": "Entrega y total",
+      "label": "Modalidad de entrega",
+      "mainlandHint": "{{fee}}, gratis desde {{threshold}}",
+      "handHint": "Gratuita en {{towns}}. El punto y la hora se acuerdan antes.",
+      "note": "Es una estimación: la disponibilidad y el precio se confirman por WhatsApp."
+    },
+    "announce": {
+      "quantity": "{{name}}: cantidad {{count}}.",
+      "removed": "{{name}} retirada de la cesta.",
+      "cleared": "Cesta vaciada."
+    },
+    "review": {
+      "title": "Hemos revisado tu cesta",
+      "removed": "{{name}} ya no está disponible y la hemos retirado.",
+      "price": "{{name}}: el precio ha cambiado de {{from}} a {{to}}.",
+      "quantity": "{{name}}: la cantidad pasa de {{from}} a {{to}} según las unidades disponibles.",
+      "unavailable": "No hemos podido comprobar los precios. Te los confirmamos por WhatsApp."
+    },
+    "process": {
+      "title": "Cómo sigue tu pedido",
+      "talk": {
+        "title": "Hablamos por WhatsApp",
+        "text": "El botón abre WhatsApp con tu selección ya escrita. Tú decides si la envías."
+      },
+      "agree": {
+        "title": "Acordamos los detalles",
+        "text": "Confirmamos disponibilidad, tiempos y entrega: envío peninsular {{fee}}, gratis desde {{threshold}}, o entrega en mano gratuita en {{towns}}."
+      },
+      "pay": {
+        "title": "Pagas y preparamos tu pedido",
+        "text": "Con todo acordado, abonas el pedido. Empezamos a prepararlo cuando el pago está confirmado."
+      }
+    },
+    "order": {
+      "title": "Tu pedido por WhatsApp",
+      "preview": "Vista previa del mensaje",
+      "button": "Finalizar pedido por WhatsApp",
+      "hint": "WhatsApp se abre en una pestaña nueva con este texto. La web no envía nada y tu cesta se conserva."
+    },
+    "payment": {
+      "title": "Métodos de abono, después de acordar los detalles",
+      "bizum": "Bizum",
+      "revolut": "Revolut",
+      "transfer": "Transferencia bancaria",
+      "note": "En esta web no se cobra nada."
+    },
+    "question": {
+      "text": "¿Dudas sobre una personalización?",
+      "link": "Escríbenos antes"
+    },
+    "draft": {
+      "greeting": "Hola, os escribo desde la web de Sublime para hacer este pedido:",
+      "subtotal": "Subtotal",
+      "delivery": "Entrega",
+      "shipping": "Envío",
+      "total": "Total estimado",
+      "closing": "¿Me confirmáis disponibilidad, tiempos y forma de pago? Gracias."
+    }
   },
   "shipping": {
     "mainland": "Envío peninsular",
@@ -721,6 +812,10 @@
     "jewelry": {
       "title": "Joyería | Sublime",
       "description": "Joyas de resina hechas a mano: pendientes, colgantes, pulseras, ear cuffs y chokers. Pide tu pieza por WhatsApp."
+    },
+    "cart": {
+      "title": "Tu cesta | Sublime",
+      "description": "Revisa las piezas de tu cesta y envía tu pedido a Sublime por WhatsApp."
     }
   }
 }

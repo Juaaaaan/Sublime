@@ -7,11 +7,11 @@
 - [x] 1.4 Revalidación contra el catálogo (precio, máximo, retirada, fallo de lectura). Verificación: spec sin red.
 
 ## 2. Página /carrito
-- [ ] 2.1 Ruta diferida, SEO es/en, estados cargando/vacía/con líneas. Verificación: spec y build.
-- [ ] 2.2 Líneas con cantidad, límites, retirar, vaciar y anuncios. Verificación: spec.
-- [ ] 2.3 Aviso de envío gratis, elección de modalidad y resumen. Verificación: spec en ambos idiomas.
-- [ ] 2.4 `cart-message` y vista previa; enlace de WhatsApp. Verificación: spec (tildes, símbolos, longitud).
-- [ ] 2.5 Proceso, métodos de abono, regla de devoluciones. Verificación: spec; ninguna afirmación de las excluidas.
+- [x] 2.1 Ruta diferida, SEO es/en, estados cargando/vacía/con líneas. Verificación: spec y build.
+- [x] 2.2 Líneas con cantidad, límites, retirar, vaciar y anuncios. Verificación: spec.
+- [x] 2.3 Aviso de envío gratis, elección de modalidad y resumen. Verificación: spec en ambos idiomas.
+- [x] 2.4 `cart-message` y vista previa; enlace de WhatsApp. Verificación: spec (tildes, símbolos, longitud).
+- [x] 2.5 Proceso, métodos de abono, regla de devoluciones. Verificación: spec; ninguna afirmación de las excluidas.
 
 ## 3. Entradas a la cesta
 - [ ] 3.1 `ProductCard` con acción opcional y `/stock` añadiendo con máximo por unidades. Verificación: specs.

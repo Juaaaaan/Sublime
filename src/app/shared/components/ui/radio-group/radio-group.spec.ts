@@ -55,6 +55,16 @@ describe('RadioGroup', () => {
     expect(spy).toHaveBeenCalledWith('uv');
   });
 
+  it('should ask for 44px rows in the list variant only when touch is set', () => {
+    const rows = () => Array.from(fixture.nativeElement.querySelectorAll('label')) as HTMLElement[];
+    expect(rows().some((row) => row.classList.contains('min-h-11'))).toBeFalse();
+
+    fixture.componentRef.setInput('touch', true);
+    fixture.detectChanges();
+
+    expect(rows().every((row) => row.classList.contains('min-h-11'))).toBeTrue();
+  });
+
   it('should mark option as checked when value matches', () => {
     fixture.componentRef.setInput('value', 'epoxy');
     fixture.detectChanges();

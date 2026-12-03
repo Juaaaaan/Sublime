@@ -118,7 +118,7 @@ describe('CartDrawerComponent', () => {
       fixture.detectChanges();
       await fixture.whenStable();
       const el: HTMLElement = fixture.nativeElement;
-      expect(el.textContent).toContain('Tu carrito está vacío.');
+      expect(el.textContent).toContain('Tu cesta está vacía.');
     });
 
     it('should hide checkout button when cart is empty', async () => {
@@ -174,7 +174,7 @@ describe('CartDrawerComponent', () => {
       spyOn(cartService, 'removeItem');
       const el: HTMLElement = fixture.nativeElement;
       const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('.z-50 button'));
-      const removeBtn = buttons.find((b) => b.textContent?.includes('Eliminar'));
+      const removeBtn = buttons.find((b) => b.textContent?.includes('Retirar'));
       removeBtn!.click();
       expect(cartService.removeItem).toHaveBeenCalledWith('p1');
     });

@@ -10,9 +10,9 @@
     "totes": "Tote bags",
     "contact": "Contacto",
     "cart": {
-      "empty": "Carrito de compra",
-      "one": "Carrito, 1 pieza",
-      "many": "Carrito, {{count}} piezas"
+      "empty": "Cesta de la compra",
+      "one": "Cesta, 1 pieza",
+      "many": "Cesta, {{count}} piezas"
     },
     "menu": {
       "open": "Abrir menú",
@@ -150,7 +150,12 @@
       "limitCatalogue": "Llevas {{count}} de «{{name}}», el máximo por pieza desde la web.",
       "view": "Ver la cesta"
     },
-    "shippingNote": "El envío se calcula en la página de la cesta."
+    "shippingNote": "El envío se calcula en la página de la cesta.",
+    "panel": {
+      "loading": "Abriendo tu cesta…",
+      "error": "No hemos podido abrir el panel.",
+      "link": "Ir a la cesta"
+    }
   },
   "cartPage": {
     "eyebrow": "Taller artesanal",

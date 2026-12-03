@@ -150,7 +150,12 @@
       "limitCatalogue": "You have {{count}} of “{{name}}”, the maximum per piece from the website.",
       "view": "View cart"
     },
-    "shippingNote": "Shipping is calculated on the cart page."
+    "shippingNote": "Shipping is calculated on the cart page.",
+    "panel": {
+      "loading": "Opening your cart…",
+      "error": "We could not open the panel.",
+      "link": "Go to your cart"
+    }
   },
   "cartPage": {
     "eyebrow": "Handmade workshop",

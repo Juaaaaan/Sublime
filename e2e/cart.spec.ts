@@ -47,15 +47,13 @@ async function serve(page: Page): Promise<void> {
     }
     return route.fulfill(json([IN_STOCK, MADE]));
   });
-  await page
-    .context()
-    .route('https://wa.me/**', (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: 'text/html',
-        body: '<p>WhatsApp interceptado</p>',
-      }),
-    );
+  await page.context().route('https://wa.me/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/html',
+      body: '<p>WhatsApp interceptado</p>',
+    }),
+  );
 }
 
 function watch(page: Page): string[] {
@@ -65,7 +63,7 @@ function watch(page: Page): string[] {
   return errors;
 }
 
-const cartButton = (page: Page) => page.locator('app-navbar button[aria-label^="Carrito"]');
+const cartButton = (page: Page) => page.locator('app-navbar button[aria-label^="Cesta"]');
 const spaced = (value: string | null) => (value ?? '').replace(/ /g, ' ');
 
 async function seed(page: Page, shipping = 'mainland'): Promise<void> {
@@ -94,14 +92,14 @@ test('add, reload, change the delivery and open the order on WhatsApp', async ({
     `No quedan más unidades de «${IN_STOCK.name}». Llevas 2.`,
   );
   await expect(add).toBeFocused();
-  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Carrito, 2 piezas');
+  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta, 2 piezas');
 
   await page.goto('/joyeria', { waitUntil: 'networkidle' });
   await page.locator('app-jewelry-card').nth(1).getByRole('button').click();
-  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Carrito, 3 piezas');
+  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta, 3 piezas');
 
   await page.reload({ waitUntil: 'networkidle' });
-  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Carrito, 3 piezas');
+  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta, 3 piezas');
 
   await cartButton(page).click();
   await page.getByRole('dialog').getByRole('link', { name: 'Ver la cesta y pedir' }).click();
@@ -135,7 +133,7 @@ test('add, reload, change the delivery and open the order on WhatsApp', async ({
 
   await page.getByRole('button', { name: 'Vaciar cesta' }).click();
   await expect(page.getByRole('heading', { name: 'Tu cesta está vacía.' })).toBeFocused();
-  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Carrito de compra');
+  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta de la compra');
   await page.getByRole('button', { name: 'Deshacer' }).click();
   await expect(page.locator('app-cart-line')).toHaveCount(2);
   await expect(page.getByRole('heading', { name: /Piezas seleccionadas/ })).toBeFocused();
@@ -220,6 +218,37 @@ for (const width of [1440, 390, 320]) {
     expect(measure.h1).toBe(1);
     expect(measure.short, 'controles de menos de 44px').toEqual([]);
     for (const name of measure.names) expect(name, 'ancho del nombre').toBeGreaterThanOrEqual(170);
+  });
+}
+
+for (const route of ['/stock', '/joyeria']) {
+  test(`the add notice on ${route} at 390px covers neither the footer nor the focus`, async ({
+    page,
+  }) => {
+    await serve(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(route, { waitUntil: 'networkidle' });
+    const add = page.getByRole('button', { name: /Añadir a la cesta/ }).last();
+    await add.focus();
+    await page.keyboard.press('Enter');
+    const notice = page.locator('app-cart-notice > div');
+    await expect(notice).toContainText('añadida a la cesta');
+    await expect(add).toBeFocused();
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const box = document.querySelector('app-cart-notice > div')!.getBoundingClientRect();
+          return box.top - document.querySelector('app-footer')!.getBoundingClientRect().bottom;
+        }),
+      )
+      .toBeGreaterThanOrEqual(0);
+
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('cart-feedback')).toHaveText('');
+    await expect(add).toBeFocused();
+    expect(await page.evaluate(() => document.body.style.paddingBottom)).toBe('');
   });
 }
 

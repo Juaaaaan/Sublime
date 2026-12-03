@@ -1,6 +1,11 @@
 import { provideZonelessChangeDetection } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import {
+  ComponentFixture,
+  DeferBlockBehavior,
+  DeferBlockState,
+  TestBed,
+} from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
 import { LayoutComponent } from './layout';
@@ -60,24 +65,23 @@ describe('LayoutComponent', () => {
     expect(drawer()).toBeNull();
   });
 
-  it('toggleCart opens and closes the cart and updates child isOpen', async () => {
-    // open
-    component.toggleCart();
+  it('openCart opens the cart, stays open on a second click and follows the drawer', async () => {
+    component.openCart();
+    component.openCart();
     await settle();
     expect(component.cartOpen()).toBeTrue();
 
     const drawerCmp = drawer().componentInstance as CartDrawerComponent;
     expect(drawerCmp.isOpen()).toBeTrue();
 
-    // close
-    component.toggleCart();
+    component.cartOpen.set(false);
     await settle();
     expect(component.cartOpen()).toBeFalse();
     expect(drawerCmp.isOpen()).toBeFalse();
   });
 
   it('should close the layout state when the drawer closes itself', async () => {
-    component.toggleCart();
+    component.openCart();
     await settle();
 
     (drawer().componentInstance as CartDrawerComponent).isOpen.set(false);
@@ -89,7 +93,7 @@ describe('LayoutComponent', () => {
   /**
    * La cadena completa con un click real, sin espias ni llamadas al metodo: el boton del
    * carrito de la cabecera —localizado por su icono, no por su etiqueta, que es traducida—
-   * abre el cajon. Los otros casos emiten el `output` o llaman a `toggleCart()` a mano, asi
+   * abre el cajon. Los otros casos emiten el `output` o llaman a `openCart()` a mano, asi
    * que ninguno comprueba que el boton del marcado sigue conectado a la salida.
    */
   it('clicking the cart button in the real navbar opens the drawer', async () => {
@@ -111,12 +115,52 @@ describe('LayoutComponent', () => {
     expect(drawerCmp.isOpen()).toBeTrue();
   });
 
-  it('navbar cartClick output triggers toggleCart', () => {
-    const spy = spyOn(component, 'toggleCart');
+  it('navbar cartClick output triggers openCart', () => {
+    const spy = spyOn(component, 'openCart');
     const navDebug = fixture.debugElement.query(By.directive(NavbarComponent));
     const navCmp = navDebug.componentInstance;
     // simulate navbar emitting the cartClick output
     navCmp.cartClick.emit();
     expect(spy).toHaveBeenCalled();
+  });
+
+  describe('while the drawer downloads', () => {
+    async function mountDeferred(state: DeferBlockState) {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [LayoutComponent, TranslocoTestingModule.forRoot(translocoOptions)],
+        providers: [provideZonelessChangeDetection(), provideRouter([]), provideNoopAnimations()],
+        deferBlockBehavior: DeferBlockBehavior.Manual,
+      });
+      const other = TestBed.createComponent(LayoutComponent);
+      await other.whenStable();
+      other.componentInstance.openCart();
+      const [block] = await other.getDeferBlocks();
+      await block.render(state);
+      await other.whenStable();
+      return { other, el: other.nativeElement as HTMLElement };
+    }
+
+    it('should say it is loading', async () => {
+      const { el } = await mountDeferred(DeferBlockState.Loading);
+
+      const said = Array.from(el.querySelectorAll('[role="status"]'), (n) => n.textContent!.trim());
+      expect(said).toContain('Abriendo tu cesta…');
+    });
+
+    it('should offer the cart page when the download fails', async () => {
+      const { other, el } = await mountDeferred(DeferBlockState.Error);
+      const alert = el.querySelector('[role="alert"]')!;
+      expect(alert.textContent).toContain('No hemos podido abrir el panel.');
+      const link = alert.querySelector('a')!;
+      expect(link.getAttribute('href')).toBe('/carrito');
+
+      spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+      link.click();
+      await other.whenStable();
+
+      expect(other.componentInstance.cartOpen()).toBeFalse();
+      expect(el.querySelector('[role="alert"]')).toBeNull();
+    });
   });
 });

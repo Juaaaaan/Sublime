@@ -6,6 +6,7 @@ import {
   inject,
   model,
   PLATFORM_ID,
+  signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -39,6 +40,16 @@ export class CartDrawerComponent {
 
   readonly isOpen = model(false);
 
+  /** Ultimo cambio hecho en el panel, para su region viva: fuera del dialogo todo esta inerte. */
+  readonly announcement = signal<{ key: string; params: Record<string, string | number> } | null>(
+    null,
+  );
+
+  /** Con movimiento reducido el panel entra y sale sin deslizarse. Solo se lee en navegador. */
+  protected readonly reducedMotion =
+    isPlatformBrowser(this.platformId) &&
+    this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches === true;
+
   private readonly scrollLock = isPlatformBrowser(this.platformId)
     ? effect(() => {
         this.document.body.style.overflow = this.isOpen() ? 'hidden' : '';
@@ -48,6 +59,7 @@ export class CartDrawerComponent {
   close(dialog: HTMLDialogElement): void {
     // Cerrar antes de quitarlo del DOM es lo que devuelve el foco a quien lo abrio.
     dialog.close();
+    this.announcement.set(null);
     this.isOpen.set(false);
   }
 
@@ -71,22 +83,25 @@ export class CartDrawerComponent {
   }
 
   increment(item: CartItem): void {
-    if (item.quantity < item.max) {
-      this.cartService.updateQuantity(item.product.id, item.quantity + 1);
-    }
+    if (item.quantity < item.max) this.setQuantity(item, item.quantity + 1);
   }
 
-  decrement(item: CartItem, fallback: HTMLElement): void {
-    if (item.quantity <= 1) {
-      this.remove(item.product.id, fallback);
-    } else {
-      this.cartService.updateQuantity(item.product.id, item.quantity - 1);
-    }
+  /** En uno no hace nada: solo «Retirar» borra la linea. */
+  decrement(item: CartItem): void {
+    if (item.quantity > 1) this.setQuantity(item, item.quantity - 1);
   }
 
-  remove(productId: string, fallback: HTMLElement): void {
+  remove(item: CartItem, fallback: HTMLElement): void {
     // El control pulsado va a desaparecer: el foco pasa antes al boton de cerrar.
     fallback.focus();
-    this.cartService.removeItem(productId);
+    const { id, name } = item.product;
+    this.cartService.removeItem(id);
+    this.announcement.set({ key: 'cartPage.announce.removed', params: { name } });
+  }
+
+  private setQuantity(item: CartItem, quantity: number): void {
+    const { id, name } = item.product;
+    this.cartService.updateQuantity(id, quantity);
+    this.announcement.set({ key: 'cartPage.announce.quantity', params: { name, count: quantity } });
   }
 }

@@ -226,16 +226,60 @@ describe('CartDrawerComponent', () => {
       expect(cartService.itemCount()).toBe(10);
     });
 
-    for (const control of ['decrease', 'remove']) {
-      it(`should remove the line with ${control} and keep the focus in the dialog`, async () => {
-        q(`[data-testid="${control}"]`).focus();
-        q(`[data-testid="${control}"]`).click();
-        await settle();
+    const status = () => clean(q<HTMLElement>('[data-testid="drawer-status"]'));
 
-        expect(cartService.items().length).toBe(0);
-        expect(document.activeElement).toBe(q('[data-testid="close"]'));
-      });
-    }
+    it('should not remove the line with decrease at one', async () => {
+      const decrease = q('[data-testid="decrease"]');
+      expect(decrease.getAttribute('aria-disabled')).toBe('true');
+
+      decrease.click();
+      await settle();
+
+      expect(cartService.itemCount()).toBe(1);
+      expect(status()).toBe('');
+    });
+
+    it('should remove the line only with remove, announce it and keep the focus in', async () => {
+      q('[data-testid="remove"]').focus();
+      q('[data-testid="remove"]').click();
+      await settle();
+
+      expect(cartService.items().length).toBe(0);
+      expect(status()).toBe('Ethereal Ring retirada de la cesta.');
+      expect(q('[data-testid="drawer-status"]').closest('dialog')).toBeTruthy();
+      expect(document.activeElement).toBe(q('[data-testid="close"]'));
+    });
+
+    it('should announce a new quantity, and forget it once closed', async () => {
+      q('[data-testid="increase"]').click();
+      await settle();
+      expect(status()).toBe('Ethereal Ring: cantidad 2.');
+
+      q('[data-testid="close"]').click();
+      await settle();
+      component.isOpen.set(true);
+      await settle();
+
+      expect(status()).toBe('');
+    });
+
+    it('should show why it cannot raise further, tied to the button', async () => {
+      const increase = () => q('[data-testid="increase"]');
+      expect(increase().hasAttribute('aria-describedby')).toBeFalse();
+
+      cartService.updateQuantity('p1', 10);
+      await settle();
+
+      const reason = el().querySelector(`#${increase().getAttribute('aria-describedby')}`)!;
+      expect(clean(reason)).toBe('Desde la web se pueden pedir hasta 10 unidades de cada pieza.');
+    });
+
+    it('should explain the limit of a stock line', async () => {
+      cartService.addStockItem(mockProduct2, 1);
+      await settle();
+
+      expect(el().textContent).toContain('No quedan más unidades disponibles de esta pieza.');
+    });
 
     it('should name the controls after the piece', () => {
       expect(q('[data-testid="increase"]').getAttribute('aria-label')).toBe(
@@ -243,5 +287,24 @@ describe('CartDrawerComponent', () => {
       );
       expect(clean(q('[data-testid="remove"]'))).toBe('Retirar Ethereal Ring');
     });
+  });
+
+  describe('reduced motion', () => {
+    for (const reduce of [true, false]) {
+      it(`should ${reduce ? 'disable' : 'keep'} the slide`, async () => {
+        const real = window.matchMedia.bind(window);
+        spyOn(window, 'matchMedia').and.callFake((query: string) =>
+          query.includes('reduced-motion') ? ({ matches: reduce } as MediaQueryList) : real(query),
+        );
+        const other = TestBed.createComponent(CartDrawerComponent);
+        other.componentRef.setInput('isOpen', true);
+        other.detectChanges();
+        await other.whenStable();
+
+        const wrapper = (other.nativeElement as HTMLElement).firstElementChild!;
+        expect(wrapper.classList.contains('ng-animate-disabled')).toBe(reduce);
+        other.destroy();
+      });
+    }
   });
 });

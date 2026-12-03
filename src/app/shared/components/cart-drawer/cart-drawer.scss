@@ -1,7 +1,9 @@
 // `close()` ocultaria el dialogo al instante y la salida de `slideDrawer` no se veria: `display`
 // y la capa superior esperan lo que dura la animacion.
-dialog {
-  transition:
-    display 300ms allow-discrete,
-    overlay 300ms allow-discrete;
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transition:
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
 }

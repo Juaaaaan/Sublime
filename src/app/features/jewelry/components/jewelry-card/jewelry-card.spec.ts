@@ -194,6 +194,12 @@ describe('JewelryCard', () => {
       expect(link().classList).toContain('whitespace-nowrap');
     });
 
+    it('should keep the shared focus ring on the order link', () => {
+      expect(link().classList).toContain('focus-visible:outline-2');
+      expect(link().classList).toContain('focus-visible:outline-primary');
+      expect(link().classList).not.toContain('outline-none');
+    });
+
     it('should sit at the foot of a full-height card', () => {
       render(PIECE);
 

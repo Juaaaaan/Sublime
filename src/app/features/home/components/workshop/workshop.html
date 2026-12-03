@@ -32,7 +32,9 @@
 
   <div class="mt-lg flex flex-col items-center justify-center gap-sm sm:flex-row sm:items-stretch">
     @for (cta of ctas; track cta.route) {
-      <a [routerLink]="cta.route" [class]="cta.classes">{{ cta.labelKey | transloco }}</a>
+      <a appButton size="frame" [variant]="cta.variant" [routerLink]="cta.route">{{
+        cta.labelKey | transloco
+      }}</a>
     }
   </div>
 </section>

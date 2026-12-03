@@ -2,11 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import {
-  HERO_CTA_PRIMARY_CLASSES,
-  HERO_CTA_SECONDARY_CLASSES,
-  HERO_STATS,
-} from '../../consts/hero.const';
+import { ButtonLinkDirective } from '../../../../shared/components/ui/button/button-link';
+import { HERO_STATS } from '../../consts/hero.const';
 
 /**
  * Hero de la portada: seccion 1 del frame **WEB** `09d998926bb6412db558fd5451572a06` (tabla
@@ -27,7 +24,7 @@ import {
  */
 @Component({
   selector: 'app-hero',
-  imports: [NgOptimizedImage, RouterLink, TranslocoPipe],
+  imports: [ButtonLinkDirective, NgOptimizedImage, RouterLink, TranslocoPipe],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,7 +36,4 @@ export class Hero {
    * no la plantilla.
    */
   readonly stats = HERO_STATS;
-
-  readonly primaryCtaClasses = HERO_CTA_PRIMARY_CLASSES;
-  readonly secondaryCtaClasses = HERO_CTA_SECONDARY_CLASSES;
 }

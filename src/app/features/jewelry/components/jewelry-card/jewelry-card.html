@@ -38,11 +38,18 @@
 
     <p class="pb-sm text-body-md font-semibold text-deep-moss">{{ priceLabel() }}</p>
 
+    <!--
+      `narrow` (16px laterales) y `whitespace-nowrap`: con los 32px de `md` «Pedir por
+      WhatsApp» no cabe en los 232px interiores de la tarjeta a 1280px y se partia en dos
+      lineas. `min-h-11` fija los 44px aunque cambie el interlineado.
+    -->
     <a
+      appButton
+      size="narrow"
+      class="mt-auto min-h-11 whitespace-nowrap"
       [href]="orderUrl()"
       target="_blank"
       rel="noopener noreferrer"
-      [class]="ctaClasses + ' mt-auto'"
     >
       {{ 'jewelry.card.order' | transloco
       }}<span class="sr-only">: {{ piece().name }} {{ 'jewelry.newTab' | transloco }}</span>

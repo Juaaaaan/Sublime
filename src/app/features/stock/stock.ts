@@ -13,8 +13,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { ProductsService } from '../../core/services/products/products.service';
 import { ProductCard } from '../../shared/components/product-card/product-card';
+import { ButtonLinkDirective } from '../../shared/components/ui/button/button-link';
 import { StockItem } from '../../shared/models/products/products.model';
-import { STOCK_CTA_CLASSES } from './consts/stock-cta.const';
 
 /** Estados **excluyentes** de la estanteria. */
 export type StockState = 'loading' | 'ready' | 'error';
@@ -26,7 +26,7 @@ export type StockState = 'loading' | 'ready' | 'error';
  */
 @Component({
   selector: 'app-stock',
-  imports: [NgOptimizedImage, ProductCard, RouterLink, TranslocoPipe],
+  imports: [ButtonLinkDirective, NgOptimizedImage, ProductCard, RouterLink, TranslocoPipe],
   templateUrl: './stock.html',
   styleUrl: './stock.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,8 +36,6 @@ export class Stock implements OnInit {
 
   /** Tarjetas con imagen prioritaria: la primera fila de escritorio. */
   readonly priorityCount = 4;
-
-  protected readonly ctaClasses = STOCK_CTA_CLASSES;
 
   readonly items = signal<readonly StockItem[]>([]);
   readonly state = signal<StockState>('loading');

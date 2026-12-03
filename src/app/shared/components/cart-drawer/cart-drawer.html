@@ -130,11 +130,7 @@
             {{ 'cart.shipping' | transloco }}
           </span>
           <span class="text-body-md font-sans text-on-surface">
-            @if (shippingCost() !== null) {
-              {{ shippingCost() | currency: 'EUR' }}
-            } @else {
-              {{ 'cart.selectShipping' | transloco }}
-            }
+            {{ shippingCost() | currency: 'EUR' }}
           </span>
         </div>
         <div class="flex justify-between pt-xs border-t border-outline-variant">

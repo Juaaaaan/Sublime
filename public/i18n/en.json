@@ -130,16 +130,14 @@
     "empty": "Your cart is empty.",
     "subtotal": "Subtotal",
     "shipping": "Shipping",
-    "selectShipping": "Select shipping",
     "total": "Total",
     "checkout": "Proceed to Checkout",
     "remove": "Remove",
     "quantity": "Qty"
   },
   "shipping": {
-    "ordinary": "Standard mail",
-    "certified": "Certified mail",
-    "pickup": "In-person pickup"
+    "mainland": "Mainland shipping",
+    "hand": "Hand delivery"
   },
   "collections": {
     "title_section": {

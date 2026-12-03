@@ -43,23 +43,25 @@ describe('ShippingSection', () => {
       expect(text()).not.toContain('3,99');
     });
 
-    it('should say the hand delivery is arranged first, and name no place', () => {
-      expect(normalized()).toContain('acordando contigo el punto y el horario');
-      expect(el().querySelectorAll('strong').length).toBe(0);
-      expect(normalized()).not.toMatch(/madrid|perales|tielmes|morata|arganda/i);
+    it('should name the four towns and say the place and time are agreed first', () => {
+      expect(normalized()).toContain(
+        'acordando contigo el punto y el horario en Perales de Tajuña, Tielmes, Morata de Tajuña y Arganda del Rey.',
+      );
+      expect(normalized()).toContain('Se coordina antes');
+      expect(normalized()).not.toMatch(/madrid/i);
     });
 
-    it('should not promise free hand delivery while no zone is confirmed', async () => {
-      expect(normalized()).toContain('Entrega en mano A convenir');
-      expect(normalized()).not.toMatch(/gratuit|sin coste/i);
-
+    it('should name the same four towns in English', async () => {
       TestBed.inject(TranslocoService).setActiveLang('en');
       await fixture.whenStable();
-      expect(normalized()).toContain('Hand delivery To be arranged');
-      expect(normalized()).not.toMatch(/free hand|no charge/i);
+
+      expect(normalized()).toContain(
+        'agreeing the place and time with you in Perales de Tajuña, Tielmes, Morata de Tajuña, and Arganda del Rey.',
+      );
+      expect(normalized()).toContain('Arranged beforehand');
     });
 
-    it('should paint the towns in bold only when the data holds some', async () => {
+    it('should paint in bold the towns it is given, and none when there are none', async () => {
       fixture.componentRef.setInput('towns', ['Alpha', 'Beta', 'Gamma']);
       await fixture.whenStable();
 
@@ -70,6 +72,7 @@ describe('ShippingSection', () => {
       fixture.componentRef.setInput('towns', []);
       await fixture.whenStable();
       expect(el().querySelector('strong')).toBeNull();
+      expect(normalized()).toContain('acordando contigo el punto y el horario.');
     });
 
     it('should state the rule for custom pieces', () => {

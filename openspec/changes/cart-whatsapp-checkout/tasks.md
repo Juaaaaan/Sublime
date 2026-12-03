@@ -1,10 +1,10 @@
 # Tasks
 
 ## 1. Datos y servicios
-- [ ] 1.1 `shared/consts/shipping/`: tarifa, umbral, municipios y `formatEuro`; Cuidados los importa y pinta los municipios (es/en). Verificación: specs de Cuidados en verde.
-- [ ] 1.2 `ShippingService` y modelo: `mainland`/`hand`, 3,99 € y gratis desde 45 € (límites 44,99 y 45). Verificación: spec.
-- [ ] 1.3 `CartService`: máximo por línea, vaciar, persistencia segura en SSR, descarte de datos corruptos. Verificación: spec.
-- [ ] 1.4 Revalidación contra el catálogo (precio, máximo, retirada, fallo de lectura). Verificación: spec sin red.
+- [x] 1.1 `shared/consts/shipping/`: tarifa, umbral, municipios y `formatEuro`; Cuidados los importa y pinta los municipios (es/en). Verificación: specs de Cuidados en verde.
+- [x] 1.2 `ShippingService` y modelo: `mainland`/`hand`, 3,99 € y gratis desde 45 € (límites 44,99 y 45). Verificación: spec.
+- [x] 1.3 `CartService`: máximo por línea, vaciar, persistencia segura en SSR, descarte de datos corruptos. Verificación: spec.
+- [x] 1.4 Revalidación contra el catálogo (precio, máximo, retirada, fallo de lectura). Verificación: spec sin red.
 
 ## 2. Página /carrito
 - [ ] 2.1 Ruta diferida, SEO es/en, estados cargando/vacía/con líneas. Verificación: spec y build.

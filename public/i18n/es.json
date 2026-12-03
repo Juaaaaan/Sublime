@@ -130,16 +130,14 @@
     "empty": "Tu carrito está vacío.",
     "subtotal": "Subtotal",
     "shipping": "Envío",
-    "selectShipping": "Seleccionar envío",
     "total": "Total",
     "checkout": "Proceder al Pago",
     "remove": "Eliminar",
     "quantity": "Cant."
   },
   "shipping": {
-    "ordinary": "Correo ordinario",
-    "certified": "Correo certificado",
-    "pickup": "Recogida en persona"
+    "mainland": "Envío peninsular",
+    "hand": "Entrega en mano"
   },
   "collections": {
     "title_section": {

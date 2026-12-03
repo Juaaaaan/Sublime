@@ -13,6 +13,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { CartService } from '../../../core/services/cart/cart.service';
 import { ShippingService } from '../../../core/services/shipping/shipping.service';
 import { ShippingMethod } from '../../models/shipping/shipping.model';
+import { roundToCents } from '../../consts/shipping/shipping.const';
 import { slideDrawer } from '../../animations/slide-drawer.animation';
 
 @Component({
@@ -31,16 +32,13 @@ export class CartDrawerComponent {
   readonly isOpen = model(false);
   readonly checkout = output<void>();
 
-  readonly shippingCost = computed(() => {
-    const method = this.cartService.shipping();
-    if (!method) return null;
-    return this.shippingService.calculateCost(method, this.cartService.total());
-  });
+  readonly shippingCost = computed(() =>
+    this.shippingService.calculateCost(this.cartService.shipping(), this.cartService.total()),
+  );
 
-  readonly grandTotal = computed(() => {
-    const shipping = this.shippingCost();
-    return this.cartService.total() + (shipping ?? 0);
-  });
+  readonly grandTotal = computed(() =>
+    roundToCents(this.cartService.total() + this.shippingCost()),
+  );
 
   private readonly scrollLock = isPlatformBrowser(this.platformId)
     ? effect(() => {

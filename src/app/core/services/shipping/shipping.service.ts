@@ -1,24 +1,28 @@
 import { Injectable } from '@angular/core';
+import {
+  FREE_SHIPPING_FROM_EUR,
+  SHIPPING_FEE_EUR,
+  roundToCents,
+} from '../../../shared/consts/shipping/shipping.const';
 import { ShippingMethod, ShippingOption } from '../../../shared/models/shipping/shipping.model';
 
 @Injectable({ providedIn: 'root' })
 export class ShippingService {
-  readonly FREE_SHIPPING_THRESHOLD = 80;
-
-  readonly options: ShippingOption[] = [
-    { method: 'ordinary', label: 'shipping.ordinary', price: 4.5, estimatedDays: '5-7' },
-    { method: 'certified', label: 'shipping.certified', price: 7.5, estimatedDays: '2-3' },
-    { method: 'pickup', label: 'shipping.pickup', price: 0, estimatedDays: '1' },
+  readonly options: readonly ShippingOption[] = [
+    { method: 'mainland', label: 'shipping.mainland', price: SHIPPING_FEE_EUR },
+    { method: 'hand', label: 'shipping.hand', price: 0 },
   ];
 
+  /** Coste del envio: la entrega en mano es gratuita y la peninsular lo es desde el umbral. */
   calculateCost(method: ShippingMethod, subtotal: number): number {
-    if (method === 'pickup') {
+    if (method === 'hand' || this.remainingForFreeShipping(subtotal) === 0) {
       return 0;
     }
-    if (subtotal >= this.FREE_SHIPPING_THRESHOLD) {
-      return 0;
-    }
-    const option = this.options.find((o) => o.method === method);
-    return option?.price ?? 0;
+    return SHIPPING_FEE_EUR;
+  }
+
+  /** Euros que faltan para que el envio peninsular sea gratuito; `0` si ya lo es. */
+  remainingForFreeShipping(subtotal: number): number {
+    return Math.max(0, roundToCents(FREE_SHIPPING_FROM_EUR - subtotal));
   }
 }

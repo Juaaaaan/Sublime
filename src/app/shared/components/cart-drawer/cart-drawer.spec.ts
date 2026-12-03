@@ -5,6 +5,7 @@ import { TranslocoTestingModule } from '@jsverse/transloco';
 import { TRANSLOCO_CONST_CONFIG } from '../../consts/translations/transloco.const';
 import { CartDrawerComponent } from './cart-drawer';
 import { CartService } from '../../../core/services/cart/cart.service';
+import { CART_STORAGE_KEY } from '../../consts/cart/cart.const';
 import { Product } from '../../models/products/products.model';
 
 const mockProduct: Product = {
@@ -39,6 +40,8 @@ describe('CartDrawerComponent', () => {
   let cartService: CartService;
 
   beforeEach(async () => {
+    localStorage.removeItem(CART_STORAGE_KEY);
+
     await TestBed.configureTestingModule({
       imports: [CartDrawerComponent, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
       providers: [provideZonelessChangeDetection(), provideNoopAnimations()],
@@ -52,6 +55,7 @@ describe('CartDrawerComponent', () => {
 
   afterEach(() => {
     cartService.clear();
+    localStorage.removeItem(CART_STORAGE_KEY);
   });
 
   it('should create', () => {
@@ -183,17 +187,29 @@ describe('CartDrawerComponent', () => {
       expect(cartService.total()).toBe(65);
     });
 
-    it('should compute grand total with shipping', () => {
+    it('should compute grand total with mainland shipping by default', () => {
       cartService.addItem(mockProduct);
-      cartService.setShipping('ordinary');
-      expect(component.shippingCost()).toBe(4.5);
-      expect(component.grandTotal()).toBe(29.5);
+      expect(component.shippingCost()).toBe(3.99);
+      expect(component.grandTotal()).toBe(28.99);
     });
 
-    it('should show null shipping cost when no method selected', () => {
+    it('should add nothing for hand delivery', () => {
       cartService.addItem(mockProduct);
-      expect(component.shippingCost()).toBeNull();
+      cartService.setShipping('hand');
+      expect(component.shippingCost()).toBe(0);
       expect(component.grandTotal()).toBe(25);
+    });
+
+    it('should select the shipping method from the radio buttons', async () => {
+      cartService.addItem(mockProduct);
+      fixture.componentRef.setInput('isOpen', true);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const el: HTMLElement = fixture.nativeElement;
+      const radios = el.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+      expect(radios.length).toBe(2);
+      radios[1].dispatchEvent(new Event('change'));
+      expect(cartService.shipping()).toBe('hand');
     });
   });
 

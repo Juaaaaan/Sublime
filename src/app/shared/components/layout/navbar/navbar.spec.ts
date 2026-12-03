@@ -5,6 +5,7 @@ import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { routes as appRoutes } from '../../../../app.routes';
 import { CartService } from '../../../../core/services/cart/cart.service';
+import { CART_STORAGE_KEY } from '../../../consts/cart/cart.const';
 import { LINKS_NAVBAR } from '../../../consts/nav/navbar.const';
 import { LANG_STORAGE_KEY } from '../../../consts/translations/language.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../../consts/translations/transloco.const';
@@ -90,6 +91,7 @@ describe('NavbarComponent', () => {
 
   beforeEach(async () => {
     localStorage.removeItem(LANG_STORAGE_KEY);
+    localStorage.removeItem(CART_STORAGE_KEY);
 
     await TestBed.configureTestingModule({
       imports: [NavbarComponent, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
@@ -107,6 +109,7 @@ describe('NavbarComponent', () => {
 
   afterEach(() => {
     localStorage.removeItem(LANG_STORAGE_KEY);
+    localStorage.removeItem(CART_STORAGE_KEY);
     TestBed.resetTestingModule();
   });
 

@@ -190,7 +190,7 @@ test.describe('/cuidados: iconos decorativos y tarjetas sin huecos', () => {
   });
 
   for (const locale of ['es-ES', 'en-US']) {
-    test(`con HAND_DELIVERY_TOWNS vacio la tarjeta de entrega en mano no queda vacia ni rota (${locale})`, async ({
+    test(`la tarjeta de entrega en mano nombra los cuatro municipios sin quedar rota (${locale})`, async ({
       browser,
     }) => {
       const context = await browser.newContext({ locale });
@@ -215,8 +215,12 @@ test.describe('/cuidados: iconos decorativos y tarjetas sin huecos', () => {
       // Cifra, texto y pie: tres parrafos con contenido, sin ninguno vacio.
       expect(card.paragraphs).toHaveLength(3);
       expect(card.paragraphs.every((p) => p.length > 3)).toBe(true);
-      // Sin municipios no hay lista en negrita, ni un hueco entre «en » y «.».
-      expect(card.strong).toBe(0);
+      // La lista en negrita y la gratuidad (change `cart-whatsapp-checkout`), sin huecos raros.
+      expect(card.strong).toBe(1);
+      for (const town of ['Perales de Tajuña', 'Tielmes', 'Morata de Tajuña', 'Arganda del Rey']) {
+        expect(card.paragraphs[1]).toContain(town);
+      }
+      expect(card.paragraphs[1]).toMatch(/gratuita|free/i);
       expect(card.paragraphs[1]).not.toMatch(/ \.$|\s{2,}/);
       expect(card.height).toBeGreaterThan(100);
       expect(card.overflowX).toBe(false);

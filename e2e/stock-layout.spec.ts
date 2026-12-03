@@ -65,6 +65,10 @@ function measure(page: Page) {
       cardInteractive: document.querySelectorAll(
         'app-stock app-product-card :is(a, button, [tabindex])',
       ).length,
+      addHeights: Array.from(
+        document.querySelectorAll('app-stock app-product-card button'),
+        (b) => rect(b).height,
+      ),
       bandHeight: rect(q('app-stock section a')).height,
       pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
       h1Count: document.querySelectorAll('h1').length,
@@ -88,7 +92,10 @@ for (const [width, cols] of [
     expect(m.pageOverflow, 'desplazamiento horizontal').toBeLessThanOrEqual(0);
     // Exactamente 44: el CTA es un ancla con las clases del primitivo, no un boton.
     expect(m.bandHeight, 'alto del enlace de la banda').toBeCloseTo(44, 0);
-    expect(m.cardInteractive, 'las tarjetas no son interactivas').toBe(0);
+    // La unica accion de cada tarjeta es «Anadir a la cesta» (change `cart-whatsapp-checkout`).
+    expect(m.cardInteractive, 'una accion por tarjeta').toBe(UNITS.length);
+    expect(m.addHeights.length).toBe(UNITS.length);
+    for (const h of m.addHeights) expect(h, 'alto de «Añadir a la cesta»').toBeCloseTo(44, 0);
     expect(m.h1Count).toBe(1);
 
     if (width === 1440) {
@@ -153,7 +160,7 @@ for (const width of [1440, 1024, 390]) {
   });
 }
 
-test('/stock tabs straight to the band link and shows a visible focus ring', async ({ page }) => {
+test('/stock tabs through the add buttons to the band link with a visible focus ring', async ({ page }) => {
   await open(page, 1440);
   const seen: { kind: string; style: string; width: number }[] = [];
   for (let i = 0; i < 80; i++) {
@@ -170,12 +177,14 @@ test('/stock tabs straight to the band link and shows a visible focus ring', asy
     });
     if (info) seen.push(info);
   }
-  expect(seen.filter((s) => s.kind === 'card'), 'las tarjetas no reciben foco').toEqual([]);
-  expect([...new Set(seen.map((s) => s.kind))], 'un unico enlace en la pagina: la banda').toEqual([
+  expect([...new Set(seen.map((s) => s.kind))], 'tarjetas y, despues, la banda').toEqual([
+    'card',
     'band:/personaliza',
   ]);
-  expect(seen[0].style, 'anillo de la banda').not.toBe('none');
-  expect(seen[0].width, 'grosor del anillo').toBeGreaterThanOrEqual(2);
+  for (const stop of seen) {
+    expect(stop.style, `anillo de ${stop.kind}`).not.toBe('none');
+    expect(stop.width, `grosor del anillo de ${stop.kind}`).toBeGreaterThanOrEqual(2);
+  }
 });
 
 test('/stock keeps the header, error alert and band when the read fails', async ({ page }) => {

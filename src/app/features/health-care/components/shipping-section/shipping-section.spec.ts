@@ -43,9 +43,9 @@ describe('ShippingSection', () => {
       expect(text()).not.toContain('3,99');
     });
 
-    it('should name the four towns and say the place and time are agreed first', () => {
+    it('should name the four towns as free and say the place and time are agreed first', () => {
       expect(normalized()).toContain(
-        'acordando contigo el punto y el horario en Perales de Tajuña, Tielmes, Morata de Tajuña y Arganda del Rey.',
+        'recogida en mano gratuita, acordando contigo el punto y el horario en Perales de Tajuña, Tielmes, Morata de Tajuña y Arganda del Rey.',
       );
       expect(normalized()).toContain('Se coordina antes');
       expect(normalized()).not.toMatch(/madrid/i);
@@ -56,7 +56,7 @@ describe('ShippingSection', () => {
       await fixture.whenStable();
 
       expect(normalized()).toContain(
-        'agreeing the place and time with you in Perales de Tajuña, Tielmes, Morata de Tajuña, and Arganda del Rey.',
+        'Free hand delivery or pick-up, at an agreed place and time in Perales de Tajuña, Tielmes, Morata de Tajuña, and Arganda del Rey.',
       );
       expect(normalized()).toContain('Arranged beforehand');
     });

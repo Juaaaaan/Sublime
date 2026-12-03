@@ -99,7 +99,7 @@ Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 | El chip accionable no tiene hover: en táctil no se distingue de una etiqueta estática | Change que lo adopte (3 o 5) |
 | ~~Copias de la tarjeta de producto y de las clases del CTA-ancla~~ **Resuelto**: foto compartida en `app-card-media` (#59) y directiva `a[appButton]` (2026-12-03, `refactor/button-anchor`) | — |
 | El chip `app-chip` mide 24 px de alto: cumple SC 2.5.8 pero no los 44 px recomendados en táctil | Change 15 (móvil) |
-| `contact.html:55-75` tiene un aviso a mano que debería ser `app-callout` | Change 7 o 10 |
+| ~~`contact.html:55-75` tiene un aviso a mano que debería ser `app-callout`~~ **Resuelto**: `contact.html` ya usa `app-callout` (comprobado en el change 7) | — |
 | Áreas táctiles por debajo de 44px: botón `sm` (28px) y fila de opción de radio (~20px) | Change 15 (móvil) |
 | `/contacto` mezcla idiomas: H1 «Let's connect» sobre formulario en español | Decisión D2 |
 
@@ -171,6 +171,14 @@ pero son voz de marca y deberían leerse antes de publicarse:
 | `care.*` (es y en), change 9 | `/cuidados`, rama `feat/care-times-update`. Incluye `care.hero.lead_times` («Plazos orientativos: empiezan a contar cuando hablamos y confirmas el pago»), **frase redactada por el developer, no por el frame**, igual que las de entrega en mano («A convenir»), `shipping.mainland.text` y los consejos de cuidado. **Sin verificar y publicados como hechos**: plazos de fabricación 3-5 / 2-4 / 2-3 días laborables y 7 de tope, envío de 24-72 h, tarifa 3,99 € gratis desde 45 € (números en `consts/`, no en las cadenas), curado de 48 h en `lines.resin.detail`, «acero inoxidable» y la existencia de la línea de alambre. **La fila de devoluciones** (`care.shipping.returns.*`: las piezas personalizadas no admiten devolución salvo desperfecto en el transporte) **queda para Ester y para el change 14**: puede leerse como recorte de derechos. Se quitaron «biodegradable», «orgánico», «hipoalergénicas», el número de seguimiento, la zona del sureste de Madrid y la primera persona del frame |
 | `nav.totes`, `footer.links.totes`, `seo.toteBags.*`, `totes.*`, `elements.cards.totes.link` (es y en), change 13 | `/tote-bags`, rama `feat/tote-bags-page`. `totes.intro` **sustituye** al párrafo del frame, que prometía «algodón 100% natural», DTF «de máxima resolución» y colores lavables que nadie ha confirmado; `totes.catalogue.title` «Nuestras tote bags» sustituye a «Stock Disponible»; `totes.badges.best_seller` («Más vendida») y `.special` vienen del frame **sin dato que los respalde**, y `.dtf` sustituye a «DTF Premium». `totes.image_missing` («Foto próxima»), `totes.image_alt` y el enlace de la tarjeta de portada son escritos. Los nombres, descripciones y precios de las 11 bolsas viven en la constante `TOTE_BAGS` (`TODO(D6)`) y **no son claves de i18n** |
 
+### Texto del change 7 pendiente de revisión
+
+La revisión anterior se cerró antes de este change: estas cadenas son nuevas y **nadie las ha leído**.
+
+| Clave | Quién |
+| --- | --- |
+| `cart.*`, `cartPage.*`, `seo.cart.*` (es y en); `care.shipping.hand.towns_before`, change 7 | `/carrito`, panel lateral y botón «Añadir a la cesta», rama `feat/cart-whatsapp-checkout`. **Pendiente de revisión: lo escribió una máquina** (estructura de la pantalla de Stitch, redacción propia o de Stitch recortada). Revisar con Ester: antecabeza «Taller artesanal», título y entradilla (`cartPage.eyebrow/title/lead`), estados vacío y de carga, avisos de envío gratis y de revisión de precios, los tres pasos (`cartPage.process.*`: «Empezamos a prepararlo cuando el pago está confirmado»), «Bizum / Revolut / Transferencia bancaria» (D7), «En esta web no se cobra nada», el mensaje de WhatsApp (`cartPage.draft.*`), los avisos de límite (`cart.add.*`, `cart.line.*`: máximo 10 por pieza desde la web) y los textos del panel. La entrega en mano **gratuita** en los cuatro municipios la confirmó el usuario el 2026-12-03 y ahora la dice también Cuidados. La regla de devoluciones es la misma cadena que publica Cuidados (change 14). **No implementado a propósito**: referencia de pedido, plazos, 14 días, PDF, modal de políticas, nota firmada «Ester», insignias inventadas, «listo para enviar», el indicador de pasos superior y la sección «Garantías de una producción consciente» (embalaje ecológico y fecha exacta de finalización sin confirmar) |
+
 Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, no la maqueta.
 
 ## Seguimiento abierto tras el change 2
@@ -204,6 +212,9 @@ Lo que dejaron los changes 3, 8, 9, 10 y 13 y no se arregló en ellos.
 
 - **Change 15 (móvil).** La cabecera global se desborda entre 768 y 1279 px, y el séptimo enlace «Tote bags» lo empeora; a 1024 px «CONTACTO» y el selector de idioma quedan sin separación. Priorizar el menú hamburguesa hasta `xl:`. El CTA de `/personaliza` pasa a dos líneas en móvil; la foto del aside de `/personaliza` y la de tote bags quedan apretadas a 768 px; el pie dice «Cuidados y envíos» y la cabecera «Cuidados y tiempos».
 - **Change 16 (pulido).** El bundle inicial ya supera el presupuesto de 500 kB en `develop` (509,46 kB) y crece (+1,6 kB tote bags, +7,3 kB cuidados, solo CSS). El escáner de Tailwind lee `openspec/**/*.md` y emite unas 198 clases muertas, incluidos colores prohibidos. `testing/measure.ts` se compila con el programa de la app.
+- **Change 16 (SEO).** `/carrito` se prerenderiza con título propio pero **sin `noindex`**: `data.seo` de `SeoService` solo admite una clave de texto (D-10 de `cart-whatsapp-checkout`). No está en `sitemap.xml`.
+- **Change 15/16.** `shared/animations/slide-drawer.animation.ts` es el único uso de `@angular/animations`; pasar el panel a CSS permitiría retirar `provideAnimations()` del paquete inicial. El paquete inicial queda en 525,06 kB (526,13 en `develop`) porque el panel se difiere.
+- **Pedidos (posterior).** El change 7 no guarda pedidos ni reserva stock; los pedidos de varias piezas (hallazgos D1/D2 de `catalog-data-model`) siguen pendientes. Prueba manual abierta: pedido real por WhatsApp con tres líneas (tarea 4.5).
 - **Change 14 (políticas).** La fila de devoluciones de `/cuidados` y la frase de datos (`customize.dataNote`) de `/personaliza` necesitan revisión legal.
 - ~~**Decisión del usuario pendiente.** Si el pie debe llevar un enlace a «Tote bags».~~ **Resuelta 2026-12-02:** el pie enlaza «Tote bags» (`footer.links.totes`, commit `ee65ab2` de `feat/tote-bags-page`).
 - **Contenido de `/cuidados`.** El icono de la plancha se reconoce poco (se lee como media cúpula) y «24-72 h» no dice «laborables».

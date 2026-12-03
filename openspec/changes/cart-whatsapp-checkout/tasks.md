@@ -19,8 +19,8 @@
 - [x] 3.3 Panel: sin selector de envío, enlace a `/carrito`, diálogo, foco y Escape. Verificación: spec.
 
 ## 4. Limpieza y cierre
-- [ ] 4.1 Retirar `stripePublicKey`; claves i18n que queden sin uso. Verificación: `git grep -i stripe -- src` vacío, paridad es/en.
-- [ ] 4.2 `check-ssr` con `/carrito`; e2e del recorrido (añadir, recargar, cambiar envío, enlace interceptado, teclado, 390 px sin desbordamiento) e hidratación. Verificación: ejecución.
-- [ ] 4.3 Roadmap: D4 y D7, tabla de texto nuevo, deuda del aviso de contacto (ya resuelta). Verificación: diff.
-- [ ] 4.4 Pasada final: `test:coverage` (≥80 % por fichero tocado), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e`. 
+- [x] 4.1 Retirar `stripePublicKey`; claves i18n que queden sin uso. Verificación: `git grep -i stripe -- src` vacío, paridad es/en.
+- [x] 4.2 `check-ssr` con `/carrito`; e2e del recorrido (añadir, recargar, cambiar envío, enlace interceptado, teclado, 390 px sin desbordamiento) e hidratación. Verificación: ejecución.
+- [x] 4.3 Roadmap: D4 y D7, tabla de texto nuevo, deuda del aviso de contacto (ya resuelta). Verificación: diff.
+- [x] 4.4 Pasada final: `test:coverage` (≥80 % por fichero tocado), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e`. 
 - [ ] 4.5 Prueba manual del usuario: enviar un pedido real por WhatsApp con tres líneas.

@@ -1,4 +1,4 @@
--- PROPOSAL, NOT APPLIED. catalog-data-model, SQL 3.
+-- APPLIED IN PRODUCTION BY THE USER (2026-12-03). catalog-data-model, SQL 3.
 
 -- S1: the browser does not write catalogue data
 revoke insert, update, delete on

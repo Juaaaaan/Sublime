@@ -1,4 +1,4 @@
--- PROPOSAL, NOT APPLIED. catalog-data-model, SQL 2.
+-- APPLIED IN PRODUCTION BY THE USER (2026-12-03). catalog-data-model, SQL 2.
 -- Read-only check before applying (the partial unique index fails if it returns rows):
 --   select product_id from product_images where is_primary group by 1 having count(*) > 1;
 alter table public.products

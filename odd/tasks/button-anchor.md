@@ -17,13 +17,13 @@ Que un enlace pueda tener el aspecto de `app-button` sin copiar sus clases, **si
 Reglas del repo (sin `@HostBinding`, bindings en `host`, `input()`, sin hex ni valores arbitrarios). Con hidratación: `[class]` solo si depende de entradas estáticas; las clases propias de cada sitio deben seguir aplicándose. No tocar `angular.json`, `tsconfig*`, `eslint.config.*`, `.gitignore`, `package.json`. Sin Supabase por MCP. Nunca `--no-verify`.
 
 ## Tareas
-- [ ] 1. Directiva y spec (clases por variante y tamaño idénticas a `app-button`, `routerLink` y `href`, clases estáticas del anfitrión conservadas). Verificación: spec en verde, 100 % del fichero.
+- [x] 1. Directiva y spec (clases por variante y tamaño idénticas a `app-button`, `routerLink` y `href`, clases estáticas del anfitrión conservadas). Verificación: spec en verde, 100 % del fichero.
 - [ ] 2. Migrar las anclas de portada, `/joyeria` y `/stock`; borrar constantes sin uso. Verificación: specs y e2e de medidas en verde sin editar medidas.
 - [ ] 3. Notas del SQL 4. Verificación: diff.
 - [ ] 4. Pasada final: lint, lint:tokens, test:coverage, build, test:ssr, test:e2e; medir en navegador que cada ancla migrada tiene la misma caja y estilos calculados que en `develop` a 1440 y 390; `graphify update .`.
 
 ## Verificación / progreso
-Pendiente.
+- Tarea 1: specs de `ui/button/` 43/43, 100 % de sentencias, ramas, funciones y líneas. Fuente única en `button.const.ts` (`buttonClasses`); variantes explícitas `inverse`, `primary-ivory`, `secondary-moss` y tamaños `narrow`, `frame` para las copias que difieren.
 
 ## Siguiente paso
-Tarea 1.
+Tarea 2.

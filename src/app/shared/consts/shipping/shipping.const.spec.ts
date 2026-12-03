@@ -3,6 +3,7 @@ import {
   HAND_DELIVERY_TOWNS,
   SHIPPING_FEE_EUR,
   formatEuro,
+  formatEuroRule,
   roundToCents,
 } from './shipping.const';
 
@@ -38,9 +39,17 @@ describe('shipping data', () => {
       expect(formatEuro(3.99, 'en')).toBe('€3.99');
     });
 
-    it('should drop the decimals of a whole amount', () => {
-      expect(normalize(formatEuro(45, 'es'))).toBe('45 €');
-      expect(formatEuro(45, 'en')).toBe('€45');
+    it('should keep two decimals on a whole amount', () => {
+      expect(normalize(formatEuro(45, 'es'))).toBe('45,00 €');
+      expect(formatEuro(45, 'en')).toBe('€45.00');
+    });
+  });
+
+  describe('formatEuroRule', () => {
+    it('should drop the decimals of a round rule figure only', () => {
+      expect(normalize(formatEuroRule(45, 'es'))).toBe('45 €');
+      expect(formatEuroRule(45, 'en')).toBe('€45');
+      expect(formatEuroRule(3.99, 'en')).toBe('€3.99');
     });
   });
 });

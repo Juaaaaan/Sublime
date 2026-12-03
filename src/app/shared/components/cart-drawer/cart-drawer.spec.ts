@@ -149,8 +149,8 @@ describe('CartDrawerComponent', () => {
 
       const row = clean(q<HTMLElement>('li'));
       expect(row).toContain('Ethereal Ring');
-      expect(row).toContain('25 € por unidad');
-      expect(row).toContain('50 €');
+      expect(row).toContain('25,00 € por unidad');
+      expect(row).toContain('50,00 €');
       expect(row).toContain('Cantidad: 2');
     });
 
@@ -160,7 +160,7 @@ describe('CartDrawerComponent', () => {
       cartService.setShipping('hand');
       await open();
 
-      expect(clean(q<HTMLElement>('[data-testid="subtotal"]'))).toBe('65 €');
+      expect(clean(q<HTMLElement>('[data-testid="subtotal"]'))).toBe('65,00 €');
       expect(el().textContent).toContain('El envío se calcula en la página de la cesta.');
       expect(el().querySelector('input')).toBeNull();
       expect(el().textContent).not.toContain('3,99');
@@ -196,7 +196,7 @@ describe('CartDrawerComponent', () => {
 
       expect(el().textContent).toContain('Your cart');
       expect(el().textContent).toContain('View cart and order');
-      expect(clean(q<HTMLElement>('[data-testid="subtotal"]'))).toBe('€25');
+      expect(clean(q<HTMLElement>('[data-testid="subtotal"]'))).toBe('€25.00');
     });
   });
 

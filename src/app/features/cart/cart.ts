@@ -96,8 +96,8 @@ export class Cart {
 
     const lang = this.lang();
     return review.changes.map((change): Message => {
-      if (change.kind === 'removed') {
-        return { key: 'cartPage.review.removed', params: { name: change.name } };
+      if (!('from' in change)) {
+        return { key: `cartPage.review.${change.kind}`, params: { name: change.name } };
       }
       const isPrice = change.kind === 'price';
       return {

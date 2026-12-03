@@ -190,7 +190,8 @@
       "removed": "{{name}} ya no está disponible y la hemos retirado.",
       "price": "{{name}}: el precio ha cambiado de {{from}} a {{to}}.",
       "quantity": "{{name}}: la cantidad pasa de {{from}} a {{to}} según las unidades disponibles.",
-      "unavailable": "No hemos podido comprobar los precios. Te los confirmamos por WhatsApp."
+      "unavailable": "No hemos podido comprobar los precios. Te los confirmamos por WhatsApp.",
+      "madeToOrder": "Ya no quedan unidades hechas de «{{name}}»: sigue en tu cesta como pieza por encargo. Los tiempos se confirman por WhatsApp."
     },
     "process": {
       "title": "Cómo sigue tu pedido",

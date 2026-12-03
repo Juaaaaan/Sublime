@@ -20,7 +20,7 @@ export interface StoredCart {
 
 /** Algo que cambio en una linea al contrastarla con el catalogo. */
 export type CartChange =
-  | { kind: 'removed'; productId: string; name: string }
+  | { kind: 'removed' | 'madeToOrder'; productId: string; name: string }
   | { kind: 'price' | 'quantity'; productId: string; name: string; from: number; to: number };
 
 /** `unavailable`: no se pudo leer el catalogo y la cesta se quedo como estaba. */

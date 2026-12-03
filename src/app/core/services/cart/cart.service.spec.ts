@@ -239,6 +239,54 @@ describe('CartService', () => {
       expect(service.itemCount()).toBe(1);
     });
 
+    const otherTab = (value: string | null, key: string | null = CART_STORAGE_KEY) => {
+      if (value === null) localStorage.removeItem(CART_STORAGE_KEY);
+      else localStorage.setItem(CART_STORAGE_KEY, value);
+      window.dispatchEvent(new StorageEvent('storage', { key }));
+    };
+
+    it('should follow what another tab saves, including an emptied cart', () => {
+      const service = create();
+      service.addItem(createProduct('product-1'));
+      const mine = localStorage.getItem(CART_STORAGE_KEY)!;
+      const theirs = JSON.parse(mine);
+      theirs.lines[0].quantity = 3;
+      theirs.shipping = 'hand';
+
+      otherTab(JSON.stringify(theirs));
+      expect(service.itemCount()).toBe(3);
+      expect(service.shipping()).toBe('hand');
+
+      otherTab(JSON.stringify({ lines: [], shipping: 'hand' }));
+      expect(service.items()).toEqual([]);
+
+      otherTab(mine);
+      otherTab(null, null);
+      expect(service.items()).toEqual([]);
+    });
+
+    it('should ignore other keys, and anything before the saved cart is read', () => {
+      const service = create();
+      const saved = JSON.stringify({ lines: [], shipping: 'hand' });
+
+      otherTab(saved);
+      expect(service.restored()).toBeFalse();
+
+      service.addItem(createProduct());
+      otherTab(saved, 'something.else');
+      expect(service.itemCount()).toBe(1);
+    });
+
+    it('should stop listening when it is destroyed', () => {
+      const service = create();
+      service.addItem(createProduct());
+
+      TestBed.resetTestingModule();
+      otherTab(JSON.stringify({ lines: [], shipping: 'hand' }));
+
+      expect(service.itemCount()).toBe(1);
+    });
+
     it('should never touch the storage on the server', () => {
       const read = spyOn(Storage.prototype, 'getItem').and.callThrough();
       const write = spyOn(Storage.prototype, 'setItem').and.callThrough();

@@ -7,6 +7,7 @@ import {
   HAND_DELIVERY_TOWNS,
   SHIPPING_FEE_EUR,
   formatEuro,
+  formatEuroRule,
 } from '../../../../shared/consts/shipping/shipping.const';
 import { SHIPPING_HOURS } from '../../consts/care-shipping.const';
 import { CareIcon } from '../care-icon/care-icon';
@@ -40,7 +41,7 @@ export class ShippingSection {
   protected readonly hours = SHIPPING_HOURS;
   protected readonly rateParams = computed(() => ({
     fee: formatEuro(SHIPPING_FEE_EUR, this.lang()),
-    threshold: formatEuro(FREE_SHIPPING_FROM_EUR, this.lang()),
+    threshold: formatEuroRule(FREE_SHIPPING_FROM_EUR, this.lang()),
   }));
   protected readonly townList = computed(() =>
     new Intl.ListFormat(this.lang(), { style: 'long', type: 'conjunction' }).format(this.towns()),

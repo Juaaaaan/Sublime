@@ -157,9 +157,9 @@ describe('Cart page', () => {
       expect(fixture.componentInstance.state()).toBe('ready');
       const [first] = all('app-cart-line');
       expect(clean(first.querySelector('h3')!.textContent)).toBe(RING.name);
-      expect(clean(first.textContent)).toContain('20 € por unidad');
+      expect(clean(first.textContent)).toContain('20,00 € por unidad');
       expect(clean(first.textContent)).toContain('Cantidad: 2');
-      expect(clean(first.textContent)).toContain('Importe: 40 €');
+      expect(clean(first.textContent)).toContain('Importe: 40,00 €');
       expect(text()).toContain('Piezas seleccionadas (3)');
     });
   });
@@ -170,11 +170,11 @@ describe('Cart page', () => {
 
       await click(q('[data-testid="increase"]'));
       expect(TestBed.inject(CartService).itemCount()).toBe(2);
-      expect(amount('subtotal')).toBe('40 €');
+      expect(amount('subtotal')).toBe('40,00 €');
       expect(amount('announcement')).toBe(`${RING.name}: cantidad 2.`);
 
       await click(q('[data-testid="decrease"]'));
-      expect(amount('subtotal')).toBe('20 €');
+      expect(amount('subtotal')).toBe('20,00 €');
       expect(amount('announcement')).toBe(`${RING.name}: cantidad 1.`);
     });
 
@@ -259,11 +259,11 @@ describe('Cart page', () => {
       });
 
       const review = amount('review');
-      expect(review).toContain(`${RING.name}: el precio ha cambiado de 20 € a 25 €.`);
+      expect(review).toContain(`${RING.name}: el precio ha cambiado de 20,00 € a 25,00 €.`);
       expect(review).toContain('Colgante Ñandú ya no está disponible y la hemos retirado.');
       expect(review).toContain('Broche: la cantidad pasa de 3 a 1 según las unidades disponibles.');
       expect(all('app-cart-line').length).toBe(2);
-      expect(amount('subtotal')).toBe('32 €');
+      expect(amount('subtotal')).toBe('32,00 €');
     });
 
     it('should keep the lines and say the price is confirmed later when the read fails', async () => {
@@ -278,6 +278,17 @@ describe('Cart page', () => {
 
       expect(fixture.componentInstance.state()).toBe('empty');
       expect(amount('review')).toContain('ya no está disponible');
+    });
+
+    it('should keep a sold out piece as made to order and say so', async () => {
+      const brooch = product('c', 7, 'Broche');
+      await mount({
+        lines: [line(brooch, 2, 'stock', 2)],
+        catalogue: () => Promise.resolve([brooch]),
+      });
+
+      expect(amount('review')).toContain('sigue en tu cesta como pieza por encargo.');
+      expect(all('app-cart-line').length).toBe(1);
     });
 
     it('should say nothing when nothing changed', async () => {
@@ -301,7 +312,7 @@ describe('Cart page', () => {
       await mount({ lines: [line(product('x', 45))] });
 
       expect(amount('shipping-cost')).toBe('Gratis');
-      expect(amount('total')).toBe('45 €');
+      expect(amount('total')).toBe('45,00 €');
       expect(amount('shipping-notice')).toContain('Tu pedido tiene el envío gratis.');
     });
 
@@ -317,7 +328,7 @@ describe('Cart page', () => {
 
       expect(TestBed.inject(CartService).shipping()).toBe('hand');
       expect(amount('shipping-cost')).toBe('Gratis');
-      expect(amount('total')).toBe('20 €');
+      expect(amount('total')).toBe('20,00 €');
       expect(amount('shipping-notice')).toContain('La entrega en mano es gratuita');
       expect(message()).toContain('Entrega: Entrega en mano');
     });
@@ -346,7 +357,7 @@ describe('Cart page', () => {
       expect(url.host).toBe('wa.me');
       expect(url.searchParams.get('text')).toBe(message());
       const spaced = message().replace(/\u00a0/g, ' ');
-      expect(spaced).toContain(`• 2 × ${RING.name}: 40 €`);
+      expect(spaced).toContain(`• 2 × ${RING.name}: 40,00 €`);
       expect(spaced).toContain('• 1 × Colgante Ñandú: 4,99 €');
       expect(spaced).toContain('Envío: 3,99 €');
       expect(spaced).toContain('Total estimado: 48,98 €');

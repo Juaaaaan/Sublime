@@ -39,22 +39,6 @@ describe('parseStoredCart', () => {
     ['a list', '[]'],
     ['an unknown shipping method', stored([line], 'certified')],
     ['no lines', JSON.stringify({ shipping: 'hand' })],
-    ['a line that is not an object', stored([null])],
-    ['a quantity of zero', stored([{ ...line, quantity: 0 }])],
-    ['a fractional quantity', stored([{ ...line, quantity: 1.5 }])],
-    ['no limit', stored([{ ...line, max: undefined }])],
-    ['an unknown source', stored([{ ...line, source: 'tote' }])],
-    ['no product', stored([{ ...line, product: undefined }])],
-    ['a price written as text', withProduct({ price: '18' })],
-    ['a negative price', withProduct({ price: -1 })],
-    ['a missing name', withProduct({ name: undefined })],
-    ['a missing customisable flag', withProduct({ is_customizable: undefined })],
-    ['a badge of the wrong type', withProduct({ badge: 3 })],
-    ['a category without slug', withProduct({ category: { name: 'x' } })],
-    ['a collection of the wrong type', withProduct({ collection: 'x' })],
-    ['images that are not a list', withProduct({ images: null })],
-    ['an image without url', withProduct({ images: [{}] })],
-    ['the same product twice', stored([line, line])],
   ];
 
   for (const [name, raw] of broken) {
@@ -62,4 +46,63 @@ describe('parseStoredCart', () => {
       expect(parseStoredCart(raw)).toBeNull();
     });
   }
+
+  const other = { ...line, product: { ...line.product, id: 'p2' } };
+  const bad = (patch: object) => ({ ...line, product: { ...line.product, ...patch } });
+  const badLines: [string, unknown][] = [
+    ['a line that is not an object', null],
+    ['a quantity of zero', { ...line, quantity: 0 }],
+    ['a fractional quantity', { ...line, quantity: 1.5 }],
+    ['no limit', { ...line, max: undefined }],
+    ['an unknown source', { ...line, source: 'tote' }],
+    ['no product', { ...line, product: undefined }],
+    ['a price written as text', bad({ price: '18' })],
+    ['a negative price', bad({ price: -1 })],
+    ['a missing name', bad({ name: undefined })],
+    ['a missing id', bad({ id: undefined })],
+  ];
+
+  for (const [name, broke] of badLines) {
+    it(`should drop only ${name}`, () => {
+      expect(parseStoredCart(stored([broke, other]))?.lines).toEqual([other]);
+    });
+  }
+
+  it('should keep the first of two lines for the same piece', () => {
+    expect(parseStoredCart(stored([line, { ...line, quantity: 1 }, other]))?.lines).toEqual([
+      line,
+      other,
+    ]);
+  });
+
+  it('should accept the columns the database leaves null', () => {
+    const saved = parseStoredCart(withProduct({ description: null, is_customizable: null }));
+
+    expect(saved?.lines[0].product).toEqual(
+      jasmine.objectContaining({ description: '', is_customizable: false }),
+    );
+  });
+
+  it('should fill in optional data with an unexpected shape', () => {
+    const saved = parseStoredCart(
+      withProduct({
+        slug: null,
+        badge: 3,
+        category: { name: 'x', slug: null },
+        collection: 'x',
+        images: [{}, { url: 'b.webp' }],
+      }),
+    );
+
+    expect(saved?.lines[0].product).toEqual(
+      jasmine.objectContaining({
+        slug: '',
+        badge: null,
+        category: { name: 'x', slug: '' },
+        collection: null,
+        images: [{ url: 'b.webp' } as never],
+      }),
+    );
+    expect(parseStoredCart(withProduct({ images: null }))?.lines[0].product.images).toEqual([]);
+  });
 });

@@ -33,6 +33,18 @@ La cesta y la modalidad de entrega SHALL conservarse en el navegador. El servido
 - **WHEN** lo guardado está corrupto o el almacenamiento está bloqueado
 - **THEN** la web funciona con una cesta vacía y sin errores en consola
 
+#### Scenario: One bad line
+- **WHEN** una de las líneas guardadas es inválida
+- **THEN** solo se descarta esa línea
+
+#### Scenario: Columns the database leaves empty
+- **WHEN** un producto guardado no tiene descripción ni indicador de personalizable
+- **THEN** la línea se conserva
+
+#### Scenario: Two tabs
+- **WHEN** la cesta cambia o se vacía en otra pestaña
+- **THEN** esta pestaña muestra lo mismo sin recargar
+
 ### Requirement: Saved prices are checked against the catalogue
 Al abrir la página la cesta SHALL contrastarse con el catálogo.
 
@@ -40,12 +52,16 @@ Al abrir la página la cesta SHALL contrastarse con el catálogo.
 - **WHEN** una pieza cambió de precio, tiene menos unidades o ya no existe
 - **THEN** la línea se actualiza o se retira y la página lo dice
 
+#### Scenario: Sold out but still made to order
+- **WHEN** una pieza que entró desde stock no tiene unidades y sigue activa en el catálogo
+- **THEN** la línea se conserva como pieza por encargo, con un máximo de 10, y la página lo dice
+
 #### Scenario: Catalogue unreachable
 - **WHEN** la lectura falla
 - **THEN** se conservan las líneas y se avisa de que el precio se confirma por WhatsApp
 
 ### Requirement: Shipping and total follow the shop rules
-El envío peninsular SHALL costar 3,99 € y ser gratuito desde 45 € de subtotal; la entrega en mano SHALL ser gratuita y nombrar Perales de Tajuña, Tielmes, Morata de Tajuña y Arganda del Rey. No se aplican descuentos.
+El envío peninsular SHALL costar 3,99 € y ser gratuito desde 45 € de subtotal; la entrega en mano SHALL ser gratuita y nombrar Perales de Tajuña, Tielmes, Morata de Tajuña y Arganda del Rey. No se aplican descuentos. Los importes SHALL mostrarse siempre con dos decimales; la cifra de la regla «desde 45 €» va sin ellos.
 
 #### Scenario: Below and at the threshold
 - **WHEN** el subtotal es 44,99 € y la modalidad es envío

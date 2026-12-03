@@ -21,16 +21,25 @@ export function roundToCents(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-/**
- * Importe con el formato de moneda del idioma activo. `Intl` existe en Node y en el navegador
- * y no cambia entre servidor y cliente (el idioma lo fija la ruta). Los enteros salen sin
- * decimales («45 €», «€45»).
- */
-export function formatEuro(value: number, lang: string): string {
+function euro(value: number, lang: string, minimumFractionDigits: number): string {
   return new Intl.NumberFormat(lang, {
     style: 'currency',
     currency: 'EUR',
-    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    minimumFractionDigits,
     maximumFractionDigits: 2,
   }).format(value);
+}
+
+/**
+ * Importe con el formato de moneda del idioma activo, siempre con dos decimales: precios, lineas,
+ * subtotal, envio y total. `Intl` existe en Node y en el navegador y no cambia entre servidor y
+ * cliente (el idioma lo fija la ruta).
+ */
+export function formatEuro(value: number, lang: string): string {
+  return euro(value, lang, 2);
+}
+
+/** La cifra redonda de una regla («desde 45 €»): los enteros salen sin decimales. */
+export function formatEuroRule(value: number, lang: string): string {
+  return euro(value, lang, Number.isInteger(value) ? 0 : 2);
 }

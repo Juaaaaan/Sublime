@@ -190,7 +190,8 @@
       "removed": "{{name}} is no longer available and we have removed it.",
       "price": "{{name}}: the price changed from {{from}} to {{to}}.",
       "quantity": "{{name}}: the quantity goes from {{from}} to {{to}} based on the units available.",
-      "unavailable": "We could not check the prices. We will confirm them on WhatsApp."
+      "unavailable": "We could not check the prices. We will confirm them on WhatsApp.",
+      "madeToOrder": "There are no ready-made units of “{{name}}” left: it stays in your cart as a made-to-order piece. Times are confirmed on WhatsApp."
     },
     "process": {
       "title": "What happens with your order",

@@ -145,6 +145,16 @@ describe('ProductsService', () => {
       expect(images.map((i) => i.url)).toEqual(['b.jpg', 'a.jpg']);
     });
 
+    it('should fill in the columns the database leaves null', async () => {
+      const row = { ...mockProduct, description: null, is_customizable: null };
+      const service = createService({ data: [row], error: null });
+
+      const [product] = await service.getAllProducts();
+
+      expect(product.description).toBe('');
+      expect(product.is_customizable).toBeFalse();
+    });
+
     it('should expose a missing badge as null', async () => {
       const row: Partial<Product> = { ...mockProduct };
       delete row.badge;

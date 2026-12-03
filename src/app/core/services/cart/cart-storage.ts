@@ -1,4 +1,5 @@
 import { CartItem, StoredCart } from '../../../shared/models/cart/cart.model';
+import { Product, ProductImage } from '../../../shared/models/products/products.model';
 
 type Fields = Record<string, unknown>;
 
@@ -7,42 +8,56 @@ const isObject = (value: unknown): value is Fields =>
 
 const isCount = (value: unknown): value is number => Number.isInteger(value) && Number(value) >= 1;
 
-const hasStrings = (value: Fields, ...keys: string[]): boolean =>
-  keys.every((key) => typeof value[key] === 'string');
+const isPrice = (value: unknown): value is number => Number.isFinite(value) && Number(value) >= 0;
 
-const isNullOr = (value: unknown, ...keys: string[]): boolean =>
-  value === null || (isObject(value) && hasStrings(value, ...keys));
+const textOr = <T>(value: unknown, fallback: T): string | T =>
+  typeof value === 'string' ? value : fallback;
 
-function isProduct(value: unknown): boolean {
-  if (!isObject(value)) return false;
-  const { price, images } = value;
-  return (
-    hasStrings(value, 'id', 'name', 'slug', 'description') &&
-    typeof price === 'number' &&
-    Number.isFinite(price) &&
-    price >= 0 &&
-    typeof value['is_customizable'] === 'boolean' &&
-    (value['badge'] === null || typeof value['badge'] === 'string') &&
-    isNullOr(value['category'], 'name', 'slug') &&
-    isNullOr(value['collection'], 'name', 'slug') &&
-    Array.isArray(images) &&
-    images.every((image) => isObject(image) && hasStrings(image, 'url'))
-  );
-}
+const isImage = (value: unknown): value is ProductImage =>
+  isObject(value) && typeof value['url'] === 'string';
 
-function isLine(value: unknown): value is CartItem {
-  return (
-    isObject(value) &&
-    isProduct(value['product']) &&
-    isCount(value['quantity']) &&
-    isCount(value['max']) &&
-    (value['source'] === 'catalogue' || value['source'] === 'stock')
-  );
+function readNamed(value: unknown): { name: string; slug: string } | null {
+  if (!isObject(value) || typeof value['name'] !== 'string') return null;
+  return { ...value, name: value['name'], slug: textOr(value['slug'], '') };
 }
 
 /**
- * Lee lo guardado. Lo ilegible o con forma inesperada devuelve `null` y se descarta entero: lo
- * escribe esta web, asi que un dato a medias significa que no se puede confiar en el resto.
+ * Solo se exige lo que la cesta no puede suplir: identificador, nombre y precio. El resto puede
+ * venir a `null` de la base (`description`, `is_customizable`) y se rellena.
+ */
+function readProduct(value: unknown): Product | null {
+  if (!isObject(value)) return null;
+  const { id, name, price, images } = value;
+  if (typeof id !== 'string' || typeof name !== 'string' || !isPrice(price)) return null;
+
+  return {
+    ...value,
+    id,
+    name,
+    price,
+    slug: textOr(value['slug'], ''),
+    description: textOr(value['description'], ''),
+    is_customizable: value['is_customizable'] === true,
+    badge: textOr(value['badge'], null),
+    category: readNamed(value['category']),
+    collection: readNamed(value['collection']),
+    images: Array.isArray(images) ? images.filter(isImage) : [],
+  };
+}
+
+function readLine(value: unknown): CartItem | null {
+  if (!isObject(value)) return null;
+  const { quantity, max, source } = value;
+  const product = readProduct(value['product']);
+  if (!product || !isCount(quantity) || !isCount(max)) return null;
+  if (source !== 'catalogue' && source !== 'stock') return null;
+
+  return { product, quantity: Math.min(quantity, max), max, source };
+}
+
+/**
+ * Lee lo guardado. Si el conjunto es ilegible devuelve `null`; una linea con forma inesperada, o
+ * repetida, se descarta sola y las demas se conservan.
  */
 export function parseStoredCart(raw: string | null): StoredCart | null {
   if (raw === null) return null;
@@ -57,11 +72,12 @@ export function parseStoredCart(raw: string | null): StoredCart | null {
   if (!isObject(data)) return null;
   const { lines, shipping } = data;
   if (shipping !== 'mainland' && shipping !== 'hand') return null;
-  if (!Array.isArray(lines) || !lines.every(isLine)) return null;
-  if (new Set(lines.map((line) => line.product.id)).size !== lines.length) return null;
+  if (!Array.isArray(lines)) return null;
 
-  return {
-    lines: lines.map((line) => ({ ...line, quantity: Math.min(line.quantity, line.max) })),
-    shipping,
-  };
+  const byProduct = new Map<string, CartItem>();
+  for (const line of lines.map(readLine)) {
+    if (line && !byProduct.has(line.product.id)) byProduct.set(line.product.id, line);
+  }
+
+  return { lines: [...byProduct.values()], shipping };
 }

@@ -53,21 +53,22 @@ export class CartRevalidationService {
   private readonly products = inject(ProductsService);
 
   /**
-   * Actualiza precio y datos de cada linea, ajusta cantidades al maximo y retira lo que ya no
-   * existe. No lanza: si el catalogo no responde, la cesta se conserva. Llamar despues del primer
+   * Actualiza precio y datos de cada linea, ajusta cantidades al maximo, pasa a encargo la pieza
+   * sin unidades que sigue en el catalogo y retira lo que ya no existe. No lanza: si el catalogo no responde, la cesta se conserva. Llamar despues del primer
    * renderizado (`afterNextRender`), porque lee la cesta guardada.
    */
   async revalidate(): Promise<CartRevalidation> {
     this.cart.restore();
     const requested = this.cart.items();
-    const needs = (source: CartItem['source']) => requested.some((line) => line.source === source);
+    const hasStockLines = requested.some((line) => line.source === 'stock');
     if (!requested.length) return { status: 'checked', changes: [] };
 
     let offers: Map<string, Offer>;
     try {
       const [products, units] = await Promise.all([
-        needs('catalogue') ? this.products.getAllProducts() : [],
-        needs('stock') ? this.products.getAvailableStock() : [],
+        // El catalogo se lee siempre: una pieza sin unidades puede seguir pidiendose por encargo.
+        this.products.getAllProducts(),
+        hasStockLines ? this.products.getAvailableStock() : [],
       ]);
       offers = new Map([...catalogueOffers(products), ...stockOffers(units)]);
     } catch {
@@ -78,16 +79,25 @@ export class CartRevalidationService {
     // las lineas por las que se pregunto.
     const asked = new Set(requested.map((line) => offerKey(line.source, line.product.id)));
     const changes: CartChange[] = [];
-    const next = this.cart.items().flatMap((line) => {
+    const current = this.cart.items();
+    // Vaciada mientras tanto: no hay nada que escribir.
+    if (!current.length) return { status: 'checked', changes: [] };
+
+    const next = current.flatMap((line) => {
       const key = offerKey(line.source, line.product.id);
       if (!asked.has(key)) return [line];
 
-      const offer = offers.get(key);
+      const about = { productId: line.product.id, name: line.product.name };
+      const sameSource = offers.get(key);
+      const offer = sameSource ?? offers.get(offerKey('catalogue', line.product.id));
       if (!offer) {
-        changes.push({ kind: 'removed', productId: line.product.id, name: line.product.name });
+        changes.push({ kind: 'removed', ...about });
         return [];
       }
-      const updated = { ...line, ...offer, quantity: Math.min(line.quantity, offer.max) };
+      // Sin unidades hechas pero activa en el catalogo: la linea pasa a ser por encargo.
+      const source: CartItem['source'] = sameSource ? line.source : 'catalogue';
+      if (!sameSource) changes.push({ kind: 'madeToOrder', ...about, name: offer.product.name });
+      const updated = { ...line, ...offer, source, quantity: Math.min(line.quantity, offer.max) };
       changes.push(...changesOf(line, updated));
       return [updated];
     });

@@ -130,7 +130,6 @@ describe('CartRevalidationService', () => {
       { kind: 'quantity', productId: 'b', name: 'Piece b', from: 3, to: 1 },
     ]);
     expect(cart.items()[0]).toEqual(jasmine.objectContaining({ quantity: 1, max: 1 }));
-    expect(products.getAllProducts).not.toHaveBeenCalled();
   });
 
   it('should raise the limit of a stock line without a notice', async () => {
@@ -164,6 +163,47 @@ describe('CartRevalidationService', () => {
       { kind: 'removed', productId: 'b', name: 'Piece b' },
     ]);
     expect(cart.items()).toEqual([]);
+  });
+
+  it('should turn a sold out piece still in the catalogue into a made to order line', async () => {
+    cart.addStockItem(product('b'), 2);
+    cart.updateQuantity('b', 2);
+    products.getAllProducts.and.resolveTo([product('b', 25)]);
+
+    const result = await service.revalidate();
+
+    expect(result.changes).toEqual([
+      { kind: 'madeToOrder', productId: 'b', name: 'Piece b' },
+      { kind: 'price', productId: 'b', name: 'Piece b', from: 20, to: 25 },
+    ]);
+    expect(cart.items()[0]).toEqual(
+      jasmine.objectContaining({ source: 'catalogue', max: 10, quantity: 2 }),
+    );
+  });
+
+  it('should hold a converted line to ten units', async () => {
+    cart.addStockItem(product('b'), 12);
+    cart.updateQuantity('b', 12);
+    products.getAllProducts.and.resolveTo([product('b')]);
+
+    const result = await service.revalidate();
+
+    expect(result.changes.map((change) => change.kind)).toEqual(['madeToOrder', 'quantity']);
+    expect(cart.items()[0].quantity).toBe(10);
+  });
+
+  it('should write nothing when the cart was emptied while reading', async () => {
+    cart.addItem(product('a'));
+    let answer!: (value: Product[]) => void;
+    products.getAllProducts.and.returnValue(new Promise((resolve) => (answer = resolve)));
+
+    const pending = service.revalidate();
+    cart.clear();
+    const emptied = cart.items();
+    answer([product('a')]);
+
+    expect(await pending).toEqual({ status: 'checked', changes: [] });
+    expect(cart.items()).toBe(emptied);
   });
 
   for (const failing of ['getAllProducts', 'getAvailableStock'] as const) {

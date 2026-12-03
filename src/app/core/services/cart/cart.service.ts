@@ -1,5 +1,13 @@
-import { isPlatformBrowser } from '@angular/common';
-import { afterNextRender, computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import {
+  afterNextRender,
+  computed,
+  DestroyRef,
+  inject,
+  Injectable,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 import {
   CART_STORAGE_KEY,
   CATALOGUE_LINE_MAX,
@@ -37,6 +45,7 @@ export class CartService {
 
   constructor() {
     afterNextRender(() => this.restore());
+    this.followOtherTabs();
   }
 
   /**
@@ -128,6 +137,25 @@ export class CartService {
     );
     this.persist();
     return line.quantity > before;
+  }
+
+  /**
+   * Otra pestana guardo la cesta (el navegador solo avisa a las demas): se adopta lo guardado,
+   * tambien si quedo vacia. No se vuelve a escribir.
+   */
+  private followOtherTabs(): void {
+    const view = inject(DOCUMENT).defaultView;
+    if (!this.isBrowser || !view) return;
+
+    const adopt = ({ key }: StorageEvent) => {
+      // `key === null`: se borro todo el almacenamiento.
+      if (!this._restored() || (key !== CART_STORAGE_KEY && key !== null)) return;
+      const saved = this.read();
+      this._items.set(saved?.lines ?? []);
+      if (saved) this._shipping.set(saved.shipping);
+    };
+    view.addEventListener('storage', adopt);
+    inject(DestroyRef).onDestroy(() => view.removeEventListener('storage', adopt));
   }
 
   private read(): StoredCart | null {

@@ -124,7 +124,14 @@ resina» / «Handmade resin jewellery» en el change 2.
 diseño (flores prensadas en resina) y la estética se mantiene. Lo que sí queda pendiente es que
 alguien lea el texto, y eso es la tabla siguiente.
 
-## Texto de marca escrito por máquina, pendiente de revisión de Ester
+## Texto de marca escrito por máquina (revisión cerrada el 2026-12-03)
+
+> **Cerrado 2026-12-03 por decisión del usuario:** no ha habido respuesta de Ester y el texto se
+> da por bueno tal como está publicado. La tabla queda como registro de su origen. El cierre **no
+> confirma ningún hecho**: las filas marcadas como «afirmaciones sin verificar» (en particular
+> `hero.stats.*`: «100% Flores reales», «01/01 Piezas irrepetibles», «Madrid / Taller propio»)
+> siguen sin comprobar y se publican por decisión expresa. Las omisiones de D12 y D15 (plazos,
+> entrega inmediata, listo para envío) **se mantienen**.
 
 Estas cadenas **no las escribió una persona**. Funcionan, están traducidas y pasan las puertas,
 pero son voz de marca y deberían leerse antes de publicarse:
@@ -162,7 +169,7 @@ pero son voz de marca y deberían leerse antes de publicarse:
 | `care.*` (es y en), change 9 | `/cuidados`, rama `feat/care-times-update`. Incluye `care.hero.lead_times` («Plazos orientativos: empiezan a contar cuando hablamos y confirmas el pago»), **frase redactada por el developer, no por el frame**, igual que las de entrega en mano («A convenir»), `shipping.mainland.text` y los consejos de cuidado. **Sin verificar y publicados como hechos**: plazos de fabricación 3-5 / 2-4 / 2-3 días laborables y 7 de tope, envío de 24-72 h, tarifa 3,99 € gratis desde 45 € (números en `consts/`, no en las cadenas), curado de 48 h en `lines.resin.detail`, «acero inoxidable» y la existencia de la línea de alambre. **La fila de devoluciones** (`care.shipping.returns.*`: las piezas personalizadas no admiten devolución salvo desperfecto en el transporte) **queda para Ester y para el change 14**: puede leerse como recorte de derechos. Se quitaron «biodegradable», «orgánico», «hipoalergénicas», el número de seguimiento, la zona del sureste de Madrid y la primera persona del frame |
 | `nav.totes`, `footer.links.totes`, `seo.toteBags.*`, `totes.*`, `elements.cards.totes.link` (es y en), change 13 | `/tote-bags`, rama `feat/tote-bags-page`. `totes.intro` **sustituye** al párrafo del frame, que prometía «algodón 100% natural», DTF «de máxima resolución» y colores lavables que nadie ha confirmado; `totes.catalogue.title` «Nuestras tote bags» sustituye a «Stock Disponible»; `totes.badges.best_seller` («Más vendida») y `.special` vienen del frame **sin dato que los respalde**, y `.dtf` sustituye a «DTF Premium». `totes.image_missing` («Foto próxima»), `totes.image_alt` y el enlace de la tarjeta de portada son escritos. Los nombres, descripciones y precios de las 11 bolsas viven en la constante `TOTE_BAGS` (`TODO(D6)`) y **no son claves de i18n** |
 
-No bloquean ninguna PR. Se cierran cuando Ester las revise, o en el `brand-language-sweep`.
+Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, no la maqueta.
 
 ## Seguimiento abierto tras el change 2
 

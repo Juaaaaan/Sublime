@@ -19,12 +19,13 @@ Reglas del repo (sin `@HostBinding`, bindings en `host`, `input()`, sin hex ni v
 ## Tareas
 - [x] 1. Directiva y spec (clases por variante y tamaño idénticas a `app-button`, `routerLink` y `href`, clases estáticas del anfitrión conservadas). Verificación: spec en verde, 100 % del fichero.
 - [x] 2. Migrar las anclas de portada, `/joyeria` y `/stock`; borrar constantes sin uso. Verificación: specs y e2e de medidas en verde sin editar medidas.
-- [ ] 3. Notas del SQL 4. Verificación: diff.
+- [x] 3. Notas del SQL 4. Verificación: diff.
 - [ ] 4. Pasada final: lint, lint:tokens, test:coverage, build, test:ssr, test:e2e; medir en navegador que cada ancla migrada tiene la misma caja y estilos calculados que en `develop` a 1440 y 390; `graphify update .`.
 
 ## Verificación / progreso
 - Tarea 1: specs de `ui/button/` 43/43, 100 % de sentencias, ramas, funciones y líneas. Fuente única en `button.const.ts` (`buttonClasses`); variantes explícitas `inverse`, `primary-ivory`, `secondary-moss` y tamaños `narrow`, `frame` para las copias que difieren.
 - Tarea 2: siete anclas migradas (dos del hero, dos de «En el taller», tarjeta y banda de `/joyeria`, banda de `/stock`); borrados `jewelry-cta.const.ts`, `stock-cta.const.ts` y `HERO_CTA_*`. Specs de home, joyería, stock y botón 256/256; lint, lint:tokens y build en verde; e2e de medidas (`layout`, `jewelry-layout`, `stock-layout`, `workshops-layout`) 36/36 sin editar medidas.
+- Tarea 3: diff revisado; solo cambian la cabecera de la migración (comentario, el SQL no se toca) y la nota del 2026-12-03 del roadmap. La aplicación del SQL 4 la declara el usuario; no se ha comprobado contra Supabase.
 
 ## Siguiente paso
-Tarea 3.
+Tarea 4.

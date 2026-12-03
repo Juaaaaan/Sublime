@@ -20,13 +20,6 @@
     }
   </p>
 
-  <!-- Lo anadido a la cesta: se anuncia sin mover el foco. -->
-  <p class="sr-only" role="status" data-testid="cart-feedback">
-    @if (feedback(); as result) {
-      {{ result.key | transloco: result.params }}
-    }
-  </p>
-
   <h2 class="sr-only">{{ 'stock.shelf.title' | transloco }}</h2>
 
   @switch (state()) {
@@ -69,14 +62,7 @@
               [priority]="$index < priorityCount"
               [addable]="true"
               (addToCart)="add(item)"
-            >
-              @if (feedback()?.cardId === item.id) {
-                <!-- El mismo texto que la region viva, para quien ve la pagina. -->
-                <p class="pt-xs text-body-sm text-on-surface-variant" aria-hidden="true">
-                  {{ feedback()!.key | transloco: feedback()!.params }}
-                </p>
-              }
-            </app-product-card>
+            />
           }
         </div>
       }
@@ -106,4 +92,13 @@
       [alt]="'stock.band.image_alt' | transloco"
     />
   </section>
+
+  <!-- Lo anadido a la cesta: se anuncia sin mover el foco, fuera de la rejilla. -->
+  @let added = notice();
+  <app-cart-notice
+    [message]="added ? (added.key | transloco: added.params) : ''"
+    [linkLabel]="'cart.add.view' | transloco"
+    [closeLabel]="'common.close' | transloco"
+    (closed)="feedback.set(null)"
+  />
 </div>

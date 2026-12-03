@@ -13,10 +13,11 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { CartService } from '../../core/services/cart/cart.service';
 import { ProductsService } from '../../core/services/products/products.service';
+import { CartNotice } from '../../shared/components/cart-notice/cart-notice';
 import { ProductCard } from '../../shared/components/product-card/product-card';
 import { ButtonLinkDirective } from '../../shared/components/ui/button/button-link';
 import { StockItem } from '../../shared/models/products/products.model';
-import { AddFeedback, addFeedback } from '../../shared/utils/cart/add-feedback';
+import { AddFeedback, addFeedback, currentFeedback } from '../../shared/utils/cart/add-feedback';
 
 /** Estados **excluyentes** de la estanteria. */
 export type StockState = 'loading' | 'ready' | 'error';
@@ -29,7 +30,14 @@ export type StockState = 'loading' | 'ready' | 'error';
  */
 @Component({
   selector: 'app-stock',
-  imports: [ButtonLinkDirective, NgOptimizedImage, ProductCard, RouterLink, TranslocoPipe],
+  imports: [
+    ButtonLinkDirective,
+    CartNotice,
+    NgOptimizedImage,
+    ProductCard,
+    RouterLink,
+    TranslocoPipe,
+  ],
   templateUrl: './stock.html',
   styleUrl: './stock.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,6 +54,7 @@ export class Stock implements OnInit {
 
   /** Resultado de la ultima pulsacion de «Anadir a la cesta». */
   readonly feedback = signal<AddFeedback | null>(null);
+  readonly notice = computed(() => currentFeedback(this.feedback(), this.cart.items()));
 
   /** Se rellena la region viva solo tras pintar: no se anuncia nada al entrar. */
   private readonly rendered = signal(false);
@@ -68,9 +77,9 @@ export class Stock implements OnInit {
   }
 
   /** Cada fila de stock es una unidad: las disponibles son las filas que repiten la pieza. */
-  add({ id, product }: StockItem): void {
+  add({ product }: StockItem): void {
     const units = this.items().filter((item) => item.product.id === product.id).length;
     const added = this.cart.addStockItem(product, units);
-    this.feedback.set(addFeedback(id, product, added, this.cart.items()));
+    this.feedback.set(addFeedback(product, added, this.cart.items()));
   }
 }

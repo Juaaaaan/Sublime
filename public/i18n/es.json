@@ -147,7 +147,8 @@
       "button": "Añadir a la cesta",
       "added": "«{{name}}» añadida a la cesta. Llevas {{count}}.",
       "limitStock": "No quedan más unidades de «{{name}}». Llevas {{count}}.",
-      "limitCatalogue": "Llevas {{count}} de «{{name}}», el máximo por pieza desde la web."
+      "limitCatalogue": "Llevas {{count}} de «{{name}}», el máximo por pieza desde la web.",
+      "view": "Ver la cesta"
     },
     "shippingNote": "El envío se calcula en la página de la cesta."
   },

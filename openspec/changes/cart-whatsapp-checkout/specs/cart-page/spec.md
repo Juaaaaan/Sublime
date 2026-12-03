@@ -26,6 +26,17 @@ Cada línea SHALL mostrar nombre, precio unitario, cantidad e importe, y permiti
 - **WHEN** la visitante vacía la cesta y activa «Deshacer»
 - **THEN** vuelven las mismas líneas, se anuncia y el foco queda en su encabezado
 
+### Requirement: Adding is confirmed outside the cards
+En `/stock` y `/joyeria`, el resultado de «Añadir a la cesta» SHALL mostrarse en un único aviso fijo fuera de la rejilla, con enlace a `/carrito` y botón de cierre, sin temporizador y sin tapar el último botón ni el pie.
+
+#### Scenario: Dismiss
+- **WHEN** la visitante cierra el aviso o pulsa Escape
+- **THEN** desaparece y, si el foco estaba en él, vuelve al botón desde el que añadió
+
+#### Scenario: No longer true
+- **WHEN** la línea avisada cambia o se retira, o la visitante navega a otra página
+- **THEN** el aviso desaparece
+
 ### Requirement: The cart survives a reload
 La cesta y la modalidad de entrega SHALL conservarse en el navegador. El servidor NO SHALL acceder al almacenamiento.
 

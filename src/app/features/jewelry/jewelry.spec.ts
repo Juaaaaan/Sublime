@@ -390,8 +390,7 @@ describe('Jewelry', () => {
       cards()[0].querySelector<HTMLButtonElement>('button')!.click();
       fixture.detectChanges();
     };
-    const said = () =>
-      el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();
+    const said = () => el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();
 
     beforeEach(() => localStorage.removeItem(CART_STORAGE_KEY));
     afterEach(() => localStorage.removeItem(CART_STORAGE_KEY));
@@ -406,7 +405,12 @@ describe('Jewelry', () => {
         jasmine.objectContaining({ quantity: 2, max: 10, source: 'catalogue' }),
       ]);
       expect(said()).toBe('«Pieza a» añadida a la cesta. Llevas 2.');
-      expect(cards()[0].textContent).toContain('«Pieza a» añadida a la cesta.');
+      expect(el().querySelector('app-cart-notice')!.closest('.grid')).toBeNull();
+      expect(cards()[0].textContent).not.toContain('añadida');
+
+      el().querySelector<HTMLButtonElement>('[data-testid="dismiss"]')!.click();
+      fixture.detectChanges();
+      expect(said()).toBe('');
     });
 
     it('should say the maximum was reached', async () => {

@@ -14,10 +14,11 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { CartService } from '../../core/services/cart/cart.service';
 import { ProductsService } from '../../core/services/products/products.service';
+import { CartNotice } from '../../shared/components/cart-notice/cart-notice';
 import { ButtonLinkDirective } from '../../shared/components/ui/button/button-link';
 import { Chip } from '../../shared/components/ui/chip/chip';
 import { Category, Product } from '../../shared/models/products/products.model';
-import { AddFeedback, addFeedback } from '../../shared/utils/cart/add-feedback';
+import { AddFeedback, addFeedback, currentFeedback } from '../../shared/utils/cart/add-feedback';
 import { JewelryCard } from './components/jewelry-card/jewelry-card';
 import { JEWELRY_CATEGORY_SLUGS } from './consts/jewelry-categories.const';
 
@@ -34,7 +35,15 @@ export type JewelryState = 'loading' | 'ready' | 'error';
  */
 @Component({
   selector: 'app-jewelry',
-  imports: [ButtonLinkDirective, Chip, JewelryCard, NgOptimizedImage, RouterLink, TranslocoPipe],
+  imports: [
+    ButtonLinkDirective,
+    CartNotice,
+    Chip,
+    JewelryCard,
+    NgOptimizedImage,
+    RouterLink,
+    TranslocoPipe,
+  ],
   templateUrl: './jewelry.html',
   styleUrl: './jewelry.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -66,6 +75,7 @@ export class Jewelry implements OnInit {
 
   /** Resultado de la ultima pulsacion de «Anadir a la cesta». */
   readonly feedback = signal<AddFeedback | null>(null);
+  readonly notice = computed(() => currentFeedback(this.feedback(), this.cart.items()));
 
   /** Slug de la categoria activa; `null` es «Todos». */
   readonly selected = signal<string | null>(null);
@@ -132,7 +142,7 @@ export class Jewelry implements OnInit {
 
   add(piece: Product): void {
     const added = this.cart.addItem(piece);
-    this.feedback.set(addFeedback(piece.id, piece, added, this.cart.items()));
+    this.feedback.set(addFeedback(piece, added, this.cart.items()));
   }
 
   select(slug: string | null): void {

@@ -255,8 +255,7 @@ describe('Stock', () => {
       cards()[index].querySelector<HTMLButtonElement>('button')!.click();
       fixture.detectChanges();
     };
-    const said = () =>
-      el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();
+    const said = () => el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();
 
     beforeEach(() => localStorage.removeItem(CART_STORAGE_KEY));
     afterEach(() => localStorage.removeItem(CART_STORAGE_KEY));
@@ -278,7 +277,7 @@ describe('Stock', () => {
       expect(said()).toBe('No quedan más unidades de «Pieza a». Llevas 2.');
     });
 
-    it('should show the result under the card that was used, and keep the focus there', async () => {
+    it('should show one notice outside the grid, with the way to the cart, keeping the focus', async () => {
       await mount(() => Promise.resolve(SHELF));
       document.body.appendChild(el());
       const button = cards()[2].querySelector<HTMLButtonElement>('button')!;
@@ -286,10 +285,33 @@ describe('Stock', () => {
 
       add(2);
 
-      expect(cards()[2].textContent).toContain('«Pieza b» añadida a la cesta.');
-      expect(cards()[0].textContent).not.toContain('añadida');
+      expect(said()).toBe('«Pieza b» añadida a la cesta. Llevas 1.');
+      expect(el().querySelectorAll('app-cart-notice').length).toBe(1);
+      expect(el().querySelector('app-cart-notice')!.closest('.grid')).toBeNull();
+      expect(el().querySelector('app-cart-notice a')!.getAttribute('href')).toBe('/carrito');
+      for (const card of cards()) expect(card.textContent).not.toContain('añadida');
       expect(document.activeElement).toBe(button);
       el().remove();
+    });
+
+    it('should drop the notice when its line changes, goes or is dismissed', async () => {
+      await mount(() => Promise.resolve(SHELF));
+      const cart = TestBed.inject(CartService);
+
+      add(0);
+      cart.updateQuantity('a', 2);
+      fixture.detectChanges();
+      expect(said()).toBe('');
+
+      add(2);
+      cart.removeItem('b');
+      fixture.detectChanges();
+      expect(said()).toBe('');
+
+      add(2);
+      el().querySelector<HTMLButtonElement>('[data-testid="dismiss"]')!.click();
+      fixture.detectChanges();
+      expect(said()).toBe('');
     });
   });
 });

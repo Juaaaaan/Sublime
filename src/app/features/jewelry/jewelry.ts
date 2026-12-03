@@ -13,6 +13,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { ProductsService } from '../../core/services/products/products.service';
+import { ButtonLinkDirective } from '../../shared/components/ui/button/button-link';
 import { Chip } from '../../shared/components/ui/chip/chip';
 import { Category, Product } from '../../shared/models/products/products.model';
 import { JewelryCard } from './components/jewelry-card/jewelry-card';
@@ -31,7 +32,7 @@ export type JewelryState = 'loading' | 'ready' | 'error';
  */
 @Component({
   selector: 'app-jewelry',
-  imports: [Chip, JewelryCard, NgOptimizedImage, RouterLink, TranslocoPipe],
+  imports: [ButtonLinkDirective, Chip, JewelryCard, NgOptimizedImage, RouterLink, TranslocoPipe],
   templateUrl: './jewelry.html',
   styleUrl: './jewelry.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -7,10 +7,10 @@ import { environment } from '../../../../../environments/environment';
 import { LangDetectorService } from '../../../../core/services/transloco/lang-detector.service';
 import { ProductsService } from '../../../../core/services/products/products.service';
 import { Badge } from '../../../../shared/components/ui/badge/badge';
+import { ButtonLinkDirective } from '../../../../shared/components/ui/button/button-link';
 import { CardMedia } from '../../../../shared/components/ui/card-media/card-media';
 import { Product } from '../../../../shared/models/products/products.model';
 import { buildWhatsAppUrl } from '../../../../shared/utils/whatsapp/whatsapp-url';
-import { JEWELRY_CTA_CLASSES } from '../../consts/jewelry-cta.const';
 import { JEWELRY_CATEGORY_SLUGS } from '../../consts/jewelry-categories.const';
 import { composePieceMessage } from '../../utils/piece-message';
 
@@ -21,7 +21,7 @@ import { composePieceMessage } from '../../utils/piece-message';
  */
 @Component({
   selector: 'app-jewelry-card',
-  imports: [Badge, CardMedia, TranslocoPipe],
+  imports: [Badge, ButtonLinkDirective, CardMedia, TranslocoPipe],
   templateUrl: './jewelry-card.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -48,8 +48,6 @@ export class JewelryCard {
     this.transloco.selectTranslateObject<Record<string, string>>('jewelry.draft'),
     { initialValue: {} as Record<string, string> },
   );
-
-  protected readonly ctaClasses = JEWELRY_CTA_CLASSES;
 
   protected readonly imageUrl = computed(() => this.productsService.getPrimaryImage(this.piece()));
 

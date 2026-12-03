@@ -4,9 +4,9 @@
   `px-gutter`: esta portada usa el margen seguro) y 32px arriba / 64px abajo, 96px en `lg`;
   rejilla de 12 columnas con gap de 32px (48px en `lg`), **6 y 6**, centrada verticalmente.
 
-  Los dos CTA son anclas con `routerLink`, no `app-button`: el primitivo renderiza un
-  `<button>`, que no tiene `href`, no se abre en otra pestana y no se puede copiar como
-  enlace. El porque completo y las clases estan en `consts/hero.const.ts`.
+  Los dos CTA son anclas con `routerLink` vestidas con `a[appButton]`, no `app-button`: el
+  primitivo renderiza un `<button>`, que no tiene `href`, no se abre en otra pestana y no se
+  puede copiar como enlace. La forma del frame es el tamano `frame` (`button.const.ts`).
 -->
 <section class="mx-auto max-w-content px-margin-safe pt-8 pb-16 lg:pb-24">
   <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-lg">
@@ -41,10 +41,10 @@
       </p>
 
       <div class="mt-8 flex flex-col gap-sm sm:flex-row">
-        <a routerLink="/colecciones" [class]="primaryCtaClasses">
+        <a appButton variant="primary-ivory" size="frame" routerLink="/colecciones">
           {{ 'hero.cta_collections' | transloco }}
         </a>
-        <a routerLink="/contacto" [class]="secondaryCtaClasses">
+        <a appButton variant="secondary-moss" size="frame" routerLink="/contacto">
           {{ 'hero.cta_story' | transloco }}
         </a>
       </div>

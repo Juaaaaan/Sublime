@@ -84,7 +84,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 
 ## Hallazgos abiertos fuera de alcance
 
-**2026-12-03:** SQL 1, 1b, 2 y 3 de `catalog-data-model` aplicados en producción; asesor de seguridad de Supabase sin avisos. Quedan: SQL 4 (`20261203100000_revoke_remaining_privileges.sql`, sin aplicar) y la foto principal de «Pendientes Botanical Drops», guardada como URL firmada de Storage: `getPrimaryImage` le quita el `?token` y la imagen falla.
+**2026-12-03:** SQL 1, 1b, 2, 3 y 4 (`20261203100000_revoke_remaining_privileges.sql`) de `catalog-data-model` aplicados en producción; asesor de seguridad de Supabase sin avisos. Queda la foto principal de «Pendientes Botanical Drops», guardada como URL firmada de Storage: `getPrimaryImage` le quita el `?token` y la imagen falla.
 
 Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 
@@ -97,7 +97,7 @@ Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 | `footer.ts:8` declara `standalone: true`; `footer.ts` e `intro-page-section.ts` sin `OnPush` | Change 2 |
 | `max-w-[1200px]` arbitrario en `contact.html` (`stock.html` saldada en el change 6) donde existe `max-w-content`; `bg-white`, `drop-shadow-sm` y espaciado numérico en `features/**` | Change de cada página |
 | El chip accionable no tiene hover: en táctil no se distingue de una etiqueta estática | Change que lo adopte (3 o 5) |
-| Hay cuatro tarjetas de producto (`ProductCard`, la inline de `FeaturedProducts`, `ToteBagCard` y `JewelryCard`) y tres copias de las clases del CTA-ancla (`hero.const.ts`, `workshop.const.ts`, `jewelry-cta.const.ts`); `app-button` no sabe ser un enlace | Change de refactor propio tras el 5: tarjeta compartida y modo ancla en el primitivo |
+| ~~Copias de la tarjeta de producto y de las clases del CTA-ancla~~ **Resuelto**: foto compartida en `app-card-media` (#59) y directiva `a[appButton]` (2026-12-03, `refactor/button-anchor`) | — |
 | El chip `app-chip` mide 24 px de alto: cumple SC 2.5.8 pero no los 44 px recomendados en táctil | Change 15 (móvil) |
 | `contact.html:55-75` tiene un aviso a mano que debería ser `app-callout` | Change 7 o 10 |
 | Áreas táctiles por debajo de 44px: botón `sm` (28px) y fila de opción de radio (~20px) | Change 15 (móvil) |
@@ -195,7 +195,7 @@ tiene fichero y causa.
 | **El hook de pre-commit no se ejecuta** | `.husky/`, `package.json` | `husky` no está en `devDependencies` ni en `node_modules`, y `prepare` lo tapa con `|| true`. Sin `core.hooksPath`, los ficheros de `.husky/` son inertes: **la puerta que CLAUDE.md da por automática nunca corrió**. Apañado en local con `git config core.hooksPath .husky` —los hooks son shell plano y no necesitan husky—, pero `develop` tiene el mismo agujero para cualquiera que clone |
 | **Vercel Analytics ensucia la consola fuera de Vercel** | `src/main.ts` | `inject()` pide `/_vercel/insights/script.js`; fuera de Vercel el servidor responde con el HTML de la aplicación y el navegador lo parsea como JS: `SyntaxError: Unexpected token '<'` **en todas las rutas**. Comprobado: sin analytics pasan los 5 casos de consola, con él fallan los 5 |
 | **Un test mide fuera del documento 1 de cada 4 pasadas** | `features/home/**/*.spec.ts` | En la suite completa, un caso que mide estilos computados leía los valores que Chrome da a un elemento desanclado, con las clases intactas. Rodeado moviéndolo a un iframe aislado; la causa sigue sin encontrarse y afecta a todos los casos que miden sobre el documento vivo |
-| **`app-button` no sabe ser un enlace** | `shared/components/ui/button/` | Renderiza un `<button>`, que no puede llevar `href`. Los CTA del hero son anclas a mano por eso. Los dos CTA de «En el taller» y los de la portada de joyería y tote bags son más anclas con la misma cadena de clases (hoy ya hay dos copias, `hero.const.ts` y `workshop.const.ts`): sin un modo ancla en el primitivo acabarán en una tercera |
+| ~~**`app-button` no sabe ser un enlace**~~ **Resuelto 2026-12-03** | `shared/components/ui/button/` | Directiva `a[appButton]` con las clases en `button.const.ts` |
 | **`badge.scss` sigue vacío** (0 bytes) con su `styleUrl` | `ui/badge/` | Trivial |
 
 ## Seguimiento acumulado (2026-12-01)

@@ -13,7 +13,7 @@
 - **D-4b Importes.** Siempre con dos decimales (`formatEuro`); la forma sin decimales (`formatEuroRule`) solo en la regla «desde 45 €».
 - **D-5 Tarjetas.** `ProductCard` y `JewelryCard` reciben una acción por proyección/`output`; no inyectan `CartService`. La página llama al servicio y anuncia «Añadida» en una región viva. Botón con `app-button`, 44 px de alto.
 - **D-6 Mensaje.** `features/cart/utils/cart-message.ts`, puro, con etiquetas ya traducidas; la vista previa y la URL salen de la misma cadena. Ancla `a[appButton]` con `href` reactivo, `target="_blank" rel="noopener noreferrer"`. Texto acotado: con la cesta llena (10 líneas distintas) la URL no supera lo que WhatsApp admite; se comprueba con un test de longitud.
-- **D-7 La cesta no se vacía sola** al abrir WhatsApp: la web no sabe si se envió. Hay botón «Vaciar cesta».
+- **D-7 La cesta no se vacía sola** al abrir WhatsApp: la web no sabe si se envió. Hay «Vaciar cesta» (estilo de enlace, al final de la lista) con «Deshacer» mientras la cesta siga como quedó.
 - **D-8 Panel.** Subtotal y enlace a `/carrito`. Es un `<dialog>` nativo abierto con `showModal()` (rol de diálogo, resto de la página inerte, foco dentro y devuelto al cerrar), con `aria-modal`, nombre accesible y Escape. Va en un bloque `@defer` de `layout`: con el panel en el paquete inicial el change lo hacía crecer 4,7 kB sobre `develop`, por encima del margen de 3 kB; diferido queda por debajo de `develop`.
 - **D-9 Clases dinámicas.** Todo lo que dependa de la cesta difiere entre prerender y cliente: `[attr.class]`.
 - **D-10 SEO.** `/carrito` prerenderizada, con título propio y `noindex` si `data.seo` lo admite; si no, se anota para el change 16.

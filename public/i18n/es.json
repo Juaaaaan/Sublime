@@ -161,11 +161,13 @@
       "title": "Tu cesta está vacía.",
       "text": "Mira las piezas disponibles o las de joyería y añade las que te gusten.",
       "stock": "Ver el stock",
-      "jewelry": "Ver joyería"
+      "jewelry": "Ver joyería",
+      "cleared": "Has vaciado la cesta."
     },
     "lines": {
       "title": "Piezas seleccionadas ({{count}})",
-      "clear": "Vaciar cesta"
+      "clear": "Vaciar cesta",
+      "undo": "Deshacer"
     },
     "notice": {
       "title": "Envío gratis a la península en pedidos desde {{threshold}}.",
@@ -183,7 +185,8 @@
     "announce": {
       "quantity": "{{name}}: cantidad {{count}}.",
       "removed": "{{name}} retirada de la cesta.",
-      "cleared": "Cesta vaciada."
+      "cleared": "Cesta vaciada.",
+      "restored": "Cesta recuperada."
     },
     "review": {
       "title": "Hemos revisado tu cesta",
@@ -212,7 +215,8 @@
       "title": "Tu pedido por WhatsApp",
       "preview": "Vista previa del mensaje",
       "button": "Finalizar pedido por WhatsApp",
-      "hint": "WhatsApp se abre en una pestaña nueva con este texto. La web no envía nada y tu cesta se conserva."
+      "hint": "WhatsApp se abre en una pestaña nueva con este texto. La web no envía nada y tu cesta se conserva.",
+      "checking": "Comprobando precios y disponibilidad…"
     },
     "payment": {
       "title": "Métodos de abono, después de acordar los detalles",

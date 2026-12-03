@@ -22,6 +22,7 @@ Fuente de diseño: Stitch, proyecto `3544349756916163070`, pantalla WEB Carrito 
 - Tote bags fuera de la cesta (catálogo de marcador, D6).
 - No se publican datos que el diseño inventa: referencia «#SCA-2024», «Edición limitada»/«Gramaje 340g» fijos, «Listo para enviar», plazos de 24-48 h para reclamar, 14 días de desistimiento, descargas en PDF ni el modal de políticas (texto legal: change 14). Tampoco la nota en primera persona firmada «Ester», que Ester no ha escrito.
 - Sin campos de datos personales: nombre y dirección se hablan por WhatsApp.
+- No se construyen el indicador de pasos superior ni el bloque «Garantías de una producción consciente» de la pantalla de Stitch (embalaje ecológico y fecha de finalización sin confirmar).
 
 ## Decisiones
 

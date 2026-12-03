@@ -128,7 +128,7 @@ test('add, reload, change the delivery and open the order on WhatsApp', async ({
   const url = new URL(popup.url());
   expect(url.host).toBe('wa.me');
   expect(url.searchParams.get('text')).toBe(preview);
-  expect(spaced(preview)).toContain(`• 2 × ${IN_STOCK.name}: 41 €`);
+  expect(spaced(preview)).toContain(`• 2 × ${IN_STOCK.name}: 41,00 €`);
   expect(spaced(preview)).toContain('Entrega: Entrega en mano');
   await popup.close();
   await expect(page.locator('app-cart-line'), 'la cesta no se vacia sola').toHaveCount(2);
@@ -136,6 +136,9 @@ test('add, reload, change the delivery and open the order on WhatsApp', async ({
   await page.getByRole('button', { name: 'Vaciar cesta' }).click();
   await expect(page.getByRole('heading', { name: 'Tu cesta está vacía.' })).toBeFocused();
   await expect(cartButton(page)).toHaveAttribute('aria-label', 'Carrito de compra');
+  await page.getByRole('button', { name: 'Deshacer' }).click();
+  await expect(page.locator('app-cart-line')).toHaveCount(2);
+  await expect(page.getByRole('heading', { name: /Piezas seleccionadas/ })).toBeFocused();
 
   expect(errors).toEqual([]);
 });
@@ -168,13 +171,13 @@ test('/carrito is operable with the keyboard, with visible focus', async ({ page
 
   expect(stops.map((s) => s.name)).toEqual([
     '/joyeria',
-    'Vaciar cesta',
     'decrease',
     'increase',
     'remove',
     'decrease',
     'increase',
     'remove',
+    'clear',
     'radio:mainland',
     'order-link',
     '/contacto',
@@ -194,7 +197,7 @@ test('/carrito is operable with the keyboard, with visible focus', async ({ page
   await expect(page.getByTestId('shipping-cost')).toHaveText('Gratis');
 });
 
-for (const width of [1440, 390]) {
+for (const width of [1440, 390, 320]) {
   test(`/carrito at ${width}px does not overflow and keeps 44px controls`, async ({ page }) => {
     await serve(page);
     await seed(page);
@@ -205,6 +208,9 @@ for (const width of [1440, 390]) {
     const measure = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       h1: document.querySelectorAll('h1').length,
+      names: Array.from(document.querySelectorAll('app-cart-line h3'), (h) =>
+        Math.round(h.parentElement!.getBoundingClientRect().width),
+      ),
       short: Array.from(document.querySelectorAll<HTMLElement>('app-cart :is(a, button, label)'))
         .filter((el) => el.getBoundingClientRect().height < 43.5)
         .map((el) => `${el.tagName} ${el.textContent!.trim().slice(0, 30)}`),
@@ -213,6 +219,7 @@ for (const width of [1440, 390]) {
     expect(measure.overflow).toBeLessThanOrEqual(0);
     expect(measure.h1).toBe(1);
     expect(measure.short, 'controles de menos de 44px').toEqual([]);
+    for (const name of measure.names) expect(name, 'ancho del nombre').toBeGreaterThanOrEqual(170);
   });
 }
 

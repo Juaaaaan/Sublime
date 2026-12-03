@@ -161,11 +161,13 @@
       "title": "Your cart is empty.",
       "text": "Browse the pieces in stock or the jewellery and add the ones you like.",
       "stock": "See the stock",
-      "jewelry": "See the jewellery"
+      "jewelry": "See the jewellery",
+      "cleared": "You have emptied your cart."
     },
     "lines": {
       "title": "Selected pieces ({{count}})",
-      "clear": "Empty cart"
+      "clear": "Empty cart",
+      "undo": "Undo"
     },
     "notice": {
       "title": "Free mainland Spain shipping on orders from {{threshold}}.",
@@ -183,7 +185,8 @@
     "announce": {
       "quantity": "{{name}}: quantity {{count}}.",
       "removed": "{{name}} removed from the cart.",
-      "cleared": "Cart emptied."
+      "cleared": "Cart emptied.",
+      "restored": "Cart restored."
     },
     "review": {
       "title": "We have checked your cart",
@@ -212,7 +215,8 @@
       "title": "Your order on WhatsApp",
       "preview": "Message preview",
       "button": "Complete order on WhatsApp",
-      "hint": "WhatsApp opens in a new tab with this text. The website sends nothing and your cart is kept."
+      "hint": "WhatsApp opens in a new tab with this text. The website sends nothing and your cart is kept.",
+      "checking": "Checking prices and availability…"
     },
     "payment": {
       "title": "Payment methods, after agreeing the details",

@@ -22,6 +22,10 @@ Cada línea SHALL mostrar nombre, precio unitario, cantidad e importe, y permiti
 - **WHEN** la visitante retira una línea o vacía la cesta
 - **THEN** los importes y el contador de la cabecera cambian sin recargar
 
+#### Scenario: Undo emptying
+- **WHEN** la visitante vacía la cesta y activa «Deshacer»
+- **THEN** vuelven las mismas líneas, se anuncia y el foco queda en su encabezado
+
 ### Requirement: The cart survives a reload
 La cesta y la modalidad de entrega SHALL conservarse en el navegador. El servidor NO SHALL acceder al almacenamiento.
 
@@ -60,6 +64,10 @@ Al abrir la página la cesta SHALL contrastarse con el catálogo.
 - **WHEN** la lectura falla
 - **THEN** se conservan las líneas y se avisa de que el precio se confirma por WhatsApp
 
+#### Scenario: Still checking
+- **WHEN** la lectura del catálogo no ha terminado
+- **THEN** la página lo dice bajo el botón de pedido, que sigue disponible
+
 ### Requirement: Shipping and total follow the shop rules
 El envío peninsular SHALL costar 3,99 € y ser gratuito desde 45 € de subtotal; la entrega en mano SHALL ser gratuita y nombrar Perales de Tajuña, Tielmes, Morata de Tajuña y Arganda del Rey. No se aplican descuentos. Los importes SHALL mostrarse siempre con dos decimales; la cifra de la regla «desde 45 €» va sin ellos.
 
@@ -91,7 +99,7 @@ La página NO SHALL mostrar referencias de pedido, plazos de entrega o de reclam
 - **THEN** no aparece ninguno de esos textos
 
 ### Requirement: Operable without a pointer
-Todos los controles SHALL ser alcanzables con teclado, mostrar foco visible, medir al menos 44 px de alto y la página NO SHALL desbordar en horizontal a 390 px.
+Todos los controles SHALL ser alcanzables con teclado, mostrar foco visible, medir al menos 44 px de alto y la página NO SHALL desbordar en horizontal a 320 px, donde el nombre de cada pieza SHALL disponer de al menos 170 px. El botón de pedido y su ayuda SHALL ir antes de la vista previa.
 
 #### Scenario: Keyboard order
 - **WHEN** se recorre la página con tabulador

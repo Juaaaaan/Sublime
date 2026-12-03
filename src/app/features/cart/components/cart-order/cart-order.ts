@@ -36,6 +36,8 @@ export class CartOrder {
   readonly subtotal = input.required<number>();
   readonly cost = input.required<number>();
   readonly total = input.required<number>();
+  /** La cesta aun se esta contrastando con el catalogo. El pedido sigue disponible. */
+  readonly checking = input(false);
 
   protected readonly steps = CART_PROCESS_STEPS;
   protected readonly payments = CART_PAYMENT_METHODS;

@@ -88,6 +88,16 @@ export class Cart {
 
   private readonly review = signal<CartRevalidation | null>(null);
 
+  /** `true` mientras no ha terminado de contrastarse la cesta con el catalogo. */
+  readonly checking = signal(true);
+
+  /** Lo que habia antes de vaciar, y la cesta vacia que quedo: si cambia, ya no se ofrece. */
+  private readonly cleared = signal<{
+    items: readonly CartItem[];
+    emptied: readonly CartItem[];
+  } | null>(null);
+  readonly canUndo = computed(() => this.cleared()?.emptied === this.cart.items());
+
   /** Lo que cambio al contrastar la cesta con el catalogo, o que no se pudo contrastar. */
   readonly notices = computed<Message[]>(() => {
     const review = this.review();
@@ -116,7 +126,9 @@ export class Cart {
   }
 
   async revalidate(): Promise<void> {
+    this.checking.set(true);
     this.review.set(await this.revalidation.revalidate());
+    this.checking.set(false);
   }
 
   setQuantity(line: CartItem, quantity: number): void {
@@ -133,9 +145,23 @@ export class Cart {
   }
 
   clear(): void {
+    const items = this.cart.items();
     this.cart.clear();
+    this.cleared.set({ items, emptied: this.cart.items() });
     this.announcement.set({ key: 'cartPage.announce.cleared' });
     this.focusHeading();
+  }
+
+  undoClear(): void {
+    const cleared = this.cleared();
+    if (!cleared) return;
+
+    this.cart.replaceItems(cleared.items);
+    this.cleared.set(null);
+    this.announcement.set({ key: 'cartPage.announce.restored' });
+    this.focusHeading();
+    // Pudo vaciarse antes de terminar la comprobacion.
+    void this.revalidate();
   }
 
   private focusHeading(): void {

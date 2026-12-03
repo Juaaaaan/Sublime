@@ -240,12 +240,93 @@ describe('Cart page', () => {
     it('should empty the cart, announce it and focus the empty heading', async () => {
       await mount({ lines: [line(RING), line(PENDANT)], shipping: 'hand' });
 
-      await click(q('app-button button'));
+      await click(q('[data-testid="clear"]'));
 
       expect(fixture.componentInstance.state()).toBe('empty');
       expect(amount('announcement')).toBe('Cesta vaciada.');
       expect(document.activeElement?.textContent).toContain('Tu cesta está vacía.');
       expect(TestBed.inject(CartService).shipping()).toBe('hand');
+    });
+  });
+
+  describe('emptying', () => {
+    const undo = () =>
+      all('app-button button').find((button) => clean(button.textContent) === 'Deshacer');
+
+    it('should offer the emptying as a link after the lines', async () => {
+      await mount({ lines: [line(RING)] });
+      const clear = q('[data-testid="clear"]');
+
+      expect(clear.className).toContain('underline');
+      expect(clear.className).toContain('min-h-11');
+      expect(clear.previousElementSibling!.tagName).toBe('UL');
+    });
+
+    it('should bring the lines back, announce it and focus their heading', async () => {
+      await mount({ lines: [line(RING, 2), line(PENDANT)] });
+      await click(q('[data-testid="clear"]'));
+      expect(text()).toContain('Has vaciado la cesta.');
+
+      await click(undo()!);
+
+      expect(all('app-cart-line').length).toBe(2);
+      expect(TestBed.inject(CartService).itemCount()).toBe(3);
+      expect(amount('announcement')).toBe('Cesta recuperada.');
+      expect(document.activeElement?.id).toBe('cart-lines-title');
+    });
+
+    it('should withdraw the offer once the cart changes again', async () => {
+      await mount({ lines: [line(RING)] });
+      await click(q('[data-testid="clear"]'));
+      const cart = TestBed.inject(CartService);
+
+      cart.addItem(PENDANT);
+      await settle();
+      cart.removeItem(PENDANT.id);
+      await settle();
+
+      expect(undo()).toBeUndefined();
+      fixture.componentInstance.undoClear();
+      await settle();
+    });
+
+    it('should offer nothing on a cart that was already empty', async () => {
+      await mount();
+
+      expect(undo()).toBeUndefined();
+      fixture.componentInstance.undoClear();
+      expect(fixture.componentInstance.state()).toBe('empty');
+    });
+  });
+
+  describe('checking the catalogue', () => {
+    it('should say it is checking, keeping the order link, until the read ends', async () => {
+      let answer!: (value: Product[]) => void;
+      await mount({
+        lines: [line(RING)],
+        catalogue: () => new Promise((resolve) => (answer = resolve)),
+      });
+      const status = q('[data-testid="checking"]');
+
+      expect(status.getAttribute('role')).toBe('status');
+      expect(clean(status.textContent)).toBe('Comprobando precios y disponibilidad…');
+      expect(q('[data-testid="order-link"]')).toBeTruthy();
+
+      answer([RING]);
+      await settle();
+
+      expect(clean(status.textContent)).toBe('');
+    });
+
+    it('should put the order button and its hint before the preview', async () => {
+      await mount({ lines: [line(RING)] });
+      const link = q('[data-testid="order-link"]');
+
+      expect(link.previousElementSibling!.id).toBe('cart-order-title');
+      const follows = (a: Element, b: Element) =>
+        !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+      expect(follows(link, q('#cart-order-hint'))).toBeTrue();
+      expect(follows(q('#cart-order-hint'), q('[data-testid="message-preview"]'))).toBeTrue();
     });
   });
 

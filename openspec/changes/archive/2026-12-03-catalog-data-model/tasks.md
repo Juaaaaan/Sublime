@@ -5,7 +5,7 @@
 ## 1. SQL revisable, fuera del código
 
 - [x] 1.1 Guardar el SQL 1, 1b, 2 y 3 de `design.md` como ficheros fechados en `supabase/migrations/` (un fichero por bloque, con su vuelta atrás en comentario) **sin ejecutarlos**. El 1b (`products.badge`) va en su propio fichero, posterior al 1. Verificación: `git diff --stat` solo muestra ficheros `.sql` nuevos; ninguna llamada a `apply_migration` ni `execute_sql` de escritura en el historial de la sesión.
-- [ ] 1.2 Listar en el cuerpo de la PR las comprobaciones de solo lectura previas a cada bloque (imágenes principales duplicadas, cuerpo de `rls_auto_enable`) y quién aplica cada bloque. Verificación: la PR contiene la lista y el usuario confirma por escrito cuáles aplica.
+- [x] 1.2 Listar en el cuerpo de la PR las comprobaciones de solo lectura previas a cada bloque (imágenes principales duplicadas, cuerpo de `rls_auto_enable`) y quién aplica cada bloque. Verificación: la PR contiene la lista y el usuario confirma por escrito cuáles aplica.
 
 ## 2. Modelo de datos en Angular
 
@@ -24,5 +24,24 @@
 
 ## 5. Cierre
 
-- [ ] 5.1 Informe de la revisión de RLS y de los hallazgos S1–S4, P1, D1 y D2 con su estado (aplicado por el usuario / pendiente). Verificación: tabla en la PR; `get_advisors` de seguridad y rendimiento vuelto a pasar tras aplicar el SQL y resultado pegado tal cual.
-- [ ] 5.2 Pasada final: `npm run test:coverage` (≥80 % por fichero tocado), `npm run lint`, `npm run build` y `npm run test:ssr`. Verificación: salida de cada comando en verde.
+- [x] 5.1 Informe de la revisión de RLS y de los hallazgos S1–S4, P1, D1 y D2 con su estado (aplicado por el usuario / pendiente). Verificación: tabla en la PR; `get_advisors` de seguridad y rendimiento vuelto a pasar tras aplicar el SQL y resultado pegado tal cual.
+- [x] 5.2 Pasada final: `npm run test:coverage` (≥80 % por fichero tocado), `npm run lint`, `npm run build` y `npm run test:ssr`. Verificación: salida de cada comando en verde.
+
+## Informe de cierre (2026-12-03)
+
+Los cuatro bloques de SQL (1, 1b, 2 y 3) los aplicó el usuario en producción. Comprobaciones previas de solo lectura antes de 2 y 3: ninguna imagen principal duplicada, ningún precio negativo, `rls_auto_enable` usada solo por el disparador de eventos `ensure_rls`. La tarea 1.2 pedía la lista en el cuerpo de la PR; queda registrada aquí y en la PR de cierre.
+
+| Hallazgo | Estado | Evidencia |
+| --- | --- | --- |
+| S1 escritura del navegador | Aplicado en el catálogo; **parcial** en `orders`/`custom_orders` | `anon` y `authenticated` sin INSERT/UPDATE/DELETE en las cinco tablas de catálogo; quedan TRUNCATE/REFERENCES/TRIGGER y UPDATE/DELETE en pedidos (RLS los bloquea). SQL 4 propuesto, sin aplicar |
+| S2 inserción de pedidos sin control | Aplicado | Políticas de `orders` y `custom_orders` exigen estado inicial e importes no negativos |
+| S3 lectura de imágenes y stock de productos inactivos | Aplicado | Políticas condicionadas a `products.is_active` |
+| S4 `rls_auto_enable` ejecutable por el navegador | Aplicado | ACL: solo `postgres` y `service_role` |
+| P1 claves foráneas sin índice | Aplicado | Siete índices creados |
+| D1 pedidos de una sola pieza | **Pendiente** (change 7) | No se tocó |
+| D2 `payment_method` sin `revolut` | **Pendiente** (D7) | No se tocó |
+
+`get_advisors` tras aplicar: seguridad **0 avisos**; rendimiento 6 `unused_index` (INFO), esperables en índices recién creados y con pocos datos.
+
+Pasada final sobre `develop` + rama de cierre: `lint`, `lint:tokens`, `build` (aviso de presupuesto: 526,13 kB frente a 500), `test:ssr`, `test:coverage` en el hook de commit y `test:e2e` 142/142 contra la base real tras el SQL 3. `/`, `/stock` y `/joyeria` responden 200 a sus lecturas.
+

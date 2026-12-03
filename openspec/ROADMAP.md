@@ -84,6 +84,8 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 
 ## Hallazgos abiertos fuera de alcance
 
+**2026-12-03:** SQL 1, 1b, 2 y 3 de `catalog-data-model` aplicados en producción; asesor de seguridad de Supabase sin avisos. Quedan: SQL 4 (`20261203100000_revoke_remaining_privileges.sql`, sin aplicar) y la foto principal de «Pendientes Botanical Drops», guardada como URL firmada de Storage: `getPrimaryImage` le quita el `?token` y la imagen falla.
+
 Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 
 | Hallazgo | Dónde va |

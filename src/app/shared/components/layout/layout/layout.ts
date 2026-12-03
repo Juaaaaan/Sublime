@@ -17,8 +17,4 @@ export class LayoutComponent {
   toggleCart(): void {
     this.cartOpen.update((open) => !open);
   }
-
-  onCheckout(): void {
-    this.cartOpen.set(false);
-  }
 }

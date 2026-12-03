@@ -45,31 +45,45 @@ describe('LayoutComponent', () => {
     expect(el.querySelector('router-outlet')).toBeTruthy();
   });
 
-  it('should have cart closed initially and child isOpen false', () => {
-    expect(component.cartOpen()).toBeFalse();
+  const drawer = () => fixture.debugElement.query(By.directive(CartDrawerComponent));
 
-    const drawerDebug = fixture.debugElement.query(By.directive(CartDrawerComponent));
-    expect(drawerDebug).toBeTruthy();
-    const drawerCmp = drawerDebug.componentInstance;
-    // CartDrawer exposes `isOpen` as a model (signal)
-    expect(drawerCmp.isOpen()).toBeFalse();
+  /** El panel va en un bloque `@defer`: su carga necesita alguna vuelta mas que `whenStable`. */
+  async function settle(): Promise<void> {
+    for (let i = 0; i < 3; i++) {
+      await fixture.whenStable();
+      await new Promise((resolve) => setTimeout(resolve));
+    }
+  }
+
+  it('should have cart closed initially and not create the deferred drawer', () => {
+    expect(component.cartOpen()).toBeFalse();
+    expect(drawer()).toBeNull();
   });
 
-  it('toggleCart opens and closes the cart and updates child isOpen', () => {
+  it('toggleCart opens and closes the cart and updates child isOpen', async () => {
     // open
     component.toggleCart();
-    fixture.detectChanges();
+    await settle();
     expect(component.cartOpen()).toBeTrue();
 
-    const drawerDebug = fixture.debugElement.query(By.directive(CartDrawerComponent));
-    const drawerCmp = drawerDebug.componentInstance;
+    const drawerCmp = drawer().componentInstance as CartDrawerComponent;
     expect(drawerCmp.isOpen()).toBeTrue();
 
     // close
     component.toggleCart();
-    fixture.detectChanges();
+    await settle();
     expect(component.cartOpen()).toBeFalse();
     expect(drawerCmp.isOpen()).toBeFalse();
+  });
+
+  it('should close the layout state when the drawer closes itself', async () => {
+    component.toggleCart();
+    await settle();
+
+    (drawer().componentInstance as CartDrawerComponent).isOpen.set(false);
+    await settle();
+
+    expect(component.cartOpen()).toBeFalse();
   });
 
   /**
@@ -88,7 +102,7 @@ describe('LayoutComponent', () => {
     expect(component.cartOpen()).toBeFalse();
 
     cartButton!.click();
-    await fixture.whenStable();
+    await settle();
 
     expect(component.cartOpen()).toBeTrue();
 
@@ -104,22 +118,5 @@ describe('LayoutComponent', () => {
     // simulate navbar emitting the cartClick output
     navCmp.cartClick.emit();
     expect(spy).toHaveBeenCalled();
-  });
-
-  it('cart-drawer checkout output calls onCheckout and closes the cart', () => {
-    // open first
-    component.cartOpen.set(true);
-    fixture.detectChanges();
-
-    const spy = spyOn(component, 'onCheckout').and.callThrough();
-
-    const drawerDebug = fixture.debugElement.query(By.directive(CartDrawerComponent));
-    const drawerCmp = drawerDebug.componentInstance;
-    drawerCmp.checkout.emit();
-    fixture.detectChanges();
-
-    expect(spy).toHaveBeenCalled();
-    expect(component.cartOpen()).toBeFalse();
-    expect(drawerCmp.isOpen()).toBeFalse();
   });
 });

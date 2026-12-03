@@ -41,6 +41,13 @@
     }
   </p>
 
+  <!-- Lo anadido a la cesta: se anuncia sin mover el foco. -->
+  <p class="sr-only" role="status" data-testid="cart-feedback">
+    @if (feedback(); as result) {
+      {{ result.key | transloco: result.params }}
+    }
+  </p>
+
   <h2 class="sr-only">{{ 'jewelry.shelf.title' | transloco }}</h2>
 
   @switch (state()) {
@@ -79,7 +86,18 @@
       } @else {
         <div class="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           @for (piece of visiblePieces(); track piece.id) {
-            <app-jewelry-card [piece]="piece" [priority]="$index < priorityCount" />
+            <app-jewelry-card
+              [piece]="piece"
+              [priority]="$index < priorityCount"
+              (addToCart)="add(piece)"
+            >
+              @if (feedback()?.cardId === piece.id) {
+                <!-- El mismo texto que la region viva, para quien ve la pagina. -->
+                <p class="text-body-sm text-on-surface-variant" aria-hidden="true">
+                  {{ feedback()!.key | transloco: feedback()!.params }}
+                </p>
+              }
+            </app-jewelry-card>
           }
         </div>
       }

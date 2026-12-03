@@ -1,7 +1,7 @@
 <!--
   Tarjeta de la tabla de medidas de design.md: borde decorativo a color pleno, foto 4:5 con
   zoom lento solo si la visitante no pide menos movimiento, texto con `gap-1`, precio en Deep
-  Moss y ancla de 44 px. No se pinta «entrega inmediata» ni «listo para envio» (D-5).
+  Moss, boton de anadir y ancla de 44 px, al pie de la tarjeta. No se pinta «entrega inmediata» ni «listo para envio» (D-5).
 -->
 <article
   class="flex h-full flex-col gap-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-xs"
@@ -38,21 +38,30 @@
 
     <p class="pb-sm text-body-md font-semibold text-deep-moss">{{ priceLabel() }}</p>
 
-    <!--
-      `narrow` (16px laterales) y `whitespace-nowrap`: con los 32px de `md` «Pedir por
-      WhatsApp» no cabe en los 232px interiores de la tarjeta a 1280px y se partia en dos
-      lineas. `min-h-11` fija los 44px aunque cambie el interlineado.
-    -->
-    <a
-      appButton
-      size="narrow"
-      class="mt-auto min-h-11 whitespace-nowrap"
-      [href]="orderUrl()"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {{ 'jewelry.card.order' | transloco
-      }}<span class="sr-only">: {{ piece().name }} {{ 'jewelry.newTab' | transloco }}</span>
-    </a>
+    <div class="mt-auto flex flex-col gap-xs">
+      <app-button size="narrow" [fullWidth]="true" (clicked)="addToCart.emit()">
+        {{ 'cart.add.button' | transloco }}<span class="sr-only">: {{ piece().name }}</span>
+      </app-button>
+
+      <!--
+        `narrow` (16px laterales) y `whitespace-nowrap`: con los 32px de `md` «Pedir por
+        WhatsApp» no cabe en los 232px interiores de la tarjeta a 1280px y se partia en dos
+        lineas. `min-h-11` fija los 44px aunque cambie el interlineado.
+      -->
+      <a
+        appButton
+        variant="secondary"
+        size="narrow"
+        class="min-h-11 whitespace-nowrap"
+        [href]="orderUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ 'jewelry.card.order' | transloco
+        }}<span class="sr-only">: {{ piece().name }} {{ 'jewelry.newTab' | transloco }}</span>
+      </a>
+
+      <ng-content />
+    </div>
   </div>
 </article>

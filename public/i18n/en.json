@@ -131,7 +131,7 @@
     "subtotal": "Subtotal",
     "shipping": "Shipping",
     "total": "Estimated total",
-    "checkout": "Proceed to Checkout",
+    "checkout": "View cart and order",
     "remove": "Remove",
     "quantity": "Quantity",
     "free": "Free",
@@ -142,7 +142,14 @@
       "decrease": "Remove one {{name}}",
       "limitStock": "There are no more units of this piece available.",
       "limitCatalogue": "You can order up to {{max}} units of each piece from the website."
-    }
+    },
+    "add": {
+      "button": "Add to cart",
+      "added": "“{{name}}” added to your cart. You have {{count}}.",
+      "limitStock": "There are no more units of “{{name}}”. You have {{count}}.",
+      "limitCatalogue": "You have {{count}} of “{{name}}”, the maximum per piece from the website."
+    },
+    "shippingNote": "Shipping is calculated on the cart page."
   },
   "cartPage": {
     "eyebrow": "Handmade workshop",

@@ -3,4 +3,7 @@
   <router-outlet />
 </main>
 <app-footer />
-<app-cart-drawer [(isOpen)]="cartOpen" (checkout)="onCheckout()" />
+<!-- Diferido: el panel solo existe cuando se pide, y asi no pesa en el paquete inicial. -->
+@defer (when cartOpen(); prefetch on idle) {
+  <app-cart-drawer [(isOpen)]="cartOpen" />
+}

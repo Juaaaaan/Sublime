@@ -131,7 +131,7 @@
     "subtotal": "Subtotal",
     "shipping": "Envío",
     "total": "Total estimado",
-    "checkout": "Proceder al Pago",
+    "checkout": "Ver la cesta y pedir",
     "remove": "Retirar",
     "quantity": "Cantidad",
     "free": "Gratis",
@@ -142,7 +142,14 @@
       "decrease": "Quitar una unidad de {{name}}",
       "limitStock": "No quedan más unidades disponibles de esta pieza.",
       "limitCatalogue": "Desde la web se pueden pedir hasta {{max}} unidades de cada pieza."
-    }
+    },
+    "add": {
+      "button": "Añadir a la cesta",
+      "added": "«{{name}}» añadida a la cesta. Llevas {{count}}.",
+      "limitStock": "No quedan más unidades de «{{name}}». Llevas {{count}}.",
+      "limitCatalogue": "Llevas {{count}} de «{{name}}», el máximo por pieza desde la web."
+    },
+    "shippingNote": "El envío se calcula en la página de la cesta."
   },
   "cartPage": {
     "eyebrow": "Taller artesanal",

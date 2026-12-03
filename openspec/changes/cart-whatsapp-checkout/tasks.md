@@ -14,9 +14,9 @@
 - [x] 2.5 Proceso, métodos de abono, regla de devoluciones. Verificación: spec; ninguna afirmación de las excluidas.
 
 ## 3. Entradas a la cesta
-- [ ] 3.1 `ProductCard` con acción opcional y `/stock` añadiendo con máximo por unidades. Verificación: specs.
-- [ ] 3.2 `JewelryCard` y `/joyeria`: añadir además de WhatsApp. Verificación: specs.
-- [ ] 3.3 Panel: sin selector de envío, enlace a `/carrito`, diálogo, foco y Escape. Verificación: spec.
+- [x] 3.1 `ProductCard` con acción opcional y `/stock` añadiendo con máximo por unidades. Verificación: specs.
+- [x] 3.2 `JewelryCard` y `/joyeria`: añadir además de WhatsApp. Verificación: specs.
+- [x] 3.3 Panel: sin selector de envío, enlace a `/carrito`, diálogo, foco y Escape. Verificación: spec.
 
 ## 4. Limpieza y cierre
 - [ ] 4.1 Retirar `stripePublicKey`; claves i18n que queden sin uso. Verificación: `git grep -i stripe -- src` vacío, paridad es/en.

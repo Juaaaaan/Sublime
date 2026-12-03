@@ -5,7 +5,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
+import { CartService } from '../../core/services/cart/cart.service';
 import { ProductsService } from '../../core/services/products/products.service';
+import { CART_STORAGE_KEY } from '../../shared/consts/cart/cart.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
 import { StockItem } from '../../shared/models/products/products.model';
 import es from '../../../../public/i18n/es.json';
@@ -243,6 +245,52 @@ describe('Stock', () => {
         expect(text).not.toMatch(banned);
       }
     }
+  });
+
+  // Requirement: A piece can be added to the cart
+  describe('add to cart', () => {
+    // Dos unidades de la pieza «a» y una de la «b».
+    const SHELF = [unit('a'), { ...unit('a'), id: 'unit-a2' }, unit('b')];
+    const add = (index: number) => {
+      cards()[index].querySelector<HTMLButtonElement>('button')!.click();
+      fixture.detectChanges();
+    };
+    const said = () =>
+      el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();
+
+    beforeEach(() => localStorage.removeItem(CART_STORAGE_KEY));
+    afterEach(() => localStorage.removeItem(CART_STORAGE_KEY));
+
+    it('should add the piece without exceeding its available units, and say so', async () => {
+      await mount(() => Promise.resolve(SHELF));
+      const cart = TestBed.inject(CartService);
+      expect(said()).toBe('');
+
+      add(0);
+      expect(said()).toBe('«Pieza a» añadida a la cesta. Llevas 1.');
+      add(1);
+      expect(cart.items()).toEqual([
+        jasmine.objectContaining({ quantity: 2, max: 2, source: 'stock' }),
+      ]);
+
+      add(0);
+      expect(cart.itemCount()).toBe(2);
+      expect(said()).toBe('No quedan más unidades de «Pieza a». Llevas 2.');
+    });
+
+    it('should show the result under the card that was used, and keep the focus there', async () => {
+      await mount(() => Promise.resolve(SHELF));
+      document.body.appendChild(el());
+      const button = cards()[2].querySelector<HTMLButtonElement>('button')!;
+      button.focus();
+
+      add(2);
+
+      expect(cards()[2].textContent).toContain('«Pieza b» añadida a la cesta.');
+      expect(cards()[0].textContent).not.toContain('añadida');
+      expect(document.activeElement).toBe(button);
+      el().remove();
+    });
   });
 });
 

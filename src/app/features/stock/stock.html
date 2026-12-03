@@ -20,6 +20,13 @@
     }
   </p>
 
+  <!-- Lo anadido a la cesta: se anuncia sin mover el foco. -->
+  <p class="sr-only" role="status" data-testid="cart-feedback">
+    @if (feedback(); as result) {
+      {{ result.key | transloco: result.params }}
+    }
+  </p>
+
   <h2 class="sr-only">{{ 'stock.shelf.title' | transloco }}</h2>
 
   @switch (state()) {
@@ -57,7 +64,19 @@
       } @else {
         <div class="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           @for (item of items(); track item.id) {
-            <app-product-card [product]="item.product" [priority]="$index < priorityCount" />
+            <app-product-card
+              [product]="item.product"
+              [priority]="$index < priorityCount"
+              [addable]="true"
+              (addToCart)="add(item)"
+            >
+              @if (feedback()?.cardId === item.id) {
+                <!-- El mismo texto que la region viva, para quien ve la pagina. -->
+                <p class="pt-xs text-body-sm text-on-surface-variant" aria-hidden="true">
+                  {{ feedback()!.key | transloco: feedback()!.params }}
+                </p>
+              }
+            </app-product-card>
           }
         </div>
       }

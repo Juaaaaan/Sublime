@@ -1,0 +1,23 @@
+# Design
+
+## Context
+
+`CartService` guarda líneas en memoria; `ShippingService` tiene tres métodos con tarifas que nadie confirmó; el panel y el contador de la cabecera ya existen. `catalog-data-model` (design D-6, D-7 y tabla de decisiones) ya recomendó: descuentos sin modelar, tarifa como constante tipada y **no** guardar pedidos en Supabase en el change 7. No se lanza el subagente `data`: no hay lectura nueva ni escritura.
+
+## Decisiones
+
+- **D-1 Envío.** `shared/consts/shipping/shipping.const.ts` con `SHIPPING_FEE_EUR`, `FREE_SHIPPING_FROM_EUR`, `HAND_DELIVERY_TOWNS` y `formatEuro`; `care-shipping.const.ts` conserva solo las horas. `ShippingMethod = 'mainland' | 'hand'`; por defecto `mainland`.
+- **D-2 Persistencia.** Clave `sublime.cart.v1` con `{lines:[{product, quantity, max}], shipping}`. Se lee en `afterNextRender` (el HTML prerenderizado muestra la cesta vacía en estado «cargando», nunca «vacía» antes de leer) y se escribe en cada cambio, siempre tras `isPlatformBrowser` y `try/catch`. Datos ilegibles o con forma inesperada se descartan.
+- **D-3 Precios guardados.** La cesta guarda una copia del producto. Al abrir `/carrito` se relee el catálogo: actualiza precio y nombre, ajusta cantidades al máximo y retira lo que ya no existe, avisando en una región viva. Si la lectura falla se mantiene la copia y se dice que el precio se confirmará por WhatsApp.
+- **D-4 Límites.** Línea de `/stock`: máximo = unidades disponibles de ese producto. Línea de `/joyeria`: máximo 10. El máximo viaja en la línea.
+- **D-5 Tarjetas.** `ProductCard` y `JewelryCard` reciben una acción por proyección/`output`; no inyectan `CartService`. La página llama al servicio y anuncia «Añadida» en una región viva. Botón con `app-button`, 44 px de alto.
+- **D-6 Mensaje.** `features/cart/utils/cart-message.ts`, puro, con etiquetas ya traducidas; la vista previa y la URL salen de la misma cadena. Ancla `a[appButton]` con `href` reactivo, `target="_blank" rel="noopener noreferrer"`. Texto acotado: con la cesta llena (10 líneas distintas) la URL no supera lo que WhatsApp admite; se comprueba con un test de longitud.
+- **D-7 La cesta no se vacía sola** al abrir WhatsApp: la web no sabe si se envió. Hay botón «Vaciar cesta».
+- **D-8 Panel.** Subtotal y enlace a `/carrito`; `role="dialog"`, `aria-modal`, nombre accesible, foco dentro y Escape.
+- **D-9 Clases dinámicas.** Todo lo que dependa de la cesta difiere entre prerender y cliente: `[attr.class]`.
+- **D-10 SEO.** `/carrito` prerenderizada, con título propio y `noindex` si `data.seo` lo admite; si no, se anota para el change 16.
+
+## Riesgos
+
+- Una pieza de stock puede venderse entre que se añade y se pide: el mensaje y la página dicen que la disponibilidad se confirma por WhatsApp.
+- El enlace de WhatsApp real no se puede probar en CI: prueba manual del usuario.

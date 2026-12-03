@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { CART_STORAGE_KEY } from '../../../shared/consts/cart/cart.const';
 import { Product } from '../../../shared/models/products/products.model';
+import { ShippingService } from '../shipping/shipping.service';
 import { CartService } from './cart.service';
 
 describe('CartService', () => {
@@ -70,6 +71,17 @@ describe('CartService', () => {
       service.addItem(createProduct('b', 0.2));
 
       expect(service.total()).toBe(0.3);
+    });
+
+    it('should total prices that add up to the free shipping threshold exactly', () => {
+      const service = create();
+
+      service.addItem(createProduct('a', 14.1));
+      service.addItem(createProduct('b', 20.2));
+      service.addItem(createProduct('c', 10.7));
+
+      expect(service.total()).toBe(45);
+      expect(TestBed.inject(ShippingService).calculateCost('mainland', service.total())).toBe(0);
     });
 
     it('should remove an item from the cart', () => {

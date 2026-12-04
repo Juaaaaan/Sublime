@@ -423,8 +423,9 @@
         "foot": "Arranged beforehand by WhatsApp or message."
       },
       "returns": {
-        "title": "Custom pieces and returns",
-        "text": "Custom pieces cannot be returned, unless they are damaged in transit."
+        "title": "Personalised pieces and returns",
+        "text": "Personalised pieces cannot be withdrawn from. For all other pieces you have 14 calendar days from delivery to withdraw. Damage or a defect is covered by the legal guarantee.",
+        "link": "See shipping and returns"
       }
     }
   },
@@ -704,6 +705,7 @@
       "customize": "Customise",
       "totes": "Tote bags",
       "jewelry": "Jewellery",
+      "returns": "Shipping and returns",
       "contact": "Studio Contact"
     }
   },
@@ -794,7 +796,72 @@
     "image_missing": "Photo coming soon",
     "image_alt": "Photo of the piece \"{{name}}\""
   },
+  "returns": {
+    "pending": "To be completed",
+    "hero": {
+      "title": "Shipping and returns",
+      "intro": "How your order reaches you, when you can return it and what happens if it arrives damaged."
+    },
+    "seller": {
+      "title": "Who is selling",
+      "legal_name": "Name or company name",
+      "tax_id": "Tax ID (NIF)",
+      "address": "Address",
+      "email": "Email for returns"
+    },
+    "shipping": {
+      "title": "Shipping",
+      "mainland_title": "Mainland Spain",
+      "mainland_text": "Shipping costs {{fee}} and is free on orders from {{threshold}}.",
+      "hand_title": "Hand delivery",
+      "hand_text": "Hand delivery or pick-up is free in {{towns}}. The place and time are agreed with you beforehand."
+    },
+    "withdrawal": {
+      "title": "Right of withdrawal",
+      "scope": "Pieces that are not personalised, whether bought from stock or made after your order without changes, can be withdrawn from for 14 calendar days from the day you receive them, with no need to give a reason.",
+      "excluded": "Pieces made to your specifications or clearly personalised are excluded.",
+      "how_title": "How to tell us",
+      "how_text": "Any unambiguous statement that you are withdrawing is enough, sent before the period ends. You can use your own words or the model withdrawal form; using it is not compulsory. The button below takes you to the contact page, whose form opens WhatsApp with your message already written: you have to press send there before the 14 days are over. Say in the message that you are withdrawing and for which order or piece. If an email for returns is shown under “Who is selling”, you can also send it to that address. Your withdrawal counts from when you send it and does not need our confirmation.",
+      "contact": "Go to contact",
+      "form_title": "Model withdrawal form",
+      "form_intro": "Copy these fields into your message and fill them in.",
+      "form": {
+        "addressee": "To: the name or company name, address and email shown under “Who is selling”.",
+        "statement": "I give notice that I withdraw from my contract for the following goods:",
+        "dates": "Ordered on / received on:",
+        "name": "Name of consumer:",
+        "address": "Address of consumer:",
+        "date": "Date:",
+        "signature": "Signature (only if this form is notified on paper):"
+      },
+      "refund_title": "Return and refund",
+      "send_back": "Send the pieces back within 14 calendar days of your notice. Send them to the address shown under “Who is selling”, unless we agree on another one.",
+      "refund": "We refund what you paid, including standard outbound delivery, within 14 calendar days of your notice. We may withhold the refund until we receive the pieces or proof that you have sent them, whichever comes first. It is made with the same means of payment you used, unless we agree otherwise, and at no fee to you.",
+      "value_loss": "You are only liable for any loss in value of the pieces caused by handling them beyond what is needed to examine them.",
+      "payer_label": "Cost of sending it back",
+      "payer": {
+        "customer": "You pay for it.",
+        "shop": "The shop pays for it."
+      }
+    },
+    "custom": {
+      "title": "Personalised pieces",
+      "text": "Pieces made to your specifications or clearly personalised cannot be withdrawn from. A piece made after your order without changes is not a personalised piece.",
+      "guarantee": "If they arrive damaged or have a defect, the legal guarantee of conformity covers them like any other."
+    },
+    "damage": {
+      "title": "Transit damage and legal guarantee",
+      "request": "If your order arrives damaged, let us know from the contact page, with photos of the damage, which you can attach in the WhatsApp conversation. We ask you to do so within the period shown below, which counts from when you receive the parcel.",
+      "notice_label": "Period for reporting damage",
+      "guarantee": "Missing that period does not remove your three-year legal guarantee of conformity from delivery.",
+      "costs": "The cost of returning a damaged or defective piece is never yours to pay."
+    }
+  },
   "seo": {
+    "returns": {
+      "title": "Shipping and returns | Sublime",
+      "description": "Shipping, the 14-day right of withdrawal, transit damage and the legal guarantee on your Sublime orders."
+    },
     "workshops": {
       "title": "Workshops | Sublime",
       "description": "Wire, UV resin and tote bag workshops, for groups or at your home. Check availability and ask for a proposal on WhatsApp."

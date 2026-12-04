@@ -476,9 +476,7 @@ describe('Cart page', () => {
         'Transferencia bancaria',
       ]);
       expect(text()).toContain('Métodos de abono, después de acordar los detalles');
-      expect(text()).toContain(
-        'Las piezas personalizadas no admiten devolución, salvo desperfecto en el transporte.',
-      );
+      expect(text()).toContain('Las piezas personalizadas no admiten desistimiento.');
       expect(q('a[href="/contacto"]')).toBeTruthy();
     });
 
@@ -488,8 +486,20 @@ describe('Cart page', () => {
         if (lang === 'en') await english();
 
         expect(`${text()} ${message()}`).not.toMatch(
-          /#SCA|referencia|reference|edición limitada|limited edition|340|listo para enviar|ready to (send|ship)|24|48 h|14 (días|days)|pdf|ester|descargar|download/i,
+          /#SCA|referencia|reference|edición limitada|limited edition|340|listo para enviar|ready to (send|ship)|24|48 h|pdf|ester|descargar|download/i,
         );
+      });
+
+      it(`should mention a 14-day period only in the returns rule (${lang})`, async () => {
+        await mount({ lines: [line(RING)] });
+        if (lang === 'en') await english();
+        const period = /14 (calendar )?(días|days)/i;
+        const rest = el().cloneNode(true) as HTMLElement;
+        const returns = rest.querySelector('[aria-labelledby="cart-returns-title"]')!;
+
+        expect(returns.textContent).toMatch(period);
+        returns.remove();
+        expect(`${rest.textContent} ${message()}`).not.toMatch(period);
       });
     }
   });

@@ -67,19 +67,19 @@ La página SHALL explicar el envío a la España peninsular con su plazo en hora
 
 #### Scenario: Customised pieces and returns
 - **WHEN** se lee la fila de piezas personalizadas
-- **THEN** dice que las piezas personalizadas no admiten devolución salvo desperfecto en el transporte
+- **THEN** dice que las piezas personalizadas no admiten desistimiento, que las demás tienen 14 días naturales desde la entrega, y que un daño o defecto queda cubierto por la garantía legal
 
 ### Requirement: The page offers no control that does nothing
 
-La página NO SHALL contener ningún botón ni enlace que no lleve a ningún sitio o no haga lo que su etiqueta promete. En concreto, NO SHALL ofrecer descargar un documento que no existe ni abrir un texto de políticas que no esté publicado.
+La página NO SHALL contener ningún botón ni enlace que no lleve a ningún sitio o no haga lo que su etiqueta promete. Su contenido SHALL tener un único control: el enlace de la fila de devoluciones a `/envios-y-devoluciones`. NO SHALL ofrecer descargar un documento que no existe.
 
 #### Scenario: A read-only page
 - **WHEN** se recorre la página con el teclado
-- **THEN** ningún elemento de su contenido recibe el foco, porque no hay controles, y ningún elemento se anuncia como botón, enlace o diálogo
+- **THEN** el único elemento de su contenido que recibe el foco es el enlace a la política, con foco visible y 44 px de alto
 
 #### Scenario: No promises of files
 - **WHEN** se inspecciona el texto de la página
-- **THEN** no hay ninguna etiqueta que prometa un archivo descargable ni una política completa
+- **THEN** no hay ninguna etiqueta que prometa un archivo descargable
 
 ### Requirement: The page makes no unconfirmed claims
 

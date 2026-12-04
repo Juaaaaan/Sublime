@@ -178,6 +178,7 @@ test('/carrito is operable with the keyboard, with visible focus', async ({ page
     'clear',
     'radio:mainland',
     'order-link',
+    '/envios-y-devoluciones',
     '/contacto',
   ]);
   for (const stop of stops) {

@@ -280,6 +280,16 @@ describe('Returns', () => {
       expect(section('damage')).toContain('which counts from when you receive the parcel');
     });
 
+    it('should say in English how to report damage while the data is pending', async () => {
+      await use('en');
+      const copy = section('damage');
+
+      expect(copy).toContain('let us know from the contact page, with photos of the damage');
+      expect(copy).toContain('which you can attach in the WhatsApp conversation');
+      expect(copy).toContain('within the period shown below');
+      expect(copy).toContain('Period for reporting damage To be completed');
+    });
+
     describe('no unconfirmed claims', () => {
       const FORBIDDEN: [string, RegExp][] = [
         ['delivery time', /\bhoras\b|\bhours\b|\d\s*h\b|plazo de entrega|delivery time/i],
@@ -317,6 +327,22 @@ describe('Returns', () => {
       expect(mail.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
       expect(flat(el().querySelector('[data-payer]')?.textContent)).toBe('Los pagas tú.');
       expect(flat(el().querySelector('[data-notice]')?.textContent)).toBe('48 horas');
+    });
+
+    it('should keep both ways of getting in touch readable once email and period exist', async () => {
+      for (const [lang, email, period] of [
+        ['es', 'Si en «Quién vende» figura un correo', 'Plazo para avisar de un daño 48 horas'],
+        ['en', 'If an email for returns is shown', 'Period for reporting damage 48 hours'],
+      ] as const) {
+        await use(lang);
+
+        expect(section('withdrawal')).toContain(email);
+        expect(section('seller')).toContain(FILLED.returnsEmail!);
+        expect(section('damage')).toContain(period);
+        for (const id of ['withdrawal', 'damage']) {
+          expect(el().querySelector(`[data-section="${id}"] a[href="/contacto"]`)).not.toBeNull();
+        }
+      }
     });
 
     it('should translate the payer and the notice, never the seller data', async () => {

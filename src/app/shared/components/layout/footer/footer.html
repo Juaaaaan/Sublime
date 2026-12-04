@@ -1,10 +1,10 @@
 <!--
   Pie del nodo `3:285`: rejilla de 12 columnas repartida 5/4/3 sobre `#f3f5eb`
   (`bg-surface-container-low`) con 80px de aire arriba y abajo (`py-xl`).
-  Del nodo quedan fuera las secciones sin pagina —«Atencion al Coleccionista» y las dos
-  paginas legales—: enlazarlas hoy mandaria a la portada por el comodin de `app.routes.ts`.
-  Joyeria, Talleres y Tote Bags tienen pagina y se listan; Joyeria y Talleres viven solo
-  aqui, no en la cabecera, hasta el change 15.
+  Del nodo quedan fuera las secciones sin pagina —«Atencion al Coleccionista», la privacidad y
+  los terminos—: enlazarlas hoy mandaria a la portada por el comodin de `app.routes.ts`.
+  Joyeria, Talleres, Tote Bags y la politica de envios y devoluciones tienen pagina y se listan;
+  Joyeria, Talleres y la politica viven solo aqui, no en la cabecera.
 -->
 <footer class="w-full bg-surface-container-low py-xl">
   <div class="max-w-content mx-auto px-margin-safe">
@@ -102,8 +102,8 @@
 
     <!--
       Fila inferior. El nodo pone dos enlaces legales a la derecha, pero ni la politica de
-      privacidad ni los terminos tienen pagina todavia (llegan con el change 14), y la
-      navegacion no ofrece lo que no existe: se queda el copyright, con el año calculado.
+      privacidad ni los terminos tienen pagina todavia, y la navegacion no ofrece lo que no
+      existe: se queda el copyright, con el año calculado.
     -->
     <p class="pt-md text-label-sm font-extrabold tracking-eyebrow text-on-surface-variant">
       © {{ year }} Sublime Craft Art. {{ 'footer.rights' | transloco }}

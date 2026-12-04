@@ -400,11 +400,14 @@ function checksFor(width: number): Check[] {
       { min: true },
     ),
     C(
-      'envio: cero botones, enlaces ni dialogos',
+      'envio: un solo control en la pagina (el enlace a la politica)',
       `${PAGE} :is(button, a, [role=dialog], [role=button])`,
       'count',
-      0,
+      1,
     ),
+    C('envio: devoluciones, enlace de 44px de alto como minimo', `${SHIP_RETURNS} a`, 'h', 44, {
+      min: true,
+    }),
   );
   return checks;
 }

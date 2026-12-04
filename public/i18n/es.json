@@ -424,7 +424,8 @@
       },
       "returns": {
         "title": "Piezas personalizadas y devoluciones",
-        "text": "Las piezas personalizadas no admiten devolución, salvo desperfecto en el transporte."
+        "text": "Las piezas personalizadas no admiten desistimiento. Para las demás tienes 14 días naturales desde la entrega para desistir. Un daño o un defecto queda cubierto por la garantía legal.",
+        "link": "Ver envíos y devoluciones"
       }
     }
   },
@@ -704,6 +705,7 @@
       "customize": "Personaliza",
       "totes": "Tote bags",
       "jewelry": "Joyería",
+      "returns": "Envíos y devoluciones",
       "contact": "Contacto de Estudio"
     }
   },
@@ -794,7 +796,72 @@
     "image_missing": "Foto próxima",
     "image_alt": "Foto de la pieza «{{name}}»"
   },
+  "returns": {
+    "pending": "Pendiente de rellenar",
+    "hero": {
+      "title": "Envíos y devoluciones",
+      "intro": "Cómo llega tu pedido, cuándo puedes devolverlo y qué pasa si llega dañado."
+    },
+    "seller": {
+      "title": "Quién vende",
+      "legal_name": "Nombre o razón social",
+      "tax_id": "NIF",
+      "address": "Dirección",
+      "email": "Correo para devoluciones"
+    },
+    "shipping": {
+      "title": "Envíos",
+      "mainland_title": "España peninsular",
+      "mainland_text": "El envío cuesta {{fee}} y es gratis en pedidos desde {{threshold}}.",
+      "hand_title": "Entrega en mano",
+      "hand_text": "La entrega o recogida en mano es gratuita en {{towns}}. El punto y el horario se acuerdan antes contigo."
+    },
+    "withdrawal": {
+      "title": "Derecho de desistimiento",
+      "scope": "Las piezas no personalizadas, tanto las que compras en stock como las que se fabriquen después de tu pedido sin cambios, admiten desistimiento durante 14 días naturales desde que las recibes, sin dar motivos.",
+      "excluded": "Las piezas hechas según tus especificaciones o claramente personalizadas quedan excluidas.",
+      "how_title": "Cómo comunicarlo",
+      "how_text": "Basta con una declaración inequívoca de que desistes, enviada antes de que termine el plazo. Puedes escribirla con tus palabras o usar el modelo de formulario; usarlo no es obligatorio. El botón de abajo lleva a la página de contacto, cuyo formulario abre WhatsApp con tu mensaje ya escrito: tienes que pulsar enviar allí antes de que terminen los 14 días. Di en el mensaje que desistes y de qué pedido o pieza. Si en «Quién vende» figura un correo para devoluciones, también puedes enviarla a esa dirección. El desistimiento cuenta desde que lo envías y no necesita nuestra confirmación.",
+      "contact": "Ir a contacto",
+      "form_title": "Modelo de formulario de desistimiento",
+      "form_intro": "Copia estos campos en tu mensaje y complétalos.",
+      "form": {
+        "addressee": "A la atención de: nombre o razón social, dirección y correo que figuran en «Quién vende».",
+        "statement": "Comunico que desisto de mi contrato de venta de las siguientes piezas:",
+        "dates": "Pedidas el / recibidas el:",
+        "name": "Nombre de la persona consumidora:",
+        "address": "Dirección de la persona consumidora:",
+        "date": "Fecha:",
+        "signature": "Firma (solo si lo presentas en papel):"
+      },
+      "refund_title": "Devolución y reembolso",
+      "send_back": "Devuelve las piezas en los 14 días naturales siguientes a tu aviso. Envíalas a la dirección que figura en «Quién vende», salvo que acordemos otra.",
+      "refund": "Te reembolsamos lo pagado, incluido el envío ordinario de ida, en un máximo de 14 días naturales desde tu aviso. Podemos retener el reembolso hasta recibir las piezas o una prueba de que las has enviado, lo que ocurra antes. Se hace por el mismo medio de pago que usaste, salvo que acordemos otro, y sin ningún coste para ti.",
+      "value_loss": "Solo respondes de la pérdida de valor de las piezas si se debe a una manipulación mayor que la necesaria para examinarlas.",
+      "payer_label": "Gastos del envío de vuelta",
+      "payer": {
+        "customer": "Los pagas tú.",
+        "shop": "Los paga la tienda."
+      }
+    },
+    "custom": {
+      "title": "Piezas personalizadas",
+      "text": "Las piezas hechas según tus especificaciones o claramente personalizadas no admiten desistimiento. Una pieza que se fabrica después de tu pedido sin cambios no es una pieza personalizada.",
+      "guarantee": "Si llegan dañadas o tienen un defecto, la garantía legal de conformidad las cubre igual que a las demás."
+    },
+    "damage": {
+      "title": "Daños en el transporte y garantía legal",
+      "request": "Si tu pedido llega dañado, avísanos desde la página de contacto, con fotografías del daño, que puedes adjuntar en la conversación de WhatsApp. Te pedimos que lo hagas dentro del plazo que se indica abajo, que cuenta desde que recibes el paquete.",
+      "notice_label": "Plazo para avisar de un daño",
+      "guarantee": "No avisar en ese plazo no te quita la garantía legal de conformidad de tres años desde la entrega.",
+      "costs": "Los gastos de devolver una pieza dañada o defectuosa nunca corren por tu cuenta."
+    }
+  },
   "seo": {
+    "returns": {
+      "title": "Envíos y devoluciones | Sublime",
+      "description": "Envíos, derecho de desistimiento de 14 días, daños en el transporte y garantía legal en tus pedidos a Sublime."
+    },
     "workshops": {
       "title": "Talleres | Sublime",
       "description": "Talleres de alambrismo, resina UV y tote bags, en grupo o a domicilio. Consulta disponibilidad y pide una propuesta por WhatsApp."

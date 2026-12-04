@@ -1,5 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { TRANSLOCO_CONST_CONFIG } from '../../../../shared/consts/translations/transloco.const';
@@ -18,7 +19,7 @@ describe('ShippingSection', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ShippingSection, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
-      providers: [provideZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ShippingSection);
@@ -75,16 +76,30 @@ describe('ShippingSection', () => {
       expect(normalized()).toContain('acordando contigo el punto y el horario.');
     });
 
-    it('should state the rule for custom pieces', () => {
-      expect(normalized()).toContain(
-        'Las piezas personalizadas no admiten devolución, salvo desperfecto en el transporte.',
-      );
+    it('should tell custom pieces from the rest and mention the legal guarantee', () => {
+      expect(normalized()).toContain('Las piezas personalizadas no admiten desistimiento.');
+      expect(normalized()).toContain('14 días naturales desde la entrega');
+      expect(normalized()).toContain('Un daño o un defecto queda cubierto por la garantía legal.');
     });
 
-    it('should have one h2 and three h3, and no control at all', () => {
+    it('should say the same in English', async () => {
+      TestBed.inject(TranslocoService).setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(text()).toContain('Personalised pieces cannot be withdrawn from.');
+      expect(text()).toContain('14 calendar days from delivery');
+      expect(text()).toContain('covered by the legal guarantee');
+      expect(el().querySelector('a')?.textContent?.trim()).toBe('See shipping and returns');
+    });
+
+    it('should have one h2, three h3 and a single control: the policy link', () => {
       expect(el().querySelectorAll('h2').length).toBe(1);
       expect(el().querySelectorAll('h3').length).toBe(3);
-      expect(el().querySelectorAll('button, a, [role="dialog"], [tabindex]').length).toBe(0);
+      const controls = el().querySelectorAll('button, a, input, [role="dialog"], [tabindex]');
+      expect(controls.length).toBe(1);
+      expect(controls[0].getAttribute('href')).toBe('/envios-y-devoluciones');
+      expect(controls[0].textContent?.trim()).toBe('Ver envíos y devoluciones');
+      expect(controls[0].className).toContain('focus-visible:outline-on-primary');
       expect(normalized()).not.toMatch(/pdf|políticas completas/i);
     });
 
@@ -149,6 +164,22 @@ describe('ShippingSection', () => {
         dispose();
       }
     });
+  });
+
+  describe('the policy link', () => {
+    for (const width of [320, 1280]) {
+      it(`should be at least 44px tall and light on the dark section at ${width}px`, async () => {
+        const { doc, view, dispose } = await renderAt(wrapped(), width);
+
+        try {
+          const link = doc.querySelector('a') as HTMLAnchorElement;
+          expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+          expect(view.getComputedStyle(link).color).toBe('rgb(255, 255, 255)');
+        } finally {
+          dispose();
+        }
+      });
+    }
   });
 
   describe('layout at 480px', () => {

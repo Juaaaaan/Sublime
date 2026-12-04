@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { careKey } from '../../consts/care-lines.const';
 import {
@@ -15,8 +16,8 @@ import { CarePill } from '../care-pill/care-pill';
 
 /**
  * Seccion oscura de envio y empaquetado (D-4 y D-6 de `care-times-update`): dos tarjetas y la
- * fila de devoluciones. **Sin controles**: el frame traia «Ver Politicas Completas» y
- * «Descargar Guia en PDF» y ninguno se implementa.
+ * fila de devoluciones. Su unico control es el enlace de esa fila a la politica publicada
+ * (`policy-returns-page`); «Descargar Guia en PDF», que traia el frame, no se implementa.
  *
  * Los importes salen de un numero y del formato del idioma activo; los municipios de la
  * entrega en mano, del mismo dato que usa el carrito. Sin municipios, la tarjeta no nombra
@@ -24,7 +25,7 @@ import { CarePill } from '../care-pill/care-pill';
  */
 @Component({
   selector: 'app-shipping-section',
-  imports: [TranslocoPipe, CareIcon, CarePill],
+  imports: [RouterLink, TranslocoPipe, CareIcon, CarePill],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   templateUrl: './shipping-section.html',

@@ -52,6 +52,11 @@ const ROUTES = [
   { path: '/contacto', markers: ['Hablemos', 'Escríbenos por WhatsApp'] },
   // El <h1> y el título de la sección de envío: dos secciones distintas, las dos de i18n.
   { path: '/cuidados', markers: ['Cuidados y tiempos de creación', 'Tiempos de envío y empaquetado'] },
+  // Dos apartados de la politica, de i18n: el desistimiento y la garantia legal.
+  {
+    path: '/envios-y-devoluciones',
+    markers: ['Derecho de desistimiento', 'Daños en el transporte y garantía legal'],
+  },
 ];
 
 const failures = [];

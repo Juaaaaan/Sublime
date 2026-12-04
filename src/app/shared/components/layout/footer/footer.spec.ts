@@ -140,6 +140,17 @@ describe('FooterComponent', () => {
       expect(routeHrefs()).toContain('/joyeria');
     });
 
+    it('should link the shipping and returns policy in both languages', async () => {
+      const link = () => anchors().find((a) => a.getAttribute('href') === '/envios-y-devoluciones');
+
+      expect(link()?.textContent?.trim()).toBe('Envíos y devoluciones');
+
+      transloco.setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(link()?.textContent?.trim()).toBe('Shipping and returns');
+    });
+
     it('should not link to sections without a page', () => {
       expect(routeHrefs()).not.toContain('/privacidad');
       expect(routeHrefs()).not.toContain('/terminos');

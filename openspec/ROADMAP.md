@@ -38,7 +38,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | 11  | `collections-update`     | Colecciones                                                                                                                           | `3:3251`                             | sí           |
 | 12  | `workshops-page`         | Página `/talleres`: 3 talleres, razones, formulario de reserva (D5)                                                                   | `3:1741`                             | sí           |
 | 13 | `tote-bags-page` | **Implementada, aprobada y pendiente de fusión (PR del usuario).** Rama `feat/tote-bags-page`, archivado como `2026-12-01-tote-bags-page`. Catálogo de marcador (D6 abierta) | `3:1335` | sí |
-| 14  | `policy-returns-page`    | Política de envíos y devoluciones (no hay frame; el texto sale del carrito y de Cuidados)                                             | `3:2139`, `3:356`                    | sí           |
+| 14 | `policy-returns-page` | **Implementada, verificada, archivada como `2026-12-04-policy-returns-page` y pendiente de fusión (PR del usuario).** Spec en `openspec/specs/returns-policy-page/`. Rama `feat/policy-returns-page`. Página `/envios-y-devoluciones`, frase de devoluciones reescrita en `/cuidados` y `/carrito` y enlace en el pie. **Seis datos en «Pendiente de rellenar»: `main` no debe recibirla hasta rellenarlos** (ver «Change 14: pendientes»). Privacidad, términos y aviso legal quedan fuera | `3:2139`, `3:356` (Figma sin leer) | sí |
 | 15  | `mobile-responsive-pass` | Revisión móvil de todas las páginas (grid de 4 columnas, márgenes de 16 px). No hay frames móviles                                    | —                                    | no           |
 | 16  | `seo-a11y-polish`        | Metadatos, accesibilidad (WCAG AA), rendimiento de imágenes                                                                           | —                                    | no           |
 | 17  | `angular-22-migration`   | `ng update` a Angular 22 (quita las 19 vulnerabilidades moderadas de herramientas de desarrollo)                                      | —                                    | no           |
@@ -181,6 +181,16 @@ La revisión anterior se cerró antes de este change: estas cadenas son nuevas y
 
 Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, no la maqueta.
 
+### Change 14: pendientes
+
+- **Seis datos en «Pendiente de rellenar»**: nombre o razón social, NIF, dirección, correo para devoluciones, quién paga el envío de vuelta y plazo de aviso de daños. Se rellenan en un único fichero, `src/app/features/returns/consts/seller.const.ts`. **`main` no debe recibir este change hasta que estén rellenos** (la página está enlazada desde el pie, `/cuidados` y `/carrito`, e informar de quién vende es obligatorio).
+- **Texto legal escrito por una máquina** a partir de la normativa de consumo española; **sin revisión legal**. Conviene que lo lea una gestoría.
+- **Fuera de este change, para uno aparte**: `customize.dataNote`, política de privacidad, términos y aviso legal (y cookies, por Vercel Analytics).
+
+| Clave (pendiente de revisión) | Quién |
+| --- | --- |
+| `returns.*`, `seo.returns.*`, `footer.links.returns`, `care.shipping.returns.*` (es y en), change 14 | `/envios-y-devoluciones`, la fila de devoluciones de `/cuidados` y `/carrito` y el pie. Redacción de máquina, incluidas las frases sobre desistimiento, devolución a la dirección de «Quién vende», plazo de aviso de daños y garantía legal |
+
 ## Seguimiento abierto tras el change 2
 
 Hallazgos reales que no se arreglaron en su change, con su destino. No son deuda difusa: cada uno
@@ -215,7 +225,7 @@ Lo que dejaron los changes 3, 8, 9, 10 y 13 y no se arregló en ellos.
 - **Change 16 (SEO).** `/carrito` se prerenderiza con título propio pero **sin `noindex`**: `data.seo` de `SeoService` solo admite una clave de texto (D-10 de `cart-whatsapp-checkout`). No está en `sitemap.xml`.
 - **Change 15/16.** `shared/animations/slide-drawer.animation.ts` es el único uso de `@angular/animations`; pasar el panel a CSS permitiría retirar `provideAnimations()` del paquete inicial. El paquete inicial queda en 525,06 kB (526,13 en `develop`) porque el panel se difiere.
 - **Pedidos (posterior).** El change 7 no guarda pedidos ni reserva stock; los pedidos de varias piezas (hallazgos D1/D2 de `catalog-data-model`) siguen pendientes. Prueba manual abierta: pedido real por WhatsApp con tres líneas (tarea 4.5).
-- **Change 14 (políticas).** La fila de devoluciones de `/cuidados` y la frase de datos (`customize.dataNote`) de `/personaliza` necesitan revisión legal.
+- **Políticas legales (posterior al change 14).** La fila de devoluciones de `/cuidados` se reescribió en el change 14, sin revisión legal; la frase de datos (`customize.dataNote`) de `/personaliza`, la privacidad, los términos y el aviso legal van en un change aparte.
 - ~~**Decisión del usuario pendiente.** Si el pie debe llevar un enlace a «Tote bags».~~ **Resuelta 2026-12-02:** el pie enlaza «Tote bags» (`footer.links.totes`, commit `ee65ab2` de `feat/tote-bags-page`).
 - **Contenido de `/cuidados`.** El icono de la plancha se reconoce poco (se lee como media cúpula) y «24-72 h» no dice «laborables».
 - **Pruebas manuales abiertas.** `contact-update` 4.4 (WhatsApp, 500 caracteres con acentos y salto de línea) y `customize-piece` 5.4 (600 caracteres).

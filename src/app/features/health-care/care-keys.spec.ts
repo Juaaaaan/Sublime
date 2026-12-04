@@ -44,6 +44,7 @@ const STATIC_KEYS = [
   'shipping.hand.foot',
   'shipping.returns.title',
   'shipping.returns.text',
+  'shipping.returns.link',
 ].map((key) => careKey(key));
 
 /** Palabras que la pagina no puede afirmar (P-4, P-7): ver `proposal.md`. */

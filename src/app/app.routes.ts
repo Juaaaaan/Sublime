@@ -28,6 +28,13 @@ export const routes: Routes = [
       },
 
       {
+        path: 'envios-y-devoluciones',
+        pathMatch: 'full',
+        data: { seo: 'returns' },
+        loadComponent: () => import('./features/returns/returns').then((m) => m.Returns),
+      },
+
+      {
         path: 'stock',
         pathMatch: 'full',
         data: { seo: 'stock' },

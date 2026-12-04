@@ -1,4 +1,4 @@
-/** Las 10 rutas que el sitio sirve hoy. Añadir una pagina es añadirla aqui. */
+/** Las 11 rutas que el sitio sirve hoy. Añadir una pagina es añadirla aqui. */
 export const ROUTES = [
   { path: '/', name: 'home' },
   { path: '/colecciones', name: 'colecciones' },
@@ -10,4 +10,5 @@ export const ROUTES = [
   { path: '/talleres', name: 'talleres' },
   { path: '/joyeria', name: 'joyeria' },
   { path: '/carrito', name: 'carrito' },
+  { path: '/envios-y-devoluciones', name: 'envios-y-devoluciones' },
 ] as const;

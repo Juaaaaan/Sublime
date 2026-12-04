@@ -1,0 +1,138 @@
+<!--
+  Esquema de encabezados: h1 -> un h2 por apartado, con h3 dentro de envios y desistimiento.
+  El modelo de formulario es una lista de campos para copiar, no un `<form>`: no envia nada.
+-->
+<div class="mx-auto max-w-content px-sm pb-24 pt-lg sm:px-md md:px-10">
+  <div class="mx-auto max-w-3xl space-y-md">
+    <header class="mb-lg text-center">
+      <h1 class="mb-5 text-h2 font-extrabold text-deep-moss md:text-h1">
+        {{ 'returns.hero.title' | transloco }}
+      </h1>
+      <p class="text-body-md text-on-surface-variant md:text-body-lg">
+        {{ 'returns.hero.intro' | transloco }}
+      </p>
+    </header>
+
+    <section data-section="seller" class="rounded-lg bg-surface-container-low p-md">
+      <h2 class="mb-sm text-h3 text-deep-moss">{{ 'returns.seller.title' | transloco }}</h2>
+      <dl class="space-y-sm break-words text-body-md">
+        @for (item of identity; track item.id) {
+          <div>
+            <dt class="text-label-sm font-semibold uppercase tracking-label text-deep-moss">
+              {{ 'returns.seller.' + item.id | transloco }}
+            </dt>
+            <dd class="mt-xs text-on-surface-variant">
+              @if (item.value) {
+                {{ item.value }}
+              } @else {
+                <span data-pending class="italic">{{ 'returns.pending' | transloco }}</span>
+              }
+            </dd>
+          </div>
+        }
+        <div>
+          <dt class="text-label-sm font-semibold uppercase tracking-label text-deep-moss">
+            {{ 'returns.seller.email' | transloco }}
+          </dt>
+          <dd class="mt-xs text-on-surface-variant">
+            @if (seller.returnsEmail; as email) {
+              <a
+                class="inline-flex min-h-11 items-center break-all text-deep-moss underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                [href]="'mailto:' + email"
+                >{{ email }}</a
+              >
+            } @else {
+              <span data-pending class="italic">{{ 'returns.pending' | transloco }}</span>
+            }
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section data-section="shipping" class="rounded-lg bg-surface-container-low p-md">
+      <h2 class="mb-sm text-h3 text-deep-moss">{{ 'returns.shipping.title' | transloco }}</h2>
+      <div class="space-y-sm text-body-md text-on-surface-variant">
+        <h3 class="font-bold text-deep-moss">
+          {{ 'returns.shipping.mainland_title' | transloco }}
+        </h3>
+        <p>{{ 'returns.shipping.mainland_text' | transloco: rateParams() }}</p>
+        <h3 class="font-bold text-deep-moss">{{ 'returns.shipping.hand_title' | transloco }}</h3>
+        <p>{{ 'returns.shipping.hand_text' | transloco: townParams() }}</p>
+      </div>
+    </section>
+
+    <section data-section="withdrawal" class="rounded-lg bg-surface-container-low p-md">
+      <h2 class="mb-sm text-h3 text-deep-moss">{{ 'returns.withdrawal.title' | transloco }}</h2>
+      <div class="space-y-sm text-body-md text-on-surface-variant">
+        <p>{{ 'returns.withdrawal.scope' | transloco }}</p>
+        <p>{{ 'returns.withdrawal.excluded' | transloco }}</p>
+
+        <h3 class="pt-xs font-bold text-deep-moss">
+          {{ 'returns.withdrawal.how_title' | transloco }}
+        </h3>
+        <p>{{ 'returns.withdrawal.how_text' | transloco }}</p>
+        <a appButton variant="secondary" routerLink="/contacto">{{
+          'returns.withdrawal.contact' | transloco
+        }}</a>
+
+        <h3 class="pt-xs font-bold text-deep-moss">
+          {{ 'returns.withdrawal.form_title' | transloco }}
+        </h3>
+        <p>{{ 'returns.withdrawal.form_intro' | transloco }}</p>
+        <ul data-model-form class="list-disc space-y-xs pl-md">
+          @for (field of formFields; track field) {
+            <li>{{ 'returns.withdrawal.form.' + field | transloco }}</li>
+          }
+        </ul>
+
+        <h3 class="pt-xs font-bold text-deep-moss">
+          {{ 'returns.withdrawal.refund_title' | transloco }}
+        </h3>
+        <p>{{ 'returns.withdrawal.send_back' | transloco }}</p>
+        <p>{{ 'returns.withdrawal.refund' | transloco }}</p>
+        <p>{{ 'returns.withdrawal.value_loss' | transloco }}</p>
+        <dl>
+          <dt class="text-label-sm font-semibold uppercase tracking-label text-deep-moss">
+            {{ 'returns.withdrawal.payer_label' | transloco }}
+          </dt>
+          <dd data-payer class="mt-xs">
+            @if (seller.returnShippingPaidBy; as payer) {
+              {{ 'returns.withdrawal.payer.' + payer | transloco }}
+            } @else {
+              <span data-pending class="italic">{{ 'returns.pending' | transloco }}</span>
+            }
+          </dd>
+        </dl>
+      </div>
+    </section>
+
+    <section data-section="custom" class="rounded-lg bg-surface-container-low p-md">
+      <h2 class="mb-sm text-h3 text-deep-moss">{{ 'returns.custom.title' | transloco }}</h2>
+      <div class="space-y-sm text-body-md text-on-surface-variant">
+        <p>{{ 'returns.custom.text' | transloco }}</p>
+        <p>{{ 'returns.custom.guarantee' | transloco }}</p>
+      </div>
+    </section>
+
+    <section data-section="damage" class="rounded-lg bg-surface-container-low p-md">
+      <h2 class="mb-sm text-h3 text-deep-moss">{{ 'returns.damage.title' | transloco }}</h2>
+      <div class="space-y-sm text-body-md text-on-surface-variant">
+        <p>{{ 'returns.damage.request' | transloco }}</p>
+        <dl>
+          <dt class="text-label-sm font-semibold uppercase tracking-label text-deep-moss">
+            {{ 'returns.damage.notice_label' | transloco }}
+          </dt>
+          <dd data-notice class="mt-xs">
+            @if (damageNotice(); as notice) {
+              {{ notice }}
+            } @else {
+              <span data-pending class="italic">{{ 'returns.pending' | transloco }}</span>
+            }
+          </dd>
+        </dl>
+        <app-callout class="block">{{ 'returns.damage.guarantee' | transloco }}</app-callout>
+        <p>{{ 'returns.damage.costs' | transloco }}</p>
+      </div>
+    </section>
+  </div>
+</div>

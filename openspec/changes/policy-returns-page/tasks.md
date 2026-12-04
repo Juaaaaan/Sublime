@@ -9,9 +9,9 @@
 
 ## 2. Enlaces y frase de devoluciones
 
-- [ ] 2.1 Reescribir `care.shipping.returns.*` (es y en) y añadir el enlace en `shipping-section`; actualizar su spec y `e2e/care-keyboard.spec.ts` (un único control)
-- [ ] 2.2 Añadir el enlace en el bloque de devoluciones de `cart-order`; actualizar su spec
-- [ ] 2.3 Enlazar la página en el pie (`footer.links.returns`), corregir el comentario de `footer.html`; actualizar `footer.spec.ts`
+- [x] 2.1 Reescribir `care.shipping.returns.*` (es y en) y añadir el enlace en `shipping-section`; actualizar su spec y `e2e/care-keyboard.spec.ts` (un único control)
+- [x] 2.2 Añadir el enlace en el bloque de devoluciones de `cart-order`; actualizar su spec
+- [x] 2.3 Enlazar la página en el pie (`footer.links.returns`), corregir el comentario de `footer.html`; actualizar `footer.spec.ts`
 
 ## 3. Verificación
 

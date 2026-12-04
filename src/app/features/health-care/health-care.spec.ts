@@ -1,5 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
@@ -19,7 +20,7 @@ describe('HealthCare', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HealthCare, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
-      providers: [provideZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HealthCare);
@@ -65,11 +66,13 @@ describe('HealthCare', () => {
   });
 
   describe('a read-only page', () => {
-    it('should hold no control, link, dialog or focusable element', () => {
-      expect(
-        el().querySelectorAll('button, a, input, select, textarea, [role], [tabindex], dialog')
-          .length,
-      ).toBe(0);
+    it('should hold a single control: the link to the returns policy', () => {
+      const controls = el().querySelectorAll(
+        'button, a, input, select, textarea, [role], [tabindex], dialog',
+      );
+
+      expect(controls.length).toBe(1);
+      expect(controls[0].getAttribute('href')).toBe('/envios-y-devoluciones');
     });
 
     it('should promise no file and no full policy', () => {

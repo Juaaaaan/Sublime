@@ -8,7 +8,8 @@ import { CARE_LINES, careKey } from './consts/care-lines.const';
 
 /**
  * `/cuidados`: cuanto tarda cada linea de producto, como se cuida y como y cuando llega el
- * pedido (change `care-times-update`). Solo lectura: ninguna parte de la pagina es un control.
+ * pedido (change `care-times-update`). Pagina de lectura: su unico control es el enlace a la
+ * politica de envios y devoluciones.
  *
  * El layout ya reserva los 80px de la cabecera (`pt-header`), asi que la pagina solo deja 48px
  * de aire (`pt-lg`) donde el frame, con cabecera fija, ponia 128 (D-7).

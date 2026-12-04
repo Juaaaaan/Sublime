@@ -423,8 +423,9 @@
         "foot": "Arranged beforehand by WhatsApp or message."
       },
       "returns": {
-        "title": "Custom pieces and returns",
-        "text": "Custom pieces cannot be returned, unless they are damaged in transit."
+        "title": "Personalised pieces and returns",
+        "text": "Personalised pieces cannot be withdrawn from. For all other pieces you have 14 calendar days from delivery to withdraw. Damage or a defect is covered by the legal guarantee.",
+        "link": "See shipping and returns"
       }
     }
   },
@@ -704,6 +705,7 @@
       "customize": "Customise",
       "totes": "Tote bags",
       "jewelry": "Jewellery",
+      "returns": "Shipping and returns",
       "contact": "Studio Contact"
     }
   },
@@ -833,7 +835,7 @@
         "signature": "Signature (only if this form is notified on paper):"
       },
       "refund_title": "Return and refund",
-      "send_back": "Send the pieces back within 14 calendar days of your notice.",
+      "send_back": "Send the pieces back within 14 calendar days of your notice. Send them to the address shown under “Who is selling”, unless we agree on another one.",
       "refund": "We refund what you paid, including standard outbound delivery, within 14 calendar days of your notice. We may withhold the refund until we receive the pieces or proof that you have sent them, whichever comes first. It is made with the same means of payment you used, unless we agree otherwise, and at no fee to you.",
       "value_loss": "You are only liable for any loss in value of the pieces caused by handling them beyond what is needed to examine them.",
       "payer_label": "Cost of sending it back",
@@ -849,7 +851,7 @@
     },
     "damage": {
       "title": "Transit damage and legal guarantee",
-      "request": "If your order arrives damaged, we ask you to let us know within this period, with photos of the damage.",
+      "request": "If your order arrives damaged, we ask you to let us know, with photos of the damage, within this period, which counts from when you receive the parcel.",
       "notice_label": "Period for reporting damage",
       "guarantee": "Missing that period does not remove your three-year legal guarantee of conformity from delivery.",
       "costs": "The cost of returning a damaged or defective piece is never yours to pay."

@@ -17,7 +17,7 @@ import { shippingParams } from '../../utils/shipping-params';
 
 /**
  * Columna de pedido de `/carrito`: proceso, enlace a WhatsApp con su vista previa, metodos de
- * abono y regla de devoluciones (la misma cadena que publica Cuidados). La web no registra el
+ * abono y regla de devoluciones (la misma cadena que publica Cuidados, con enlace a la politica). La web no registra el
  * pedido, no cobra, no vacia la cesta y no sabe si el mensaje se envio (D-7).
  */
 @Component({

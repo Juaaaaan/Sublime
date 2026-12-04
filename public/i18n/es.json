@@ -424,7 +424,8 @@
       },
       "returns": {
         "title": "Piezas personalizadas y devoluciones",
-        "text": "Las piezas personalizadas no admiten devolución, salvo desperfecto en el transporte."
+        "text": "Las piezas personalizadas no admiten desistimiento. Para las demás tienes 14 días naturales desde la entrega para desistir. Un daño o un defecto queda cubierto por la garantía legal.",
+        "link": "Ver envíos y devoluciones"
       }
     }
   },
@@ -704,6 +705,7 @@
       "customize": "Personaliza",
       "totes": "Tote bags",
       "jewelry": "Joyería",
+      "returns": "Envíos y devoluciones",
       "contact": "Contacto de Estudio"
     }
   },
@@ -833,7 +835,7 @@
         "signature": "Firma (solo si lo presentas en papel):"
       },
       "refund_title": "Devolución y reembolso",
-      "send_back": "Devuelve las piezas en los 14 días naturales siguientes a tu aviso.",
+      "send_back": "Devuelve las piezas en los 14 días naturales siguientes a tu aviso. Envíalas a la dirección que figura en «Quién vende», salvo que acordemos otra.",
       "refund": "Te reembolsamos lo pagado, incluido el envío ordinario de ida, en un máximo de 14 días naturales desde tu aviso. Podemos retener el reembolso hasta recibir las piezas o una prueba de que las has enviado, lo que ocurra antes. Se hace por el mismo medio de pago que usaste, salvo que acordemos otro, y sin ningún coste para ti.",
       "value_loss": "Solo respondes de la pérdida de valor de las piezas si se debe a una manipulación mayor que la necesaria para examinarlas.",
       "payer_label": "Gastos del envío de vuelta",
@@ -849,7 +851,7 @@
     },
     "damage": {
       "title": "Daños en el transporte y garantía legal",
-      "request": "Si tu pedido llega dañado, te pedimos que nos avises dentro de este plazo, con fotografías del daño.",
+      "request": "Si tu pedido llega dañado, te pedimos que nos avises, con fotografías del daño, dentro de este plazo, que cuenta desde que recibes el paquete.",
       "notice_label": "Plazo para avisar de un daño",
       "guarantee": "No avisar en ese plazo no te quita la garantía legal de conformidad de tres años desde la entrega.",
       "costs": "Los gastos de devolver una pieza dañada o defectuosa nunca corren por tu cuenta."

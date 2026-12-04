@@ -203,6 +203,9 @@ describe('Returns', () => {
         const copy = section('withdrawal');
 
         expect(copy).toContain('en los 14 días naturales siguientes a tu aviso');
+        expect(copy).toContain(
+          'a la dirección que figura en «Quién vende», salvo que acordemos otra',
+        );
         expect(copy).toContain('incluido el envío ordinario de ida');
         expect(copy).toContain('en un máximo de 14 días naturales desde tu aviso');
         expect(copy).toContain('hasta recibir las piezas o una prueba de que las has enviado');
@@ -218,6 +221,7 @@ describe('Returns', () => {
 
         expect(copy).toContain('te pedimos que nos avises');
         expect(copy).toContain('con fotografías');
+        expect(copy).toContain('este plazo, que cuenta desde que recibes el paquete');
         expect(copy).toContain(
           'No avisar en ese plazo no te quita la garantía legal de conformidad de tres años',
         );
@@ -229,6 +233,15 @@ describe('Returns', () => {
         expect(section('custom')).toContain('no admiten desistimiento');
         expect(section('custom')).toContain('garantía legal de conformidad');
       });
+    });
+
+    it('should say in English where to send pieces back and when the notice period starts', async () => {
+      await use('en');
+
+      expect(section('withdrawal')).toContain(
+        'to the address shown under “Who is selling”, unless we agree on another one',
+      );
+      expect(section('damage')).toContain('which counts from when you receive the parcel');
     });
 
     describe('no unconfirmed claims', () => {

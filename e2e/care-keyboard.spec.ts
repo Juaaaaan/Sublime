@@ -2,10 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 import { stubVercelInsights } from './vercel';
 
 /**
- * Tarea 5.3 del change `care-times-update`: `/cuidados` es una pagina **de solo lectura**
- * (spec «A read-only page»). La puerta de teclado de las demas paginas («el foco recorre los
- * botones y los enlaces») se invierte: **nada del contenido** recibe el foco ni se anuncia como
- * boton, enlace o dialogo; `Tab` desde el principio pasa directo de la cabecera al pie.
+ * `/cuidados` es una pagina **de lectura** (spec «A read-only page»): su contenido tiene un
+ * unico control, el enlace de la fila de devoluciones a `/envios-y-devoluciones`
+ * (`policy-returns-page`). Nada mas recibe el foco ni se anuncia como boton, enlace o dialogo;
+ * `Tab` va de la cabecera a ese enlace y de el al pie.
  *
  * La hidratacion se comprueba en `console.spec.ts` (`/cuidados` esta en `routes.ts`) con
  * `npm run build:dev` + `npm run test:e2e:hydration`.
@@ -75,13 +75,18 @@ async function tabStops(page: Page, max = 40): Promise<{ zone: string; label: st
   return stops;
 }
 
-test.describe('/cuidados es de solo lectura', () => {
+const POLICY_LINK = {
+  'es-ES': 'a «Ver envíos y devoluciones»',
+  'en-US': 'a «See shipping and returns»',
+} as const;
+
+test.describe('/cuidados solo tiene un control: el enlace a la politica', () => {
   test.beforeEach(async ({ page }) => {
     await stubVercelInsights(page);
   });
 
-  for (const lang of ['es-ES', 'en-US']) {
-    test(`ningun elemento del contenido es enfocable ni se anuncia como control (${lang})`, async ({
+  for (const lang of ['es-ES', 'en-US'] as const) {
+    test(`el enlace a la politica es el unico control del contenido (${lang})`, async ({
       browser,
     }) => {
       const context = await browser.newContext({ locale: lang });
@@ -91,12 +96,13 @@ test.describe('/cuidados es de solo lectura', () => {
 
       // Un recorrido que no ve el contenido pasaria en verde sin medir nada.
       expect(await page.locator('app-health-care li').count()).toBeGreaterThan(10);
-      expect(await interactiveInside(page)).toEqual([]);
+      // El recorte a 30 caracteres es el de `interactiveInside`.
+      expect(await interactiveInside(page)).toEqual([POLICY_LINK[lang]]);
       await context.close();
     });
   }
 
-  test('Tab pasa de la cabecera al pie sin parar en el contenido', async ({ page }) => {
+  test('Tab va de la cabecera al enlace de la politica y de ahi al pie', async ({ page }) => {
     await page.goto('/cuidados', { waitUntil: 'networkidle' });
     const stops = await tabStops(page);
     console.log(
@@ -106,10 +112,45 @@ test.describe('/cuidados es de solo lectura', () => {
     const zones = stops.map((s) => s.zone);
     expect(zones, 'la cabecera no recibe el foco').toContain('cabecera');
     expect(zones, 'el pie no recibe el foco').toContain('pie');
-    expect(zones, 'el contenido recibio el foco').not.toContain('contenido');
+    expect(
+      zones.filter((zone) => zone === 'contenido'),
+      'paradas en el contenido',
+    ).toHaveLength(1);
     expect(zones[0], 'el primer Tab no va a la cabecera').toBe('cabecera');
-    // Directo: todo lo de la cabecera va antes que lo del pie, sin nada en medio.
-    expect(zones.lastIndexOf('cabecera')).toBeLessThan(zones.indexOf('pie'));
+    expect(zones.lastIndexOf('cabecera')).toBeLessThan(zones.indexOf('contenido'));
+    expect(zones.indexOf('contenido')).toBeLessThan(zones.indexOf('pie'));
+  });
+
+  test('el enlace mide 44px, se ve enfocado sobre el fondo oscuro y lleva a la politica', async ({
+    page,
+  }) => {
+    await page.goto('/cuidados', { waitUntil: 'networkidle' });
+    const link = page.locator('app-shipping-section a');
+    // El foco llega con el teclado para que aplique `:focus-visible`.
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      if (await link.evaluate((el) => el === document.activeElement)) break;
+    }
+    await expect(link).toBeFocused();
+    const style = await link.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return {
+        height: el.getBoundingClientRect().height,
+        color: s.color,
+        outlineStyle: s.outlineStyle,
+        outlineWidth: parseFloat(s.outlineWidth),
+        outlineColor: s.outlineColor,
+      };
+    });
+    expect(style.height).toBeGreaterThanOrEqual(44);
+    expect(style.color).toBe('rgb(255, 255, 255)');
+    expect(style.outlineStyle).not.toBe('none');
+    expect(style.outlineWidth).toBeGreaterThanOrEqual(2);
+    expect(style.outlineColor).toBe('rgb(255, 255, 255)');
+
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/envios-y-devoluciones$/);
+    await expect(page.locator('app-returns h1')).toBeVisible();
   });
 
   test('carga sin avisos ni errores de consola', async ({ page }) => {
@@ -129,7 +170,7 @@ test.describe('/cuidados es de solo lectura', () => {
 
   test('la comprobacion muerde: un boton en la seccion oscura se detecta', async ({ page }) => {
     await page.goto('/cuidados', { waitUntil: 'networkidle' });
-    expect(await interactiveInside(page)).toEqual([]);
+    expect(await interactiveInside(page)).toHaveLength(1);
 
     // Es lo que haria alguien al implementar «Ver Politicas Completas» sin cambiar este caso.
     await page.evaluate(() => {
@@ -137,9 +178,10 @@ test.describe('/cuidados es de solo lectura', () => {
       b.textContent = 'Ver políticas completas';
       document.querySelector('app-shipping-section section > div')!.appendChild(b);
     });
-    expect(await interactiveInside(page)).toEqual(['button «Ver políticas completas»']);
-    const zones = (await tabStops(page)).map((s) => s.zone);
-    expect(zones, 'Tab no llego al boton anadido').toContain('contenido');
+    expect(await interactiveInside(page)).toContain('button «Ver políticas completas»');
+    expect(await interactiveInside(page)).toHaveLength(2);
+    const labels = (await tabStops(page)).map((s) => s.label);
+    expect(labels, 'Tab no llego al boton anadido').toContain('button «Ver políticas completas»');
   });
 
   test('la comprobacion muerde: un enlace y un tabindex tambien', async ({ page }) => {
@@ -151,7 +193,7 @@ test.describe('/cuidados es de solo lectura', () => {
       document.querySelector('app-craft-line article')!.appendChild(a);
       document.querySelector('app-care-highlights li')!.setAttribute('tabindex', '0');
     });
-    expect((await interactiveInside(page)).length).toBe(2);
+    expect((await interactiveInside(page)).length).toBe(3);
   });
 });
 

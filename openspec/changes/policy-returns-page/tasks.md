@@ -15,5 +15,5 @@
 
 ## 3. Verificación
 
-- [ ] 3.1 Actualizar `openspec/ROADMAP.md` (fila 14, datos pendientes, textos sin revisar)
-- [ ] 3.2 Pasar `npm run test:coverage` (80 % por fichero), `npm run lint`, `npm run lint:tokens`, `npm run build`, `npm run test:ssr`, `npm run test:e2e` y, con `build:dev`, `npm run test:e2e:hydration`; ejecutar `graphify update .`
+- [x] 3.1 Actualizar `openspec/ROADMAP.md` (fila 14, datos pendientes, textos sin revisar)
+- [x] 3.2 Pasar `npm run test:coverage` (80 % por fichero), `npm run lint`, `npm run lint:tokens`, `npm run build`, `npm run test:ssr`, `npm run test:e2e` y, con `build:dev`, `npm run test:e2e:hydration`; ejecutar `graphify update .`

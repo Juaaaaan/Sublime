@@ -12,10 +12,13 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
+import { CartService } from '../../core/services/cart/cart.service';
 import { ProductsService } from '../../core/services/products/products.service';
+import { CartNotice } from '../../shared/components/cart-notice/cart-notice';
 import { ButtonLinkDirective } from '../../shared/components/ui/button/button-link';
 import { Chip } from '../../shared/components/ui/chip/chip';
 import { Category, Product } from '../../shared/models/products/products.model';
+import { AddFeedback, addFeedback, currentFeedback } from '../../shared/utils/cart/add-feedback';
 import { JewelryCard } from './components/jewelry-card/jewelry-card';
 import { JEWELRY_CATEGORY_SLUGS } from './consts/jewelry-categories.const';
 
@@ -23,7 +26,7 @@ import { JEWELRY_CATEGORY_SLUGS } from './consts/jewelry-categories.const';
 export type JewelryState = 'loading' | 'ready' | 'error';
 
 /**
- * Pagina `/joyeria`: piezas activas filtrables por categoria y pedido por WhatsApp.
+ * Pagina `/joyeria`: piezas activas filtrables por categoria, a la cesta o pedidas por WhatsApp.
  *
  * Carga piezas y categorias **una vez y en paralelo** (D-2); si falla cualquiera de las dos el
  * estado es `error`, nunca una estanteria vacia. El filtro es un `computed` sobre los datos ya
@@ -32,13 +35,22 @@ export type JewelryState = 'loading' | 'ready' | 'error';
  */
 @Component({
   selector: 'app-jewelry',
-  imports: [ButtonLinkDirective, Chip, JewelryCard, NgOptimizedImage, RouterLink, TranslocoPipe],
+  imports: [
+    ButtonLinkDirective,
+    CartNotice,
+    Chip,
+    JewelryCard,
+    NgOptimizedImage,
+    RouterLink,
+    TranslocoPipe,
+  ],
   templateUrl: './jewelry.html',
   styleUrl: './jewelry.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Jewelry implements OnInit {
   private readonly productsService = inject(ProductsService);
+  private readonly cart = inject(CartService);
   private readonly transloco = inject(TranslocoService);
 
   /** Etiquetas de los filtros y avisos: siguen al idioma y a la llegada tardia de su JSON. */
@@ -60,6 +72,10 @@ export class Jewelry implements OnInit {
   readonly pieces = signal<readonly Product[]>([]);
   readonly categories = signal<readonly Category[]>([]);
   readonly state = signal<JewelryState>('loading');
+
+  /** Resultado de la ultima pulsacion de «Anadir a la cesta». */
+  readonly feedback = signal<AddFeedback | null>(null);
+  readonly notice = computed(() => currentFeedback(this.feedback(), this.cart.items()));
 
   /** Slug de la categoria activa; `null` es «Todos». */
   readonly selected = signal<string | null>(null);
@@ -122,6 +138,11 @@ export class Jewelry implements OnInit {
     } catch {
       this.state.set('error');
     }
+  }
+
+  add(piece: Product): void {
+    const added = this.cart.addItem(piece);
+    this.feedback.set(addFeedback(piece, added, this.cart.items()));
   }
 
   select(slug: string | null): void {

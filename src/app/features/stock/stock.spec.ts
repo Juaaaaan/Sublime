@@ -5,7 +5,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
+import { CartService } from '../../core/services/cart/cart.service';
 import { ProductsService } from '../../core/services/products/products.service';
+import { CART_STORAGE_KEY } from '../../shared/consts/cart/cart.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
 import { StockItem } from '../../shared/models/products/products.model';
 import es from '../../../../public/i18n/es.json';
@@ -243,6 +245,74 @@ describe('Stock', () => {
         expect(text).not.toMatch(banned);
       }
     }
+  });
+
+  // Requirement: A piece can be added to the cart
+  describe('add to cart', () => {
+    // Dos unidades de la pieza «a» y una de la «b».
+    const SHELF = [unit('a'), { ...unit('a'), id: 'unit-a2' }, unit('b')];
+    const add = (index: number) => {
+      cards()[index].querySelector<HTMLButtonElement>('button')!.click();
+      fixture.detectChanges();
+    };
+    const said = () => el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();
+
+    beforeEach(() => localStorage.removeItem(CART_STORAGE_KEY));
+    afterEach(() => localStorage.removeItem(CART_STORAGE_KEY));
+
+    it('should add the piece without exceeding its available units, and say so', async () => {
+      await mount(() => Promise.resolve(SHELF));
+      const cart = TestBed.inject(CartService);
+      expect(said()).toBe('');
+
+      add(0);
+      expect(said()).toBe('«Pieza a» añadida a la cesta. Llevas 1.');
+      add(1);
+      expect(cart.items()).toEqual([
+        jasmine.objectContaining({ quantity: 2, max: 2, source: 'stock' }),
+      ]);
+
+      add(0);
+      expect(cart.itemCount()).toBe(2);
+      expect(said()).toBe('No quedan más unidades de «Pieza a». Llevas 2.');
+    });
+
+    it('should show one notice outside the grid, with the way to the cart, keeping the focus', async () => {
+      await mount(() => Promise.resolve(SHELF));
+      document.body.appendChild(el());
+      const button = cards()[2].querySelector<HTMLButtonElement>('button')!;
+      button.focus();
+
+      add(2);
+
+      expect(said()).toBe('«Pieza b» añadida a la cesta. Llevas 1.');
+      expect(el().querySelectorAll('app-cart-notice').length).toBe(1);
+      expect(el().querySelector('app-cart-notice')!.closest('.grid')).toBeNull();
+      expect(el().querySelector('app-cart-notice a')!.getAttribute('href')).toBe('/carrito');
+      for (const card of cards()) expect(card.textContent).not.toContain('añadida');
+      expect(document.activeElement).toBe(button);
+      el().remove();
+    });
+
+    it('should drop the notice when its line changes, goes or is dismissed', async () => {
+      await mount(() => Promise.resolve(SHELF));
+      const cart = TestBed.inject(CartService);
+
+      add(0);
+      cart.updateQuantity('a', 2);
+      fixture.detectChanges();
+      expect(said()).toBe('');
+
+      add(2);
+      cart.removeItem('b');
+      fixture.detectChanges();
+      expect(said()).toBe('');
+
+      add(2);
+      el().querySelector<HTMLButtonElement>('[data-testid="dismiss"]')!.click();
+      fixture.detectChanges();
+      expect(said()).toBe('');
+    });
   });
 });
 

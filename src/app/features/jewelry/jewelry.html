@@ -79,7 +79,11 @@
       } @else {
         <div class="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           @for (piece of visiblePieces(); track piece.id) {
-            <app-jewelry-card [piece]="piece" [priority]="$index < priorityCount" />
+            <app-jewelry-card
+              [piece]="piece"
+              [priority]="$index < priorityCount"
+              (addToCart)="add(piece)"
+            />
           }
         </div>
       }
@@ -107,4 +111,13 @@
       [alt]="'jewelry.band.image_alt' | transloco"
     />
   </section>
+
+  <!-- Lo anadido a la cesta: se anuncia sin mover el foco, fuera de la rejilla. -->
+  @let added = notice();
+  <app-cart-notice
+    [message]="added ? (added.key | transloco: added.params) : ''"
+    [linkLabel]="'cart.add.view' | transloco"
+    [closeLabel]="'common.close' | transloco"
+    (closed)="feedback.set(null)"
+  />
 </div>

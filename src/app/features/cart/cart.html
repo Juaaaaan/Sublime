@@ -1,0 +1,139 @@
+<div class="mx-auto max-w-content px-sm pb-xl pt-lg sm:px-margin-safe">
+  <header class="mb-lg flex flex-col gap-sm">
+    <p class="text-label-sm font-semibold uppercase tracking-eyebrow text-secondary">
+      {{ 'cartPage.eyebrow' | transloco }}
+    </p>
+    <h1 class="text-h2 tracking-h2 text-deep-moss md:text-h1 md:tracking-h1">
+      {{ 'cartPage.title' | transloco }}
+    </h1>
+    <p class="max-w-2xl text-body-lg text-on-surface-variant">
+      {{ 'cartPage.lead' | transloco }}
+    </p>
+    <a
+      routerLink="/joyeria"
+      class="inline-flex min-h-11 items-center self-start text-label-sm font-semibold uppercase tracking-eyebrow text-secondary underline underline-offset-4 transition-colors duration-300 hover:text-deep-moss focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    >
+      {{ 'cartPage.continue' | transloco }}
+    </a>
+  </header>
+
+  <!-- Regiones vivas persistentes y vacias al inicio. -->
+  <p class="sr-only" role="status" data-testid="announcement">
+    @if (announcement(); as message) {
+      {{ message.key | transloco: message.params }}
+    }
+  </p>
+  <div role="status" data-testid="review">
+    @if (notices().length) {
+      <app-callout class="mb-md block">
+        <strong class="block font-bold">{{ 'cartPage.review.title' | transloco }}</strong>
+        <ul>
+          @for (notice of notices(); track $index) {
+            <li>{{ notice.key | transloco: notice.params }}</li>
+          }
+        </ul>
+      </app-callout>
+    }
+  </div>
+
+  @switch (state()) {
+    @case ('loading') {
+      <p class="py-lg text-center text-body-md text-on-surface-variant">
+        {{ 'cartPage.loading' | transloco }}
+      </p>
+    }
+
+    @case ('empty') {
+      <section
+        class="flex flex-col items-center gap-md rounded-lg border border-outline-variant bg-surface-container-low p-lg text-center"
+      >
+        <h2
+          #focusTarget
+          tabindex="-1"
+          class="text-h3 text-deep-moss focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {{ 'cartPage.empty.title' | transloco }}
+        </h2>
+        @if (canUndo()) {
+          <div class="flex flex-col items-center gap-xs">
+            <p class="text-body-md text-deep-moss">{{ 'cartPage.empty.cleared' | transloco }}</p>
+            <app-button variant="secondary" size="narrow" (clicked)="undoClear()">
+              {{ 'cartPage.lines.undo' | transloco }}
+            </app-button>
+          </div>
+        }
+        <p class="max-w-prose text-body-md text-on-surface-variant">
+          {{ 'cartPage.empty.text' | transloco }}
+        </p>
+        <div class="flex flex-wrap justify-center gap-sm">
+          <a appButton class="min-h-11" routerLink="/stock">
+            {{ 'cartPage.empty.stock' | transloco }}
+          </a>
+          <a appButton variant="secondary" class="min-h-11" routerLink="/joyeria">
+            {{ 'cartPage.empty.jewelry' | transloco }}
+          </a>
+        </div>
+      </section>
+    }
+
+    @default {
+      <div class="grid grid-cols-1 items-start gap-lg lg:grid-cols-12">
+        <div class="flex min-w-0 flex-col gap-lg lg:col-span-7">
+          <section class="flex flex-col gap-sm" aria-labelledby="cart-lines-title">
+            <h2
+              #focusTarget
+              id="cart-lines-title"
+              tabindex="-1"
+              class="text-h3 text-deep-moss focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {{ 'cartPage.lines.title' | transloco: { count: cart.itemCount() } }}
+            </h2>
+            <ul class="flex flex-col gap-sm">
+              @for (line of lines(); track line.item.product.id) {
+                <li>
+                  <app-cart-line
+                    [line]="line.item"
+                    [imageUrl]="line.imageUrl"
+                    (quantityChange)="setQuantity(line.item, $event)"
+                    (removed)="remove(line.item)"
+                  />
+                </li>
+              }
+            </ul>
+            <button
+              type="button"
+              class="min-h-11 cursor-pointer self-start text-body-sm text-on-surface-variant underline underline-offset-4 transition-colors duration-300 hover:text-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              data-testid="clear"
+              (click)="clear()"
+            >
+              {{ 'cartPage.lines.clear' | transloco }}
+            </button>
+          </section>
+
+          <section class="flex flex-col gap-md" aria-labelledby="cart-delivery-title">
+            <h2 id="cart-delivery-title" class="text-h3 text-deep-moss">
+              {{ 'cartPage.delivery.title' | transloco }}
+            </h2>
+            <app-cart-totals
+              [method]="cart.shipping()"
+              [subtotal]="cart.total()"
+              [cost]="cost()"
+              [total]="total()"
+              (methodChange)="cart.setShipping($event)"
+            />
+          </section>
+        </div>
+
+        <app-cart-order
+          class="min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest p-md lg:col-span-5"
+          [items]="cart.items()"
+          [method]="cart.shipping()"
+          [subtotal]="cart.total()"
+          [cost]="cost()"
+          [total]="total()"
+          [checking]="checking()"
+        />
+      </div>
+    }
+  }
+</div>

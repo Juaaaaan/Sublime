@@ -204,7 +204,7 @@ describe('JewelryCard', () => {
       render(PIECE);
 
       expect(el().querySelector('article')!.classList).toContain('h-full');
-      expect(link().classList).toContain('mt-auto');
+      expect(link().parentElement!.classList).toContain('mt-auto');
       expect(link().classList).not.toContain('self-start');
     });
 
@@ -251,10 +251,29 @@ describe('JewelryCard', () => {
       expect(text).toContain('Price: €12.00');
     });
 
-    it('should not add anything to a cart', () => {
+    it('should not add anything to the cart when following the WhatsApp link', () => {
       render(PIECE);
+      const added = jasmine.createSpy('addToCart');
+      fixture.componentInstance.addToCart.subscribe(added);
+      link().addEventListener('click', (event) => event.preventDefault());
 
-      expect(el().querySelector('button')).toBeNull();
+      link().click();
+
+      expect(added).not.toHaveBeenCalled();
+    });
+
+    it('should ask once to add the piece, with a button named after it', () => {
+      render(PIECE);
+      const added = jasmine.createSpy('addToCart');
+      fixture.componentInstance.addToCart.subscribe(added);
+      const buttons = el().querySelectorAll<HTMLButtonElement>('button');
+
+      expect(buttons.length).toBe(1);
+      expect(buttons[0].textContent!.replace(/\s+/g, ' ').trim()).toBe(
+        'Añadir a la cesta: Aro de prueba',
+      );
+      buttons[0].click();
+      expect(added).toHaveBeenCalledTimes(1);
     });
   });
 

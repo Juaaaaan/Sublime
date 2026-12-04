@@ -124,8 +124,9 @@ for (const [width, cols] of [
     expect(m.chipCount, 'Todos + 5 categorias de la lista; sin anillos').toBe(6);
     expect(m.chipMinH, 'filtros >= 24px (SC 2.5.8)').toBeGreaterThanOrEqual(24);
     expect(m.ctaHeights.length).toBe(PIECES.length);
-    // Exactamente 44: a 1280px la etiqueta se partia en dos lineas y el boton medía 60.
-    for (const h of m.ctaHeights) expect(h, 'alto de «Pedir por WhatsApp»').toBeCloseTo(44, 0);
+    // Una sola linea: a 1280px la etiqueta se partia en dos y el boton medía 60. La variante
+    // secundaria suma 2px de borde a los 44 del tamano `narrow`.
+    for (const h of m.ctaHeights) expect(h, 'alto de «Pedir por WhatsApp»').toBeCloseTo(46, 0);
     expect(m.bandHeight, 'alto del enlace de la banda').toBeGreaterThanOrEqual(44);
     expect(m.h1Count).toBe(1);
 

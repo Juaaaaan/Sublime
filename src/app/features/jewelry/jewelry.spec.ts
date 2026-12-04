@@ -5,7 +5,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
+import { CartService } from '../../core/services/cart/cart.service';
 import { ProductsService } from '../../core/services/products/products.service';
+import { CART_STORAGE_KEY } from '../../shared/consts/cart/cart.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
 import { Category, Product } from '../../shared/models/products/products.model';
 import { routes } from '../../app.routes';
@@ -380,5 +382,44 @@ describe('Jewelry', () => {
     fixture.detectChanges();
 
     expect(chips().map((c) => c.textContent!.trim())).toContain('Earrings');
+  });
+
+  // Requirement: A piece can be added to the cart
+  describe('add to cart', () => {
+    const add = () => {
+      cards()[0].querySelector<HTMLButtonElement>('button')!.click();
+      fixture.detectChanges();
+    };
+    const said = () => el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();
+
+    beforeEach(() => localStorage.removeItem(CART_STORAGE_KEY));
+    afterEach(() => localStorage.removeItem(CART_STORAGE_KEY));
+
+    it('should add a made to order piece and announce it', async () => {
+      await mount(() => Promise.resolve(PIECES));
+
+      add();
+      add();
+
+      expect(TestBed.inject(CartService).items()).toEqual([
+        jasmine.objectContaining({ quantity: 2, max: 10, source: 'catalogue' }),
+      ]);
+      expect(said()).toBe('«Pieza a» añadida a la cesta. Llevas 2.');
+      expect(el().querySelector('app-cart-notice')!.closest('.grid')).toBeNull();
+      expect(cards()[0].textContent).not.toContain('añadida');
+
+      el().querySelector<HTMLButtonElement>('[data-testid="dismiss"]')!.click();
+      fixture.detectChanges();
+      expect(said()).toBe('');
+    });
+
+    it('should say the maximum was reached', async () => {
+      await mount(() => Promise.resolve(PIECES));
+
+      for (let i = 0; i < 11; i++) add();
+
+      expect(TestBed.inject(CartService).itemCount()).toBe(10);
+      expect(said()).toBe('Llevas 10 de «Pieza a», el máximo por pieza desde la web.');
+    });
   });
 });

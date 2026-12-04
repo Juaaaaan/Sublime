@@ -127,6 +127,9 @@ export class ProductsService {
   private normalizeProduct(p: Product): Product {
     return {
       ...p,
+      // Columnas que la base deja a `null`.
+      description: p.description ?? '',
+      is_customizable: p.is_customizable ?? false,
       badge: p.badge ?? null,
       images: [...p.images].sort((a: ProductImage, b: ProductImage) => a.sort_order - b.sort_order),
     };

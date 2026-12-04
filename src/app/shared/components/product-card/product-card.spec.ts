@@ -133,6 +133,23 @@ describe('ProductCard', () => {
       expect(el().innerHTML).not.toContain('cursor-pointer');
     });
 
+    it('should render exactly one add button, named after the piece, when asked', async () => {
+      fixture.componentRef.setInput('addable', true);
+      const added = jasmine.createSpy('addToCart');
+      fixture.componentInstance.addToCart.subscribe(added);
+      await fixture.whenStable();
+
+      const buttons = el().querySelectorAll<HTMLButtonElement>('button');
+      expect(buttons.length).toBe(1);
+      expect(el().querySelector('a')).toBeNull();
+      expect(buttons[0].textContent!.replace(/\s+/g, ' ').trim()).toBe(
+        'Añadir a la cesta: Pieza de prueba',
+      );
+
+      buttons[0].click();
+      expect(added).toHaveBeenCalledTimes(1);
+    });
+
     it('should not expose the retired API', () => {
       const card = fixture.componentInstance as unknown as Record<string, unknown>;
       for (const name of ['isNew', 'showAddBag', 'addToBag', 'stockStatus']) {

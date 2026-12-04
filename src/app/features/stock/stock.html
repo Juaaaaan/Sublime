@@ -57,7 +57,12 @@
       } @else {
         <div class="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           @for (item of items(); track item.id) {
-            <app-product-card [product]="item.product" [priority]="$index < priorityCount" />
+            <app-product-card
+              [product]="item.product"
+              [priority]="$index < priorityCount"
+              [addable]="true"
+              (addToCart)="add(item)"
+            />
           }
         </div>
       }
@@ -87,4 +92,13 @@
       [alt]="'stock.band.image_alt' | transloco"
     />
   </section>
+
+  <!-- Lo anadido a la cesta: se anuncia sin mover el foco, fuera de la rejilla. -->
+  @let added = notice();
+  <app-cart-notice
+    [message]="added ? (added.key | transloco: added.params) : ''"
+    [linkLabel]="'cart.add.view' | transloco"
+    [closeLabel]="'common.close' | transloco"
+    (closed)="feedback.set(null)"
+  />
 </div>

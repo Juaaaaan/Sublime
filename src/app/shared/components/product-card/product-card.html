@@ -1,6 +1,6 @@
 <!--
   Marco de `JewelryCard`: borde decorativo, foto 4:5 con zoom lento solo si la visitante no pide
-  menos movimiento, texto con `gap-1` y precio en Deep Moss. Sin accion ni cursor de puntero.
+  menos movimiento, texto con `gap-1` y precio en Deep Moss. Sin accion salvo `addable`.
 -->
 <article
   class="flex h-full flex-col gap-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-xs"
@@ -31,5 +31,11 @@
     }
 
     <p class="mt-auto pt-sm text-body-md font-semibold text-deep-moss">{{ priceLabel() }}</p>
+
+    @if (addable()) {
+      <app-button class="mt-xs block" size="narrow" [fullWidth]="true" (clicked)="addToCart.emit()">
+        {{ 'cart.add.button' | transloco }}<span class="sr-only">: {{ product().name }}</span>
+      </app-button>
+    }
   </div>
 </article>

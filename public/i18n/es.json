@@ -821,7 +821,7 @@
       "scope": "Las piezas no personalizadas, tanto las que compras en stock como las que se fabriquen después de tu pedido sin cambios, admiten desistimiento durante 14 días naturales desde que las recibes, sin dar motivos.",
       "excluded": "Las piezas hechas según tus especificaciones o claramente personalizadas quedan excluidas.",
       "how_title": "Cómo comunicarlo",
-      "how_text": "Basta con una declaración inequívoca de que desistes, enviada antes de que termine el plazo. Puedes escribirla con tus palabras o usar el modelo de formulario; usarlo no es obligatorio. Envíala al correo para devoluciones o escríbenos desde la página de contacto.",
+      "how_text": "Basta con una declaración inequívoca de que desistes, enviada antes de que termine el plazo. Puedes escribirla con tus palabras o usar el modelo de formulario; usarlo no es obligatorio. El botón de abajo lleva a la página de contacto, cuyo formulario abre WhatsApp con tu mensaje ya escrito: tienes que pulsar enviar allí antes de que terminen los 14 días. Di en el mensaje que desistes y de qué pedido o pieza. Si en «Quién vende» figura un correo para devoluciones, también puedes enviarla a esa dirección. El desistimiento cuenta desde que lo envías y no necesita nuestra confirmación.",
       "contact": "Ir a contacto",
       "form_title": "Modelo de formulario de desistimiento",
       "form_intro": "Copia estos campos en tu mensaje y complétalos.",
@@ -851,7 +851,7 @@
     },
     "damage": {
       "title": "Daños en el transporte y garantía legal",
-      "request": "Si tu pedido llega dañado, te pedimos que nos avises, con fotografías del daño, dentro de este plazo, que cuenta desde que recibes el paquete.",
+      "request": "Si tu pedido llega dañado, avísanos desde la página de contacto, con fotografías del daño, que puedes adjuntar en la conversación de WhatsApp. Te pedimos que lo hagas dentro del plazo que se indica abajo, que cuenta desde que recibes el paquete.",
       "notice_label": "Plazo para avisar de un daño",
       "guarantee": "No avisar en ese plazo no te quita la garantía legal de conformidad de tres años desde la entrega.",
       "costs": "Los gastos de devolver una pieza dañada o defectuosa nunca corren por tu cuenta."

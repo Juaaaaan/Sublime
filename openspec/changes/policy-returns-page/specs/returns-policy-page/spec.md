@@ -44,11 +44,15 @@ La página SHALL decir que las piezas no personalizadas, se compren en stock o s
 - **THEN** encuentra un modelo de formulario y un enlace a `/contacto`, aunque el correo siga pendiente
 
 ### Requirement: Transit damage does not limit legal rights
-La página SHALL pedir que un daño en el transporte se avise dentro del plazo del conjunto de datos, con fotografías, y SHALL decir en el mismo apartado que no avisar en ese plazo no quita la garantía legal de conformidad de tres años. Los gastos de devolver una pieza dañada o defectuosa NO SHALL atribuirse a la clienta.
+La página SHALL pedir que un daño en el transporte se avise dentro del plazo del conjunto de datos, con fotografías, SHALL ofrecer en ese apartado un enlace a `/contacto` para avisar, y SHALL decir en el mismo apartado que no avisar en ese plazo no quita la garantía legal de conformidad de tres años. Los gastos de devolver una pieza dañada o defectuosa NO SHALL atribuirse a la clienta.
 
 #### Scenario: The notice is a request
 - **WHEN** se lee el apartado de daños
 - **THEN** el plazo se presenta como una petición y la garantía legal se menciona a continuación
+
+#### Scenario: How to report it
+- **WHEN** la visitante quiere avisar de un daño
+- **THEN** encuentra en el apartado un enlace a `/contacto`, aunque el correo y el plazo sigan pendientes
 
 ### Requirement: Shipping uses the shop data
 La página SHALL indicar la tarifa peninsular, el importe de envío gratuito y los municipios de entrega en mano gratuita desde los mismos datos que el carrito, con el formato de moneda del idioma activo.

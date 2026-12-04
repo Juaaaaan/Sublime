@@ -821,7 +821,7 @@
       "scope": "Pieces that are not personalised, whether bought from stock or made after your order without changes, can be withdrawn from for 14 calendar days from the day you receive them, with no need to give a reason.",
       "excluded": "Pieces made to your specifications or clearly personalised are excluded.",
       "how_title": "How to tell us",
-      "how_text": "Any unambiguous statement that you are withdrawing is enough, sent before the period ends. You can use your own words or the model withdrawal form; using it is not compulsory. Send it to the email for returns or write to us from the contact page.",
+      "how_text": "Any unambiguous statement that you are withdrawing is enough, sent before the period ends. You can use your own words or the model withdrawal form; using it is not compulsory. The button below takes you to the contact page, whose form opens WhatsApp with your message already written: you have to press send there before the 14 days are over. Say in the message that you are withdrawing and for which order or piece. If an email for returns is shown under “Who is selling”, you can also send it to that address. Your withdrawal counts from when you send it and does not need our confirmation.",
       "contact": "Go to contact",
       "form_title": "Model withdrawal form",
       "form_intro": "Copy these fields into your message and fill them in.",
@@ -851,7 +851,7 @@
     },
     "damage": {
       "title": "Transit damage and legal guarantee",
-      "request": "If your order arrives damaged, we ask you to let us know, with photos of the damage, within this period, which counts from when you receive the parcel.",
+      "request": "If your order arrives damaged, let us know from the contact page, with photos of the damage, which you can attach in the WhatsApp conversation. We ask you to do so within the period shown below, which counts from when you receive the parcel.",
       "notice_label": "Period for reporting damage",
       "guarantee": "Missing that period does not remove your three-year legal guarantee of conformity from delivery.",
       "costs": "The cost of returning a damaged or defective piece is never yours to pay."

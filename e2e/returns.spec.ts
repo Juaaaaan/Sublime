@@ -116,7 +116,7 @@ for (const { locale, title, h1 } of LANGS) {
       });
     }
 
-    test('keeps all its text at 4.5:1 and the contact link ring at 3:1', async ({ page }) => {
+    test('keeps all its text at 4.5:1 and the contact link rings at 3:1', async ({ page }) => {
       await page.goto(POLICY, { waitUntil: 'networkidle' });
       const written = page.locator('app-returns :is(h1, h2, h3, p, dt, li, span, a)');
       const count = await written.count();
@@ -130,16 +130,19 @@ for (const { locale, title, h1 } of LANGS) {
       console.log(`${locale}: lowest text contrast ${lowest.toFixed(2)}`);
       expect(lowest).toBeGreaterThanOrEqual(4.5);
 
-      const link = page.locator('app-returns a[href="/contacto"]');
-      await tabTo(page, link);
-      // El boton transiciona: el anillo se mide cuando ya ha llegado a su valor final.
-      await page.waitForTimeout(500);
-      const focused = await contrast(link);
-      console.log(`${locale}: contact ring ${focused.ring.toFixed(2)}`);
-      expect(focused.ringStyle).not.toBe('none');
-      expect(focused.ringWidth).toBeGreaterThanOrEqual(2);
-      expect(focused.ring).toBeGreaterThanOrEqual(3);
-      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      // En orden de tabulacion: primero el de desistimiento, despues el de danos.
+      for (const section of ['withdrawal', 'damage']) {
+        const link = page.locator(`app-returns [data-section="${section}"] a[href="/contacto"]`);
+        await tabTo(page, link);
+        // El boton transiciona: el anillo se mide cuando ya ha llegado a su valor final.
+        await page.waitForTimeout(500);
+        const focused = await contrast(link);
+        console.log(`${locale}: ${section} contact ring ${focused.ring.toFixed(2)}`);
+        expect(focused.ringStyle).not.toBe('none');
+        expect(focused.ringWidth).toBeGreaterThanOrEqual(2);
+        expect(focused.ring).toBeGreaterThanOrEqual(3);
+        expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      }
     });
 
     test('the /cuidados policy link reads and shows its ring on the dark section', async ({

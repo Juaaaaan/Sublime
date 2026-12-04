@@ -181,12 +181,14 @@ describe('Returns', () => {
       });
 
       it('should accept any clear statement and link to contact while the email is pending', async () => {
-        const link = el().querySelector('a[href="/contacto"]') as HTMLAnchorElement;
+        const link = el().querySelector(
+          '[data-section="withdrawal"] a[href="/contacto"]',
+        ) as HTMLAnchorElement;
 
         expect(section('withdrawal')).toContain('declaración inequívoca');
         expect(link).not.toBeNull();
         expect(link.className).toContain('focus-visible:outline-2');
-        expect(el().querySelectorAll('a').length).toBe(1);
+        expect(el().querySelectorAll('a').length).toBe(2);
 
         // En un iframe recien escrito: en la ventana del test, `transition-all` puede pillar el
         // padding del boton a medio camino.
@@ -197,6 +199,27 @@ describe('Returns', () => {
         } finally {
           dispose();
         }
+      });
+
+      it('should say that WhatsApp still needs sending, with no confirmation from the shop', () => {
+        const copy = section('withdrawal');
+
+        expect(copy).toContain('abre WhatsApp con tu mensaje ya escrito');
+        expect(copy).toContain('tienes que pulsar enviar allí antes de que terminen los 14 días');
+        expect(copy).toContain('Di en el mensaje que desistes y de qué pedido o pieza');
+        expect(copy).toContain('Si en «Quién vende» figura un correo para devoluciones');
+        expect(copy).toContain('cuenta desde que lo envías y no necesita nuestra confirmación');
+      });
+
+      it('should say the same in English', async () => {
+        await use('en');
+        const copy = section('withdrawal');
+
+        expect(copy).toContain('opens WhatsApp with your message already written');
+        expect(copy).toContain('press send there before the 14 days are over');
+        expect(copy).toContain('that you are withdrawing and for which order or piece');
+        expect(copy).toContain('If an email for returns is shown under “Who is selling”');
+        expect(copy).toContain('counts from when you send it and does not need our confirmation');
       });
 
       it('should explain the return, the refund and the loss of value', () => {
@@ -219,14 +242,27 @@ describe('Returns', () => {
       it('should ask for notice with photos and keep the legal guarantee in the same section', () => {
         const copy = section('damage');
 
-        expect(copy).toContain('te pedimos que nos avises');
-        expect(copy).toContain('con fotografías');
-        expect(copy).toContain('este plazo, que cuenta desde que recibes el paquete');
+        expect(copy).toContain('avísanos desde la página de contacto, con fotografías');
+        expect(copy).toContain('Te pedimos que lo hagas dentro del plazo que se indica abajo');
+        expect(copy).toContain('que cuenta desde que recibes el paquete');
         expect(copy).toContain(
           'No avisar en ese plazo no te quita la garantía legal de conformidad de tres años',
         );
-        expect(copy.indexOf('te pedimos')).toBeLessThan(copy.indexOf('No avisar en ese plazo'));
+        expect(copy.indexOf('Te pedimos')).toBeLessThan(copy.indexOf('No avisar en ese plazo'));
         expect(copy).toContain('dañada o defectuosa nunca corren por tu cuenta');
+      });
+
+      it('should link to contact with a 44px target', async () => {
+        const selector = '[data-section="damage"] a[href="/contacto"]';
+        const { doc, dispose } = await renderAt(inMain(), 390);
+
+        try {
+          const link = doc.querySelector(selector)!;
+          expect(link.className).toContain('focus-visible:outline-2');
+          expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+        } finally {
+          dispose();
+        }
       });
 
       it('should keep customised pieces under the legal guarantee', () => {

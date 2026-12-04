@@ -1,10 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { Router, provideRouter } from '@angular/router';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { TRANSLOCO_CONST_CONFIG } from '../../consts/translations/transloco.const';
 import { CartDrawerComponent } from './cart-drawer';
 import { CartService } from '../../../core/services/cart/cart.service';
+import { CART_STORAGE_KEY } from '../../consts/cart/cart.const';
 import { Product } from '../../models/products/products.model';
 
 const mockProduct: Product = {
@@ -38,177 +40,271 @@ describe('CartDrawerComponent', () => {
   let fixture: ComponentFixture<CartDrawerComponent>;
   let cartService: CartService;
 
+  const el = () => fixture.nativeElement as HTMLElement;
+  const dialog = () => el().querySelector('dialog');
+  const q = <T extends HTMLElement = HTMLButtonElement>(selector: string) =>
+    el().querySelector<T>(selector)!;
+  const clean = (node: Element) => (node.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+  async function settle(): Promise<void> {
+    fixture.detectChanges();
+    await fixture.whenStable();
+  }
+
+  async function open(): Promise<void> {
+    fixture.componentRef.setInput('isOpen', true);
+    await settle();
+  }
+
   beforeEach(async () => {
+    localStorage.removeItem(CART_STORAGE_KEY);
+
     await TestBed.configureTestingModule({
       imports: [CartDrawerComponent, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
-      providers: [provideZonelessChangeDetection(), provideNoopAnimations()],
+      providers: [provideZonelessChangeDetection(), provideNoopAnimations(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CartDrawerComponent);
     component = fixture.componentInstance;
     cartService = TestBed.inject(CartService);
-    await fixture.whenStable();
+    await settle();
   });
 
   afterEach(() => {
+    dialog()?.close();
+    fixture.destroy();
     cartService.clear();
+    localStorage.removeItem(CART_STORAGE_KEY);
+    document.body.style.overflow = '';
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  describe('dialog behaviour', () => {
+    it('should render nothing while closed', () => {
+      expect(dialog()).toBeNull();
+    });
+
+    it('should open as a modal dialog named by its title, with the focus inside', async () => {
+      await open();
+
+      const panel = dialog()!;
+      expect(panel.matches(':modal')).toBeTrue();
+      expect(panel.getAttribute('aria-modal')).toBe('true');
+      expect(clean(el().querySelector(`#${panel.getAttribute('aria-labelledby')}`)!)).toBe(
+        'Tu cesta',
+      );
+      expect(panel.contains(document.activeElement)).toBeTrue();
+    });
+
+    it('should lock the page scroll only while open', async () => {
+      await open();
+      expect(document.body.style.overflow).toBe('hidden');
+
+      component.close(dialog()!);
+      await settle();
+      expect(document.body.style.overflow).toBe('');
+    });
+
+    for (const [name, event] of [
+      ['Escape', () => new KeyboardEvent('keydown', { key: 'Escape', cancelable: true })],
+      ['the native cancel', () => new Event('cancel', { cancelable: true })],
+    ] as const) {
+      it(`should close with ${name} and give the focus back to the opener`, async () => {
+        const opener = document.body.appendChild(document.createElement('button'));
+        opener.focus();
+        await open();
+
+        const sent = event();
+        dialog()!.dispatchEvent(sent);
+
+        expect(sent.defaultPrevented).toBeTrue();
+        expect(component.isOpen()).toBeFalse();
+        expect(document.activeElement).toBe(opener);
+        opener.remove();
+      });
+    }
+
+    it('should close with the close button', async () => {
+      await open();
+      q('[data-testid="close"]').click();
+
+      expect(component.isOpen()).toBeFalse();
+    });
+
+    it('should close on a backdrop click but not on a click inside the panel', async () => {
+      await open();
+
+      q<HTMLElement>('h2').click();
+      expect(component.isOpen()).toBeTrue();
+
+      dialog()!.click();
+      expect(component.isOpen()).toBeFalse();
+    });
   });
 
-  describe('drawer open/close', () => {
-    it('should not render drawer when isOpen is false', () => {
-      const el: HTMLElement = fixture.nativeElement;
-      expect(el.querySelector('.z-50')).toBeNull();
-    });
-
-    it('should render drawer when isOpen is true', async () => {
-      fixture.componentRef.setInput('isOpen', true);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      const el: HTMLElement = fixture.nativeElement;
-      expect(el.querySelector('.z-50')).toBeTruthy();
-    });
-
-    it('should close when close button is clicked', async () => {
-      fixture.componentRef.setInput('isOpen', true);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      const el: HTMLElement = fixture.nativeElement;
-      const closeBtn = el.querySelector<HTMLButtonElement>('.z-50 button');
-      closeBtn!.click();
-      fixture.detectChanges();
-      await fixture.whenStable();
-      expect(component.isOpen()).toBe(false);
-    });
-
-    it('should close when backdrop is clicked', async () => {
-      fixture.componentRef.setInput('isOpen', true);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      const el: HTMLElement = fixture.nativeElement;
-      const backdrop = el.querySelector<HTMLDivElement>('.z-40');
-      backdrop!.click();
-      fixture.detectChanges();
-      await fixture.whenStable();
-      expect(component.isOpen()).toBe(false);
-    });
-  });
-
-  describe('cart items display', () => {
-    it('should render items with correct name, price, and quantity', async () => {
+  describe('contents', () => {
+    it('should show name, unit price, quantity and amount of each line', async () => {
       cartService.addItem(mockProduct);
       cartService.addItem(mockProduct);
-      fixture.componentRef.setInput('isOpen', true);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      const el: HTMLElement = fixture.nativeElement;
-      expect(el.textContent).toContain('Ethereal Ring');
-      expect(el.textContent).toContain('2');
+      await open();
+
+      const row = clean(q<HTMLElement>('li'));
+      expect(row).toContain('Ethereal Ring');
+      expect(row).toContain('25,00 € por unidad');
+      expect(row).toContain('50,00 €');
+      expect(row).toContain('Cantidad: 2');
     });
 
-    it('should show empty message when cart is empty', async () => {
-      fixture.componentRef.setInput('isOpen', true);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      const el: HTMLElement = fixture.nativeElement;
-      expect(el.textContent).toContain('Tu carrito está vacío.');
+    it('should show only the subtotal and where shipping is calculated', async () => {
+      cartService.addItem(mockProduct);
+      cartService.addItem(mockProduct2);
+      cartService.setShipping('hand');
+      await open();
+
+      expect(clean(q<HTMLElement>('[data-testid="subtotal"]'))).toBe('65,00 €');
+      expect(el().textContent).toContain('El envío se calcula en la página de la cesta.');
+      expect(el().querySelector('input')).toBeNull();
+      expect(el().textContent).not.toContain('3,99');
     });
 
-    it('should hide checkout button when cart is empty', async () => {
-      fixture.componentRef.setInput('isOpen', true);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      const el: HTMLElement = fixture.nativeElement;
-      const buttons = Array.from(el.querySelectorAll('button'));
-      const checkoutBtn = buttons.find((b) => b.textContent?.includes('Proceder al Pago'));
-      expect(checkoutBtn).toBeUndefined();
+    it('should show the empty message and no link when the cart is empty', async () => {
+      await open();
+
+      expect(el().textContent).toContain('Tu cesta está vacía.');
+      expect(el().querySelector('a')).toBeNull();
+    });
+
+    it('should link to the cart page and close when the link is followed', async () => {
+      const router = TestBed.inject(Router);
+      const navigate = spyOn(router, 'navigateByUrl').and.resolveTo(true);
+      cartService.addItem(mockProduct);
+      await open();
+      const link = q<HTMLAnchorElement>('a');
+      expect(link.getAttribute('href')).toBe('/carrito');
+
+      link.click();
+
+      expect(String(navigate.calls.mostRecent().args[0])).toBe('/carrito');
+      expect(component.isOpen()).toBeFalse();
+    });
+
+    it('should follow a language change', async () => {
+      cartService.addItem(mockProduct);
+      await open();
+
+      TestBed.inject(TranslocoService).setActiveLang('en');
+      await settle();
+
+      expect(el().textContent).toContain('Your cart');
+      expect(el().textContent).toContain('View cart and order');
+      expect(clean(q<HTMLElement>('[data-testid="subtotal"]'))).toBe('€25.00');
     });
   });
 
   describe('quantity controls', () => {
     beforeEach(async () => {
       cartService.addItem(mockProduct);
-      fixture.componentRef.setInput('isOpen', true);
-      fixture.detectChanges();
-      await fixture.whenStable();
+      await open();
     });
 
-    it('should call updateQuantity with +1 when increment clicked', () => {
-      spyOn(cartService, 'updateQuantity');
-      const el: HTMLElement = fixture.nativeElement;
-      const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('.z-50 button'));
-      const incrementBtn = buttons.find((b) => b.textContent?.trim() === '+');
-      incrementBtn!.click();
-      expect(cartService.updateQuantity).toHaveBeenCalledWith('p1', 2);
+    it('should raise and lower the quantity', async () => {
+      q('[data-testid="increase"]').click();
+      await settle();
+      expect(cartService.itemCount()).toBe(2);
+
+      q('[data-testid="decrease"]').click();
+      expect(cartService.itemCount()).toBe(1);
     });
 
-    it('should call removeItem when decrementing quantity of 1', () => {
-      spyOn(cartService, 'removeItem');
-      const el: HTMLElement = fixture.nativeElement;
-      const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('.z-50 button'));
-      const decrementBtn = buttons.find((b) => b.textContent?.trim() === '−');
-      decrementBtn!.click();
-      expect(cartService.removeItem).toHaveBeenCalledWith('p1');
+    it('should stop at the maximum of the line', async () => {
+      cartService.updateQuantity('p1', 10);
+      await settle();
+      const increase = q('[data-testid="increase"]');
+      expect(increase.getAttribute('aria-disabled')).toBe('true');
+
+      increase.click();
+
+      expect(cartService.itemCount()).toBe(10);
     });
 
-    it('should call updateQuantity with -1 when decrementing quantity > 1', async () => {
-      cartService.addItem(mockProduct);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      spyOn(cartService, 'updateQuantity');
-      const el: HTMLElement = fixture.nativeElement;
-      const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('.z-50 button'));
-      const decrementBtn = buttons.find((b) => b.textContent?.trim() === '−');
-      decrementBtn!.click();
-      expect(cartService.updateQuantity).toHaveBeenCalledWith('p1', 1);
+    const status = () => clean(q<HTMLElement>('[data-testid="drawer-status"]'));
+
+    it('should not remove the line with decrease at one', async () => {
+      const decrease = q('[data-testid="decrease"]');
+      expect(decrease.getAttribute('aria-disabled')).toBe('true');
+
+      decrease.click();
+      await settle();
+
+      expect(cartService.itemCount()).toBe(1);
+      expect(status()).toBe('');
     });
 
-    it('should call removeItem when remove button clicked', () => {
-      spyOn(cartService, 'removeItem');
-      const el: HTMLElement = fixture.nativeElement;
-      const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('.z-50 button'));
-      const removeBtn = buttons.find((b) => b.textContent?.includes('Eliminar'));
-      removeBtn!.click();
-      expect(cartService.removeItem).toHaveBeenCalledWith('p1');
+    it('should remove the line only with remove, announce it and keep the focus in', async () => {
+      q('[data-testid="remove"]').focus();
+      q('[data-testid="remove"]').click();
+      await settle();
+
+      expect(cartService.items().length).toBe(0);
+      expect(status()).toBe('Ethereal Ring retirada de la cesta.');
+      expect(q('[data-testid="drawer-status"]').closest('dialog')).toBeTruthy();
+      expect(document.activeElement).toBe(q('[data-testid="close"]'));
+    });
+
+    it('should announce a new quantity, and forget it once closed', async () => {
+      q('[data-testid="increase"]').click();
+      await settle();
+      expect(status()).toBe('Ethereal Ring: cantidad 2.');
+
+      q('[data-testid="close"]').click();
+      await settle();
+      component.isOpen.set(true);
+      await settle();
+
+      expect(status()).toBe('');
+    });
+
+    it('should show why it cannot raise further, tied to the button', async () => {
+      const increase = () => q('[data-testid="increase"]');
+      expect(increase().hasAttribute('aria-describedby')).toBeFalse();
+
+      cartService.updateQuantity('p1', 10);
+      await settle();
+
+      const reason = el().querySelector(`#${increase().getAttribute('aria-describedby')}`)!;
+      expect(clean(reason)).toBe('Desde la web se pueden pedir hasta 10 unidades de cada pieza.');
+    });
+
+    it('should explain the limit of a stock line', async () => {
+      cartService.addStockItem(mockProduct2, 1);
+      await settle();
+
+      expect(el().textContent).toContain('No quedan más unidades disponibles de esta pieza.');
+    });
+
+    it('should name the controls after the piece', () => {
+      expect(q('[data-testid="increase"]').getAttribute('aria-label')).toBe(
+        'Sumar una unidad de Ethereal Ring',
+      );
+      expect(clean(q('[data-testid="remove"]'))).toBe('Retirar Ethereal Ring');
     });
   });
 
-  describe('totals', () => {
-    it('should compute subtotal correctly', () => {
-      cartService.addItem(mockProduct);
-      cartService.addItem(mockProduct2);
-      expect(cartService.total()).toBe(65);
-    });
+  describe('reduced motion', () => {
+    for (const reduce of [true, false]) {
+      it(`should ${reduce ? 'disable' : 'keep'} the slide`, async () => {
+        const real = window.matchMedia.bind(window);
+        spyOn(window, 'matchMedia').and.callFake((query: string) =>
+          query.includes('reduced-motion') ? ({ matches: reduce } as MediaQueryList) : real(query),
+        );
+        const other = TestBed.createComponent(CartDrawerComponent);
+        other.componentRef.setInput('isOpen', true);
+        other.detectChanges();
+        await other.whenStable();
 
-    it('should compute grand total with shipping', () => {
-      cartService.addItem(mockProduct);
-      cartService.setShipping('ordinary');
-      expect(component.shippingCost()).toBe(4.5);
-      expect(component.grandTotal()).toBe(29.5);
-    });
-
-    it('should show null shipping cost when no method selected', () => {
-      cartService.addItem(mockProduct);
-      expect(component.shippingCost()).toBeNull();
-      expect(component.grandTotal()).toBe(25);
-    });
-  });
-
-  describe('checkout', () => {
-    it('should emit checkout output when checkout button clicked', async () => {
-      cartService.addItem(mockProduct);
-      fixture.componentRef.setInput('isOpen', true);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      spyOn(component.checkout, 'emit');
-      const el: HTMLElement = fixture.nativeElement;
-      const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('button'));
-      const checkoutBtn = buttons.find((b) => b.textContent?.includes('Proceder al Pago'));
-      checkoutBtn!.click();
-      expect(component.checkout.emit).toHaveBeenCalled();
-    });
+        const wrapper = (other.nativeElement as HTMLElement).firstElementChild!;
+        expect(wrapper.classList.contains('ng-animate-disabled')).toBe(reduce);
+        other.destroy();
+      });
+    }
   });
 });

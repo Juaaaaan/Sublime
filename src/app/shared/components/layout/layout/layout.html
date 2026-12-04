@@ -1,6 +1,35 @@
-<app-navbar (cartClick)="toggleCart()" />
+<app-navbar (cartClick)="openCart()" />
 <main class="pt-header">
   <router-outlet />
 </main>
 <app-footer />
-<app-cart-drawer [(isOpen)]="cartOpen" (checkout)="onCheckout()" />
+<!-- Diferido: el panel solo existe cuando se pide, y asi no pesa en el paquete inicial. -->
+@defer (when cartOpen(); prefetch on idle) {
+  <app-cart-drawer [(isOpen)]="cartOpen" />
+} @loading {
+  <!-- La demora de 100 ms va en CSS: `after 100ms` metia 2,4 kB en el paquete inicial. -->
+  @if (cartOpen()) {
+    <p
+      class="fixed inset-x-sm bottom-sm z-40 mx-auto max-w-content rounded-lg bg-deep-moss p-sm text-body-sm text-on-primary shadow-ambient transition-opacity delay-100 duration-300 starting:opacity-0"
+      role="status"
+    >
+      {{ 'cart.panel.loading' | transloco }}
+    </p>
+  }
+} @error {
+  @if (cartOpen()) {
+    <p
+      class="fixed inset-x-sm bottom-sm z-40 mx-auto flex max-w-content flex-wrap items-center justify-between gap-sm rounded-lg bg-deep-moss p-sm text-body-sm text-on-primary shadow-ambient"
+      role="alert"
+    >
+      {{ 'cart.panel.error' | transloco }}
+      <a
+        routerLink="/carrito"
+        class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory-surface"
+        (click)="cartOpen.set(false)"
+      >
+        {{ 'cart.panel.link' | transloco }}
+      </a>
+    </p>
+  }
+}

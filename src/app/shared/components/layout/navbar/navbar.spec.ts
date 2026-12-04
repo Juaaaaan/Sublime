@@ -5,6 +5,7 @@ import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { routes as appRoutes } from '../../../../app.routes';
 import { CartService } from '../../../../core/services/cart/cart.service';
+import { CART_STORAGE_KEY } from '../../../consts/cart/cart.const';
 import { LINKS_NAVBAR } from '../../../consts/nav/navbar.const';
 import { LANG_STORAGE_KEY } from '../../../consts/translations/language.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../../consts/translations/transloco.const';
@@ -90,6 +91,7 @@ describe('NavbarComponent', () => {
 
   beforeEach(async () => {
     localStorage.removeItem(LANG_STORAGE_KEY);
+    localStorage.removeItem(CART_STORAGE_KEY);
 
     await TestBed.configureTestingModule({
       imports: [NavbarComponent, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
@@ -107,6 +109,7 @@ describe('NavbarComponent', () => {
 
   afterEach(() => {
     localStorage.removeItem(LANG_STORAGE_KEY);
+    localStorage.removeItem(CART_STORAGE_KEY);
     TestBed.resetTestingModule();
   });
 
@@ -236,7 +239,7 @@ describe('NavbarComponent', () => {
   // Requirement: Navigation carries no hardcoded copy
   // Scenario: No literal strings in the markup
   it('should translate the accessible labels of the icon-only buttons', async () => {
-    expect(cartButton().getAttribute('aria-label')).toBe('Carrito de compra');
+    expect(cartButton().getAttribute('aria-label')).toBe('Cesta de la compra');
     expect(hamburger().getAttribute('aria-label')).toBe('Abrir menú');
 
     transloco.setActiveLang('en');
@@ -315,7 +318,7 @@ describe('NavbarComponent', () => {
   it('should not render a counter when the cart is empty', () => {
     expect(component.cartCount()).toBe(0);
     expect(el().querySelector('app-badge')).toBeNull();
-    expect(cartButton().getAttribute('aria-label')).toBe('Carrito de compra');
+    expect(cartButton().getAttribute('aria-label')).toBe('Cesta de la compra');
   });
 
   // Requirement: The cart shows how much it holds
@@ -325,13 +328,13 @@ describe('NavbarComponent', () => {
     await settle();
 
     expect(el().querySelector('app-badge')!.textContent!.trim()).toBe('1');
-    expect(cartButton().getAttribute('aria-label')).toBe('Carrito, 1 pieza');
+    expect(cartButton().getAttribute('aria-label')).toBe('Cesta, 1 pieza');
 
     cart.addItem(mockProduct);
     await settle();
 
     expect(el().querySelector('app-badge')!.textContent!.trim()).toBe('2');
-    expect(cartButton().getAttribute('aria-label')).toBe('Carrito, 2 piezas');
+    expect(cartButton().getAttribute('aria-label')).toBe('Cesta, 2 piezas');
   });
 
   // Requirement: The cart shows how much it holds
@@ -345,7 +348,7 @@ describe('NavbarComponent', () => {
     await settle();
 
     expect(el().querySelector('app-badge')).toBeNull();
-    expect(cartButton().getAttribute('aria-label')).toBe('Carrito de compra');
+    expect(cartButton().getAttribute('aria-label')).toBe('Cesta de la compra');
   });
 
   it('clicking the cart button should emit cartClick', () => {

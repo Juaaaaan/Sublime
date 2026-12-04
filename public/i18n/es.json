@@ -10,9 +10,9 @@
     "totes": "Tote bags",
     "contact": "Contacto",
     "cart": {
-      "empty": "Carrito de compra",
-      "one": "Carrito, 1 pieza",
-      "many": "Carrito, {{count}} piezas"
+      "empty": "Cesta de la compra",
+      "one": "Cesta, 1 pieza",
+      "many": "Cesta, {{count}} piezas"
     },
     "menu": {
       "open": "Abrir menú",
@@ -126,20 +126,127 @@
     "image_missing": "Sin imagen"
   },
   "cart": {
-    "title": "Tu Carrito",
-    "empty": "Tu carrito está vacío.",
+    "title": "Tu cesta",
+    "empty": "Tu cesta está vacía.",
     "subtotal": "Subtotal",
     "shipping": "Envío",
-    "selectShipping": "Seleccionar envío",
-    "total": "Total",
-    "checkout": "Proceder al Pago",
-    "remove": "Eliminar",
-    "quantity": "Cant."
+    "total": "Total estimado",
+    "checkout": "Ver la cesta y pedir",
+    "remove": "Retirar",
+    "quantity": "Cantidad",
+    "free": "Gratis",
+    "line": {
+      "unitPrice": "{{price}} por unidad",
+      "amount": "Importe",
+      "increase": "Sumar una unidad de {{name}}",
+      "decrease": "Quitar una unidad de {{name}}",
+      "limitStock": "No quedan más unidades disponibles de esta pieza.",
+      "limitCatalogue": "Desde la web se pueden pedir hasta {{max}} unidades de cada pieza."
+    },
+    "add": {
+      "button": "Añadir a la cesta",
+      "added": "«{{name}}» añadida a la cesta. Llevas {{count}}.",
+      "limitStock": "No quedan más unidades de «{{name}}». Llevas {{count}}.",
+      "limitCatalogue": "Llevas {{count}} de «{{name}}», el máximo por pieza desde la web.",
+      "view": "Ver la cesta"
+    },
+    "shippingNote": "El envío se calcula en la página de la cesta.",
+    "panel": {
+      "loading": "Abriendo tu cesta…",
+      "error": "No hemos podido abrir el panel.",
+      "link": "Ir a la cesta"
+    }
+  },
+  "cartPage": {
+    "eyebrow": "Taller artesanal",
+    "title": "Tu cesta de pedido",
+    "lead": "Cada pieza se elabora a mano, con calma. Antes de cerrar el pedido acordamos contigo los detalles por WhatsApp.",
+    "continue": "Seguir explorando",
+    "loading": "Cargando tu cesta…",
+    "empty": {
+      "title": "Tu cesta está vacía.",
+      "text": "Mira las piezas disponibles o las de joyería y añade las que te gusten.",
+      "stock": "Ver el stock",
+      "jewelry": "Ver joyería",
+      "cleared": "Has vaciado la cesta."
+    },
+    "lines": {
+      "title": "Piezas seleccionadas ({{count}})",
+      "clear": "Vaciar cesta",
+      "undo": "Deshacer"
+    },
+    "notice": {
+      "title": "Envío gratis a la península en pedidos desde {{threshold}}.",
+      "remaining": "Te faltan {{amount}} para el envío gratis.",
+      "reached": "Tu pedido tiene el envío gratis.",
+      "hand": "La entrega en mano es gratuita: el punto y la hora se acuerdan antes."
+    },
+    "delivery": {
+      "title": "Entrega y total",
+      "label": "Modalidad de entrega",
+      "mainlandHint": "{{fee}}, gratis desde {{threshold}}",
+      "handHint": "Gratuita en {{towns}}. El punto y la hora se acuerdan antes.",
+      "note": "Es una estimación: la disponibilidad y el precio se confirman por WhatsApp."
+    },
+    "announce": {
+      "quantity": "{{name}}: cantidad {{count}}.",
+      "removed": "{{name}} retirada de la cesta.",
+      "cleared": "Cesta vaciada.",
+      "restored": "Cesta recuperada."
+    },
+    "review": {
+      "title": "Hemos revisado tu cesta",
+      "removed": "{{name}} ya no está disponible y la hemos retirado.",
+      "price": "{{name}}: el precio ha cambiado de {{from}} a {{to}}.",
+      "quantity": "{{name}}: la cantidad pasa de {{from}} a {{to}} según las unidades disponibles.",
+      "unavailable": "No hemos podido comprobar los precios. Te los confirmamos por WhatsApp.",
+      "madeToOrder": "Ya no quedan unidades hechas de «{{name}}»: sigue en tu cesta como pieza por encargo. Los tiempos se confirman por WhatsApp."
+    },
+    "process": {
+      "title": "Cómo sigue tu pedido",
+      "talk": {
+        "title": "Hablamos por WhatsApp",
+        "text": "El botón abre WhatsApp con tu selección ya escrita. Tú decides si la envías."
+      },
+      "agree": {
+        "title": "Acordamos los detalles",
+        "text": "Confirmamos disponibilidad, tiempos y entrega: envío peninsular {{fee}}, gratis desde {{threshold}}, o entrega en mano gratuita en {{towns}}."
+      },
+      "pay": {
+        "title": "Pagas y preparamos tu pedido",
+        "text": "Con todo acordado, abonas el pedido. Empezamos a prepararlo cuando el pago está confirmado."
+      }
+    },
+    "order": {
+      "title": "Tu pedido por WhatsApp",
+      "preview": "Vista previa del mensaje",
+      "button": "Finalizar pedido por WhatsApp",
+      "hint": "WhatsApp se abre en una pestaña nueva con este texto. La web no envía nada y tu cesta se conserva.",
+      "checking": "Comprobando precios y disponibilidad…"
+    },
+    "payment": {
+      "title": "Métodos de abono, después de acordar los detalles",
+      "bizum": "Bizum",
+      "revolut": "Revolut",
+      "transfer": "Transferencia bancaria",
+      "note": "En esta web no se cobra nada."
+    },
+    "question": {
+      "text": "¿Dudas sobre una personalización?",
+      "link": "Escríbenos antes"
+    },
+    "draft": {
+      "greeting": "Hola, os escribo desde la web de Sublime para hacer este pedido:",
+      "subtotal": "Subtotal",
+      "delivery": "Entrega",
+      "shipping": "Envío",
+      "total": "Total estimado",
+      "closing": "¿Me confirmáis disponibilidad, tiempos y forma de pago? Gracias."
+    }
   },
   "shipping": {
-    "ordinary": "Correo ordinario",
-    "certified": "Correo certificado",
-    "pickup": "Recogida en persona"
+    "mainland": "Envío peninsular",
+    "hand": "Entrega en mano"
   },
   "collections": {
     "title_section": {
@@ -311,7 +418,7 @@
         "title": "Entrega en mano",
         "figure": "A convenir",
         "text": "Entrega o recogida en mano, acordando contigo el punto y el horario.",
-        "towns_before": "Entrega o recogida en mano, acordando contigo el punto y el horario en ",
+        "towns_before": "Entrega o recogida en mano gratuita, acordando contigo el punto y el horario en ",
         "towns_after": ".",
         "foot": "Se coordina antes por WhatsApp o mensaje."
       },
@@ -662,6 +769,31 @@
       "image_alt": "Resina curándose bajo una lámpara en el taller de Sublime"
     }
   },
+  "stock": {
+    "hero": {
+      "title": "Stock disponible",
+      "lead": "Piezas de resina hechas a mano, pulidas y preparadas con mimo."
+    },
+    "shelf": {
+      "title": "Piezas disponibles"
+    },
+    "states": {
+      "loading": "Cargando las piezas disponibles…",
+      "empty": "No hay piezas disponibles en este momento.",
+      "emptyHint": "Vuelve pronto o pide una pieza a tu medida.",
+      "error": "No hemos podido cargar las piezas. Inténtalo de nuevo en unos minutos."
+    },
+    "band": {
+      "title": "¿No encuentras lo que buscas?",
+      "text": "Además de estas piezas, hacemos encargos a medida con tu idea y tu paleta de colores.",
+      "cta": "Empezar un encargo",
+      "image_alt": "Resina curándose bajo una lámpara en el taller de Sublime"
+    }
+  },
+  "product": {
+    "image_missing": "Foto próxima",
+    "image_alt": "Foto de la pieza «{{name}}»"
+  },
   "seo": {
     "workshops": {
       "title": "Talleres | Sublime",
@@ -681,7 +813,7 @@
     },
     "stock": {
       "title": "Piezas en stock | Sublime",
-      "description": "Joyas de resina ya fabricadas y disponibles sin esperar a su elaboración."
+      "description": "Piezas de resina hechas a mano, disponibles ahora en la tienda de Sublime."
     },
     "contact": {
       "title": "Contacto | Sublime",
@@ -698,6 +830,10 @@
     "jewelry": {
       "title": "Joyería | Sublime",
       "description": "Joyas de resina hechas a mano: pendientes, colgantes, pulseras, ear cuffs y chokers. Pide tu pieza por WhatsApp."
+    },
+    "cart": {
+      "title": "Tu cesta | Sublime",
+      "description": "Revisa las piezas de tu cesta y envía tu pedido a Sublime por WhatsApp."
     }
   }
 }

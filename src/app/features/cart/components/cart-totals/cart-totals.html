@@ -1,0 +1,40 @@
+<app-callout class="block" data-testid="shipping-notice">
+  <strong class="block font-bold">
+    {{ 'cartPage.notice.title' | transloco: { threshold: params().threshold } }}
+  </strong>
+  {{ notice().key | transloco: notice().params }}
+</app-callout>
+
+<app-radio-group
+  name="cart-delivery"
+  [touch]="true"
+  [label]="'cartPage.delivery.label' | transloco"
+  [options]="options()"
+  [value]="method()"
+  (valueChange)="select($event)"
+/>
+
+<dl class="flex flex-col gap-xs border-t border-outline-variant pt-sm">
+  <div class="flex justify-between gap-sm text-body-md text-on-surface-variant">
+    <dt>{{ 'cart.subtotal' | transloco }}</dt>
+    <dd class="font-semibold text-deep-moss" data-testid="subtotal">{{ subtotalLabel() }}</dd>
+  </div>
+  <div class="flex justify-between gap-sm text-body-md text-on-surface-variant">
+    <dt>{{ 'cart.shipping' | transloco }}</dt>
+    <dd class="font-semibold text-deep-moss" data-testid="shipping-cost">
+      @if (costLabel(); as amount) {
+        {{ amount }}
+      } @else {
+        {{ 'cart.free' | transloco }}
+      }
+    </dd>
+  </div>
+  <div
+    class="flex flex-wrap items-baseline justify-between gap-sm border-t border-outline-variant pt-sm text-deep-moss"
+  >
+    <dt class="text-h3">{{ 'cart.total' | transloco }}</dt>
+    <dd class="text-h2 tracking-h2" data-testid="total">{{ totalLabel() }}</dd>
+  </div>
+</dl>
+
+<p class="text-body-sm text-on-surface-variant">{{ 'cartPage.delivery.note' | transloco }}</p>

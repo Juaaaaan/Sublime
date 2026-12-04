@@ -126,20 +126,127 @@
     "image_missing": "No image"
   },
   "cart": {
-    "title": "Your Cart",
+    "title": "Your cart",
     "empty": "Your cart is empty.",
     "subtotal": "Subtotal",
     "shipping": "Shipping",
-    "selectShipping": "Select shipping",
-    "total": "Total",
-    "checkout": "Proceed to Checkout",
+    "total": "Estimated total",
+    "checkout": "View cart and order",
     "remove": "Remove",
-    "quantity": "Qty"
+    "quantity": "Quantity",
+    "free": "Free",
+    "line": {
+      "unitPrice": "{{price}} each",
+      "amount": "Amount",
+      "increase": "Add one {{name}}",
+      "decrease": "Remove one {{name}}",
+      "limitStock": "There are no more units of this piece available.",
+      "limitCatalogue": "You can order up to {{max}} units of each piece from the website."
+    },
+    "add": {
+      "button": "Add to cart",
+      "added": "“{{name}}” added to your cart. You have {{count}}.",
+      "limitStock": "There are no more units of “{{name}}”. You have {{count}}.",
+      "limitCatalogue": "You have {{count}} of “{{name}}”, the maximum per piece from the website.",
+      "view": "View cart"
+    },
+    "shippingNote": "Shipping is calculated on the cart page.",
+    "panel": {
+      "loading": "Opening your cart…",
+      "error": "We could not open the panel.",
+      "link": "Go to your cart"
+    }
+  },
+  "cartPage": {
+    "eyebrow": "Handmade workshop",
+    "title": "Your order cart",
+    "lead": "Every piece is made by hand, without rushing. Before closing the order we agree the details with you on WhatsApp.",
+    "continue": "Keep exploring",
+    "loading": "Loading your cart…",
+    "empty": {
+      "title": "Your cart is empty.",
+      "text": "Browse the pieces in stock or the jewellery and add the ones you like.",
+      "stock": "See the stock",
+      "jewelry": "See the jewellery",
+      "cleared": "You have emptied your cart."
+    },
+    "lines": {
+      "title": "Selected pieces ({{count}})",
+      "clear": "Empty cart",
+      "undo": "Undo"
+    },
+    "notice": {
+      "title": "Free mainland Spain shipping on orders from {{threshold}}.",
+      "remaining": "You are {{amount}} away from free shipping.",
+      "reached": "Your order ships for free.",
+      "hand": "Hand delivery is free: the place and time are agreed beforehand."
+    },
+    "delivery": {
+      "title": "Delivery and total",
+      "label": "Delivery method",
+      "mainlandHint": "{{fee}}, free from {{threshold}}",
+      "handHint": "Free in {{towns}}. The place and time are agreed beforehand.",
+      "note": "This is an estimate: availability and price are confirmed on WhatsApp."
+    },
+    "announce": {
+      "quantity": "{{name}}: quantity {{count}}.",
+      "removed": "{{name}} removed from the cart.",
+      "cleared": "Cart emptied.",
+      "restored": "Cart restored."
+    },
+    "review": {
+      "title": "We have checked your cart",
+      "removed": "{{name}} is no longer available and we have removed it.",
+      "price": "{{name}}: the price changed from {{from}} to {{to}}.",
+      "quantity": "{{name}}: the quantity goes from {{from}} to {{to}} based on the units available.",
+      "unavailable": "We could not check the prices. We will confirm them on WhatsApp.",
+      "madeToOrder": "There are no ready-made units of “{{name}}” left: it stays in your cart as a made-to-order piece. Times are confirmed on WhatsApp."
+    },
+    "process": {
+      "title": "What happens with your order",
+      "talk": {
+        "title": "We talk on WhatsApp",
+        "text": "The button opens WhatsApp with your selection already written. You decide whether to send it."
+      },
+      "agree": {
+        "title": "We agree the details",
+        "text": "We confirm availability, timing and delivery: mainland Spain shipping {{fee}}, free from {{threshold}}, or free hand delivery in {{towns}}."
+      },
+      "pay": {
+        "title": "You pay and we prepare your order",
+        "text": "Once everything is agreed, you pay for the order. We start preparing it when the payment is confirmed."
+      }
+    },
+    "order": {
+      "title": "Your order on WhatsApp",
+      "preview": "Message preview",
+      "button": "Complete order on WhatsApp",
+      "hint": "WhatsApp opens in a new tab with this text. The website sends nothing and your cart is kept.",
+      "checking": "Checking prices and availability…"
+    },
+    "payment": {
+      "title": "Payment methods, after agreeing the details",
+      "bizum": "Bizum",
+      "revolut": "Revolut",
+      "transfer": "Bank transfer",
+      "note": "Nothing is charged on this website."
+    },
+    "question": {
+      "text": "Questions about a customisation?",
+      "link": "Write to us first"
+    },
+    "draft": {
+      "greeting": "Hi, I am writing from the Sublime website to place this order:",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "shipping": "Shipping",
+      "total": "Estimated total",
+      "closing": "Could you confirm availability, timing and payment? Thank you."
+    }
   },
   "shipping": {
-    "ordinary": "Standard mail",
-    "certified": "Certified mail",
-    "pickup": "In-person pickup"
+    "mainland": "Mainland shipping",
+    "hand": "Hand delivery"
   },
   "collections": {
     "title_section": {
@@ -311,7 +418,7 @@
         "title": "Hand delivery",
         "figure": "To be arranged",
         "text": "Hand delivery or pick-up, agreeing the place and time with you.",
-        "towns_before": "Hand delivery or pick-up, agreeing the place and time with you in ",
+        "towns_before": "Free hand delivery or pick-up, at an agreed place and time in ",
         "towns_after": ".",
         "foot": "Arranged beforehand by WhatsApp or message."
       },
@@ -662,6 +769,31 @@
       "image_alt": "Resin curing under a lamp in the Sublime workshop"
     }
   },
+  "stock": {
+    "hero": {
+      "title": "Available stock",
+      "lead": "Handmade resin pieces, polished and prepared with care."
+    },
+    "shelf": {
+      "title": "Available pieces"
+    },
+    "states": {
+      "loading": "Loading the available pieces…",
+      "empty": "There are no pieces available right now.",
+      "emptyHint": "Check back soon or ask for a piece made to your measure.",
+      "error": "We could not load the pieces. Please try again in a few minutes."
+    },
+    "band": {
+      "title": "Can't find what you're looking for?",
+      "text": "Besides these pieces, we make custom commissions around your idea and colour palette.",
+      "cta": "Start a commission",
+      "image_alt": "Resin curing under a lamp in the Sublime workshop"
+    }
+  },
+  "product": {
+    "image_missing": "Photo coming soon",
+    "image_alt": "Photo of the piece \"{{name}}\""
+  },
   "seo": {
     "workshops": {
       "title": "Workshops | Sublime",
@@ -681,7 +813,7 @@
     },
     "stock": {
       "title": "In stock | Sublime",
-      "description": "Resin jewelry already made and available without the crafting wait."
+      "description": "Handmade resin pieces available now at the Sublime shop."
     },
     "contact": {
       "title": "Contact | Sublime",
@@ -698,6 +830,10 @@
     "jewelry": {
       "title": "Jewellery | Sublime",
       "description": "Handmade resin jewellery: earrings, pendants, bracelets, ear cuffs and chokers. Order your piece on WhatsApp."
+    },
+    "cart": {
+      "title": "Your cart | Sublime",
+      "description": "Review the pieces in your cart and send your order to Sublime on WhatsApp."
     }
   }
 }

@@ -1,0 +1,343 @@
+import { expect, test, type Page } from '@playwright/test';
+import { stubVercelInsights } from './vercel';
+
+/**
+ * Tarea 4.2 del change `cart-whatsapp-checkout`: el recorrido de la cesta en un navegador.
+ *
+ * Todo lo remoto se intercepta: `rest/v1` devuelve datos propios (guardian de
+ * `catalog-data-model`) y `wa.me` nunca se llega a abrir de verdad.
+ */
+
+test.use({ locale: 'es-ES' });
+
+function product(id: string, name: string, price: number) {
+  return {
+    id,
+    name,
+    slug: id,
+    description: '',
+    price,
+    is_customizable: false,
+    badge: null,
+    category: { name: 'Pendientes', slug: 'pendientes' },
+    collection: null,
+    images: [],
+  };
+}
+
+const IN_STOCK = product('test-stock', 'Pendientes «Brumá» de prueba', 20.5);
+const MADE = product('test-made', 'Colgante de prueba con un nombre bastante largo & flor', 3.99);
+
+/** Dos unidades de la misma pieza en stock. */
+const UNITS = [1, 2].map((n) => ({ id: `unit-${n}`, status: 'available', product: IN_STOCK }));
+
+async function serve(page: Page): Promise<void> {
+  await stubVercelInsights(page);
+  const json = (body: unknown) => ({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify(body),
+  });
+  await page.route('**/rest/v1/**', (route) => {
+    const url = route.request().url();
+    if (route.request().method() !== 'GET') return route.abort();
+    if (url.includes('/stock_items')) return route.fulfill(json(UNITS));
+    if (url.includes('/categories')) {
+      return route.fulfill(json([{ name: 'Pendientes', slug: 'pendientes', sort_order: 1 }]));
+    }
+    return route.fulfill(json([IN_STOCK, MADE]));
+  });
+  await page.context().route('https://wa.me/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/html',
+      body: '<p>WhatsApp interceptado</p>',
+    }),
+  );
+}
+
+function watch(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+}
+
+const cartButton = (page: Page) => page.locator('app-navbar button[aria-label^="Cesta"]');
+const spaced = (value: string | null) => (value ?? '').replace(/ /g, ' ');
+
+async function seed(page: Page, shipping = 'mainland'): Promise<void> {
+  const lines = [
+    { product: IN_STOCK, quantity: 2, max: 2, source: 'stock' },
+    { product: MADE, quantity: 1, max: 10, source: 'catalogue' },
+  ];
+  await page.addInitScript((data) => {
+    if (!sessionStorage.getItem('seeded')) {
+      localStorage.setItem('sublime.cart.v1', data);
+      sessionStorage.setItem('seeded', '1');
+    }
+  }, JSON.stringify({ lines, shipping }));
+}
+
+test('add, reload, change the delivery and open the order on WhatsApp', async ({ page }) => {
+  await serve(page);
+  const errors = watch(page);
+
+  await page.goto('/stock', { waitUntil: 'networkidle' });
+  const add = page.locator('app-product-card').first().getByRole('button');
+  await add.click();
+  await add.click();
+  await add.click();
+  await expect(page.getByTestId('cart-feedback')).toHaveText(
+    `No quedan más unidades de «${IN_STOCK.name}». Llevas 2.`,
+  );
+  await expect(add).toBeFocused();
+  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta, 2 piezas');
+
+  await page.goto('/joyeria', { waitUntil: 'networkidle' });
+  await page.locator('app-jewelry-card').nth(1).getByRole('button').click();
+  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta, 3 piezas');
+
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta, 3 piezas');
+
+  await cartButton(page).click();
+  await page.getByRole('dialog').getByRole('link', { name: 'Ver la cesta y pedir' }).click();
+  await page.waitForURL((url) => url.pathname === '/carrito');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page).toHaveTitle('Tu cesta | Sublime');
+  await expect(page.locator('app-cart-line')).toHaveCount(2);
+  expect(spaced(await page.getByTestId('subtotal').textContent()).trim()).toBe('44,99 €');
+  expect(spaced(await page.getByTestId('shipping-cost').textContent()).trim()).toBe('3,99 €');
+  await expect(page.getByTestId('shipping-notice')).toContainText('Te faltan 0,01');
+
+  await page.getByText('Entrega en mano', { exact: true }).click();
+  await expect(page.getByTestId('shipping-cost')).toHaveText('Gratis');
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.getByRole('radio', { name: /Entrega en mano/ })).toBeChecked();
+  await expect(page.locator('app-cart-line')).toHaveCount(2);
+
+  const preview = await page.getByTestId('message-preview').textContent();
+  const [popup] = await Promise.all([
+    page.waitForEvent('popup'),
+    page.getByTestId('order-link').click(),
+  ]);
+  await popup.waitForLoadState();
+  const url = new URL(popup.url());
+  expect(url.host).toBe('wa.me');
+  expect(url.searchParams.get('text')).toBe(preview);
+  expect(spaced(preview)).toContain(`• 2 × ${IN_STOCK.name}: 41,00 €`);
+  expect(spaced(preview)).toContain('Entrega: Entrega en mano');
+  await popup.close();
+  await expect(page.locator('app-cart-line'), 'la cesta no se vacia sola').toHaveCount(2);
+
+  await page.getByRole('button', { name: 'Vaciar cesta' }).click();
+  await expect(page.getByRole('heading', { name: 'Tu cesta está vacía.' })).toBeFocused();
+  await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta de la compra');
+  await page.getByRole('button', { name: 'Deshacer' }).click();
+  await expect(page.locator('app-cart-line')).toHaveCount(2);
+  await expect(page.getByRole('heading', { name: /Piezas seleccionadas/ })).toBeFocused();
+
+  expect(errors).toEqual([]);
+});
+
+test('/carrito is operable with the keyboard, with visible focus', async ({ page }) => {
+  await serve(page);
+  await seed(page);
+  await page.goto('/carrito', { waitUntil: 'networkidle' });
+  await page.locator('app-cart-line').first().waitFor();
+
+  const stops: { name: string; style: string; width: number }[] = [];
+  for (let i = 0; i < 60; i++) {
+    await page.keyboard.press('Tab');
+    const stop = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el || !el.closest('app-cart')) return null;
+      // El radio es `sr-only`: su anillo lo dibuja el circulo que lo sigue.
+      const ringed = el.matches('input[type=radio]') ? (el.nextElementSibling as HTMLElement) : el;
+      const style = getComputedStyle(ringed);
+      const name =
+        el.getAttribute('data-testid') ??
+        (el.matches('input') ? `radio:${(el as HTMLInputElement).value}` : null) ??
+        el.getAttribute('href') ??
+        el.textContent!.trim();
+      return { name, style: style.outlineStyle, width: parseFloat(style.outlineWidth) };
+    });
+    if (stop) stops.push(stop);
+    if (stop?.name === '/contacto') break;
+  }
+
+  expect(stops.map((s) => s.name)).toEqual([
+    '/joyeria',
+    'decrease',
+    'increase',
+    'remove',
+    'decrease',
+    'increase',
+    'remove',
+    'clear',
+    'radio:mainland',
+    'order-link',
+    '/contacto',
+  ]);
+  for (const stop of stops) {
+    expect(stop.style, `foco visible en ${stop.name}`).not.toBe('none');
+    expect(stop.width, `foco visible en ${stop.name}`).toBeGreaterThanOrEqual(2);
+  }
+
+  // Cambiar cantidad y modalidad sin raton.
+  await page.locator('app-cart-line').nth(1).getByTestId('increase').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('announcement')).toContainText('cantidad 2.');
+  await page.getByRole('radio', { name: /Envío peninsular/ }).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('radio', { name: /Entrega en mano/ })).toBeChecked();
+  await expect(page.getByTestId('shipping-cost')).toHaveText('Gratis');
+});
+
+for (const width of [1440, 390, 320]) {
+  test(`/carrito at ${width}px does not overflow and keeps 44px controls`, async ({ page }) => {
+    await serve(page);
+    await seed(page);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/carrito', { waitUntil: 'networkidle' });
+    await page.locator('app-cart-line').first().waitFor();
+
+    const measure = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      h1: document.querySelectorAll('h1').length,
+      names: Array.from(document.querySelectorAll('app-cart-line h3'), (h) =>
+        Math.round(h.parentElement!.getBoundingClientRect().width),
+      ),
+      short: Array.from(document.querySelectorAll<HTMLElement>('app-cart :is(a, button, label)'))
+        .filter((el) => el.getBoundingClientRect().height < 43.5)
+        .map((el) => `${el.tagName} ${el.textContent!.trim().slice(0, 30)}`),
+    }));
+
+    expect(measure.overflow).toBeLessThanOrEqual(0);
+    expect(measure.h1).toBe(1);
+    expect(measure.short, 'controles de menos de 44px').toEqual([]);
+    for (const name of measure.names) expect(name, 'ancho del nombre').toBeGreaterThanOrEqual(170);
+  });
+}
+
+for (const route of ['/stock', '/joyeria']) {
+  test(`the add notice on ${route} at 390px covers neither the footer nor the focus`, async ({
+    page,
+  }) => {
+    await serve(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(route, { waitUntil: 'networkidle' });
+    const add = page.getByRole('button', { name: /Añadir a la cesta/ }).last();
+    await add.focus();
+    await page.keyboard.press('Enter');
+    const notice = page.locator('app-cart-notice > div');
+    await expect(notice).toContainText('añadida a la cesta');
+    await expect(add).toBeFocused();
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const box = document.querySelector('app-cart-notice > div')!.getBoundingClientRect();
+          return box.top - document.querySelector('app-footer')!.getBoundingClientRect().bottom;
+        }),
+      )
+      .toBeGreaterThanOrEqual(0);
+
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('cart-feedback')).toHaveText('');
+    await expect(add).toBeFocused();
+    expect(await page.evaluate(() => document.body.style.paddingBottom)).toBe('');
+  });
+}
+
+test('the drawer is a modal dialog: focus inside, Escape and focus return', async ({ page }) => {
+  await serve(page);
+  await seed(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const errors = watch(page);
+  await page.goto('/cuidados', { waitUntil: 'networkidle' });
+
+  await cartButton(page).focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Tu cesta' });
+  await expect(dialog).toBeVisible();
+
+  for (let i = 0; i < 15; i++) {
+    await page.keyboard.press('Tab');
+    const outside = await page.evaluate(() => {
+      const el = document.activeElement;
+      return el && el !== document.body && !el.closest('dialog') ? el.outerHTML : null;
+    });
+    expect(outside, 'el foco salio del panel hacia la pagina').toBeNull();
+  }
+
+  const fit = await page.evaluate(() => {
+    const panel = document.querySelector('dialog')!;
+    return {
+      overflow: panel.scrollWidth - panel.clientWidth,
+      short: Array.from(panel.querySelectorAll<HTMLElement>('a, button'))
+        .filter((el) => el.getBoundingClientRect().height < 43.5)
+        .map((el) => el.textContent!.trim()),
+    };
+  });
+  expect(fit.overflow).toBeLessThanOrEqual(0);
+  expect(fit.short, 'controles de menos de 44px').toEqual([]);
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await expect(cartButton(page)).toBeFocused();
+
+  // Fondo: un clic fuera del panel lo cierra, y la salida se llega a ver.
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(10, 400);
+  expect(
+    await page.evaluate(() => getComputedStyle(document.querySelector('dialog')!).display),
+  ).toBe('block');
+  await expect(page.locator('dialog')).toHaveCount(0);
+
+  expect(errors).toEqual([]);
+});
+
+test('unreadable or blocked storage leaves an empty cart and a clean console', async ({ page }) => {
+  await serve(page);
+  const errors = watch(page);
+  await page.addInitScript(() => localStorage.setItem('sublime.cart.v1', '{roto'));
+  await page.goto('/carrito', { waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { name: 'Tu cesta está vacía.' })).toBeVisible();
+
+  await page.addInitScript(() => {
+    Storage.prototype.getItem = () => {
+      throw new Error('blocked');
+    };
+    Storage.prototype.setItem = () => {
+      throw new Error('blocked');
+    };
+  });
+  await page.goto('/carrito', { waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { name: 'Tu cesta está vacía.' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('@dev /carrito with a saved cart hydrates without mismatch warnings', async ({ page }) => {
+  await serve(page);
+  await seed(page, 'hand');
+  const messages: string[] = [];
+  page.on('console', (m) => messages.push(m.text()));
+  for (const path of ['/carrito', '/stock', '/joyeria']) {
+    messages.length = 0;
+    await page.goto(path, { waitUntil: 'networkidle' });
+    expect(
+      messages.some((m) => m.includes('Angular is running in development mode')),
+      'ejecuta `npm run build:dev` antes de esta suite',
+    ).toBe(true);
+    expect(
+      messages.filter((m) => /NG050\d/.test(m)),
+      `avisos de hidratacion en ${path}`,
+    ).toEqual([]);
+  }
+  await page.goto('/carrito', { waitUntil: 'networkidle' });
+  await expect(page.locator('app-cart-line')).toHaveCount(2);
+});

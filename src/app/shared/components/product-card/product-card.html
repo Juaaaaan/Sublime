@@ -1,58 +1,41 @@
-<article class="flex flex-col group cursor-pointer">
-  <!-- D-4: una foto que no carga muestra el respaldo «Sin imagen» en vez de dejar un hueco. -->
+<!--
+  Marco de `JewelryCard`: borde decorativo, foto 4:5 con zoom lento solo si la visitante no pide
+  menos movimiento, texto con `gap-1` y precio en Deep Moss. Sin accion salvo `addable`.
+-->
+<article
+  class="flex h-full flex-col gap-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-xs"
+>
   <app-card-media
-    class="bg-surface-container mb-md"
+    class="group rounded-lg bg-surface-container-low"
     [src]="mediaSrc()"
-    [alt]="product().name"
-    fallback="Sin imagen"
-    fallbackClass="bg-surface-container-high text-label-sm font-semibold tracking-label uppercase text-on-surface-variant/40"
-    imageClass="object-cover transition-transform duration-500 group-hover:scale-105"
+    [alt]="'product.image_alt' | transloco: { name: product().name }"
+    [fallback]="'product.image_missing' | transloco"
+    [priority]="priority()"
+    sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+    imageClass="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
   >
-    @if (isNew()) {
-      <div class="absolute top-sm right-sm">
-        <app-badge variant="primary" size="sm">NEW</app-badge>
-      </div>
-    }
-
-    @if (stockBadge(); as badge) {
-      <div class="absolute top-sm left-sm">
-        <app-badge [variant]="badge.variant" size="sm">{{ badge.label }}</app-badge>
-      </div>
-    }
-
-    @if (showAddBag()) {
-      <button
-        class="absolute bottom-0 w-full py-sm bg-on-surface text-white text-label-sm font-semibold tracking-label uppercase translate-y-full group-hover:translate-y-0 transition-transform duration-300 hover:bg-primary"
-        (click)="onAddToBag($event)"
-      >
-        AÑADIR AL CARRITO
-      </button>
+    @if (product().badge; as badge) {
+      <span class="absolute left-sm top-sm">
+        <app-badge variant="secondary" size="sm">{{ badge }}</app-badge>
+      </span>
     }
   </app-card-media>
 
-  <h4 class="text-h3 text-on-surface mb-xs">{{ product().name }}</h4>
+  <div class="flex flex-1 flex-col gap-1 px-xs pb-xs">
+    <h3 class="text-body-lg font-semibold text-on-surface">{{ product().name }}</h3>
 
-  @if (product().collection) {
-    <span
-      class="text-label-sm font-sans font-semibold tracking-label uppercase text-on-surface-variant mb-xs"
-    >
-      {{ product().collection!.name }}
-    </span>
-  }
+    @if (product().collection; as collection) {
+      <p class="text-label-sm font-semibold uppercase tracking-label text-on-surface-variant">
+        {{ collection.name }}
+      </p>
+    }
 
-  <div class="flex justify-between items-center">
-    <span class="text-body-md text-on-surface-variant">
-      {{ product().price | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}
-    </span>
+    <p class="mt-auto pt-sm text-body-md font-semibold text-deep-moss">{{ priceLabel() }}</p>
 
-    @if (product().images.length > 1) {
-      <div class="flex gap-1">
-        @for (img of product().images.slice(0, 3); track img.url) {
-          <span
-            class="w-3 h-3 rounded-full bg-surface-container-high border border-outline-variant"
-          ></span>
-        }
-      </div>
+    @if (addable()) {
+      <app-button class="mt-xs block" size="narrow" [fullWidth]="true" (clicked)="addToCart.emit()">
+        {{ 'cart.add.button' | transloco }}<span class="sr-only">: {{ product().name }}</span>
+      </app-button>
     }
   </div>
 </article>

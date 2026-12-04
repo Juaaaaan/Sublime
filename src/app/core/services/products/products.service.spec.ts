@@ -105,6 +105,25 @@ describe('ProductsService', () => {
       expect(stockItems).toEqual([stockItem]);
     });
 
+    it('should normalise the product of each unit: images by sort_order and a missing badge as null', async () => {
+      const images = [
+        { url: 'b.jpg', is_primary: false, sort_order: 2 },
+        { url: 'a.jpg', is_primary: false, sort_order: 1 },
+      ];
+      const noBadge: Partial<Product> = { ...mockProduct, images };
+      delete noBadge.badge;
+      const service = createService({
+        data: [{ id: 'stock-2', status: 'available', product: noBadge }],
+        error: null,
+      });
+
+      const [item] = await service.getAvailableStock();
+
+      expect(item.id).toBe('stock-2');
+      expect(item.product.images.map((i) => i.url)).toEqual(['a.jpg', 'b.jpg']);
+      expect(item.product.badge).toBeNull();
+    });
+
     it('should throw when supabase returns an error, instead of looking like an empty shelf', async () => {
       const service = createService({ data: null, error: { message: 'test error' } });
 
@@ -124,6 +143,16 @@ describe('ProductsService', () => {
 
       expect(product.images.map((i) => i.url)).toEqual(['a.jpg', 'b.jpg']);
       expect(images.map((i) => i.url)).toEqual(['b.jpg', 'a.jpg']);
+    });
+
+    it('should fill in the columns the database leaves null', async () => {
+      const row = { ...mockProduct, description: null, is_customizable: null };
+      const service = createService({ data: [row], error: null });
+
+      const [product] = await service.getAllProducts();
+
+      expect(product.description).toBe('');
+      expect(product.is_customizable).toBeFalse();
     });
 
     it('should expose a missing badge as null', async () => {

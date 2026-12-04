@@ -5,6 +5,7 @@ import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
 import { HealthCare } from './health-care';
 import { px, renderAt, waitForProjectStyles } from './testing/measure';
+import { HAND_DELIVERY_TOWNS } from '../../shared/consts/shipping/shipping.const';
 
 describe('HealthCare', () => {
   let fixture: ComponentFixture<HealthCare>;
@@ -105,7 +106,7 @@ describe('HealthCare', () => {
       ['hypoallergenic (P-7)', /hipoal[eé]rg|hypoallerg/i],
       ['tracking number (P-7)', /seguimiento|tracking/i],
       ['brass (P-7/P-6)', /lat[oó]n|brass/i],
-      ['a named place (P-4)', /perales|tielmes|morata|arganda|madrid/i],
+      ['an unconfirmed place (P-4)', /madrid/i],
       [
         'first person (P-8)',
         /\bmi taller|\bmis piezas|my workshop|my pieces|\belaboro\b|\bte doy\b/i,
@@ -132,7 +133,9 @@ describe('HealthCare', () => {
       TestBed.inject(TranslocoService).setActiveLang('en');
       await fixture.whenStable();
 
-      expect(visibleText()).not.toMatch(SPANISH);
+      // Los municipios son nombres propios: se escriben igual en ingles.
+      const prose = HAND_DELIVERY_TOWNS.reduce((t, town) => t.replace(town, ''), visibleText());
+      expect(prose).not.toMatch(SPANISH);
       expect(visibleText().length).toBeGreaterThan(1500);
     });
 

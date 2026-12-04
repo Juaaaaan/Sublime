@@ -8,7 +8,8 @@
  *    1.4.3**. Aqui, `text-secondary` (#54634c, 6,1:1).
  * 2. El segundo CTA finge su borde con `shadow-[0_0_0_1px_#8C9C82]`: una sombra haciendo de
  *    borde, con el hex a mano, y `sage-leaf` como limite de un control incumple ademas la SC
- *    1.4.11. Se reutiliza `HERO_CTA_SECONDARY_CLASSES`, que es `border border-deep-moss`.
+ *    1.4.11. Se usa la variante `secondary-moss` del boton, la misma del hero, que es
+ *    `border border-deep-moss`.
  *
  * Lo que **no** se implementa, y por que (decisiones D-3 y D-6):
  *
@@ -21,6 +22,8 @@
  *   afirmacion de servicio que nadie ha confirmado. La seccion describe el proceso sin
  *   fechas, plazas ni ubicacion.
  */
+
+import { ButtonVariant } from '../../../shared/consts/components/button/button.const';
 
 /** Un marco de la galeria: cuantas columnas ocupa y con que proporcion. */
 export interface WorkshopFrame {
@@ -52,10 +55,10 @@ export const WORKSHOP_FRAME_BASE_CLASSES = 'rounded-lg bg-surface-container-low'
 export interface WorkshopCta {
   readonly route: string;
   readonly labelKey: string;
-  readonly variant: 'primary' | 'secondary';
+  readonly variant: Extract<ButtonVariant, 'primary-ivory' | 'secondary-moss'>;
 }
 
 export const WORKSHOP_CTAS: readonly WorkshopCta[] = [
-  { route: '/contacto', labelKey: 'workshop.cta.contact', variant: 'primary' },
-  { route: '/stock', labelKey: 'workshop.cta.pieces', variant: 'secondary' },
+  { route: '/contacto', labelKey: 'workshop.cta.contact', variant: 'primary-ivory' },
+  { route: '/stock', labelKey: 'workshop.cta.pieces', variant: 'secondary-moss' },
 ];

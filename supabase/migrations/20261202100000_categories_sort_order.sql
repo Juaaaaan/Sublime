@@ -1,4 +1,4 @@
--- PROPOSAL, NOT APPLIED. catalog-data-model, SQL 1. Reviewed and applied by the user, never by code.
+-- APPLIED IN PRODUCTION BY THE USER (2026-12-02). catalog-data-model, SQL 1. Reviewed and applied by the user, never by code.
 alter table public.categories add column if not exists sort_order integer not null default 0;
 
 insert into public.categories (name, slug, sort_order) values

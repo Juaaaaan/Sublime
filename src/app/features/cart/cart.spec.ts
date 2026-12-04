@@ -489,6 +489,18 @@ describe('Cart page', () => {
           /#SCA|referencia|reference|edición limitada|limited edition|340|listo para enviar|ready to (send|ship)|24|48 h|pdf|ester|descargar|download/i,
         );
       });
+
+      it(`should mention a 14-day period only in the returns rule (${lang})`, async () => {
+        await mount({ lines: [line(RING)] });
+        if (lang === 'en') await english();
+        const period = /14 (calendar )?(días|days)/i;
+        const rest = el().cloneNode(true) as HTMLElement;
+        const returns = rest.querySelector('[aria-labelledby="cart-returns-title"]')!;
+
+        expect(returns.textContent).toMatch(period);
+        returns.remove();
+        expect(`${rest.textContent} ${message()}`).not.toMatch(period);
+      });
     }
   });
 });

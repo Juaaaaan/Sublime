@@ -9,7 +9,7 @@ import en from '../../../../public/i18n/en.json';
 import es from '../../../../public/i18n/es.json';
 import { CartService } from '../../core/services/cart/cart.service';
 import { ProductsService } from '../../core/services/products/products.service';
-import { CART_STORAGE_KEY } from '../../shared/consts/cart/cart.const';
+import { CART_STORAGE_KEY, CATALOGUE_LINE_MAX } from '../../shared/consts/cart/cart.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
 import { CollectionWithProducts, Product } from '../../shared/models/products/products.model';
 import { Collections } from './collections';
@@ -181,6 +181,45 @@ describe('Collections', () => {
     fixture.detectChanges();
     expect(said()).toBe('');
     el().remove();
+  });
+
+  it('should count repeated adds and stop at the ten per piece limit, saying so', async () => {
+    await mount(() => Promise.resolve(CATALOGUE));
+    const cart = TestBed.inject(CartService);
+    press(toggle(0));
+
+    press(addButton('a'));
+    press(addButton('a'));
+    expect(said()).toBe('«Pieza a» añadida a la cesta. Llevas 2.');
+
+    for (let i = 2; i < CATALOGUE_LINE_MAX; i++) press(addButton('a'));
+    expect(said()).toBe(`«Pieza a» añadida a la cesta. Llevas ${CATALOGUE_LINE_MAX}.`);
+
+    press(addButton('a'));
+    expect(said()).toBe(
+      `Llevas ${CATALOGUE_LINE_MAX} de «Pieza a», el máximo por pieza desde la web.`,
+    );
+    expect(cart.items().length).toBe(1);
+    expect(cart.items()[0].quantity).toBe(CATALOGUE_LINE_MAX);
+  });
+
+  it('should keep the pieces open and retranslate them when the language changes', async () => {
+    await mount(() => Promise.resolve(CATALOGUE));
+    press(toggle(0));
+    const button = toggle(0);
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(toggle(0)).toBe(button);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(button.textContent!.trim()).toBe('Hide the pieces in Ethereal Petals');
+    expect(toggle(1).getAttribute('aria-expanded')).toBe('false');
+    expect(chapters()[0].querySelectorAll('app-product-card').length).toBe(2);
+    expect(addButton('a').textContent).toContain('Add to cart');
+    expect(chapters()[0].textContent).toContain('Inspired by the fleeting beauty of spring');
   });
 
   it('should keep a single h1, h2 per collection and h3 per piece, with no dead control', async () => {

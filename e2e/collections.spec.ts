@@ -357,3 +357,64 @@ test.describe(`${PAGE} (en)`, () => {
     );
   });
 });
+
+test.describe(`${PAGE} cover, language switch and hydration`, () => {
+  test.use({ locale: 'es-ES' });
+
+  const COVERLESS = [
+    {
+      ...CATALOGUE[0],
+      products: [piece('p-0', 'Pieza sin foto'), piece('p-9', 'Pieza con foto', PLAIN)],
+    },
+  ];
+
+  test('takes the cover from the next piece when the first one has no photo', async ({ page }) => {
+    await serve(page, COVERLESS);
+    await page.goto(PAGE, { waitUntil: 'networkidle' });
+
+    const cover = chapters(page).nth(0).locator('app-card-media img');
+    await expect(cover).toHaveCount(1);
+    await expect(cover).toHaveAttribute('src', PLAIN);
+    await expect(cover).toHaveAttribute('alt', new RegExp('«Pieza con foto»'));
+  });
+
+  test('keeps a collection open when the language changes', async ({ page }) => {
+    await open(page);
+    const button = toggle(chapters(page).nth(0));
+    await button.click();
+
+    await page.getByRole('button', { name: /switch to english|cambiar a ingl/i }).click();
+
+    await expect(button).toHaveAccessibleName(`Hide the pieces in ${FIRST}`);
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggle(chapters(page).nth(1))).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('app-product-card')).toHaveCount(2);
+    await expect(chapters(page).nth(0)).toContainText(/Inspired by the fleeting beauty of spring/);
+    await expect(chapters(page).nth(1)).toContainText(DB_DESCRIPTION);
+  });
+
+  // Solo en un build de desarrollo (`npm run build:dev`): produccion no emite estos avisos.
+  test('@dev hydrates, opens and adds with no hydration mismatch or console error', async ({
+    page,
+  }) => {
+    const messages: { type: string; text: string }[] = [];
+    page.on('console', (m) => messages.push({ type: m.type(), text: m.text() }));
+    page.on('pageerror', (e) => messages.push({ type: 'error', text: e.message }));
+
+    await open(page);
+    expect(
+      messages.some((m) => m.text.includes('Angular is running in development mode')),
+      'necesita `npm run build:dev`',
+    ).toBe(true);
+    await toggle(chapters(page).nth(0)).click();
+    await page
+      .getByRole('button', { name: addName('Añadir a la cesta', 'Pendientes de prueba') })
+      .click();
+    await expect(page.locator('app-cart-notice')).toContainText('Pendientes de prueba');
+
+    // NG050x: hidratacion. El aviso de preconnect (NG02956) depende del origen de las fotos y
+    // sale tambien en `/joyeria`: no es de lo que se comprueba aqui.
+    const bad = messages.filter((m) => m.type === 'error' || /NG050[0-6]/.test(m.text));
+    expect(bad).toEqual([]);
+  });
+});

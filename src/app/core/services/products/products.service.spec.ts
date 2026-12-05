@@ -265,6 +265,87 @@ describe('ProductsService', () => {
     });
   });
 
+  describe('getCollectionsWithProducts', () => {
+    const row = (id: string, products: unknown[]) => ({
+      id,
+      name: id,
+      slug: id,
+      description: id,
+      products,
+    });
+
+    it('should read only active collections and active pieces', async () => {
+      const service = createService({ data: [], error: null });
+
+      await service.getCollectionsWithProducts();
+
+      const builder = lastClient.from.calls.mostRecent().returnValue as {
+        select: jasmine.Spy;
+        eq: jasmine.Spy;
+      };
+      expect(lastClient.from).toHaveBeenCalledWith('collections');
+      expect(builder.eq.calls.allArgs()).toEqual([
+        ['is_active', true],
+        ['products.is_active', true],
+      ]);
+      const query = builder.select.calls.mostRecent().args[0] as string;
+      expect(query).toContain('id, name, slug, description, products(');
+      expect(query).not.toContain('description_es');
+    });
+
+    it('should order collections oldest first then by name, and pieces newest first then by name', async () => {
+      const service = createService({ data: [], error: null });
+
+      await service.getCollectionsWithProducts();
+
+      const builder = lastClient.from.calls.mostRecent().returnValue as { order: jasmine.Spy };
+      expect(builder.order.calls.allArgs()).toEqual([
+        ['created_at', { ascending: true }],
+        ['name', { ascending: true }],
+        ['created_at', { referencedTable: 'products', ascending: false }],
+        ['name', { referencedTable: 'products', ascending: true }],
+      ]);
+    });
+
+    it('should drop collections without pieces and keep the order received', async () => {
+      const service = createService({
+        data: [row('b', [mockProduct]), row('empty', []), row('a', [mockProduct])],
+        error: null,
+      });
+
+      const collections = await service.getCollectionsWithProducts();
+
+      expect(collections.map((c) => c.slug)).toEqual(['b', 'a']);
+    });
+
+    it('should normalise the pieces and a null description', async () => {
+      const piece = {
+        ...mockProduct,
+        description: null,
+        images: [
+          { url: 'b.jpg', is_primary: false, sort_order: 2 },
+          { url: 'a.jpg', is_primary: false, sort_order: 1 },
+        ],
+      };
+      const service = createService({
+        data: [{ ...row('a', [piece]), description: null }],
+        error: null,
+      });
+
+      const [collection] = await service.getCollectionsWithProducts();
+
+      expect(collection.description).toBe('');
+      expect(collection.products[0].description).toBe('');
+      expect(collection.products[0].images.map((i) => i.url)).toEqual(['a.jpg', 'b.jpg']);
+    });
+
+    it('should throw when supabase returns an error', async () => {
+      const service = createService({ data: null, error: { message: 'test error' } });
+
+      await expectAsync(service.getCollectionsWithProducts()).toBeRejectedWithError('test error');
+    });
+  });
+
   describe('getCategories', () => {
     it('should list categories ordered by sort_order', async () => {
       const categories = [
@@ -317,6 +398,30 @@ describe('ProductsService', () => {
       };
 
       expect(service.getPrimaryImage(product)).toBe('image1.jpg');
+    });
+
+    const imageAt = (url: string) => ({
+      ...mockProduct,
+      images: [{ url, is_primary: true, sort_order: 1 }],
+    });
+
+    it('should turn a signed Storage address into its public one, without the token', () => {
+      const product = imageAt(
+        'https://storage.example/storage/v1/object/sign/Bucket/piece.jpg?token=abc',
+      );
+
+      expect(service.getPrimaryImage(product)).toBe(
+        'https://storage.example/storage/v1/object/public/Bucket/piece.jpg',
+      );
+    });
+
+    it('should leave a public or external address as it is', () => {
+      for (const url of [
+        'https://storage.example/storage/v1/object/public/Bucket/piece.jpg',
+        'https://images.example/sign/piece.jpg?w=800',
+      ]) {
+        expect(service.getPrimaryImage(imageAt(url))).toBe(url);
+      }
     });
 
     it('should strip the token query param from the image URL', () => {

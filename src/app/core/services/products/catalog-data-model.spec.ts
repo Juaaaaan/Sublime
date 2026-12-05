@@ -114,6 +114,32 @@ describe('catalog-data-model: a jewellery piece may carry a badge', () => {
   });
 });
 
+describe('catalog-data-model: signed image addresses are served from their public address', () => {
+  const imageAt = (url: string): Product => ({
+    ...piece,
+    images: [{ url, is_primary: true, sort_order: 1 }],
+  });
+
+  it('Signed address', () => {
+    const { service } = setup({ data: [], error: null });
+
+    const url = service.getPrimaryImage(
+      imageAt('https://storage.example/storage/v1/object/sign/Bucket/piece.jpg?token=abc'),
+    );
+
+    expect(url).toBe('https://storage.example/storage/v1/object/public/Bucket/piece.jpg');
+  });
+
+  it('Other address', () => {
+    const { service } = setup({ data: [], error: null });
+    const external = 'https://images.example/piece.jpg';
+    const published = 'https://storage.example/storage/v1/object/public/Bucket/piece.jpg';
+
+    expect(service.getPrimaryImage(imageAt(external))).toBe(external);
+    expect(service.getPrimaryImage(imageAt(published))).toBe(published);
+  });
+});
+
 describe('catalog-data-model: availability is stated per unit for unique pieces', () => {
   it('Query failure is distinguishable from an empty shelf', async () => {
     const failing = setup({ data: null, error: { message: 'down' } });

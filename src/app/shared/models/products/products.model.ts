@@ -35,3 +35,10 @@ export interface Collection {
   name: string;
   slug: string;
 }
+
+/** Una coleccion activa con sus piezas activas, para `/colecciones`. */
+export interface CollectionWithProducts extends Collection {
+  id: string;
+  description: string;
+  products: Product[];
+}

@@ -497,3 +497,104 @@ for (const [width, columns] of [
     expect(new Set(cards.map((c) => Math.round(c.left))).size).toBe(columns);
   });
 }
+
+// ───────────────────────────── Verificacion de QA ─────────────────────────────
+
+/**
+ * Textos y controles que se salen de la ventana o que un antecesor con `overflow: hidden`
+ * recorta. `measureOffsets` recorta las cajas antes de medirlas, asi que un texto cortado
+ * le pasa desapercibido: aqui se compara la caja sin recortar.
+ */
+function findCut(page: Page) {
+  return page.evaluate(() => {
+    const width = document.documentElement.clientWidth;
+    const hidden = (el: Element) => {
+      for (let node: Element | null = el; node; node = node.parentElement) {
+        const s = getComputedStyle(node);
+        if (s.display === 'none' || s.visibility === 'hidden' || node.matches('.sr-only')) {
+          return true;
+        }
+      }
+      return false;
+    };
+    const cut = new Set<string>();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const el = node.parentElement!;
+      const text = node.textContent!.trim();
+      if (!text || el.closest('script, style, option') || hidden(el)) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const r of Array.from(range.getClientRects())) {
+        if (r.width <= 1) continue;
+        if (r.left < -1 || r.right > width + 1) cut.add(`fuera: ${text.slice(0, 40)}`);
+        for (let a: Element | null = el; a && a !== document.body; a = a.parentElement) {
+          const s = getComputedStyle(a);
+          const box = a.getBoundingClientRect();
+          if (s.overflowX === 'hidden' && (r.left < box.left - 1 || r.right > box.right + 1)) {
+            cut.add(`cortado a lo ancho: ${text.slice(0, 40)}`);
+          }
+          // 3px de holgura: la caja de una linea sobresale del interlineado apretado.
+          if (s.overflowY === 'hidden' && (r.top < box.top - 3 || r.bottom > box.bottom + 3)) {
+            cut.add(`cortado a lo alto: ${text.slice(0, 40)}`);
+          }
+        }
+      }
+    }
+    for (const c of Array.from(document.querySelectorAll('a, button, input, select, textarea'))) {
+      const r = c.getBoundingClientRect();
+      if (hidden(c) || r.width <= 1) continue;
+      if (r.left < -1 || r.right > width + 1) {
+        cut.add(`control fuera: ${c.textContent!.trim().slice(0, 40) || c.tagName}`);
+      }
+    }
+    return Array.from(cut);
+  });
+}
+
+for (const locale of ['es-ES', 'en-GB']) {
+  test.describe(`narrow screens, ${locale}`, () => {
+    test.use({ locale });
+
+    for (const width of [320, 390, 768]) {
+      test(`no text nor control of any page is cut at ${width}px`, async ({ page }) => {
+        const found: string[] = [];
+        for (const route of ROUTES) {
+          await open(page, width, route.path);
+          found.push(...(await findCut(page)).map((what) => `${route.path} ${what}`));
+        }
+
+        expect(found).toEqual([]);
+      });
+    }
+
+    // El mosaico pasa a dos columnas desde `md`: de 768 a 1023 son sus tarjetas mas estrechas.
+    for (const width of [320, 390, 768, 900, 1023]) {
+      test(`the home mosaic keeps its texts inside the cards at ${width}px`, async ({ page }) => {
+        await open(page, width);
+
+        const cards = await page.locator('app-category-tabs section > div > *').evaluateAll((all) =>
+          all.map((card) => {
+            const box = card.getBoundingClientRect();
+            const texts = Array.from(card.querySelectorAll('h3, h3 ~ span, span:has(+ h3)'));
+            return texts.map((t) => {
+              const r = t.getBoundingClientRect();
+              return {
+                what: t.textContent!.trim().slice(0, 30),
+                ok:
+                  r.top >= box.top - 0.5 &&
+                  r.bottom <= box.bottom + 0.5 &&
+                  r.left >= box.left - 0.5 &&
+                  r.right <= box.right + 0.5 &&
+                  t.scrollWidth <= (t as HTMLElement).offsetWidth + 1,
+              };
+            });
+          }),
+        );
+
+        expect(cards.map((texts) => texts.length)).toEqual([4, 4]);
+        expect(cards.flat().filter((t) => !t.ok)).toEqual([]);
+      });
+    }
+  });
+}

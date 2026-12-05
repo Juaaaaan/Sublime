@@ -180,8 +180,15 @@ for (const { locale, menu } of LANGS) {
   });
 }
 
-test.describe('menu', () => {
-  test.use({ locale: 'es' });
+/**
+ * La ventana apaisada se fija al **crear** el contexto, no con `setViewportSize` despues. Al
+ * redimensionar desde 1280x900, Chrome sin ventana pierde los giros de rueda dados por debajo
+ * de y=260 en cerca de la mitad de las paginas (el evento llega, nada se desplaza). Medido
+ * tambien en una pagina estatica sin nada de la aplicacion; creando el contexto a 667x375,
+ * ninguna perdida. Es un artefacto de la emulacion.
+ */
+test.describe('menu in a short window', () => {
+  test.use({ locale: 'es', viewport: { width: 667, height: 375 } });
 
   test('in a 667x375 window it scrolls to its last link while the page stays put', async ({
     page,
@@ -194,10 +201,7 @@ test.describe('menu', () => {
     const last = panel(page).locator('a[href="/contacto"]');
     await expect(last).not.toBeInViewport();
 
-    // El raton va en la mitad alta del menu: en Chrome sin ventana, dentro de la suite completa,
-    // los giros dados a y=300 se pierden a veces (el evento llega al menu y no desplaza nada)
-    // mientras a y=250 o 150 desplazan. Suelto, 80 de 80 giros a y=300 desplazan.
-    await page.mouse.move(300, 200);
+    await page.mouse.move(300, 300);
     await page.mouse.wheel(0, 2000);
     await expect(last).toBeInViewport({ ratio: 1 });
     // Ya al final, seguir girando no arrastra la pagina.
@@ -212,6 +216,10 @@ test.describe('menu', () => {
     expect(await scrollLock(page)).toBe('');
     expect(failures).toEqual([]);
   });
+});
+
+test.describe('menu', () => {
+  test.use({ locale: 'es' });
 
   test('with the keyboard: every link is reached in view, and leaving the header closes it', async ({
     page,
@@ -366,4 +374,135 @@ test('@dev the header hydrates and opens its menu at 390px without warnings', as
       `avisos de hidratacion en ${route.path}`,
     ).toEqual([]);
   }
+});
+
+// ───────────────────────────── Verificacion de QA ─────────────────────────────
+
+for (const { locale } of LANGS) {
+  test.describe(`header across every width below the bar (${locale})`, () => {
+    test.use({ locale });
+
+    // Los anchos sueltos de arriba no dicen nada de los intermedios, que es donde algo se
+    // sale primero: se recorre el tramo entero cambiando el tamano de una sola pagina.
+    test('nothing leaves its row from 320px to 1279px', async ({ page }) => {
+      const failures = await open(page, 320, 800);
+      const broken: string[] = [];
+
+      for (let width = 320; width <= 1279; width += width < 700 ? 4 : 16) {
+        await page.setViewportSize({ width, height: 800 });
+        const m = await measureRow(page);
+        const items = [m.brand, ...m.brandParts, ...m.controls];
+        const outside = items.some(
+          (i) => i.left < 0 || i.right > width || i.top < m.row.top || i.bottom > m.row.bottom,
+        );
+        const overlap = m.controls.some(
+          (c, n) => c.left < (n ? m.controls[n - 1].right : m.brand.right),
+        );
+        if (outside || overlap || m.links.length > 0) {
+          broken.push(`${width}px: fuera=${outside} pisa=${overlap} enlaces=${m.links.length}`);
+        }
+      }
+
+      expect(broken).toEqual([]);
+      expect(failures).toEqual([]);
+    });
+  });
+}
+
+test.describe('menu, after the cart panel and without scripts', () => {
+  test.use({ locale: 'es' });
+
+  test('after opening the cart from an open menu and closing it, nothing stays locked', async ({
+    page,
+  }) => {
+    const failures = await open(page, 390, 844);
+    await openMenu(page);
+    await page.locator('app-navbar button[aria-label^="Cesta"]').click();
+    const drawer = page.locator('app-cart-drawer dialog');
+    await expect(drawer).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(drawer).toHaveCount(0);
+
+    expect(await scrollLock(page)).toBe('');
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+    await page.mouse.move(200, 500);
+    await page.mouse.wheel(0, 600);
+    await expect.poll(() => scrollY(page)).toBeGreaterThan(0);
+    // Y el menu vuelve a abrirse y a cerrarse como la primera vez.
+    await openMenu(page);
+    expect(await scrollLock(page)).toBe('hidden');
+    await page.keyboard.press('Escape');
+    await expect(panel(page)).toHaveCount(0);
+    expect(await scrollLock(page)).toBe('');
+    expect(failures).toEqual([]);
+  });
+
+  test('the server sends the menu folded and the page unlocked', async ({ request }) => {
+    for (const route of ROUTES) {
+      const html = await (await request.get(route.path)).text();
+
+      expect(html, route.path).toContain('aria-controls="navbar-mobile-menu"');
+      expect(html, route.path).toContain('aria-expanded="false"');
+      expect(html, route.path).not.toContain('id="navbar-mobile-menu"');
+      expect(html.match(/<html[^>]*>/)![0], route.path).not.toContain('overflow');
+    }
+  });
+});
+
+/** Gesto de arrastre real (no `scrollTop`): pasa por la entrada tactil del navegador. */
+async function swipeUp(page: Page, x: number, y: number): Promise<void> {
+  const session = await page.context().newCDPSession(page);
+  await session.send('Input.synthesizeScrollGesture', {
+    x,
+    y,
+    yDistance: -250,
+    gestureSourceType: 'touch',
+    speed: 1200,
+  });
+  await session.detach();
+}
+
+test.describe('menu with a finger', () => {
+  test.use({ locale: 'es', hasTouch: true, isMobile: true });
+
+  test('a tap outside the header closes it and frees the page', async ({ page }) => {
+    const failures = await open(page, 390, 844);
+    await toggle(page).tap();
+    await expect(panel(page)).toBeVisible();
+
+    await page.touchscreen.tap(5, 830);
+
+    await expect(panel(page)).toHaveCount(0);
+    expect(await scrollLock(page)).toBe('');
+    expect(failures).toEqual([]);
+  });
+});
+
+test.describe('menu with a finger in a short screen', () => {
+  // El tamano, al crear el contexto (ver «menu in a short window»).
+  test.use({ locale: 'es', hasTouch: true, isMobile: true, viewport: { width: 667, height: 375 } });
+
+  test('in a 667x375 screen a swipe reaches the last link and the page stays put', async ({
+    page,
+  }) => {
+    const failures = await open(page, 667, 375);
+    await toggle(page).tap();
+    await expect(panel(page)).toBeVisible();
+    const last = panel(page).locator('a[href="/contacto"]');
+    await expect(last).not.toBeInViewport();
+
+    await swipeUp(page, 300, 300);
+    await swipeUp(page, 300, 300);
+
+    await expect(last).toBeInViewport({ ratio: 1 });
+    await swipeUp(page, 300, 300);
+    await page.waitForTimeout(300);
+    expect(await scrollY(page)).toBe(0);
+    await last.tap();
+    await expect(page).toHaveURL(/\/contacto$/);
+    await expect(panel(page)).toHaveCount(0);
+    expect(await scrollLock(page)).toBe('');
+    expect(failures).toEqual([]);
+  });
 });

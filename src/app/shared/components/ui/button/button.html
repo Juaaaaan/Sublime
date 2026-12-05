@@ -3,6 +3,8 @@
   [class]="classes()"
   [disabled]="disabled() || loading()"
   [attr.aria-busy]="loading() || null"
+  [attr.aria-expanded]="expanded() ?? null"
+  [attr.aria-controls]="controls() ?? null"
   (click)="onClick()"
 >
   @if (loading()) {

@@ -1,0 +1,61 @@
+<!--
+  Capitulo de coleccion. Medidas de la tabla de design.md (change `collections-update`): rejilla de
+  12 con hueco de 48, foto en 7 columnas sobre una placa tenue que desborda 16px y texto en 5.
+-->
+<section>
+  <div class="grid items-center gap-lg md:grid-cols-12">
+    <div class="relative md:col-span-7" [class.md:order-2]="mirrored()">
+      <div class="absolute -inset-sm rounded-lg bg-secondary-container/50" aria-hidden="true"></div>
+      @let photo = cover();
+      <app-card-media
+        class="rounded-field bg-surface-container-low"
+        [src]="photo?.src"
+        [alt]="'collections.photo.alt' | transloco: { piece: photo?.name, name: collection().name }"
+        [fallback]="'collections.photo.missing' | transloco"
+        [priority]="index() === 0"
+        sizes="(min-width: 768px) 58vw, 100vw"
+      />
+    </div>
+
+    <div
+      class="flex flex-col items-start gap-md md:col-span-5"
+      [class.md:order-1]="mirrored()"
+      [class.md:pr-lg]="mirrored()"
+      [class.md:pl-lg]="!mirrored()"
+    >
+      <p class="text-label-sm uppercase tracking-eyebrow text-secondary">
+        {{ 'collections.chapter.number' | transloco: { number: numeral() } }}
+      </p>
+      <h2 class="text-h2-mobile tracking-h2 text-deep-moss md:text-h2">{{ collection().name }}</h2>
+      @if (description(); as text) {
+        <p class="text-body-lg text-on-surface-variant">{{ text }}</p>
+      }
+      <app-button
+        [variant]="mirrored() ? 'secondary' : 'primary'"
+        [expanded]="expanded()"
+        [controls]="panelId()"
+        (clicked)="toggle()"
+      >
+        {{
+          (expanded() ? 'collections.chapter.hide' : 'collections.chapter.show')
+            | transloco: { name: collection().name }
+        }}
+      </app-button>
+    </div>
+  </div>
+
+  <!-- El contenedor existe siempre: `aria-controls` no puede apuntar a la nada. -->
+  <div [id]="panelId()">
+    @if (expanded()) {
+      <div class="mt-lg grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        @for (piece of collection().products; track piece.id) {
+          <app-product-card
+            [product]="piece"
+            [addable]="true"
+            (addToCart)="addToCart.emit(piece)"
+          />
+        }
+      </div>
+    }
+  </div>
+</section>

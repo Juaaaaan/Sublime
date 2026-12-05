@@ -252,45 +252,28 @@
     "title_section": {
       "series": "The 2026 Series",
       "title": "Selected Collections",
-      "subtitle": "A celebration of suspended moments, where organic forms merge with the fluid transparency of high-quality resin."
+      "subtitle": "A celebration of suspended moments, where organic forms merge with the fluid transparency of resin."
     },
-    "hero": {
-      "chapters": {
-        "first": {
-          "tag": "Chapter I",
-          "title": "Ethereal Petals",
-          "description": "Inspired by the ephemeral beauty of spring, this collection captures the delicate pulse of plant life. Each piece features a single hand-selected flower, preserved forever in a crystal embrace.",
-          "types": {
-            "minerals": "Gold-plated silver",
-            "ingredients": "Conserved botanical ingredients"
-          },
-          "button": "Explore Ethereal Petals"
-        },
-        "second": {
-          "tag": "Chapter II",
-          "title": "Ocean Depths",
-          "description": "Intense cerulean pigments blend with translucent layers to mimic the rhythmic movement of the tide. A collection designed for those who find peace in the vastness of the sea.",
-          "characteristics": {
-            "made": "Handcrafted",
-            "resistance": "UV resistant",
-            "typo": "Unique Swirls"
-          },
-          "button": "Explore Ocean Depths"
-        }
-      }
+    "chapter": {
+      "number": "Chapter {{number}}",
+      "show": "Show the pieces in {{name}}",
+      "hide": "Hide the pieces in {{name}}"
     },
-    "info_cards": {
-      "first": {
-        "title": "Artisan Grade",
-        "description": "Non-yellowing, high-clarity resin that protects the integrity of your pieces for years."
+    "photo": {
+      "alt": "Photo of the piece \"{{piece}}\", from the {{name}} collection",
+      "missing": "Photo coming soon"
+    },
+    "states": {
+      "loading": "Loading the collections…",
+      "empty": "There are no collections available right now.",
+      "error": "We could not load the collections. Please try again in a few minutes."
+    },
+    "items": {
+      "ethereal-petals": {
+        "description": "Inspired by the fleeting beauty of spring, each piece houses a single hand-selected blossom."
       },
-      "second": {
-        "title": "Selected Collections",
-        "description": "We source our botanicals from local sustainable gardens and use bio-based resin components."
-      },
-      "third": {
-        "title": "One of a Kind",
-        "description": "Due to the hand-poured nature of resin, no two pieces will ever be identical."
+      "oceanic-depths": {
+        "description": "Deep cerulean pigments swirl with translucent layers to mimic the rhythmic movement of the tide."
       }
     }
   },

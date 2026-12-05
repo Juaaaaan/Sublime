@@ -8,10 +8,10 @@
 
 ## 2. Página
 
-- [ ] 2.1 Componente `collection-chapter` (maqueta, foto, descripción traducida con respaldo, número) con specs
-- [ ] 2.2 Reescribir `Collections` con cabecera y estados cargando, listo, vacío y error; specs, incluido HTML de servidor sin mensaje de vacío
-- [ ] 2.3 Despliegue de piezas y «Añadir a la cesta»; specs de estado, foco, nombre accesible y cesta
-- [ ] 2.4 Textos es/en (`collections.*`), borrar componentes, claves e imágenes sin uso, revisar `seo.collections.*`; verificar paridad, `lint` y `build`
+- [x] 2.1 Componente `collection-chapter` (maqueta, foto, descripción traducida con respaldo, número) con specs
+- [x] 2.2 Reescribir `Collections` con cabecera y estados cargando, listo, vacío y error; specs, incluido HTML de servidor sin mensaje de vacío
+- [x] 2.3 Despliegue de piezas y «Añadir a la cesta»; specs de estado, foco, nombre accesible y cesta
+- [x] 2.4 Textos es/en (`collections.*`), borrar componentes, claves e imágenes sin uso, revisar `seo.collections.*`; verificar paridad, `lint` y `build`
 
 ## 3. Verificación
 

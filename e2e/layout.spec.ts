@@ -951,8 +951,9 @@ test('/tote-bags at 390px has no horizontal overflow', async ({ page }) => {
  * Hallazgo de QA del change `tote-bags-page` (tarea 4.4), ya corregido: con el septimo enlace
  * («Tote bags») la cabecera de **1280px en español** dejaba de caber en una linea: la marca
  * pasaba a dos lineas, «Cuidados y tiempos» y «Tote bags» se partian y «Contacto» quedaba pegado
- * al selector de idioma. Con la marca en 18px y `xl:gap-4.5` (18px) todo cabe, y desde `xl`
- * marca y enlaces son `nowrap`.
+ * al selector de idioma. Con la marca en 18px y `gap-4.5` (18px) todo cabe, y marca y enlaces son
+ * `nowrap`. Desde el change `mobile-responsive-pass` los enlaces van a 12px con `tracking-label`, y
+ * la barra solo existe desde `xl`.
  */
 for (const lang of ['es', 'en'] as const) {
   test(`the header at 1280px keeps the brand and every link on one line, clear of the language switch (${lang})`, async ({
@@ -982,7 +983,9 @@ for (const lang of ['es', 'en'] as const) {
       );
       const last = links[links.length - 1].getBoundingClientRect();
       const firstButton = bar.querySelector('button')!.getBoundingClientRect();
+      const fonts = Array.from(new Set(links.map((a) => getComputedStyle(a).fontSize)));
       return {
+        fonts,
         brandLines: lines(brand),
         links: links.length,
         wrapped: links.filter((a) => lines(a) > 1).map((a) => a.textContent!.trim()),
@@ -990,6 +993,7 @@ for (const lang of ['es', 'en'] as const) {
       };
     });
     expect(header.links, 'no se midieron los siete enlaces').toBe(7);
+    expect(header.fonts, 'la barra va a 12px').toEqual(['12px']);
     expect(header.brandLines, 'el nombre de la marca ocupa mas de una linea').toBe(1);
     expect(header.wrapped, 'enlaces partidos en dos lineas').toEqual([]);
     expect(header.gapToSwitch, 'Contacto pegado al selector de idioma').toBeGreaterThanOrEqual(16);

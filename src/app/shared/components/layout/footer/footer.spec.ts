@@ -198,7 +198,7 @@ describe('FooterComponent', () => {
     it('should render the link labels in the active language, Spanish by default', () => {
       expect(transloco.getActiveLang()).toBe('es');
       expect(labels()).toContain('Colecciones');
-      expect(labels()).toContain('Cuidados y envíos');
+      expect(labels()).toContain('Cuidados y tiempos');
       expect(labels()).toContain('Contacto de Estudio');
     });
 
@@ -206,7 +206,7 @@ describe('FooterComponent', () => {
       transloco.setActiveLang('en');
       await fixture.whenStable();
 
-      expect(labels()).toContain('Care and shipping');
+      expect(labels()).toContain('Care & times');
       expect(labels()).toContain('Studio Contact');
 
       // Todo el pie esta traducido, incluidos el manifiesto y los titulos de columna, que

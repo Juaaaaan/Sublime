@@ -6,7 +6,7 @@ import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { routes as appRoutes } from '../../../../app.routes';
 import { CartService } from '../../../../core/services/cart/cart.service';
 import { CART_STORAGE_KEY } from '../../../consts/cart/cart.const';
-import { LINKS_NAVBAR } from '../../../consts/nav/navbar.const';
+import { DESKTOP_NAV_QUERY, LINKS_MENU, LINKS_NAVBAR } from '../../../consts/nav/navbar.const';
 import { LANG_STORAGE_KEY } from '../../../consts/translations/language.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../../consts/translations/transloco.const';
 import { Product } from '../../../models/products/products.model';
@@ -30,7 +30,7 @@ const mockProduct: Product = {
 
 /** Rutas de prueba con las mismas URL que la constante, mas una subpagina cualquiera. */
 const testRoutes: Routes = [
-  ...LINKS_NAVBAR.map((link) => ({
+  ...LINKS_MENU.map((link) => ({
     path: link.route.replace(/^\//, ''),
     component: StubComponent,
   })),
@@ -78,7 +78,13 @@ describe('NavbarComponent', () => {
   const navLinks = (): HTMLAnchorElement[] =>
     anchors().filter((a) => a.querySelector('span') === null);
   const hamburger = (): HTMLButtonElement =>
-    el().querySelector<HTMLButtonElement>('button.md\\:hidden')!;
+    el().querySelector<HTMLButtonElement>('button[aria-controls]')!;
+  const panel = (): HTMLElement | null =>
+    el().querySelector<HTMLElement>(`#${component.menuPanelId}`);
+  const openMenu = async (): Promise<void> => {
+    hamburger().click();
+    await settle();
+  };
   const cartButton = (): HTMLButtonElement =>
     Array.from(el().querySelectorAll<HTMLButtonElement>('button')).find((b) =>
       b.querySelector('svg path[d^="M16 11"]'),
@@ -145,18 +151,58 @@ describe('NavbarComponent', () => {
     }
   });
 
-  // Requirement: Navigation only offers pages that exist
-  // Scenario: Jewellery lives in the footer, not in the header
-  it('should not link /joyeria: it lives only in the footer until change 15', () => {
-    const routesInMenu = LINKS_NAVBAR.map((link) => link.route);
+  // Requirement: The menu carries every page
+  // Scenario: Extra pages
+  it('should keep the desktop bar at seven links, without /joyeria nor /talleres', () => {
+    expect(LINKS_NAVBAR.length).toBe(7);
+    const bar = Array.from(el().querySelectorAll<HTMLAnchorElement>('header > div > nav a')).map(
+      (a) => a.getAttribute('href'),
+    );
 
-    expect(routesInMenu).not.toContain('/joyeria');
-    expect(navLinks().some((a) => a.getAttribute('href') === '/joyeria')).toBeFalse();
+    expect(bar).toEqual(LINKS_NAVBAR.map((link) => link.route));
+    expect(bar).not.toContain('/joyeria');
+    expect(bar).not.toContain('/talleres');
   });
 
-  it('should not link /talleres: it lives only in the footer until change 15', () => {
-    expect(LINKS_NAVBAR.map((link) => link.route)).not.toContain('/talleres');
-    expect(navLinks().some((a) => a.getAttribute('href') === '/talleres')).toBeFalse();
+  it('should add /joyeria and /talleres to the menu, right before contact', async () => {
+    await openMenu();
+    const hrefs = () =>
+      Array.from(panel()!.querySelectorAll<HTMLAnchorElement>('a')).map((a) =>
+        a.getAttribute('href'),
+      );
+    const labels = () =>
+      Array.from(panel()!.querySelectorAll<HTMLAnchorElement>('a')).map((a) =>
+        a.textContent!.trim(),
+      );
+
+    expect(hrefs().slice(-3)).toEqual(['/joyeria', '/talleres', '/contacto']);
+    expect(hrefs().length).toBe(LINKS_NAVBAR.length + 2);
+    expect(labels()).toContain('Joyería');
+    expect(labels()).toContain('Talleres');
+
+    transloco.setActiveLang('en');
+    await settle();
+
+    expect(labels()).toContain('Jewellery');
+    expect(labels()).toContain('Workshops');
+  });
+
+  it('should resolve the menu-only links to declared pages', () => {
+    const urls = declaredUrls(appRoutes);
+
+    LINKS_MENU.forEach((link) => expect(urls).toContain(link.route));
+  });
+
+  // Requirement: Care has one name
+  // Scenario: Same label
+  it('should name /cuidados the same in both languages', async () => {
+    const care = () => navLinks().find((a) => a.getAttribute('href') === '/cuidados')!;
+    expect(care().textContent!.trim()).toBe('Cuidados y tiempos');
+
+    transloco.setActiveLang('en');
+    await settle();
+
+    expect(care().textContent!.trim()).toBe('Care & times');
   });
 
   it('should link /personaliza after stock and before contact, translated in both languages', async () => {
@@ -219,7 +265,7 @@ describe('NavbarComponent', () => {
     const panelHrefs = Array.from(panel.querySelectorAll<HTMLAnchorElement>('a')).map((a) =>
       a.getAttribute('href'),
     );
-    expect(panelHrefs).toEqual(LINKS_NAVBAR.map((link) => link.route));
+    expect(panelHrefs).toEqual(LINKS_MENU.map((link) => link.route));
   });
 
   // Requirement: Navigation carries no hardcoded copy
@@ -251,6 +297,32 @@ describe('NavbarComponent', () => {
 
   it('should mount the language switcher next to the actions', () => {
     expect(el().querySelector('app-language-switcher')).toBeTruthy();
+  });
+
+  it('should offer the language in the menu below sm and in the row from sm, never both', async () => {
+    await openMenu();
+    const switchers = Array.from(el().querySelectorAll<HTMLElement>('app-language-switcher'));
+
+    expect(switchers.length).toBe(2);
+    expect(switchers[0].className.split(/\s+/)).toEqual(
+      jasmine.arrayContaining(['hidden', 'sm:block']),
+    );
+    expect(panel()!.contains(switchers[1])).toBeTrue();
+    expect(switchers[1].className.split(/\s+/)).toContain('sm:hidden');
+  });
+
+  it('should collapse the menu and focus its control when the language is chosen inside it', async () => {
+    document.body.appendChild(el());
+    await openMenu();
+    const other = panel()!.querySelectorAll<HTMLButtonElement>('app-language-switcher button')[1];
+    other.focus();
+    other.click();
+    await settle();
+
+    expect(component.menuOpen()).toBe(false);
+    expect(transloco.getActiveLang()).toBe('en');
+    expect(document.activeElement).toBe(hamburger());
+    el().remove();
   });
 
   it('should collapse the small-screen menu when a language is chosen', async () => {
@@ -489,7 +561,7 @@ describe('NavbarComponent', () => {
 
     it('should separate the desktop links by the grid gutter', () => {
       expect(el().querySelector('header > div > nav')!.className.split(/\s+/)).toContain(
-        'gap-gutter',
+        '2xl:gap-gutter',
       );
     });
 
@@ -535,16 +607,237 @@ describe('NavbarComponent', () => {
     });
   });
 
+  describe('responsive classes', () => {
+    const classesOf = (selector: string): string[] =>
+      el().querySelector<HTMLElement>(selector)!.className.split(/\s+/);
+
+    // Requirement: The header fits at every width
+    it('should show the link bar from xl only, and the menu control below it', () => {
+      expect(classesOf('header > div > nav')).toEqual(
+        jasmine.arrayContaining(['hidden', 'xl:flex']),
+      );
+      expect(hamburger().className.split(/\s+/)).toContain('xl:hidden');
+    });
+
+    it('should draw a compact brand below sm, without the tagline', () => {
+      const [wordmark, tagline] = Array.from(
+        el().querySelectorAll<HTMLElement>('a[href="/"] span'),
+      );
+
+      expect(classesOf('a[href="/"]')).toContain('sm:whitespace-nowrap');
+      expect(classesOf('a[href="/"]')).toContain('min-w-0');
+      expect(wordmark.className).not.toContain('hidden');
+      expect(tagline.className.split(/\s+/)).toEqual(
+        jasmine.arrayContaining(['hidden', 'sm:block']),
+      );
+    });
+
+    // Requirement: The menu can always be left and fully read
+    it('should let the menu scroll inside a header no taller than the window', async () => {
+      await openMenu();
+
+      expect(classesOf('header')).toEqual(
+        jasmine.arrayContaining(['flex', 'flex-col', 'max-h-dvh']),
+      );
+      expect(panel()!.className.split(/\s+/)).toEqual(
+        jasmine.arrayContaining(['min-h-0', 'overflow-y-auto', 'xl:hidden']),
+      );
+    });
+  });
+
+  describe('leaving the menu', () => {
+    const root = (): HTMLElement => document.documentElement;
+    let outside: HTMLButtonElement;
+
+    beforeEach(async () => {
+      outside = document.createElement('button');
+      document.body.append(el(), outside);
+      await settle();
+    });
+
+    afterEach(() => {
+      outside.remove();
+      el().remove();
+      root().style.overflow = '';
+      document.body.style.overflow = '';
+    });
+
+    it('should lock the page scroll only while the menu is open', async () => {
+      expect(root().style.overflow).toBe('');
+
+      await openMenu();
+      expect(root().style.overflow).toBe('hidden');
+
+      await openMenu();
+      expect(root().style.overflow).toBe('');
+    });
+
+    it('should leave the lock of the cart drawer, on <body>, alone', async () => {
+      await openMenu();
+      document.body.style.overflow = 'hidden';
+
+      component.closeMenu();
+
+      expect(document.body.style.overflow).toBe('hidden');
+    });
+
+    it('should release the lock when the header is destroyed', async () => {
+      await openMenu();
+
+      fixture.destroy();
+
+      expect(root().style.overflow).toBe('');
+    });
+
+    it('should close on Escape and give the focus back to its control', async () => {
+      await openMenu();
+      panel()!.querySelector<HTMLAnchorElement>('a')!.focus();
+      const escape = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      });
+
+      document.activeElement!.dispatchEvent(escape);
+      await settle();
+
+      expect(panel()).toBeNull();
+      expect(escape.defaultPrevented).toBeTrue();
+      expect(document.activeElement).toBe(hamburger());
+    });
+
+    it('should ignore Escape while the menu is closed', () => {
+      const escape = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      });
+      outside.focus();
+
+      outside.dispatchEvent(escape);
+
+      expect(escape.defaultPrevented).toBeFalse();
+      expect(document.activeElement).toBe(outside);
+    });
+
+    it('should close when the pointer goes down outside the header, not inside', async () => {
+      await openMenu();
+
+      panel()!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      await settle();
+      expect(panel()).toBeTruthy();
+
+      outside.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      await settle();
+      expect(panel()).toBeNull();
+      expect(root().style.overflow).toBe('');
+    });
+
+    it('should close when the focus leaves the header, and only then', async () => {
+      await openMenu();
+      const links = panel()!.querySelectorAll<HTMLAnchorElement>('a');
+      const leave = (relatedTarget: Element | null): void => {
+        links[0].dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget }));
+      };
+
+      leave(links[1]);
+      leave(null);
+      await settle();
+      expect(panel()).toBeTruthy();
+
+      leave(outside);
+      await settle();
+      expect(panel()).toBeNull();
+    });
+
+    // Por ejemplo, un enlace del pie o el boton «atras» del navegador.
+    it('should close when the page changes', async () => {
+      await openMenu();
+
+      await router.navigateByUrl('/joyeria');
+      await settle();
+
+      expect(panel()).toBeNull();
+      expect(root().style.overflow).toBe('');
+    });
+
+    it('should give the focus to its control when a link of the menu is followed', async () => {
+      await openMenu();
+      const link = panel()!.querySelector<HTMLAnchorElement>('a[href="/stock"]')!;
+      link.focus();
+
+      link.click();
+      await settle();
+
+      expect(panel()).toBeNull();
+      expect(document.activeElement).toBe(hamburger());
+    });
+
+    it('should close before asking for the cart', async () => {
+      await openMenu();
+      let openWhenAsked: boolean | undefined;
+      component.cartClick.subscribe(() => (openWhenAsked = component.menuOpen()));
+
+      cartButton().click();
+
+      expect(openWhenAsked).toBeFalse();
+      expect(root().style.overflow).toBe('');
+    });
+  });
+
+  describe('desktop width', () => {
+    let query: string;
+    let listener: ((event: MediaQueryListEvent) => void) | undefined;
+    let removed: boolean;
+    let own: ComponentFixture<NavbarComponent>;
+
+    beforeEach(async () => {
+      removed = false;
+      listener = undefined;
+      spyOn(window, 'matchMedia').and.callFake((media: string) => {
+        query = media;
+        return {
+          addEventListener: (_: string, fn: (event: MediaQueryListEvent) => void) =>
+            (listener = fn),
+          removeEventListener: () => (removed = true),
+        } as unknown as MediaQueryList;
+      });
+      own = TestBed.createComponent(NavbarComponent);
+      await own.whenStable();
+    });
+
+    afterEach(() => (document.documentElement.style.overflow = ''));
+
+    it('should close the menu when the window reaches the desktop width', async () => {
+      expect(query).toBe(DESKTOP_NAV_QUERY);
+      own.componentInstance.toggleMenu();
+
+      listener!({ matches: false } as MediaQueryListEvent);
+      expect(own.componentInstance.menuOpen()).toBeTrue();
+
+      listener!({ matches: true } as MediaQueryListEvent);
+      expect(own.componentInstance.menuOpen()).toBeFalse();
+      expect(document.documentElement.style.overflow).toBe('');
+    });
+
+    it('should stop watching the width when destroyed', () => {
+      own.destroy();
+
+      expect(removed).toBeTrue();
+    });
+  });
+
   // El panel pequeno era un `<div>`: en movil, donde el `<nav>` de escritorio esta oculto,
   // la pagina se quedaba sin landmark de navegacion.
   it('should expose the small-screen panel as a labelled navigation landmark', async () => {
     component.toggleMenu();
     await settle();
 
-    const panel = el().querySelector<HTMLElement>(`#${component.menuPanelId}`)!;
+    const landmark = panel()!.querySelector('nav')!;
 
-    expect(panel.tagName).toBe('NAV');
-    expect(panel.getAttribute('aria-label')).toBeTruthy();
+    expect(landmark.getAttribute('aria-label')).toBeTruthy();
+    expect(landmark.querySelectorAll('a').length).toBe(LINKS_MENU.length);
+    expect(landmark.querySelector('app-language-switcher')).toBeNull();
   });
 
   it('should not declare a stylesheet it does not have', () => {

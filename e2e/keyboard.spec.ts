@@ -52,6 +52,33 @@ test('every header and footer control is reachable with Tab', async ({ page }) =
   expect(order.length, 'el recorrido con Tab no avanza').toBeGreaterThan(5);
 });
 
+// Por debajo de `xl` la barra no existe: las paginas se alcanzan abriendo el menu.
+test('below the desktop width the pages are reached with Tab through the menu', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const control = page.locator('app-navbar button[aria-controls]');
+
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press('Tab');
+    if (await control.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(control).toBeFocused();
+  await page.keyboard.press('Space');
+  // Sin esperar al panel, el Tab siguiente saldria de la cabecera antes de que exista.
+  await expect(page.locator('#navbar-mobile-menu')).toBeVisible();
+
+  for (const route of ['/', '/colecciones', '/cuidados', '/stock', '/personaliza', '/tote-bags']) {
+    await page.keyboard.press('Tab');
+    await expect(page.locator(`#navbar-mobile-menu a[href="${route}"]`)).toBeFocused();
+  }
+  for (const route of ['/joyeria', '/talleres', '/contacto']) {
+    await page.keyboard.press('Tab');
+    await expect(page.locator(`#navbar-mobile-menu a[href="${route}"]`)).toBeFocused();
+  }
+});
+
 test('the focused control shows a visible indicator', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.keyboard.press('Tab');

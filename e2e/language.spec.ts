@@ -20,3 +20,20 @@ test('the chosen language survives a reload', async ({ page }) => {
     'el idioma elegido no sobrevivio a la recarga',
   ).toBeVisible();
 });
+
+// En movil el selector vive dentro del menu.
+test('the language chosen in the phone menu survives a reload', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const control = page.locator('app-navbar button[aria-controls]');
+
+  await control.click();
+  await page.getByRole('button', { name: /switch to spanish|cambiar a espa/i }).click();
+  await page.reload({ waitUntil: 'networkidle' });
+  await control.click();
+
+  await expect(
+    page.locator('#navbar-mobile-menu').getByRole('link', { name: /^colecciones$/i }),
+    'el idioma elegido no sobrevivio a la recarga',
+  ).toBeVisible();
+});

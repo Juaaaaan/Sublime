@@ -2,10 +2,14 @@
 
 ## 1. Cabecera y menú
 
-- [ ] 1.1 Barra desde `xl`, marca compacta y selector de idioma en el menú por debajo de `sm`; specs y e2e que miden cajas a 320, 390, 768, 1024 y 1280 en es y en
-- [ ] 1.2 Menú: desplazamiento propio, bloqueo de scroll y cierre por Esc, clic fuera, navegación, foco y ancho de escritorio; specs y e2e con teclado y 667×375, sin errores de SSR ni hidratación
-- [ ] 1.3 «Joyería» y «Talleres» en el menú; etiqueta única de cuidados en es y en; specs
-- [ ] 1.4 Barra a 12 px si cabe a 1280 (es y en), medido; si no, dejar 10 y anotarlo
+- [x] 1.1 Barra desde `xl`, marca compacta y selector de idioma en el menú por debajo de `sm`; specs y e2e que miden cajas a 320, 390, 768, 1024 y 1280 en es y en
+  - Evidencia: cajas medidas en `e2e/header.spec.ts` a 320, 390, 639, 640, 768, 1024, 1279, 1280, 1440, 1536 y 1920 en es y en; capturas revisadas
+- [x] 1.2 Menú: desplazamiento propio, bloqueo de scroll y cierre por Esc, clic fuera, navegación, foco y ancho de escritorio; specs y e2e con teclado y 667×375, sin errores de SSR ni hidratación
+  - Evidencia: `e2e/header.spec.ts` (667×375, Esc, clic fuera, atrás, foco, 1280, cesta) y `test:e2e:hydration` 5/5; falta dispositivo real
+- [x] 1.3 «Joyería» y «Talleres» en el menú; etiqueta única de cuidados en es y en; specs
+  - Evidencia: specs de cabecera y pie; e2e compara la etiqueta de menú y pie en es y en
+- [x] 1.4 Barra a 12 px si cabe a 1280 (es y en), medido; si no, dejar 10 y anotarlo
+  - Evidencia: va a 12px con `tracking-label`; hueco marca-barra y barra-selector: es 37px a 1280 y 19px a 1536; en 84px y 66px; 7 enlaces en una línea
 
 ## 2. Márgenes y controles
 

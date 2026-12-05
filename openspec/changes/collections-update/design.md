@@ -25,12 +25,13 @@ Ver `proposal.md`. `/stock` y `/joyeria` marcan el patrón: prerender con esquel
 | Contenedor | 1200 px, 32 px | `max-w-content mx-auto px-margin-safe`, `pb-xl pt-lg` |
 | Cabecera | centrada, margen 80 | eyebrow (`title_section.series`, tracking eyebrow, `text-secondary`), `h1` `text-h2-mobile md:text-h1`, entradilla `text-body-lg italic max-w-2xl` ; `mb-xl` |
 | Capítulos | separación 80 | `flex flex-col gap-xl` |
-| Capítulo | rejilla 12, gap 48, centrada | `grid md:grid-cols-12 gap-lg items-center`; foto `md:col-span-7`, texto `md:col-span-5 md:pl-lg` / `md:pr-lg`; los pares invierten con `md:order-*` (en móvil la foto siempre primero) |
+| Capítulo | rejilla 12, gap 48, centrada | `grid md:grid-cols-12 gap-lg items-center`; foto `md:col-span-7`, texto `md:col-span-5 lg:pl-lg` / `lg:pr-lg` (a 768 la columna no admite el sangrado); los pares invierten con `md:order-*` (en móvil la foto siempre primero) |
 | Fondo de foto | placa -16 px, tinte claro, radio 8 | placa decorativa `rounded-lg bg-secondary-container/50`, con el desborde contenido en el margen lateral |
-| Foto | alto 600, radio 2 | `app-card-media` 4:5 (en vez de alto fijo) |
+| Foto | alto 600, radio 2 | `app-card-media` 4:5 (en vez de alto fijo), con tope en `md` de `max-w-120` (480x600) centrado en su columna; el esqueleto igual |
 | Número | etiqueta 12 px | `text-label-sm uppercase tracking-eyebrow text-secondary` («Capítulo I», romanos) |
 | Título | 32 px | `text-h2-mobile md:text-h2 text-deep-moss` |
-| Botón | 1.º sólido, 2.º contorno | `app-button` primario / secundario alternos, 44 px |
+| Botón | 1.º sólido, 2.º contorno | `app-button` primario / secundario alternos, `size="narrow"`, mínimo 44 px; las etiquetas de ver y ocultar comparten celda (la oculta con `invisible`), así no cambia de alto |
+| Despliegue | — | si las piezas apenas asoman (menos de media ventana), `scrollIntoView`: `nearest` sobre el panel si cabe con el botón; si no, `start` sobre el botón (`scroll-mt-28`). Suave salvo `prefers-reduced-motion`; el foco no se mueve; al cerrar no se desplaza |
 
 Se omiten viñetas, chips, divisor y banda de materiales (todo texto sin confirmar), y la cabecera y pie del diseño.
 

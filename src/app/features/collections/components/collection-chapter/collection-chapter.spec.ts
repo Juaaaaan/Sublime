@@ -41,6 +41,7 @@ describe('CollectionChapter', () => {
   const toggle = () => el().querySelector<HTMLButtonElement>('button[aria-expanded]')!;
   const panel = () => el().querySelector(`#${toggle().getAttribute('aria-controls')}`)!;
   const cards = () => el().querySelectorAll('app-product-card');
+  const label = () => toggle().querySelector('span > span:not(.invisible)')!.textContent!.trim();
   const press = (button: HTMLButtonElement) => {
     button.click();
     fixture.detectChanges();
@@ -139,7 +140,7 @@ describe('CollectionChapter', () => {
     expect(toggle().getAttribute('aria-expanded')).toBe('false');
     expect(panel()).not.toBeNull();
     expect(cards().length).toBe(0);
-    expect(toggle().textContent!.trim()).toBe('Ver las piezas de Ethereal Petals');
+    expect(label()).toBe('Ver las piezas de Ethereal Petals');
   });
 
   it('should show and hide its pieces, announcing the state and keeping the focus', async () => {
@@ -150,7 +151,7 @@ describe('CollectionChapter', () => {
 
     press(button);
     expect(button.getAttribute('aria-expanded')).toBe('true');
-    expect(button.textContent!.trim()).toBe('Ocultar las piezas de Ethereal Petals');
+    expect(label()).toBe('Ocultar las piezas de Ethereal Petals');
     expect(panel().querySelectorAll('app-product-card').length).toBe(2);
     expect(Array.from(panel().querySelectorAll('h3')).length).toBe(2);
     expect(toggle()).toBe(button);
@@ -169,6 +170,73 @@ describe('CollectionChapter', () => {
     expect(toggle().className).toContain('py-cta-y');
     expect(toggle().className).toContain('text-cta');
     el().remove();
+  });
+
+  it('should cap the cover from md up and keep both labels in the same cell', async () => {
+    await mount();
+    expect(el().querySelector('app-card-media')!.parentElement!.classList).toContain(
+      'md:max-w-120',
+    );
+    const labels = toggle().querySelectorAll('span > span');
+    expect(labels.length).toBe(2);
+    labels.forEach((span) => expect(span.classList).toContain('row-start-1'));
+    expect(el().querySelectorAll('button[aria-expanded] .invisible').length).toBe(1);
+  });
+
+  describe('revealing the pieces on open', () => {
+    let into: jasmine.Spy;
+    let media: jasmine.Spy;
+
+    /** Ventana de 800px: `panel` y `button` fijan donde cae cada caja. */
+    async function openAt(panel: { top: number; bottom: number }, button = 400, reduced = false) {
+      await mount();
+      spyOnProperty(window, 'innerHeight').and.returnValue(800);
+      media = spyOn(window, 'matchMedia').and.returnValue({ matches: reduced } as MediaQueryList);
+      spyOn(Element.prototype, 'getBoundingClientRect').and.callFake(function (this: Element) {
+        return (this.id ? panel : { top: button, bottom: button + 44 }) as DOMRect;
+      });
+      into = spyOn(Element.prototype, 'scrollIntoView');
+      press(toggle());
+      await fixture.whenStable();
+    }
+
+    const target = () => into.calls.mostRecent().object as Element;
+
+    it('should scroll the panel just enough when it fits with the button', async () => {
+      await openAt({ top: 600, bottom: 900 });
+      expect(target()).toBe(panel());
+      expect(into).toHaveBeenCalledOnceWith({ block: 'nearest', behavior: 'smooth' });
+    });
+
+    it('should bring the button under the header when both do not fit', async () => {
+      await openAt({ top: 700, bottom: 1600 });
+      expect(target()).toBe(toggle().closest('app-button')!);
+      expect(into).toHaveBeenCalledOnceWith({ block: 'start', behavior: 'smooth' });
+    });
+
+    it('should not animate with reduced motion', async () => {
+      await openAt({ top: 600, bottom: 900 }, 400, true);
+      expect(media).toHaveBeenCalledWith('(prefers-reduced-motion: reduce)');
+      expect(into).toHaveBeenCalledOnceWith({ block: 'nearest', behavior: 'instant' });
+    });
+
+    it('should not scroll when the panel is already visible enough', async () => {
+      await openAt({ top: 300, bottom: 1200 });
+      expect(into).not.toHaveBeenCalled();
+    });
+
+    it('should not scroll when the panel is fully visible', async () => {
+      await openAt({ top: 500, bottom: 780 });
+      expect(into).not.toHaveBeenCalled();
+    });
+
+    it('should not scroll on close', async () => {
+      await openAt({ top: 600, bottom: 900 });
+      into.calls.reset();
+      press(toggle());
+      await fixture.whenStable();
+      expect(into).not.toHaveBeenCalled();
+    });
   });
 
   it('should report the piece asked to be added', async () => {

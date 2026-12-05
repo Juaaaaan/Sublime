@@ -60,6 +60,9 @@ describe('Collections', () => {
     button.click();
     fixture.detectChanges();
   };
+  /** La etiqueta visible del boton de despliegue; la otra solo reserva su sitio. */
+  const label = (button: Element) =>
+    button.querySelector('span > span:not(.invisible)')!.textContent!.trim();
   const said = () => el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();
 
   async function mount(
@@ -215,7 +218,7 @@ describe('Collections', () => {
 
     expect(toggle(0)).toBe(button);
     expect(button.getAttribute('aria-expanded')).toBe('true');
-    expect(button.textContent!.trim()).toBe('Hide the pieces in Ethereal Petals');
+    expect(label(button)).toBe('Hide the pieces in Ethereal Petals');
     expect(toggle(1).getAttribute('aria-expanded')).toBe('false');
     expect(chapters()[0].querySelectorAll('app-product-card').length).toBe(2);
     expect(addButton('a').textContent).toContain('Add to cart');
@@ -247,7 +250,7 @@ describe('Collections', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     expect(el().querySelector('h1')!.textContent).toContain('Selected Collections');
-    expect(toggle(0).textContent!.trim()).toBe('Show the pieces in Ethereal Petals');
+    expect(label(toggle(0))).toBe('Show the pieces in Ethereal Petals');
     expect(el().querySelector('app-collection-chapter img')!.getAttribute('alt')).toBe(
       'Photo of the piece "Pieza a", from the Ethereal Petals collection',
     );

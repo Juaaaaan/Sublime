@@ -1,13 +1,17 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   inject,
+  Injector,
   input,
   output,
   PLATFORM_ID,
   signal,
+  viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -38,6 +42,12 @@ type CollectionTexts = Record<string, { description?: string } | undefined>;
 export class CollectionChapter {
   private readonly productsService = inject(ProductsService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
+
+  /** El boton de despliegue; su `scroll-margin-top` libra la cabecera fija. */
+  private readonly anchor = viewChild.required('anchor', { read: ElementRef<HTMLElement> });
+  private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
 
   private readonly texts = toSignal(
     inject(TranslocoService).selectTranslateObject<CollectionTexts>('collections.items'),
@@ -78,5 +88,30 @@ export class CollectionChapter {
 
   toggle(): void {
     this.expanded.update((open) => !open);
+    if (this.expanded()) {
+      afterNextRender(() => this.reveal(), { injector: this.injector });
+    }
+  }
+
+  /**
+   * Al abrir, si las piezas apenas asoman, las desplaza a la vista sin tocar el foco. Si caben
+   * junto al boton basta el desplazamiento minimo; si no, el boton sube hasta debajo de la
+   * cabecera, de modo que lo enfocado nunca sale de la pantalla.
+   */
+  private reveal(): void {
+    const view = this.document.defaultView!;
+    const anchor = this.anchor().nativeElement as HTMLElement;
+    const panel = this.panel().nativeElement;
+    const box = panel.getBoundingClientRect();
+    if (box.bottom <= view.innerHeight || box.top <= view.innerHeight / 2) {
+      return;
+    }
+    const margin = parseFloat(view.getComputedStyle(anchor).scrollMarginTop) || 0;
+    const fits = box.bottom - anchor.getBoundingClientRect().top + margin <= view.innerHeight;
+    const reduced = view.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (fits ? panel : anchor).scrollIntoView({
+      block: fits ? 'nearest' : 'start',
+      behavior: reduced ? 'instant' : 'smooth',
+    });
   }
 }

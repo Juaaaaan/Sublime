@@ -1,10 +1,14 @@
 <!--
   Capitulo de coleccion. Medidas de la tabla de design.md (change `collections-update`): rejilla de
-  12 con hueco de 48, foto en 7 columnas sobre una placa tenue que desborda 16px y texto en 5.
+  12 con hueco de 48, foto en 7 columnas (tope de 480x600 en `md`) sobre una placa tenue que
+  desborda 16px y texto en 5. Las dos etiquetas del boton comparten celda: no cambia de alto.
 -->
 <section>
   <div class="grid items-center gap-lg md:grid-cols-12">
-    <div class="relative md:col-span-7" [class.md:order-2]="mirrored()">
+    <div
+      class="relative md:col-span-7 md:w-full md:max-w-120 md:justify-self-center"
+      [class.md:order-2]="mirrored()"
+    >
       <div class="absolute -inset-sm rounded-lg bg-secondary-container/50" aria-hidden="true"></div>
       @let photo = cover();
       <app-card-media
@@ -13,15 +17,15 @@
         [alt]="'collections.photo.alt' | transloco: { piece: photo?.name, name: collection().name }"
         [fallback]="'collections.photo.missing' | transloco"
         [priority]="index() === 0"
-        sizes="(min-width: 768px) 58vw, 100vw"
+        sizes="(min-width: 1024px) 40vw, (min-width: 768px) 51vw, 100vw"
       />
     </div>
 
     <div
       class="flex flex-col items-start gap-md md:col-span-5"
       [class.md:order-1]="mirrored()"
-      [class.md:pr-lg]="mirrored()"
-      [class.md:pl-lg]="!mirrored()"
+      [class.lg:pr-lg]="mirrored()"
+      [class.lg:pl-lg]="!mirrored()"
     >
       <p class="text-label-sm uppercase tracking-eyebrow text-secondary">
         {{ 'collections.chapter.number' | transloco: { number: numeral() } }}
@@ -31,21 +35,28 @@
         <p class="text-body-lg text-on-surface-variant">{{ text }}</p>
       }
       <app-button
+        #anchor
+        class="scroll-mt-28"
+        size="narrow"
         [variant]="mirrored() ? 'secondary' : 'primary'"
         [expanded]="expanded()"
         [controls]="panelId()"
         (clicked)="toggle()"
       >
-        {{
-          (expanded() ? 'collections.chapter.hide' : 'collections.chapter.show')
-            | transloco: { name: collection().name }
-        }}
+        <span class="grid text-center">
+          <span class="col-start-1 row-start-1 self-center" [class.invisible]="expanded()">
+            {{ 'collections.chapter.show' | transloco: { name: collection().name } }}
+          </span>
+          <span class="col-start-1 row-start-1 self-center" [class.invisible]="!expanded()">
+            {{ 'collections.chapter.hide' | transloco: { name: collection().name } }}
+          </span>
+        </span>
       </app-button>
     </div>
   </div>
 
   <!-- El contenedor existe siempre: `aria-controls` no puede apuntar a la nada. -->
-  <div [id]="panelId()">
+  <div #panel [id]="panelId()">
     @if (expanded()) {
       <div class="mt-lg grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         @for (piece of collection().products; track piece.id) {

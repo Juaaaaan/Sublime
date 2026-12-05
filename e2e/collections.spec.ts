@@ -233,6 +233,71 @@ test.describe(`${PAGE} (es)`, () => {
     await expect(panel).toHaveCount(1);
   });
 
+  for (const motion of ['no-preference', 'reduce'] as const) {
+    test(`brings the revealed pieces into view at 1280x800 (motion: ${motion})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: motion });
+      await open(page);
+      await page.setViewportSize({ width: 1280, height: 800 });
+      const first = chapters(page).nth(0);
+      const cover = (await first.locator('app-card-media').boundingBox())!;
+      expect(cover.height).toBeLessThanOrEqual(620);
+      const button = toggle(first);
+      await tabTo(page, button);
+
+      await page.keyboard.press('Enter');
+
+      const card = first.locator('app-product-card').first();
+      await expect(card).toBeInViewport({ ratio: 0.75 });
+      await expect(button).toBeFocused();
+      // Lo enfocado queda por debajo de la cabecera fija.
+      const header = (await page.locator('app-navbar header').boundingBox())!;
+      expect((await button.boundingBox())!.y).toBeGreaterThanOrEqual(header.height);
+
+      // Cerrar no desplaza por su cuenta: el boton sigue en pantalla y enfocado.
+      await page.keyboard.press('Enter');
+      await expect(button).toHaveAttribute('aria-expanded', 'false');
+      await expect(button).toBeFocused();
+      await expect(button).toBeInViewport();
+    });
+  }
+
+  for (const [locale, show, hide] of [
+    ['es', 'Ver las piezas de', 'Ocultar las piezas de'],
+    ['en', 'Show the pieces in', 'Hide the pieces in'],
+  ]) {
+    test(`keeps the toggle within two lines and the same height at 768px (${locale})`, async ({
+      page,
+    }) => {
+      await serve(page, [
+        { ...CATALOGUE[0], name: 'Ethereal Petals' },
+        { ...CATALOGUE[1], name: 'Oceanic Depths' },
+      ]);
+      await page.setViewportSize({ width: 768, height: 900 });
+      await page.goto(PAGE, { waitUntil: 'networkidle' });
+      if (locale === 'en') {
+        await page.getByRole('button', { name: /cambiar a ingl|switch to english/i }).click();
+      }
+
+      for (const [index, name] of ['Ethereal Petals', 'Oceanic Depths'].entries()) {
+        const button = toggle(chapters(page).nth(index));
+        await expect(button).toHaveAccessibleName(`${show} ${name}`);
+        const closed = (await button.boundingBox())!.height;
+        // Dos lineas de 16px mas 28px de relleno (y 2px de borde en el secundario).
+        expect(closed).toBeGreaterThanOrEqual(44);
+        expect(closed).toBeLessThanOrEqual(62.5);
+
+        await button.focus();
+        await page.keyboard.press('Enter');
+        await expect(button).toHaveAccessibleName(`${hide} ${name}`);
+        await expect(button).toBeFocused();
+        expect((await button.boundingBox())!.height).toBeCloseTo(closed, 1);
+      }
+      expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+    });
+  }
+
   test('keeps a single outline with every collection open', async ({ page }) => {
     await open(page);
     for (const index of [0, 1]) await toggle(chapters(page).nth(index)).click();

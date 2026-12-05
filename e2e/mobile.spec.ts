@@ -203,8 +203,11 @@ for (const width of [320, 390, 768, 1024, 1279]) {
   test(`menu links are 44px targets at ${width}px`, async ({ page }) => {
     await open(page, width);
     await page.locator('app-navbar button[aria-controls]').click();
+    const anchors = page.locator('#navbar-mobile-menu nav a');
+    // El menu se pinta despues del clic: `evaluateAll` no espera y podia medir cero enlaces.
+    await expect(anchors).toHaveCount(9);
 
-    const links = await heights(page.locator('#navbar-mobile-menu nav a'));
+    const links = await heights(anchors);
 
     expect(links.length).toBe(9);
     for (const link of links) expect(link.height, link.name).toBeGreaterThanOrEqual(44);

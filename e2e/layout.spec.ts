@@ -541,15 +541,23 @@ const CHECKS_800: Check[] = [
     292.67,
     { tol: 0.1 },
   ),
-  // Por debajo de `lg` la proporcion 16/10 es un minimo: la tarjeta crece con su texto y las
-  // dos de la fila miden lo mismo.
+  // Entre `md` y `lg` la tarjeta lisa no se estira hasta la de foto: arranca a su altura y mide
+  // lo que mide su texto.
   C(
     '3 Elements',
-    'tarjetas: misma altura (por abajo)',
+    'tarjeta 2: alineada arriba con la 1',
     'app-category-tabs section > div > :nth-child(2)',
-    'bottom',
+    'top',
     0,
     { rel: 'app-category-tabs section > div > :nth-child(1)' },
+  ),
+  C(
+    '3 Elements',
+    'tarjeta 2: sin hueco sobre el texto',
+    'app-category-tabs section > div > :nth-child(2) > span',
+    'top',
+    0,
+    { rel: 'app-category-tabs section > div > :nth-child(2)' },
   ),
   C('4 Latest', 'rejilla: 3 columnas desde md', 'app-featured-products article', 'cols', 3, {
     get: 'parentCols',

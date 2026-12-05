@@ -605,7 +605,7 @@ for (const lang of ['es', 'en'] as const) {
   test.describe(`home mosaic below lg (${lang})`, () => {
     test.use({ locale: lang });
 
-    for (const width of [320, 390, 768, 1023]) {
+    for (const width of [320, 390, 768, 900, 1023]) {
       test(`the photo is clean above its text and no headline outranks the title at ${width}px`, async ({
         page,
       }) => {
@@ -635,7 +635,25 @@ for (const lang of ['es', 'en'] as const) {
           const text = card.lastElementChild as HTMLElement;
           const bg = rgb(getComputedStyle(text).backgroundColor);
           const lines = Array.from(text.querySelectorAll<HTMLElement>('h3, span'));
+          const plain = section.querySelector('a[href="/tote-bags"]')!;
+          const plainBox = plain.getBoundingClientRect();
+          const plainText = plain.lastElementChild!.getBoundingClientRect();
+          const plainBg = rgb(getComputedStyle(plain).backgroundColor);
           return {
+            plain: {
+              top: plainBox.top - card.getBoundingClientRect().top,
+              height: plainBox.height,
+              shorter: card.getBoundingClientRect().height - plainBox.height,
+              spare: plainBox.height - plainText.height,
+              contrast: Math.min(
+                ...Array.from(plain.lastElementChild!.querySelectorAll('h3, span'), (l) => {
+                  const [hi, lo] = [lum(rgb(getComputedStyle(l).color)), lum(plainBg)].sort(
+                    (a, b) => b - a,
+                  );
+                  return (hi + 0.05) / (lo + 0.05);
+                }),
+              ),
+            },
             ratio: media.width / media.height,
             textBelow: text.getBoundingClientRect().top - media.bottom,
             overlays: Array.from(card.querySelectorAll('[aria-hidden="true"]')).filter(
@@ -677,6 +695,16 @@ for (const lang of ['es', 'en'] as const) {
         expect(found.alpha).toBe(255);
         expect(found.contrast).toBeGreaterThanOrEqual(4.5);
         expect(found.cut).toEqual([]);
+        expect(found.plain.contrast).toBeGreaterThanOrEqual(4.5);
+        if (width >= 768) {
+          // En la misma fila, la tarjeta sin foto no se estira: mide lo que su texto.
+          expect(Math.abs(found.plain.top)).toBeLessThan(0.5);
+          expect(Math.abs(found.plain.spare)).toBeLessThan(0.5);
+          expect(found.plain.shorter).toBeGreaterThan(0);
+        } else {
+          // Apilada, conserva el minimo de 16/10.
+          expect(found.plain.height).toBeGreaterThanOrEqual(((width - 32) * 10) / 16 - 0.5);
+        }
         expect(found.h3).toEqual(width < 768 ? [24, 24] : [32, 32]);
         if (width < 768) for (const size of found.h3) expect(size).toBeLessThan(found.h2);
         else for (const size of found.h3) expect(size).toBeLessThanOrEqual(found.h2);

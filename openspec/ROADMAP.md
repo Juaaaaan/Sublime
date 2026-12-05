@@ -211,6 +211,7 @@ Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, 
 
 - **Comprobación manual en un móvil real y en iOS Safari (usuario).** Todo se ha medido con Chrome de escritorio emulando anchos. Mirar sobre todo el desplazamiento del menú en apaisado: durante la sección 1, en pasadas completas de las pruebas, un giro de rueda en la zona baja del menú a 667×375 se perdió de forma intermitente; `qa` demostró que es un **artefacto de la emulación de ventana de Chrome sin ventana**: se reproduce en un `div` fijo con desplazamiento de una página estática tras `setViewportSize`, y nunca si el tamaño se fija al crear el contexto, como hace ahora la prueba.
 - Los recortes con `overflow-clip` del mosaico de la portada piden Safari 16 o posterior: comprobarlo en el mismo repaso.
+- La tarjeta de tote bags del mosaico de la portada sigue sin foto (D8): de 768 a 1023 queda bastante más baja que la de pendientes.
 
 ## Seguimiento abierto tras el change 2
 

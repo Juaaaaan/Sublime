@@ -77,9 +77,12 @@ const WHITE = [255, 255, 255];
  * movil. Tambien rodea el fallo intermitente de la suite completa, en el que un elemento
  * desanclado devuelve los valores por defecto del navegador con las clases intactas.
  */
-async function renderAtDesktop(html: string): Promise<{ doc: Document; dispose: () => void }> {
+async function renderAtDesktop(
+  html: string,
+  width = 1280,
+): Promise<{ doc: Document; dispose: () => void }> {
   const frame = document.createElement('iframe');
-  frame.style.cssText = 'width:1280px;height:1400px;border:0;position:absolute;left:-9999px';
+  frame.style.cssText = `width:${width}px;height:1400px;border:0;position:absolute;left:-9999px`;
   document.body.appendChild(frame);
 
   const doc = frame.contentDocument!;
@@ -274,6 +277,26 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
         }
       } finally {
         dispose();
+      }
+    });
+
+    it('should let the tote bags card be only as tall as its text between md and lg', async () => {
+      for (const width of [768, 900, 1023]) {
+        const { doc, dispose } = await renderAtDesktop(el().innerHTML, width);
+        try {
+          const [photo, plain] = Array.from(doc.querySelectorAll('section > div > *'));
+          const photoBox = photo.getBoundingClientRect();
+          const plainBox = plain.getBoundingClientRect();
+          const text = plain.lastElementChild!.getBoundingClientRect();
+
+          // Comparten fila y arrancan a la misma altura, pero la lisa no se estira.
+          expect(plainBox.left).toBeGreaterThan(photoBox.right);
+          expect(plainBox.top).toBeCloseTo(photoBox.top, 0);
+          expect(plainBox.height).withContext(`${width}px`).toBeCloseTo(text.height, 0);
+          expect(plainBox.height).toBeLessThan(photoBox.height);
+        } finally {
+          dispose();
+        }
       }
     });
 

@@ -110,16 +110,22 @@ export const ELEMENT_CARDS: readonly ElementCard[] = [
   },
 ];
 
-/** Fondo de la tarjeta que aun no tiene foto: Deep Moss liso, sin velo (12:1 con el marfil). */
-export const ELEMENT_CARD_BARE_CLASSES = 'bg-deep-moss';
+/**
+ * Fondo de la tarjeta que aun no tiene foto: Deep Moss liso, sin velo (12:1 con el marfil).
+ *
+ * Entre `md` y `lg` comparte fila con la de foto, que es mucho mas alta: aqui mide lo que mide su
+ * texto, sin proporcion y alineada arriba. Estirada o en `aspect-16/10` quedaba un bloque vacio
+ * sobre el texto.
+ */
+export const ELEMENT_CARD_BARE_CLASSES = 'bg-deep-moss md:max-lg:aspect-auto md:max-lg:self-start';
 
 /**
  * La tarjeta entera es el enlace: `aspect-16/10`, radio de 8px y zoom al pasar por encima.
  *
  * La proporcion es un **minimo**: la tarjeta crece cuando el texto no cabe. Por eso recorta con
  * `overflow-clip` y no con `overflow-hidden`, que la convertiria en contenedor de scroll y
- * anularia el minimo automatico por contenido. Entre `md` y `lg` las dos comparten fila y se
- * estiran a la misma altura (`w-full` evita que el ancho se derive entonces de la proporcion).
+ * anularia el minimo automatico por contenido. `w-full` evita que el ancho se derive de la
+ * proporcion.
  *
  * El nombre accesible del ancla sale de todo su texto —antecabeza, titulo, descripcion y
  * rotulo— y queda largo. Es el precio de que la tarjeta completa sea accionable, como en el
@@ -127,11 +133,11 @@ export const ELEMENT_CARD_BARE_CLASSES = 'bg-deep-moss';
  * superficie que parece pulsable y no lo es, que es justo el defecto que esta tarea arregla.
  */
 export const ELEMENT_CARD_CLASSES =
-  'group relative flex aspect-16/10 w-full flex-col justify-end overflow-clip md:max-lg:self-stretch rounded-lg shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'group relative flex aspect-16/10 w-full flex-col justify-end overflow-clip rounded-lg shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 
 /**
  * La tarjeta con foto por debajo de `lg`: sin proporcion propia, foto arriba y texto debajo. El
- * fondo Deep Moss rellena lo que sobre cuando la otra tarjeta de la fila es mas alta.
+ * fondo Deep Moss rellena lo que sobre si la otra tarjeta de la fila resulta mas alta.
  */
 export const ELEMENT_CARD_PHOTO_CLASSES =
   'max-lg:aspect-auto max-lg:justify-start max-lg:bg-deep-moss';
@@ -150,9 +156,10 @@ export const ELEMENT_MEDIA_CLASSES =
  * de la tarjeta: a media altura del bloque de texto el velo ya esta por debajo del 40% y,
  * sobre una foto clara, el texto blanco cae a menos de 2:1. Aqui el degradado mantiene
  * **75% o mas en toda la mitad inferior** (`from` al 90% y `via` al 75% en el 50% de la
- * altura), que es donde vive el texto. El peor caso medible —velo del 75% sobre blanco— da
- * 5.5:1 con texto marfil, y hay un test que lo calcula y que comprueba ademas que el bloque
- * de texto cabe en esa mitad.
+ * altura), que es donde vive casi todo el texto: el velo del 75% sobre blanco da 5.5:1 con
+ * texto marfil. A 1024 en espanol la antecabeza arranca algo por encima de esa mitad (51-57%
+ * de la altura), con el velo en torno al 73,5%: 5,31:1, todavia sobre 4,5:1. `e2e/mobile.spec.ts`
+ * mide cada linea contra el alfa que le toca.
  *
  * Solo desde `lg`. Por debajo la tarjeta es baja y el texto la llenaria casi entera, dejando la
  * foto apagada: ahi la foto va limpia y el texto fuera de ella.

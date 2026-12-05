@@ -2,9 +2,9 @@
 
 ## 1. Datos e imagen
 
-- [ ] 1.1 `getCollectionsWithProducts` y `CollectionWithProducts`; specs con cliente simulado (filtro, orden, vacías, error)
-- [ ] 1.2 URL firmada → pública en `getPrimaryImage`; specs de ambos escenarios
-- [ ] 1.3 Escribir `supabase/migrations/20261204100000_fix_signed_image_url.sql` (cabecera «propuesta, sin aplicar», consulta previa y vuelta atrás, sin URL con token); no ejecutarlo
+- [x] 1.1 `getCollectionsWithProducts` y `CollectionWithProducts`; specs con cliente simulado (filtro, orden, vacías, error)
+- [x] 1.2 URL firmada → pública en `getPrimaryImage`; specs de ambos escenarios
+- [x] 1.3 Escribir `supabase/migrations/20261204100000_fix_signed_image_url.sql` (cabecera «propuesta, sin aplicar», consulta previa y vuelta atrás, sin URL con token); no ejecutarlo
 
 ## 2. Página
 

@@ -35,6 +35,10 @@ El menú desplegado SHALL poder recorrerse entero aunque no quepa en la ventana,
 - **WHEN** se pulsa Esc con el menú desplegado
 - **THEN** se cierra y el foco vuelve a su control
 
+#### Scenario: Outside tap does not activate content
+- **WHEN** la ventana mide menos de 1280 px, el menú está desplegado y se toca o pulsa bajo su panel, sobre un enlace de la página
+- **THEN** el menú se cierra, la dirección y la posición de la página no cambian y el enlace no se activa
+
 #### Scenario: Resize
 - **WHEN** la ventana pasa a 1280 px y vuelve a estrecharse
 - **THEN** el menú está plegado y la página se desplaza con normalidad

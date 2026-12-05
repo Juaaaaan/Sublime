@@ -35,3 +35,12 @@
   - Evidencia: `openspec/ROADMAP.md`: fila 15, D9, D10, hallazgos móviles, «Change 15: pendientes» (móvil real e iOS Safari) y corrección de la nota sobre la política en `main`
 - [x] 4.2 Pasar `test:coverage` (80 % por fichero), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` y `build:dev` + `test:e2e:hydration`; `graphify update .`
   - Evidencia: `test:coverage` 1343 en verde (líneas 99,85 %; ningún fichero del informe bajo 80 %), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` 301 pasan, `build:dev` + `test:e2e:hydration` 5/5 y `graphify update .`; el paquete inicial sigue sobre el presupuesto (531,58 kB; change 16). Falta la verificación independiente de `qa`
+
+## 5. Correcciones de la ronda 1 (`design-qa`)
+
+- [x] 5.1 Capa bajo el menú desplegado que consume la pulsación y solo lo cierra; specs, e2e táctil y de ratón sobre un enlace y escenario en `site-navigation`
+  - Evidencia: specs de `app-navbar` y `e2e/header.spec.ts` a 390 y 768: toque y clic de ratón sobre el enlace a `/joyeria` cierran el menú sin cambiar dirección ni desplazamiento; el arrastre sobre la capa no desplaza; captura revisada
+- [x] 5.2 Titulares del mosaico `text-h3 md:text-h2`; specs y e2e
+  - Evidencia: spec de `CategoryTabs` (24 px bajo `md`, 32 desde ahí), `e2e/layout.spec.ts` y `e2e/mobile.spec.ts`
+- [x] 5.3 Tarjeta con foto por debajo de `lg`: foto limpia arriba y texto sobre Deep Moss liso; comentarios de contraste corregidos; specs y e2e a 320, 390, 768 y 1023 en es y en
+  - Evidencia: `e2e/mobile.spec.ts` a 320, 390, 768 y 1023 en es y en: foto 4/3 sin nada encima, texto debajo sin cortes, contraste 12,1:1; capturas revisadas. `test:coverage` 1346, `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` 337 y `test:e2e:hydration` 5/5

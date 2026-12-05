@@ -257,7 +257,7 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
 
       for (const card of cards()) {
         const box = card.getBoundingClientRect();
-        // Por debajo de `lg` la proporcion es un minimo: la tarjeta crece con su texto.
+        // Por debajo de `lg` la tarjeta crece: la lisa con su texto, la de foto con foto y texto.
         expect(box.width / box.height).toBeLessThanOrEqual(16 / 10 + 0.01);
         expect(card.lastElementChild!.getBoundingClientRect().top).toBeGreaterThanOrEqual(
           box.top - 0.5,
@@ -272,6 +272,33 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
           const box = card.getBoundingClientRect();
           expect(box.width / box.height).toBeCloseTo(16 / 10, 2);
         }
+      } finally {
+        dispose();
+      }
+    });
+
+    it('should put the photo clean above its text below lg, and fill the card with it from lg', async () => {
+      const card = cards()[0];
+      const media = () => card.querySelector('img')!.parentElement as HTMLElement;
+      const photo = media().getBoundingClientRect();
+
+      expect(window.innerWidth).toBeLessThan(LG);
+      expect(photo.width / photo.height).toBeCloseTo(4 / 3, 2);
+      expect(photo.top).toBeCloseTo(card.getBoundingClientRect().top, 0);
+      expect(card.lastElementChild!.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        photo.bottom - 0.5,
+      );
+      // Ni velo ni fundido sobre la foto.
+      const overlays = Array.from(card.querySelectorAll<HTMLElement>('[aria-hidden="true"]'));
+      expect(overlays.filter((o) => getComputedStyle(o).display !== 'none')).toEqual([]);
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.querySelector('section > div > a') as HTMLElement;
+        const box = wide.getBoundingClientRect();
+        const full = wide.querySelector('img')!.parentElement!.getBoundingClientRect();
+        expect(full.width).toBeCloseTo(box.width, 0);
+        expect(full.height).toBeCloseTo(box.height, 0);
       } finally {
         dispose();
       }
@@ -378,12 +405,23 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       }
     });
 
-    it('should keep the heading of each card in the heading tree', () => {
+    it('should keep each card heading in the tree, 24px and under the title below md, 32px from md', async () => {
       expect(cards().length).toBe(2);
       for (const card of cards()) {
         const title = card.querySelector('h3');
         expect(title).toBeTruthy();
-        expect(getComputedStyle(title as HTMLElement).fontSize).toBe('32px');
+        const size = parseFloat(getComputedStyle(title as HTMLElement).fontSize);
+        expect(size).toBe(24);
+        expect(size).toBeLessThan(parseFloat(getComputedStyle(heading()).fontSize));
+      }
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        for (const title of Array.from(doc.querySelectorAll('h3'))) {
+          expect(doc.defaultView!.getComputedStyle(title).fontSize).toBe('32px');
+        }
+      } finally {
+        dispose();
       }
     });
   });
@@ -404,11 +442,13 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       const veil = () => card.querySelector(':scope > span[aria-hidden="true"]') as HTMLElement;
       const text = card.lastElementChild as HTMLElement;
 
-      // Por debajo de `lg` (Karma mide 756px) el velo de la tarjeta se retira y el fondo lo
-      // pone el propio bloque de texto, entero al 75%.
+      // Por debajo de `lg` (Karma mide 756px) el velo de la tarjeta se retira y el texto sale
+      // de la foto, sobre Deep Moss liso.
       expect(window.innerWidth).toBeLessThan(LG);
       expect(getComputedStyle(veil()).display).toBe('none');
-      expect(channels(getComputedStyle(text).backgroundColor)[3]).toBeCloseTo(0.75, 2);
+      const solid = channels(getComputedStyle(text).backgroundColor);
+      expect(solid.slice(0, 3)).toEqual([44, 53, 40]);
+      expect(solid[3] ?? 1).toBe(1);
 
       const { doc, dispose } = await renderAtDesktop(el().innerHTML);
       try {

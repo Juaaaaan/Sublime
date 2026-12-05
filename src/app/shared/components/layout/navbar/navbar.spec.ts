@@ -432,6 +432,55 @@ describe('NavbarComponent', () => {
     expect(emitted).toBe(1);
   });
 
+  // Requirement: The menu can always be left and fully read
+  describe('layer under the open menu', () => {
+    const backdrop = () => el().querySelector<HTMLElement>('[data-testid="menu-backdrop"]');
+
+    it('should exist only while the menu is open, hidden from assistive tech and unfocusable', async () => {
+      expect(backdrop()).toBeNull();
+
+      component.toggleMenu();
+      await settle();
+
+      const layer = backdrop()!;
+      expect(layer.getAttribute('aria-hidden')).toBe('true');
+      expect(layer.hasAttribute('tabindex')).toBeFalse();
+      expect(layer.closest('header')).toBeNull();
+      expect(layer.nextElementSibling!.tagName).toBe('HEADER');
+      expect(layer.className.split(/\s+/)).toEqual(
+        jasmine.arrayContaining([
+          'fixed',
+          'inset-0',
+          'z-50',
+          'xl:hidden',
+          'touch-none',
+          'bg-on-surface/30',
+          'duration-300',
+          'motion-reduce:transition-none',
+        ]),
+      );
+
+      component.toggleMenu();
+      await fixture.whenStable();
+      expect(backdrop()).toBeNull();
+    });
+
+    it('should stay open on pointerdown and only close on the click it consumes', async () => {
+      component.toggleMenu();
+      await fixture.whenStable();
+
+      backdrop()!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      expect(component.menuOpen()).toBeTrue();
+
+      backdrop()!.click();
+      await fixture.whenStable();
+
+      expect(component.menuOpen()).toBeFalse();
+      expect(backdrop()).toBeNull();
+      expect(document.documentElement.style.overflow).toBe('');
+    });
+  });
+
   // Requirement: The small-screen menu is operable
   // Scenario: Menu state is exposed
   it('should expose the state of the menu control and the region it controls', async () => {

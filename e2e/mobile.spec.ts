@@ -598,3 +598,89 @@ for (const locale of ['es-ES', 'en-GB']) {
     }
   });
 }
+
+// ─────────────── Mosaico por debajo de `lg`: foto limpia y texto fuera de ella ───────────────
+
+for (const lang of ['es', 'en'] as const) {
+  test.describe(`home mosaic below lg (${lang})`, () => {
+    test.use({ locale: lang });
+
+    for (const width of [320, 390, 768, 1023]) {
+      test(`the photo is clean above its text and no headline outranks the title at ${width}px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto('/', { waitUntil: 'networkidle' });
+        await page.evaluate(() => document.fonts.ready);
+        await expect(page.locator('html')).toHaveAttribute('lang', lang);
+
+        const found = await page.locator('app-category-tabs section').evaluate((section) => {
+          const rgb = (css: string): number[] => {
+            const ctx = document
+              .createElement('canvas')
+              .getContext('2d', { willReadFrequently: true })!;
+            ctx.fillStyle = css;
+            ctx.fillRect(0, 0, 1, 1);
+            return Array.from(ctx.getImageData(0, 0, 1, 1).data);
+          };
+          const lum = (c: number[]) => {
+            const [r, g, b] = c.slice(0, 3).map((v) => {
+              const s = v / 255;
+              return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          const card = section.querySelector('a[href="/joyeria"]')!;
+          const media = card.querySelector('img')!.parentElement!.getBoundingClientRect();
+          const text = card.lastElementChild as HTMLElement;
+          const bg = rgb(getComputedStyle(text).backgroundColor);
+          const lines = Array.from(text.querySelectorAll<HTMLElement>('h3, span'));
+          return {
+            ratio: media.width / media.height,
+            textBelow: text.getBoundingClientRect().top - media.bottom,
+            overlays: Array.from(card.querySelectorAll('[aria-hidden="true"]')).filter(
+              (o) => getComputedStyle(o).display !== 'none',
+            ).length,
+            alpha: bg[3],
+            contrast: Math.min(
+              ...lines.map((l) => {
+                const [hi, lo] = [lum(rgb(getComputedStyle(l).color)), lum(bg)].sort(
+                  (a, b) => b - a,
+                );
+                return (hi + 0.05) / (lo + 0.05);
+              }),
+            ),
+            cut: Array.from(section.querySelectorAll<HTMLElement>('h3, h3 ~ span, span:has(+ h3)'))
+              .filter((t) => {
+                const r = t.getBoundingClientRect();
+                const box = t.closest('section > div > *')!.getBoundingClientRect();
+                return (
+                  r.top < box.top - 0.5 ||
+                  r.bottom > box.bottom + 0.5 ||
+                  r.left < box.left - 0.5 ||
+                  r.right > box.right + 0.5 ||
+                  t.scrollWidth > t.offsetWidth + 1
+                );
+              })
+              .map((t) => t.textContent!.trim()),
+            h2: parseFloat(getComputedStyle(section.querySelector('h2')!).fontSize),
+            h3: Array.from(section.querySelectorAll('h3'), (h) =>
+              parseFloat(getComputedStyle(h).fontSize),
+            ),
+          };
+        });
+
+        console.log(`Mosaico ${lang} ${width}px: ${JSON.stringify(found)}`);
+        expect(found.ratio).toBeCloseTo(4 / 3, 2);
+        expect(found.textBelow).toBeGreaterThanOrEqual(-0.5);
+        expect(found.overlays).toBe(0);
+        expect(found.alpha).toBe(255);
+        expect(found.contrast).toBeGreaterThanOrEqual(4.5);
+        expect(found.cut).toEqual([]);
+        expect(found.h3).toEqual(width < 768 ? [24, 24] : [32, 32]);
+        if (width < 768) for (const size of found.h3) expect(size).toBeLessThan(found.h2);
+        else for (const size of found.h3) expect(size).toBeLessThanOrEqual(found.h2);
+      });
+    }
+  });
+}

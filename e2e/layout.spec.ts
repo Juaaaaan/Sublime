@@ -524,6 +524,7 @@ const CHECKS_800: Check[] = [
   ),
   C('3 Elements', 'hueco cabecera / mosaico', 'app-category-tabs header + div', 'gapAbove', 32),
   C('3 Elements', 'mosaico: columnas desde md', 'app-category-tabs section > div', 'cols', 12),
+  C('3 Elements', 'tarjeta 1: titulo desde md', 'app-category-tabs a h3', 'fontSize', 32),
   C(
     '3 Elements',
     'tarjeta 1: ancho (7 col)',
@@ -596,6 +597,7 @@ const CHECKS_390: Check[] = [
     16,
   ),
   C('3 Elements', 'mosaico: una columna', 'app-category-tabs section > div', 'cols', 1),
+  C('3 Elements', 'tarjeta 1: titulo bajo md', 'app-category-tabs a h3', 'fontSize', 24),
   C('4 Latest', 'rejilla: una columna', 'app-featured-products article', 'cols', 1, {
     get: 'parentCols',
   }),

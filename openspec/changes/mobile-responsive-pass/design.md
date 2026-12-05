@@ -20,6 +20,9 @@ Ver `proposal.md`. Auditoría medida sobre el build de `develop`; `documentEleme
 7. **Zonas de 44 px**: enlaces con `inline-flex min-h-11 items-center`; chips accionables amplían la zona con un pseudoelemento sin cambiar los 24 px ni solaparse.
 8. **Maquetas**: mosaico con altura mínima que crece con el contenido por debajo de `lg`; talleres reduce relleno anidado por debajo de `md`; garantías y destacados de cuidados en 3 columnas desde `lg`; `/personaliza` CTA sin partir (`size="narrow"` en móvil); fotos del hero y de `/personaliza` con altura limitada en tableta; tote bags 2 columnas hasta `lg`; `h1` `text-h2 md:text-h1` en portada y tote bags, `h2` de portada `text-h2-mobile md:text-h1`.
 
+9. **Capa bajo el menú** (ronda 1): elemento `aria-hidden`, fuera de `<header>`, que cubre la ventana por debajo de la cabecera mientras el menú está abierto, la oscurece con `bg-on-surface/30` y consume la pulsación; cierra con `click`, no con `pointerdown`, para que no caiga sobre el contenido.
+10. **Mosaico con foto por debajo de `lg`** (ronda 1): sustituye al velo bajo el texto de la decisión 8; foto limpia en `aspect-4/3` arriba y texto debajo sobre `bg-deep-moss`. Titular de tarjeta `text-h3 md:text-h2`.
+
 ## Risks / Trade-offs
 
 - [Muchas pruebas fijan medidas antiguas] → se actualizan a la medida nueva, nunca se borran; quitar el `test.fail` del contraste a 390.

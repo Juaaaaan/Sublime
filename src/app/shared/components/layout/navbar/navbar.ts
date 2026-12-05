@@ -32,7 +32,8 @@ import { LanguageSwitcher } from '../language-switcher/language-switcher';
  *
  * La barra de escritorio, desde `xl`, recorre `LINKS_NAVBAR`; por debajo la sustituye el menu,
  * que recorre `LINKS_MENU` (la misma lista mas las paginas que no caben en la barra). El menu
- * desplegado bloquea el desplazamiento de la pagina y se cierra con Esc, al pulsar fuera, al
+ * desplegado bloquea el desplazamiento de la pagina, cubre el resto con una capa que consume la
+ * pulsacion y se cierra con Esc, al pulsar fuera, al
  * navegar, cuando el foco sale de la cabecera, al alcanzar el ancho de escritorio, al abrir la
  * cesta y al volver a pulsar su control. Ningun texto esta escrito en el marcado, incluidas las
  * etiquetas accesibles de los botones de solo icono.

@@ -20,9 +20,9 @@
  *    `rounded-chip` que ya trae `app-chip`.
  * 3. El frame pide `shadow-sm` en las tarjetas: aqui es `shadow-raised`.
  * 4. La antecabeza de las tarjetas va en `primary-fixed-dim` (#c0cab7) en el diseno. Sobre
- *    el velo del 75% puesto encima de una foto clara el peor caso es 3.6:1, por debajo del
+ *    el velo del 75% puesto encima de una foto clara el peor caso es 3.4:1, por debajo del
  *    4.5:1 de la SC 1.4.3, asi que **todo el texto de la tarjeta va en `ivory-surface`**
- *    (6.2:1 en ese mismo peor caso). Hay un test que lo calcula componiendo el velo sobre
+ *    (5.5:1 en ese mismo peor caso). Hay un test que lo calcula componiendo el velo sobre
  *    blanco, que es la foto mas desfavorable posible.
  */
 
@@ -130,6 +130,20 @@ export const ELEMENT_CARD_CLASSES =
   'group relative flex aspect-16/10 w-full flex-col justify-end overflow-clip md:max-lg:self-stretch rounded-lg shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 
 /**
+ * La tarjeta con foto por debajo de `lg`: sin proporcion propia, foto arriba y texto debajo. El
+ * fondo Deep Moss rellena lo que sobre cuando la otra tarjeta de la fila es mas alta.
+ */
+export const ELEMENT_CARD_PHOTO_CLASSES =
+  'max-lg:aspect-auto max-lg:justify-start max-lg:bg-deep-moss';
+
+/**
+ * El hueco de la foto. Por debajo de `lg` va en el flujo, en `aspect-4/3` y **sin nada encima**;
+ * desde `lg` llena la tarjeta, bajo el velo y el texto. Recorta el zoom en los dos casos.
+ */
+export const ELEMENT_MEDIA_CLASSES =
+  'relative block aspect-4/3 w-full overflow-clip lg:absolute lg:inset-0 lg:aspect-auto';
+
+/**
  * El velo: degradado hacia arriba desde Deep Moss.
  *
  * El frame escribe `from-deep-moss/75 to-transparent`, con el 75% solo en el borde inferior
@@ -137,11 +151,11 @@ export const ELEMENT_CARD_CLASSES =
  * sobre una foto clara, el texto blanco cae a menos de 2:1. Aqui el degradado mantiene
  * **75% o mas en toda la mitad inferior** (`from` al 90% y `via` al 75% en el 50% de la
  * altura), que es donde vive el texto. El peor caso medible —velo del 75% sobre blanco— da
- * 6.2:1 con texto marfil, y hay un test que lo calcula y que comprueba ademas que el bloque
+ * 5.5:1 con texto marfil, y hay un test que lo calcula y que comprueba ademas que el bloque
  * de texto cabe en esa mitad.
  *
- * Solo desde `lg`. Por debajo la tarjeta es baja y el texto la llena casi entera, asi que el
- * fondo lo pone el propio bloque de texto (`ELEMENT_TEXT_OVER_PHOTO_CLASSES`).
+ * Solo desde `lg`. Por debajo la tarjeta es baja y el texto la llenaria casi entera, dejando la
+ * foto apagada: ahi la foto va limpia y el texto fuera de ella.
  *
  * `aria-hidden` porque no aporta nada a quien no lo ve, y sin el el lector de pantalla
  * anunciaria un elemento vacio dentro del enlace.
@@ -152,11 +166,5 @@ export const ELEMENT_VEIL_CLASSES =
 /** El bloque de texto: en el flujo (la tarjeta crece con el) y abajo. */
 export const ELEMENT_TEXT_CLASSES = 'relative block p-8';
 
-/**
- * Sobre foto y por debajo de `lg`: Deep Moss al 75% bajo todo el texto (6,2:1 con marfil sobre
- * blanco) y 80px de foto libres encima, en los que `ELEMENT_FADE_CLASSES` funde el borde.
- */
-export const ELEMENT_TEXT_OVER_PHOTO_CLASSES = `${ELEMENT_TEXT_CLASSES} max-lg:mt-xl max-lg:bg-deep-moss/75`;
-
-export const ELEMENT_FADE_CLASSES =
-  'absolute inset-x-0 bottom-full h-lg bg-linear-to-t from-deep-moss/75 to-transparent lg:hidden';
+/** Con foto y por debajo de `lg`: Deep Moss liso bajo el texto (12:1 con marfil). */
+export const ELEMENT_TEXT_OVER_PHOTO_CLASSES = `${ELEMENT_TEXT_CLASSES} max-lg:bg-deep-moss`;

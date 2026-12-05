@@ -19,6 +19,23 @@
   selector de idioma y el carrito no lo son.
 -->
 <!--
+  Capa bajo el menu desplegado: cubre el resto de la ventana y **consume** la pulsacion, que sin
+  ella cerraba el menu y ademas activaba lo que hubiera debajo. Cierra con `click`, no con
+  `pointerdown`: si se retirase al apoyar el dedo, el `click` caeria sobre el contenido. Va antes
+  de la cabecera y en su mismo plano (`z-50`), de modo que la cabecera queda encima y sigue
+  operable, y por delante de las barras fijas de abajo (`z-40`). Fuera de `<header>` porque su
+  `backdrop-filter` la encerraria. `touch-none`: arrastrar sobre ella no desplaza la pagina.
+-->
+@if (menuOpen()) {
+  <div
+    data-testid="menu-backdrop"
+    class="xl:hidden fixed inset-0 z-50 touch-none bg-on-surface/30 transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none"
+    aria-hidden="true"
+    (click)="closeMenu()"
+  ></div>
+}
+
+<!--
   Columna limitada a la altura de la ventana: la fila no cede y el menu, que si puede encoger
   (`min-h-0`), se desplaza por dentro cuando no cabe.
 -->

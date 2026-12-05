@@ -479,6 +479,77 @@ test.describe('menu with a finger', () => {
   });
 });
 
+/**
+ * Desplaza la portada hasta dejar el enlace del mosaico a `/joyeria` bajo el punto `(x, y)`,
+ * que con el menu desplegado queda por debajo de su panel.
+ */
+async function linkUnder(page: Page, y: number): Promise<{ x: number; y: number }> {
+  const link = page.locator('app-category-tabs a[href="/joyeria"]');
+  await link.evaluate((el, target) => {
+    const box = el.getBoundingClientRect();
+    window.scrollBy({ top: box.top + box.height / 2 - target, behavior: 'instant' });
+  }, y);
+  const x = page.viewportSize()!.width / 2;
+  const hit = () =>
+    page.evaluate(
+      ([px, py]) => document.elementFromPoint(px, py)?.closest('a')?.getAttribute('href'),
+      [x, y],
+    );
+  await expect.poll(hit).toBe('/joyeria');
+  return { x, y };
+}
+
+for (const [width, height, y] of [
+  [390, 844, 750],
+  [768, 900, 800],
+] as const) {
+  test.describe(`tap outside the open menu at ${width}px`, () => {
+    test.use({ locale: 'es', hasTouch: true, isMobile: true, viewport: { width, height } });
+
+    for (const input of ['touch', 'mouse'] as const) {
+      test(`a ${input} press over a link only closes the menu`, async ({ page }) => {
+        const failures = await open(page, width, height);
+        const point = await linkUnder(page, y);
+        const before = await scrollY(page);
+        await toggle(page).tap();
+        await expect(panel(page)).toBeVisible();
+        const box = (await panel(page).boundingBox())!;
+        expect(box.y + box.height, 'el punto queda bajo el panel').toBeLessThan(point.y);
+
+        if (input === 'touch') await page.touchscreen.tap(point.x, point.y);
+        else await page.mouse.click(point.x, point.y);
+
+        await expect(panel(page)).toHaveCount(0);
+        await expect(page.getByTestId('menu-backdrop')).toHaveCount(0);
+        await page.waitForTimeout(500);
+        expect(new URL(page.url()).pathname).toBe('/');
+        expect(await scrollY(page)).toBe(before);
+        expect(await scrollLock(page)).toBe('');
+        expect(failures).toEqual([]);
+      });
+    }
+
+    test('a swipe on the layer does not scroll the page, and the header stays operable', async ({
+      page,
+    }) => {
+      const failures = await open(page, width, height);
+      await linkUnder(page, y);
+      const before = await scrollY(page);
+      await toggle(page).tap();
+      await expect(panel(page)).toBeVisible();
+
+      await swipeUp(page, width / 2, y);
+      await page.waitForTimeout(300);
+
+      expect(await scrollY(page)).toBe(before);
+      await expect(panel(page)).toBeVisible();
+      await toggle(page).tap();
+      await expect(panel(page)).toHaveCount(0);
+      expect(failures).toEqual([]);
+    });
+  });
+}
+
 test.describe('menu with a finger in a short screen', () => {
   // El tamano, al crear el contexto (ver «menu in a short window»).
   test.use({ locale: 'es', hasTouch: true, isMobile: true, viewport: { width: 667, height: 375 } });

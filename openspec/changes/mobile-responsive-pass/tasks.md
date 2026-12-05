@@ -1,0 +1,25 @@
+# Tasks
+
+## 1. Cabecera y menú
+
+- [ ] 1.1 Barra desde `xl`, marca compacta y selector de idioma en el menú por debajo de `sm`; specs y e2e que miden cajas a 320, 390, 768, 1024 y 1280 en es y en
+- [ ] 1.2 Menú: desplazamiento propio, bloqueo de scroll y cierre por Esc, clic fuera, navegación, foco y ancho de escritorio; specs y e2e con teclado y 667×375, sin errores de SSR ni hidratación
+- [ ] 1.3 «Joyería» y «Talleres» en el menú; etiqueta única de cuidados en es y en; specs
+- [ ] 1.4 Barra a 12 px si cabe a 1280 (es y en), medido; si no, dejar 10 y anotarlo
+
+## 2. Márgenes y controles
+
+- [ ] 2.1 16 px por debajo de `md` en cabecera, pie, portada y páginas; actualizar pruebas de medidas; e2e que recorre todas las rutas a 390
+- [ ] 2.2 44 px en enlaces del pie y del menú, enlaces sueltos de la portada y «Retirar» del panel; specs
+- [ ] 2.3 Zona de 44 px en chips accionables sin cambiar su dibujo ni solaparse; specs de `app-chip`, selector de idioma y filtros de `/joyeria`
+
+## 3. Maquetas
+
+- [ ] 3.1 Mosaico de la portada sin recortes a 320, 390 y 768; quitar el `test.fail` de contraste a 390
+- [ ] 3.2 Talleres a 320, garantías y destacados de cuidados a 768; e2e de anchos
+- [ ] 3.3 `/personaliza` (CTA y foto), foto del hero en tableta, columnas de tote bags; titulares móviles en portada y tote bags; actualizar pruebas
+
+## 4. Verificación
+
+- [ ] 4.1 `openspec/ROADMAP.md`: fila 15, D9, D10, hallazgos móviles resueltos y comprobación pendiente en dispositivo real
+- [ ] 4.2 Pasar `test:coverage` (80 % por fichero), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` y `build:dev` + `test:e2e:hydration`; `graphify update .`

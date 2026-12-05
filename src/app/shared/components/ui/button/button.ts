@@ -19,6 +19,10 @@ export class ButtonComponent {
   loading = input<boolean>(false);
   fullWidth = input<boolean>(false);
   type = input<'button' | 'submit' | 'reset'>('button');
+  /** Boton de despliegue: `aria-expanded` en el `<button>`. Sin valor no se emite. */
+  expanded = input<boolean>();
+  /** Id del contenedor que despliega (`aria-controls`). */
+  controls = input<string>();
 
   clicked = output<void>();
 

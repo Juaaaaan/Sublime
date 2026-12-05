@@ -196,6 +196,22 @@ describe('ButtonComponent', () => {
     });
   });
 
+  describe('disclosure attributes', () => {
+    it('should emit neither aria-expanded nor aria-controls by default', async () => {
+      await fixture.whenStable();
+      expect(nativeButton().hasAttribute('aria-expanded')).toBeFalse();
+      expect(nativeButton().hasAttribute('aria-controls')).toBeFalse();
+    });
+
+    it('should put both on the native button, including the collapsed state', async () => {
+      fixture.componentRef.setInput('expanded', false);
+      fixture.componentRef.setInput('controls', 'panel');
+      await fixture.whenStable();
+      expect(nativeButton().getAttribute('aria-expanded')).toBe('false');
+      expect(nativeButton().getAttribute('aria-controls')).toBe('panel');
+    });
+  });
+
   // Spec: «Keyboard focus is visible» — indicador que no depende solo del color.
   describe('keyboard focus', () => {
     it('should expose a focus-visible outline with offset, not only a colour change', () => {

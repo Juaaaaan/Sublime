@@ -43,6 +43,14 @@ const ROUTES = [
   { path: '/personaliza', markers: ['Personaliza tu pieza', 'Proceso artesanal'] },
   { path: '/tote-bags', markers: ['Nuestras tote bags', 'Foto próxima'] },
   { path: '/talleres', markers: ['Experiencias y talleres creativos', 'Sin experiencia previa'] },
+  // El <h1> y la entradilla (`collections.title_section.*`): los capitulos vienen de la base y se
+  // leen en el navegador, asi que ninguno puede ser marcador. El servidor tampoco puede afirmar
+  // que no haya colecciones.
+  {
+    path: '/colecciones',
+    markers: ['Colecciones seleccionadas', 'las formas orgánicas se funden'],
+    absent: ['No hay colecciones disponibles'],
+  },
   // El <h1> y el párrafo de presentación: los dos de i18n, ninguno de la base de datos.
   { path: '/joyeria', markers: ['Filtrar por categoría', 'escríbenos por WhatsApp para pedirla'] },
   // El <h1> y el párrafo de presentación: los dos de i18n (`stock.hero.*`), ninguno de la base.
@@ -108,7 +116,7 @@ async function waitForServer() {
 try {
   await waitForServer();
 
-  for (const { path, markers } of ROUTES) {
+  for (const { path, markers, absent = [] } of ROUTES) {
     const response = await fetch(`http://localhost:${PORT}${path}`);
     const body = await response.text();
 
@@ -126,6 +134,12 @@ try {
     for (const marker of markers) {
       if (!body.includes(marker)) {
         fail(`${path}: el cuerpo (${body.length} bytes) no contiene «${marker}».`);
+      }
+    }
+
+    for (const text of absent) {
+      if (body.includes(text)) {
+        fail(`${path}: el cuerpo (${body.length} bytes) no debe contener «${text}».`);
       }
     }
 

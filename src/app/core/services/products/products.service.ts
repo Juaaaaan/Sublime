@@ -1,6 +1,12 @@
 import { inject, Injectable } from '@angular/core';
 import { SupabaseService } from '../supabase/supabase.service';
-import { Category, Product, ProductImage, StockItem } from '../../../shared/models/products/products.model';
+import {
+  Category,
+  CollectionWithProducts,
+  Product,
+  ProductImage,
+  StockItem,
+} from '../../../shared/models/products/products.model';
 import { MAGIC_NUMBERS } from '../../../shared/consts/numbers/numbers.const';
 
 @Injectable({
@@ -94,6 +100,34 @@ export class ProductsService {
     return (data as unknown as Product[]).map(this.normalizeProduct);
   }
 
+  /**
+   * Colecciones activas con sus piezas activas, para `/colecciones`. Las colecciones salen por
+   * fecha de creacion y, a igualdad, por nombre; sus piezas, de la mas reciente a la mas antigua.
+   * Una coleccion sin piezas se descarta; un fallo de Supabase **lanza**.
+   */
+  async getCollectionsWithProducts(): Promise<CollectionWithProducts[]> {
+    const { data, error } = await this.supabase
+      .from('collections')
+      .select(`id, name, slug, description, products(${this.PRODUCT_QUERY})`)
+      .eq('is_active', true)
+      .eq('products.is_active', true)
+      .order('created_at', { ascending: true })
+      .order('name', { ascending: true })
+      .order('created_at', { referencedTable: 'products', ascending: false })
+      .order('name', { referencedTable: 'products', ascending: true });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+    return (data as unknown as CollectionWithProducts[])
+      .filter((collection) => collection.products.length > MAGIC_NUMBERS.ZERO)
+      .map((collection) => ({
+        ...collection,
+        description: collection.description ?? '',
+        products: collection.products.map(this.normalizeProduct),
+      }));
+  }
+
   /** Categorias en su orden de presentacion (`sort_order`), no en el de insercion. */
   async getCategories(): Promise<Category[]> {
     const { data, error } = await this.supabase
@@ -135,12 +169,20 @@ export class ProductsService {
     };
   }
 
+  /**
+   * Direccion de la imagen principal, sin token. Una URL firmada de Storage deja de valer sin el
+   * suyo, asi que pasa a la publica equivalente (valido mientras el bucket sea publico).
+   */
   getPrimaryImage(product: Product): string {
     const imgProduct =
       product.images.find((i) => i.is_primary)?.url ??
       product.images[MAGIC_NUMBERS.ZERO]?.url ??
       '';
 
-    return imgProduct.includes('?token') ? imgProduct.split('?')[0] : imgProduct;
+    if (!imgProduct.includes('?token')) {
+      return imgProduct;
+    }
+    const [address] = imgProduct.split('?');
+    return address.replace('/storage/v1/object/sign/', '/storage/v1/object/public/');
   }
 }

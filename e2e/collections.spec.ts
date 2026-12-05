@@ -77,7 +77,7 @@ const ES = {
   title: 'Colecciones seleccionadas',
   empty: 'No hay colecciones disponibles en este momento.',
   error: 'No hemos podido cargar las colecciones. Inténtalo de nuevo en unos minutos.',
-  translated: /Inspirada en la belleza fugaz de la primavera/,
+  translated: /Una colección inspirada en la belleza efímera de la primavera/,
 };
 
 async function serve(page: Page, body: unknown = CATALOGUE, status = 200): Promise<string[]> {
@@ -390,7 +390,7 @@ test.describe(`${PAGE} (en)`, () => {
     await expect(page.locator('app-collections h1')).toHaveText('Selected Collections');
     await expect(page.locator('app-collection-chapter h2')).toHaveText([FIRST, SECOND]);
     await expect(first).toContainText('Chapter I');
-    await expect(first).toContainText(/Inspired by the fleeting beauty of spring/);
+    await expect(first).toContainText(/A collection inspired by the fleeting beauty of spring/);
     await expect(chapters(page).nth(1)).toContainText(DB_DESCRIPTION);
     await expect(first.locator('img')).toHaveAttribute(
       'alt',
@@ -454,7 +454,9 @@ test.describe(`${PAGE} cover, language switch and hydration`, () => {
     await expect(button).toHaveAttribute('aria-expanded', 'true');
     await expect(toggle(chapters(page).nth(1))).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('app-product-card')).toHaveCount(2);
-    await expect(chapters(page).nth(0)).toContainText(/Inspired by the fleeting beauty of spring/);
+    await expect(chapters(page).nth(0)).toContainText(
+      /A collection inspired by the fleeting beauty of spring/,
+    );
     await expect(chapters(page).nth(1)).toContainText(DB_DESCRIPTION);
   });
 

@@ -222,7 +222,9 @@ describe('Collections', () => {
     expect(toggle(1).getAttribute('aria-expanded')).toBe('false');
     expect(chapters()[0].querySelectorAll('app-product-card').length).toBe(2);
     expect(addButton('a').textContent).toContain('Add to cart');
-    expect(chapters()[0].textContent).toContain('Inspired by the fleeting beauty of spring');
+    expect(chapters()[0].textContent).toContain(
+      'A collection inspired by the fleeting beauty of spring',
+    );
   });
 
   it('should keep a single h1, h2 per collection and h3 per piece, with no dead control', async () => {
@@ -265,9 +267,12 @@ describe('Collections', () => {
 
     const banned =
       /alta calidad|high.quality|amarill|yellow|\bUV\b|\beco\b|biol[oó]gic|bio-based|sostenible|sustainable|huerto|garden|ba[ñn]ad[ao]|plated|plata|silver|\boro\b|gold|[uú]nic[ao]s? en|one of a kind|id[eé]ntic|identical/i;
+    const flowerClaim = /cada pieza alberga|houses a\b|[uú]nica flor|single\b[^."]*\bblossom/i;
     for (const bundle of [es, en]) {
       const text = JSON.stringify([bundle.collections, bundle.seo.collections]);
       expect(text).not.toMatch(banned);
+      // Ninguna cadena de la interfaz puede volver a afirmar que cada pieza lleva su flor.
+      expect(JSON.stringify(bundle)).not.toMatch(flowerClaim);
     }
   });
 });

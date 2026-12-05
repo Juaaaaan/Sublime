@@ -25,7 +25,7 @@ Diseño: pantalla de Stitch «Colecciones - Sublime Craft Art (Updated)» (`1556
 
 ## Decisiones pendientes
 
-- Ester: confirmar que «Ethereal Petals» y «Oceanic Depths» y sus descripciones son reales (la descripción de la primera dice que cada pieza alberga una flor; incluye un anillo y un llavero).
+- Ester: confirmar que «Ethereal Petals» y «Oceanic Depths» y sus descripciones son reales (la descripción de la primera en la base dice que cada pieza alberga una flor; incluye un anillo y un llavero). Por decisión del usuario (2026-12-05) la traducción de «Ethereal Petals» difiere a propósito de la base y usa una frase neutra; Ester aún debe confirmarlo. El texto de la base no cambia y se vería si se quitara la clave.
 - El usuario: aplicar o no `supabase/migrations/20261204100000_fix_signed_image_url.sql`.
 
 ## Capabilities

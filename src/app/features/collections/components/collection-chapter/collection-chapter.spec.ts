@@ -78,15 +78,15 @@ describe('CollectionChapter', () => {
 
   it('should translate the description of a known slug and follow the language', async () => {
     await mount();
-    expect(el().textContent).toContain('Inspirada en la belleza fugaz de la primavera');
+    expect(el().textContent).toContain(
+      'Una colección inspirada en la belleza efímera de la primavera.',
+    );
     expect(el().textContent).not.toContain('Database description');
 
     TestBed.inject(TranslocoService).setActiveLang('en');
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(el().textContent).toContain(
-      'Inspired by the fleeting beauty of spring, each piece houses a single hand-selected blossom.',
-    );
+    expect(el().textContent).toContain('A collection inspired by the fleeting beauty of spring.');
     expect(el().textContent).toContain('Chapter I');
     expect(el().querySelector('h2')!.textContent!.trim()).toBe('Ethereal Petals');
   });

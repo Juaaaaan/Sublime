@@ -35,7 +35,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | ~~8~~ | ~~`customize-piece`~~ | **HECHO 2026-12-01**, archivado como `2026-12-01-customize-piece` (PR #49). Spec en `openspec/specs/customize-page/`. Pendiente: prueba manual con WhatsApp real (tarea 5.4, 600 caracteres) | `3:1651`, `3:2749`, `4:2` (D1, D2) | sí |
 | 9 | `care-times-update` | **Implementada, aprobada y pendiente de fusión (PR del usuario).** Rama `feat/care-times-update`, archivado como `2026-12-01-care-times-update`. Plazos y tarifa sin verificar: **no se publica sin que Ester los lea** (tarea 6.1 abierta) | `3:356` | sí |
 | ~~10~~ | ~~`contact-update`~~ | **HECHO 2026-12-01**, archivado como `2026-12-01-contact-update` (PR #46). Specs en `openspec/specs/contact-page/` y requisito nuevo en `ui-primitives`. Pendiente: prueba manual con WhatsApp real (tarea 4.4, 500 caracteres) | `3:1536` | sí |
-| 11  | `collections-update`     | **Implementada, pendiente de verificación y fusión (PR del usuario).** Rama `feat/collections-update`, sin archivar. `/colecciones` pinta las colecciones activas con piezas, en capítulos alternos que despliegan sus piezas con «Añadir a la cesta». Ver «Change 11: pendientes» | `3:3251` (Stitch «Colecciones - Sublime Craft Art (Updated)», `1556ec74…`; Figma sin leer) | sí |
+| 11  | `collections-update`     | **Implementada y verificada, pendiente de fusión (PR del usuario).** Rama `feat/collections-update`; se archivará como `2026-12-05-collections-update`. `/colecciones` pinta las colecciones activas con piezas, en capítulos alternos que despliegan sus piezas con «Añadir a la cesta». Ver «Change 11: pendientes» | `3:3251` (Stitch «Colecciones - Sublime Craft Art (Updated)», `1556ec74…`; Figma sin leer) | sí |
 | 12  | `workshops-page`         | Página `/talleres`: 3 talleres, razones, formulario de reserva (D5)                                                                   | `3:1741`                             | sí           |
 | 13 | `tote-bags-page` | **Implementada, aprobada y pendiente de fusión (PR del usuario).** Rama `feat/tote-bags-page`, archivado como `2026-12-01-tote-bags-page`. Catálogo de marcador (D6 abierta) | `3:1335` | sí |
 | 14 | `policy-returns-page` | **Implementada, verificada, archivada como `2026-12-04-policy-returns-page` y pendiente de fusión (PR del usuario).** Spec en `openspec/specs/returns-policy-page/`. Rama `feat/policy-returns-page`. Página `/envios-y-devoluciones`, frase de devoluciones reescrita en `/cuidados` y `/carrito` y enlace en el pie. **Seis datos en «Pendiente de rellenar»: `main` no debe recibirla hasta rellenarlos** (ver «Change 14: pendientes»). Privacidad, términos y aviso legal quedan fuera | `3:2139`, `3:356` (Figma sin leer) | sí |
@@ -94,7 +94,7 @@ Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 | Los 3 campos de formulario son casi el mismo componente triplicado: ~120 líneas de plantilla y ~400 de test duplicadas. Falta un componente base | Change de refactor propio; se paga en cada change de página |
 | 6 usos de `tracking-widest` nativo en `features/**` donde el sistema tiene `--tracking-eyebrow` con el mismo valor | Change de cada página |
 | Títulos en `text-on-surface` donde D-3 decidió `deep-moss` | Changes 2-14 |
-| `footer.ts:8` declara `standalone: true`; `footer.ts` e `intro-page-section.ts` sin `OnPush` | Change 2 |
+| `footer.ts:8` declara `standalone: true`; `footer.ts` sin `OnPush` | Change 2 |
 | `max-w-[1200px]` arbitrario en `contact.html` (`stock.html` saldada en el change 6) donde existe `max-w-content`; `bg-white`, `drop-shadow-sm` y espaciado numérico en `features/**` | Change de cada página |
 | El chip accionable no tiene hover: en táctil no se distingue de una etiqueta estática | Change que lo adopte (3 o 5) |
 | ~~Copias de la tarjeta de producto y de las clases del CTA-ancla~~ **Resuelto**: foto compartida en `app-card-media` (#59) y directiva `a[appButton]` (2026-12-03, `refactor/button-anchor`) | — |
@@ -184,7 +184,7 @@ Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, 
 ### Change 11: pendientes
 
 - **Para Ester:** ¿son reales las colecciones «Ethereal Petals» y «Oceanic Depths» y sus descripciones? Pueden ser datos de siembra; se ocultan con `is_active=false`.
-- **Para Ester:** la descripción de «Ethereal Petals» dice que cada pieza alberga una única flor, y la colección incluye un anillo («Anillo Geometric Clarity») y un llavero («Llavero Petal Garden»). Se publica tal como está en la base.
+- **Para Ester:** la descripción de «Ethereal Petals» en la base dice que cada pieza alberga una única flor, y la colección incluye un anillo («Anillo Geometric Clarity») y un llavero («Llavero Petal Garden»). Por decisión del usuario (2026-12-05) la web no la traduce: publica una frase neutra («Una colección inspirada en la belleza efímera de la primavera.» / «A collection inspired by the fleeting beauty of spring.»). Falta que Ester lo confirme. El texto de la base no se ha cambiado y se vería si se quitara la clave.
 - **Fuera de alcance, para otro change:** el pie sigue diciendo «metales nobles y textiles naturales» y «Piezas únicas», el mismo tipo de afirmación sin confirmar que se retiró de `/colecciones`.
 - **SQL propuesto, sin aplicar:** `supabase/migrations/20261204100000_fix_signed_image_url.sql` cambia la URL firmada guardada por la pública y retira el token. La web no depende de él; lo aplica el usuario si quiere.
 - **Descripciones:** `collections.items.<slug>.description` **tapa la descripción de la base**: editarla en Supabase no cambia las dos colecciones con clave. Una colección nueva sale con el texto de la base (hoy en inglés, también en la web en español) hasta añadir su clave en es y en.
@@ -193,7 +193,7 @@ Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, 
 | Clave (pendiente de revisión) | Quién |
 | --- | --- |
 | `collections.title_section.*` (es y en), change 11 | Antecabeza «Series de 2026», título y entradilla; a la entradilla se le quitó «de alta calidad» |
-| `collections.items.ethereal-petals.description`, `collections.items.oceanic-depths.description` (es y en) | El español es una traducción de máquina de la descripción de la base; el inglés la reproduce. Ver las preguntas para Ester |
+| `collections.items.ethereal-petals.description`, `collections.items.oceanic-depths.description` (es y en) | En `oceanic-depths` el español es una traducción de máquina de la descripción de la base y el inglés la reproduce. `ethereal-petals` es una frase neutra que difiere a propósito de la base. Ver las preguntas para Ester |
 | `collections.chapter.*`, `collections.photo.*`, `collections.states.*` (es y en) | Número de capítulo, botón de despliegue, texto alternativo, respaldo «Foto próxima» y mensajes de carga, vacío y error, escritos por una máquina |
 | `seo.collections.*` (es y en) | «…joyas de Sublime, hechas a mano en resina», revisada en el change 11 |
 

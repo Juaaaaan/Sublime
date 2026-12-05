@@ -302,6 +302,7 @@ test.describe('menu', () => {
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(panel(page)).toHaveCount(0);
+    await expect(page.getByTestId('menu-backdrop')).toHaveCount(0);
     await expect(bar(page)).toBeVisible();
 
     await page.setViewportSize({ width: 768, height: 900 });
@@ -326,9 +327,76 @@ test.describe('menu', () => {
     expect(await scrollLock(page)).toBe('');
     expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden');
 
+    await expect(page.getByTestId('menu-backdrop')).toHaveCount(0);
+
     await page.keyboard.press('Escape');
     await expect(drawer).toHaveCount(0);
     expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+    await page.mouse.move(200, 500);
+    await page.mouse.wheel(0, 600);
+    await expect.poll(() => scrollY(page)).toBeGreaterThan(0);
+    expect(failures).toEqual([]);
+  });
+
+  test('keyboard focus never lands on the layer, in either direction', async ({ page }) => {
+    const failures = await open(page, 390, 844);
+    for (const key of ['Tab', 'Shift+Tab']) {
+      await openMenu(page);
+      const seen: string[] = [];
+      for (let i = 0; i < 25 && (await panel(page).count()); i++) {
+        await page.keyboard.press(key);
+        seen.push(
+          await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? ''),
+        );
+      }
+      expect(seen, key).not.toContain('menu-backdrop');
+      // Hacia delante el foco sale de la cabecera y el menu se pliega; hacia atras tambien
+      // acaba saliendo del documento o se queda en la cabecera, y Esc lo cierra.
+      if (await panel(page).count()) await page.keyboard.press('Escape');
+      await expect(page.getByTestId('menu-backdrop')).toHaveCount(0);
+      expect(await scrollLock(page)).toBe('');
+    }
+    expect(failures).toEqual([]);
+  });
+
+  test('a press on the layer with focus in the menu closes it only on release', async ({
+    page,
+  }) => {
+    const failures = await open(page, 390, 844);
+    await openMenu(page);
+    await panel(page).locator('a').first().focus();
+
+    await page.mouse.move(200, 820);
+    await page.mouse.down();
+    await page.waitForTimeout(200);
+    await expect(panel(page)).toBeVisible();
+    expect(await scrollLock(page)).toBe('hidden');
+    await page.mouse.up();
+
+    await expect(panel(page)).toHaveCount(0);
+    await expect(page.getByTestId('menu-backdrop')).toHaveCount(0);
+    expect(await scrollLock(page)).toBe('');
+    // Y no queda estado a medias: la siguiente pulsacion del control lo abre de nuevo.
+    await openMenu(page);
+    expect(failures).toEqual([]);
+  });
+
+  test('the language switcher and the brand of the header work over the layer', async ({
+    page,
+  }) => {
+    const failures = await open(page, 768, 900, '/contacto');
+    await openMenu(page);
+    await visibleSwitchers(page)
+      .getByRole('button', { name: /cambiar a ingl|switch to english/i })
+      .click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByTestId('menu-backdrop')).toHaveCount(0);
+
+    await openMenu(page);
+    await page.locator('app-navbar header > div > a').click();
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/');
+    await expect(page.getByTestId('menu-backdrop')).toHaveCount(0);
+    expect(await scrollLock(page)).toBe('');
     expect(failures).toEqual([]);
   });
 
@@ -445,6 +513,7 @@ test.describe('menu, after the cart panel and without scripts', () => {
       expect(html, route.path).toContain('aria-controls="navbar-mobile-menu"');
       expect(html, route.path).toContain('aria-expanded="false"');
       expect(html, route.path).not.toContain('id="navbar-mobile-menu"');
+      expect(html, route.path).not.toContain('menu-backdrop');
       expect(html.match(/<html[^>]*>/)![0], route.path).not.toContain('overflow');
     }
   });

@@ -684,3 +684,61 @@ for (const lang of ['es', 'en'] as const) {
     }
   });
 }
+
+// ─────────────── Mosaico desde `lg`: la foto llena la tarjeta y el texto va sobre el velo ───
+
+for (const lang of ['es', 'en'] as const) {
+  test.describe(`home mosaic from lg (${lang})`, () => {
+    test.use({ locale: lang });
+
+    for (const width of [1024, 1100, 1280]) {
+      test(`the text stays readable over the veil even on a white photo at ${width}px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto('/', { waitUntil: 'networkidle' });
+        await page.evaluate(() => document.fonts.ready);
+        await expect(page.locator('html')).toHaveAttribute('lang', lang);
+
+        const found = await page
+          .locator('app-category-tabs a[href="/joyeria"]')
+          .evaluate((card) => {
+            const box = card.getBoundingClientRect();
+            const media = card.querySelector('img')!.parentElement!.getBoundingClientRect();
+            const veil = card.querySelector(':scope > span[aria-hidden="true"]')!;
+            const lum = (c: number[]) => {
+              const [r, g, b] = c.map((v) => {
+                const s = v / 255;
+                return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+              });
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            };
+            // Paradas del velo: 90% abajo, 75% a media altura y transparente arriba.
+            const alpha = (f: number) => (f <= 0.5 ? 0.9 - 0.3 * f : 1.5 * (1 - f));
+            const lines = Array.from(card.lastElementChild!.querySelectorAll('h3, span'), (t) => {
+              const r = t.getBoundingClientRect();
+              const a = alpha((box.bottom - r.top) / box.height);
+              const bg = [44, 53, 40].map((v) => v * a + 255 * (1 - a));
+              return {
+                inside: r.top >= box.top - 0.5 && r.bottom <= box.bottom + 0.5,
+                contrast: (lum([248, 250, 240]) + 0.05) / (lum(bg) + 0.05),
+              };
+            });
+            return {
+              fills: [media.width - box.width, media.height - box.height],
+              veil: getComputedStyle(veil).display,
+              image: getComputedStyle(veil).backgroundImage,
+              lines,
+            };
+          });
+
+        expect(Math.max(...found.fills.map(Math.abs))).toBeLessThan(1);
+        expect(found.veil).toBe('block');
+        expect(found.image).toContain('linear-gradient');
+        expect(found.lines.length).toBeGreaterThanOrEqual(4);
+        expect(found.lines.filter((l) => !l.inside)).toEqual([]);
+        expect(Math.min(...found.lines.map((l) => l.contrast))).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  });
+}

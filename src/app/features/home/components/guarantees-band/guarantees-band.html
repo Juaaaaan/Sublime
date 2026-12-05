@@ -1,14 +1,14 @@
 <!--
   Seccion 7 del frame WEB: `max-w-content px-margin-safe` (16px por
   debajo de `md`), 48px arriba y 80px abajo. La banda va DENTRO de una tarjeta `bg-surface-container-low` de 8px de radio, con p-8 (32px) y p-12
-  (48px) en `lg`; 3 columnas con gap de 32px; cada elemento es una fila con gap de 16px, caja
+  (48px) en `lg`; 3 columnas (desde `lg`) con gap de 32px; relleno de 16px por debajo de `md`; cada elemento es una fila con gap de 16px, caja
   de icono de 48x48 (radio 4px, fondo blanco), titulo de 18px y texto de 14px.
 -->
 <section class="mx-auto max-w-content px-sm md:px-margin-safe pb-xl pt-lg">
-  <div class="rounded-lg bg-surface-container-low p-8 lg:p-12">
+  <div class="rounded-lg bg-surface-container-low p-sm md:p-8 lg:p-12">
     <!-- Sin este h2 los tres h3 colgarian del h2 de la seccion anterior. -->
     <h2 class="sr-only">{{ 'guarantees.title' | transloco }}</h2>
-    <ul class="grid grid-cols-1 gap-8 md:grid-cols-3">
+    <ul class="grid grid-cols-1 gap-8 lg:grid-cols-3">
       @for (item of items; track item.id) {
         <li class="flex items-start gap-sm">
           <span

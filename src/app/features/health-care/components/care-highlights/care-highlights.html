@@ -2,11 +2,11 @@
   Banda de tres valores. El frame pone un `<h2>` en cada valor, antes de las tarjetas de
   linea: daria un esquema invertido. Aqui es una lista con un unico `<h2 class="sr-only">`
   (el patron de `guarantees.title` de la portada) y los titulos son `<p>`.
-  Tres columnas desde `md:` (768), no desde `lg:`.
+  Tres columnas desde `lg:`: a 768 cada una dejaba 127px de texto.
 -->
-<section class="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-6 md:p-8">
+<section class="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-sm md:p-8">
   <h2 class="sr-only">{{ titleKey | transloco }}</h2>
-  <ul class="grid grid-cols-1 items-center gap-6 md:grid-cols-3">
+  <ul class="grid grid-cols-1 items-center gap-6 lg:grid-cols-3">
     @for (item of items; track item.id) {
       <li class="flex items-start gap-sm">
         <span

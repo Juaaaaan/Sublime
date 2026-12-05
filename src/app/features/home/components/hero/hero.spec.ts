@@ -326,14 +326,20 @@ describe('Hero', () => {
       expect(parseFloat(styles.letterSpacing)).toBeCloseTo(1.2, 1);
     });
 
-    it('should render a single h1 at 48px bold', () => {
+    it('should render a single h1 at 32px, 48px bold from md', async () => {
       const headings = el().querySelectorAll('h1');
       expect(headings.length).toBe(1);
+      expect(getComputedStyle(headings[0]).fontSize).toBe('32px');
 
-      const styles = getComputedStyle(headings[0]);
-      expect(styles.fontSize).toBe('48px');
-      expect(styles.fontWeight).toBe('700');
-      expect(parseFloat(styles.lineHeight) / 48).toBeCloseTo(1.08, 2);
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const styles = doc.defaultView!.getComputedStyle(doc.querySelector('h1')!);
+        expect(styles.fontSize).toBe('48px');
+        expect(styles.fontWeight).toBe('700');
+        expect(parseFloat(styles.lineHeight) / 48).toBeCloseTo(1.08, 2);
+      } finally {
+        dispose();
+      }
     });
 
     /**

@@ -159,8 +159,9 @@ describe('GuaranteesBand', () => {
       expect(card()).toBe(list().parentElement!);
       expect(channels(s.backgroundColor)).toEqual(channels(tokenColor('bg-surface-container-low')));
       expect(s.borderRadius).toBe('8px');
-      expect(s.paddingTop).toBe('32px');
-      expect(s.paddingLeft).toBe('32px');
+      // 16px por debajo de `md` (Karma mide 756px).
+      expect(s.paddingTop).toBe('16px');
+      expect(s.paddingLeft).toBe('16px');
       expect(items().length).toBe(3);
       // las tres filas viven dentro de la tarjeta, no sueltas en la seccion
       for (const li of items()) expect(card().contains(li)).toBeTrue();

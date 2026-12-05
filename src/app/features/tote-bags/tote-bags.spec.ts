@@ -36,10 +36,11 @@ describe('ToteBags', () => {
     expect(el().querySelector('h1 + p')!.textContent!.trim().length).toBeGreaterThan(0);
   });
 
-  it('should lay the cards out in a grid of 1 column, 3 from md', () => {
+  it('should lay the cards out in a grid of 1 column, 2 from md and 3 from lg', () => {
     const grid = el().querySelector('app-tote-bag-card')!.parentElement!;
     expect(grid.className).toContain('grid-cols-1');
-    expect(grid.className).toContain('md:grid-cols-3');
+    expect(grid.className).toContain('md:grid-cols-2');
+    expect(grid.className).toContain('lg:grid-cols-3');
   });
 
   // Requirement: The page does not promise what it cannot do

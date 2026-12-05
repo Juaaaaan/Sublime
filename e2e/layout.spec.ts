@@ -540,13 +540,15 @@ const CHECKS_800: Check[] = [
     292.67,
     { tol: 0.1 },
   ),
+  // Por debajo de `lg` la proporcion 16/10 es un minimo: la tarjeta crece con su texto y las
+  // dos de la fila miden lo mismo.
   C(
     '3 Elements',
-    'tarjeta 1: proporcion 16/10',
-    'app-category-tabs section > div > :nth-child(1)',
-    'ratio',
-    1.6,
-    { tol: 0.01 },
+    'tarjetas: misma altura (por abajo)',
+    'app-category-tabs section > div > :nth-child(2)',
+    'bottom',
+    0,
+    { rel: 'app-category-tabs section > div > :nth-child(1)' },
   ),
   C('4 Latest', 'rejilla: 3 columnas desde md', 'app-featured-products article', 'cols', 3, {
     get: 'parentCols',
@@ -579,7 +581,8 @@ const CHECKS_800: Check[] = [
   C('5 Taller', 'hueco h2 / entradilla (space-y-2)', 'app-workshop header h2 + p', 'gapAbove', 8),
   C('5 Taller', 'entradilla: ancho 576 (max-w-lead-lg)', 'app-workshop header h2 + p', 'w', 576),
   C('5 Taller', 'hueco cabecera / galeria', 'app-workshop header + div', 'gapAbove', 48),
-  C('7 Garantias', 'rejilla: 3 columnas desde md', 'app-guarantees-band ul', 'cols', 3),
+  // Tres columnas desde `lg`: a 800 cada texto quedaba en unos 130px.
+  C('7 Garantias', 'rejilla: una columna hasta lg', 'app-guarantees-band ul', 'cols', 1),
 ];
 
 /** A 390px: por debajo de `md:` la cabecera de «Elements» se apila con 16px entre titulo y pildoras. */

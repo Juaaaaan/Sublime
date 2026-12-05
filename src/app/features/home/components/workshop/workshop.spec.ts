@@ -173,7 +173,7 @@ describe('Workshop', () => {
       }
     });
 
-    it('should head the section with a 12px eyebrow, a 48px title and an italic lead', () => {
+    it('should head the section with a 12px eyebrow, a 28px title (48px from md) and an italic lead', async () => {
       const e = getComputedStyle(eyebrow());
       expect(e.fontSize).toBe('12px');
       expect(e.fontWeight).toBe('700');
@@ -182,8 +182,7 @@ describe('Workshop', () => {
 
       expect(el().querySelectorAll('h2').length).toBe(1);
       const h = getComputedStyle(heading());
-      expect(h.fontSize).toBe('48px');
-      expect(h.fontWeight).toBe('700');
+      expect(h.fontSize).toBe('28px');
 
       // `space-y-2` del bloque izquierdo: 8px entre antecabeza, h2 y entradilla (no 24).
       const gap = (above: HTMLElement, below: HTMLElement) =>
@@ -197,6 +196,15 @@ describe('Workshop', () => {
       expect(l.fontSize).toBe('18px');
       expect(l.fontStyle).toBe('italic');
       expect(l.fontWeight).toBe('300');
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.defaultView!.getComputedStyle(doc.querySelector('h2')!);
+        expect(wide.fontSize).toBe('48px');
+        expect(wide.fontWeight).toBe('700');
+      } finally {
+        dispose();
+      }
     });
 
     it('should leave 48px between the header and the gallery', () => {

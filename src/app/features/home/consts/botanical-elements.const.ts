@@ -116,13 +116,18 @@ export const ELEMENT_CARD_BARE_CLASSES = 'bg-deep-moss';
 /**
  * La tarjeta entera es el enlace: `aspect-16/10`, radio de 8px y zoom al pasar por encima.
  *
+ * La proporcion es un **minimo**: la tarjeta crece cuando el texto no cabe. Por eso recorta con
+ * `overflow-clip` y no con `overflow-hidden`, que la convertiria en contenedor de scroll y
+ * anularia el minimo automatico por contenido. Entre `md` y `lg` las dos comparten fila y se
+ * estiran a la misma altura (`w-full` evita que el ancho se derive entonces de la proporcion).
+ *
  * El nombre accesible del ancla sale de todo su texto —antecabeza, titulo, descripcion y
  * rotulo— y queda largo. Es el precio de que la tarjeta completa sea accionable, como en el
  * frame: la alternativa, un ancla solo en el titulo, dejaria el resto de la tarjeta como una
  * superficie que parece pulsable y no lo es, que es justo el defecto que esta tarea arregla.
  */
 export const ELEMENT_CARD_CLASSES =
-  'group relative block aspect-16/10 overflow-hidden rounded-lg shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'group relative flex aspect-16/10 w-full flex-col justify-end overflow-clip md:max-lg:self-stretch rounded-lg shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 
 /**
  * El velo: degradado hacia arriba desde Deep Moss.
@@ -135,8 +140,23 @@ export const ELEMENT_CARD_CLASSES =
  * 6.2:1 con texto marfil, y hay un test que lo calcula y que comprueba ademas que el bloque
  * de texto cabe en esa mitad.
  *
+ * Solo desde `lg`. Por debajo la tarjeta es baja y el texto la llena casi entera, asi que el
+ * fondo lo pone el propio bloque de texto (`ELEMENT_TEXT_OVER_PHOTO_CLASSES`).
+ *
  * `aria-hidden` porque no aporta nada a quien no lo ve, y sin el el lector de pantalla
  * anunciaria un elemento vacio dentro del enlace.
  */
 export const ELEMENT_VEIL_CLASSES =
-  'absolute inset-0 bg-linear-to-t from-deep-moss/90 via-deep-moss/75 to-transparent';
+  'absolute inset-0 bg-linear-to-t from-deep-moss/90 via-deep-moss/75 to-transparent max-lg:hidden';
+
+/** El bloque de texto: en el flujo (la tarjeta crece con el) y abajo. */
+export const ELEMENT_TEXT_CLASSES = 'relative block p-8';
+
+/**
+ * Sobre foto y por debajo de `lg`: Deep Moss al 75% bajo todo el texto (6,2:1 con marfil sobre
+ * blanco) y 80px de foto libres encima, en los que `ELEMENT_FADE_CLASSES` funde el borde.
+ */
+export const ELEMENT_TEXT_OVER_PHOTO_CLASSES = `${ELEMENT_TEXT_CLASSES} max-lg:mt-xl max-lg:bg-deep-moss/75`;
+
+export const ELEMENT_FADE_CLASSES =
+  'absolute inset-x-0 bottom-full h-lg bg-linear-to-t from-deep-moss/75 to-transparent lg:hidden';

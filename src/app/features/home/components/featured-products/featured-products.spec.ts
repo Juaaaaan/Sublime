@@ -321,9 +321,17 @@ describe('FeaturedProducts — «Latest Release»', () => {
       }
     });
 
-    it('should head the section with a 32px title and a real link to the catalogue', () => {
+    it('should head the section with a 28px title, 32px from md, and a link to the catalogue', async () => {
       const heading = el().querySelector('h2') as HTMLElement;
-      expect(getComputedStyle(heading).fontSize).toBe('32px');
+      expect(getComputedStyle(heading).fontSize).toBe('28px');
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.defaultView!.getComputedStyle(doc.querySelector('h2')!);
+        expect(wide.fontSize).toBe('32px');
+      } finally {
+        dispose();
+      }
 
       const link = el().querySelector('header a') as HTMLAnchorElement;
       expect(link.tagName).toBe('A');

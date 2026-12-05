@@ -94,13 +94,18 @@ describe('CareHighlights', () => {
     }
   });
 
-  it('should keep three columns at 800px and stack to one at 480px', async () => {
-    const medium = await renderAt(wrapped(), 800);
-    try {
-      const list = medium.doc.querySelector('ul') as HTMLElement;
-      expect(medium.view.getComputedStyle(list).gridTemplateColumns.split(' ').length).toBe(3);
-    } finally {
-      medium.dispose();
+  it('should lay three columns from 1024px and stack to one below', async () => {
+    for (const [width, columns] of [
+      [1024, 3],
+      [800, 1],
+    ]) {
+      const frame = await renderAt(wrapped(), width);
+      try {
+        const list = frame.doc.querySelector('ul') as HTMLElement;
+        expect(frame.view.getComputedStyle(list).gridTemplateColumns.split(' ').length).toBe(columns);
+      } finally {
+        frame.dispose();
+      }
     }
 
     const narrow = await renderAt(wrapped(), 480);

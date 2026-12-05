@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
   <section
-    class="rounded-lg border border-outline-variant bg-surface-container-lowest p-margin-safe pt-16 shadow-raised md:p-lg"
+    class="rounded-lg border border-outline-variant bg-surface-container-lowest p-sm pt-lg shadow-raised md:p-lg"
     aria-labelledby="workshops-pillars-title"
   >
     <header class="mx-auto mb-lg max-w-lead-lg text-center">
@@ -16,7 +16,7 @@
     <div class="grid grid-cols-1 gap-md md:grid-cols-2 xl:grid-cols-4">
       @for (pillar of pillars; track pillar.key; let i = $index) {
         <div
-          class="flex flex-col gap-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-md"
+          class="flex flex-col gap-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-sm md:p-md"
         >
           <div
             class="flex size-10 items-center justify-center rounded-full bg-forest-mist text-deep-moss"

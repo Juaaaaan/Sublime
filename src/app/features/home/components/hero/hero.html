@@ -20,7 +20,7 @@
         {{ 'hero.eyebrow' | transloco }}
       </p>
 
-      <h1 class="mt-md text-h1 tracking-h1 text-deep-moss">
+      <h1 class="mt-md text-h2 tracking-h2 text-deep-moss md:text-h1 md:tracking-h1">
         {{ 'hero.title_before' | transloco }}
         <em class="italic">{{ 'hero.title_emphasis' | transloco }}</em>
         {{ 'hero.title_after' | transloco }}
@@ -73,7 +73,10 @@
       difusa y zoom al pasar por encima. Es `<figure>` porque la ficha de abajo describe la
       foto, y asi el navegador la asocia con ella en vez de dejarla como un parrafo suelto.
     -->
-    <figure class="group relative aspect-reel overflow-hidden rounded-lg shadow-ambient lg:col-span-6">
+    <!-- Por debajo de `lg` va sola en su fila: sin tope mediria 880px de alto a 768. -->
+    <figure
+      class="group relative aspect-reel overflow-hidden rounded-lg shadow-ambient max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md lg:col-span-6"
+    >
       <img
         ngSrc="images/home/rc-hero-background.png"
         fill

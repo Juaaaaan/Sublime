@@ -3,7 +3,7 @@
   seccion de 1200px con `px-margin-safe` (32px desde `md`, 16px por debajo) y 64px de padding vertical; cabecera a 32px
   del mosaico, con antecabeza `label-sm` peso 700 y h2 de 32px 4px debajo; pildoras de 16/6px
   con radio de 12px (las pone `app-chip`); mosaico de 12 columnas con gap de 24px, 7 + 5;
-  tarjetas en `aspect-16/10` con radio de 8px y zoom al pasar; velo en degradado y contenido
+  tarjetas en `aspect-16/10` (como minimo) con radio de 8px y zoom al pasar; velo en degradado y contenido
   abajo con 32px de padding.
 
   Cero cadenas de interfaz en el marcado: todo por Transloco, textos alternativos incluidos.
@@ -19,7 +19,7 @@
       <p class="text-label-sm font-bold uppercase tracking-eyebrow text-secondary">
         {{ 'elements.eyebrow' | transloco }}
       </p>
-      <h2 class="mt-1 text-h2 tracking-h2 text-deep-moss">{{ 'elements.title' | transloco }}</h2>
+      <h2 class="mt-1 text-h2-mobile tracking-h2 text-deep-moss md:text-h2">{{ 'elements.title' | transloco }}</h2>
     </div>
 
     <!--
@@ -72,7 +72,11 @@
       <span [class]="veilClasses" aria-hidden="true"></span>
     }
 
-    <span class="absolute inset-x-0 bottom-0 block p-8">
+    <span [class]="card.image ? textOverPhotoClasses : textClasses">
+      @if (card.image) {
+        <span [class]="fadeClasses" aria-hidden="true"></span>
+      }
+
       <span class="block text-label-sm font-bold uppercase tracking-eyebrow text-ivory-surface">
         {{ card.eyebrowKey | transloco }}
       </span>

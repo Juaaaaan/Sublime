@@ -8,7 +8,10 @@ import {
   ELEMENT_CARD_BARE_CLASSES,
   ELEMENT_CARD_CLASSES,
   ELEMENT_CARDS,
+  ELEMENT_FADE_CLASSES,
   ELEMENT_FILTER_KEYS,
+  ELEMENT_TEXT_CLASSES,
+  ELEMENT_TEXT_OVER_PHOTO_CLASSES,
   ELEMENT_VEIL_CLASSES,
 } from '../../consts/botanical-elements.const';
 
@@ -53,4 +56,7 @@ export class CategoryTabs {
   readonly cardClasses = ELEMENT_CARD_CLASSES;
   readonly bareClasses = ELEMENT_CARD_BARE_CLASSES;
   readonly veilClasses = ELEMENT_VEIL_CLASSES;
+  readonly textClasses = ELEMENT_TEXT_CLASSES;
+  readonly textOverPhotoClasses = ELEMENT_TEXT_OVER_PHOTO_CLASSES;
+  readonly fadeClasses = ELEMENT_FADE_CLASSES;
 }

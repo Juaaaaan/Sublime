@@ -229,14 +229,22 @@ describe('CraftRelaxation', () => {
       expect(channels(styles.color)).toEqual([84, 99, 76]);
     });
 
-    it('should title the section at 48px, 4px below the eyebrow', () => {
+    it('should title the section at 28px, 48px from md, 4px below the eyebrow', async () => {
       expect(el().querySelectorAll('h2').length).toBe(1);
 
       const styles = getComputedStyle(heading());
-      // 48px (`headline-xl` del frame), no los 32px de `text-h2`.
-      expect(styles.fontSize).toBe('48px');
-      expect(styles.fontWeight).toBe('700');
+      // 28px por debajo de `md`; 48px (`headline-xl` del frame) desde ahi.
+      expect(styles.fontSize).toBe('28px');
       expect(styles.marginTop).toBe('4px');
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.defaultView!.getComputedStyle(doc.querySelector('h2')!);
+        expect(wide.fontSize).toBe('48px');
+        expect(wide.fontWeight).toBe('700');
+      } finally {
+        dispose();
+      }
     });
 
     it('should set the quote at 24px italic weight 300 and the body at 18px', () => {

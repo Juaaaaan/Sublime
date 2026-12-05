@@ -342,3 +342,158 @@ for (const width of [320, 390, 1024]) {
     expectNoOverlap(controls);
   });
 }
+
+// ───────────────────────────── Maquetas (seccion 3 del change) ─────────────────────────────
+
+/** Cajas de los elementos que casan, redondeadas a decimas. */
+function boxes(page: Page, selector: string) {
+  return page
+    .locator(selector)
+    .evaluateAll((all) => all.map((e) => e.getBoundingClientRect().toJSON()));
+}
+
+for (const width of [320, 390, 768]) {
+  test(`no text of the home mosaic is cut at ${width}px`, async ({ page }) => {
+    await open(page, width);
+
+    const cards = await page.locator('app-category-tabs section > div > *').evaluateAll((all) =>
+      all.map((card) => {
+        const box = card.getBoundingClientRect();
+        const texts = Array.from(card.querySelectorAll('h3, h3 ~ span, span:has(+ h3)'));
+        return {
+          texts: texts.map((t) => {
+            const r = t.getBoundingClientRect();
+            return {
+              what: t.textContent!.trim().slice(0, 30),
+              inside:
+                r.top >= box.top - 0.5 &&
+                r.bottom <= box.bottom + 0.5 &&
+                r.left >= box.left - 0.5 &&
+                r.right <= box.right + 0.5,
+              cut: t.scrollWidth > (t as HTMLElement).offsetWidth + 1,
+            };
+          }),
+        };
+      }),
+    );
+
+    expect(cards.length).toBe(2);
+    for (const card of cards) {
+      // Antecabeza, titulo, descripcion y rotulo.
+      expect(card.texts.length).toBe(4);
+      for (const text of card.texts) {
+        expect(text.inside, text.what).toBe(true);
+        expect(text.cut, text.what).toBe(false);
+      }
+    }
+  });
+}
+
+for (const width of [320, 390]) {
+  test(`the workshop form fields are at least 220px wide at ${width}px`, async ({ page }) => {
+    await open(page, width, '/talleres');
+
+    const fields = await boxes(page, '#reserva form :is(input, select, textarea)');
+
+    expect(fields.length).toBe(5);
+    for (const field of fields) expect(field.width).toBeGreaterThanOrEqual(220);
+    const [submit] = await boxes(page, '#reserva form button[type=submit]');
+    expect(submit.height).toBeGreaterThanOrEqual(44);
+    expect(submit.height, 'dos lineas como mucho').toBeLessThanOrEqual(60);
+  });
+
+  for (const route of ['/', '/tote-bags']) {
+    test(`no headline of ${route} is over 32px at ${width}px`, async ({ page }) => {
+      await open(page, width, route);
+
+      const sizes = await page
+        .locator('main :is(h1, h2):not(.sr-only)')
+        .evaluateAll((all) => all.map((h) => parseFloat(getComputedStyle(h).fontSize)));
+
+      expect(sizes.length).toBeGreaterThanOrEqual(2);
+      for (const size of sizes) expect(size).toBeLessThanOrEqual(32);
+    });
+  }
+}
+
+test('the headlines keep 48px from 768px', async ({ page }) => {
+  for (const route of ['/', '/tote-bags']) {
+    await open(page, 768, route);
+    await expect(page.locator('main h1')).toHaveCSS('font-size', '48px');
+  }
+});
+
+for (const [locale, label] of [
+  ['es-ES', 'Abrir WhatsApp con mi idea'],
+  ['en-GB', 'Open WhatsApp with my idea'],
+]) {
+  test.describe(`customise call to action, ${locale}`, () => {
+    test.use({ locale });
+
+    for (const [width, height] of [
+      [390, 44],
+      // A 320 la etiqueta (unos 260px) no cabe en los 206 del boton: dos lineas.
+      [320, 60],
+    ]) {
+      test(`takes ${height}px at ${width}px`, async ({ page }) => {
+        await open(page, width, '/personaliza');
+        const button = page.locator('main form button[type=submit]');
+        await expect(button).toContainText(label);
+
+        const box = (await button.boundingBox())!;
+
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(Math.round(box.height)).toBe(height);
+      });
+    }
+  });
+}
+
+for (const [route, list] of [
+  ['/', 'app-guarantees-band li'],
+  ['/cuidados', 'app-care-highlights li'],
+]) {
+  for (const width of [320, 768]) {
+    test(`the value texts of ${route} have room at ${width}px`, async ({ page }) => {
+      await open(page, width, route);
+
+      // Hueco para el texto: el ancho de la fila menos la caja de icono (48) y el hueco (16).
+      const rows = await boxes(page, list);
+
+      expect(rows.length).toBe(3);
+      expect(new Set(rows.map((r) => Math.round(r.left))).size, 'apilados').toBe(1);
+      const widest = Math.max(...rows.map((r) => r.width));
+      expect(widest - 64).toBeGreaterThanOrEqual(width === 320 ? 170 : 300);
+    });
+  }
+}
+
+for (const [route, photo] of [
+  ['/', 'app-hero figure'],
+  ['/personaliza', 'app-customize aside > div:first-child'],
+]) {
+  test(`the tall photo of ${route} fits a tablet screen`, async ({ page }) => {
+    await open(page, 768, route);
+
+    const [box] = await boxes(page, photo);
+
+    expect(Math.round(box.width)).toBe(512);
+    expect(Math.round(box.height)).toBe(640);
+    expect(Math.round(box.left)).toBe(Math.round(768 - box.right));
+  });
+}
+
+for (const [width, columns] of [
+  [767, 1],
+  [768, 2],
+  [1023, 2],
+  [1024, 3],
+]) {
+  test(`tote bags lays ${columns} columns at ${width}px`, async ({ page }) => {
+    await open(page, width, '/tote-bags');
+
+    const cards = await boxes(page, 'app-tote-bag-card');
+
+    expect(new Set(cards.map((c) => Math.round(c.left))).size).toBe(columns);
+  });
+}

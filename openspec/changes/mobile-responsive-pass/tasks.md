@@ -22,9 +22,12 @@
 
 ## 3. Maquetas
 
-- [ ] 3.1 Mosaico de la portada sin recortes a 320, 390 y 768; quitar el `test.fail` de contraste a 390
-- [ ] 3.2 Talleres a 320, garantías y destacados de cuidados a 768; e2e de anchos
-- [ ] 3.3 `/personaliza` (CTA y foto), foto del hero en tableta, columnas de tote bags; titulares móviles en portada y tote bags; actualizar pruebas
+- [x] 3.1 Mosaico de la portada sin recortes a 320, 390 y 768; quitar el `test.fail` de contraste a 390
+  - Evidencia: `e2e/mobile.spec.ts`: antecabeza, título, descripción y rótulo dentro de su tarjeta a 320, 390 y 768; `test.fail` retirado y contraste calculado en `e2e/contrast.spec.ts` a 320, 390, 768 y 1280 sin pares bajo umbral; capturas revisadas
+- [x] 3.2 Talleres a 320, garantías y destacados de cuidados a 768; e2e de anchos
+  - Evidencia: `e2e/mobile.spec.ts`: campos de 224px a 320 y 294px a 390, envío en dos líneas; garantías y destacados apilados a 320 y 768; `e2e/care.spec.ts`, `e2e/layout.spec.ts` y specs unitarias actualizadas; delta `care-page`
+- [x] 3.3 `/personaliza` (CTA y foto), foto del hero en tableta, columnas de tote bags; titulares móviles en portada y tote bags; actualizar pruebas
+  - Evidencia: `e2e/mobile.spec.ts`: CTA de 44px en una línea a 390 en es y en (a 320 son dos: la etiqueta pide unos 260px y hay 206), fotos de 512×640 a 768, tote bags 1/2/3 columnas a 767/768/1023/1024, titulares ≤32px a 320 y 390; delta `tote-bags-page`
 
 ## 4. Verificación
 

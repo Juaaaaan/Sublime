@@ -68,7 +68,7 @@
           <div class="flex flex-col gap-md border-t border-outline-variant pt-md">
             <app-callout>{{ t('customize.legalNotice') }}</app-callout>
 
-            <app-button type="submit" size="lg" [fullWidth]="true">
+            <app-button type="submit" size="narrow-to-lg" [fullWidth]="true">
               {{ t('customize.form.submit') }}
               <span aria-hidden="true">&rarr;</span>
             </app-button>
@@ -109,7 +109,7 @@
       -->
       <aside class="flex flex-col gap-md lg:col-span-5 lg:col-start-1 lg:row-start-1">
         <div
-          class="aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high"
+          class="aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md"
         >
           <img
             ngSrc="images/home/rc-hero-background.png"

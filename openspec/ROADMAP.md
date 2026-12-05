@@ -35,7 +35,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | ~~8~~ | ~~`customize-piece`~~ | **HECHO 2026-12-01**, archivado como `2026-12-01-customize-piece` (PR #49). Spec en `openspec/specs/customize-page/`. Pendiente: prueba manual con WhatsApp real (tarea 5.4, 600 caracteres) | `3:1651`, `3:2749`, `4:2` (D1, D2) | sí |
 | 9 | `care-times-update` | **Implementada, aprobada y pendiente de fusión (PR del usuario).** Rama `feat/care-times-update`, archivado como `2026-12-01-care-times-update`. Plazos y tarifa sin verificar: **no se publica sin que Ester los lea** (tarea 6.1 abierta) | `3:356` | sí |
 | ~~10~~ | ~~`contact-update`~~ | **HECHO 2026-12-01**, archivado como `2026-12-01-contact-update` (PR #46). Specs en `openspec/specs/contact-page/` y requisito nuevo en `ui-primitives`. Pendiente: prueba manual con WhatsApp real (tarea 4.4, 500 caracteres) | `3:1536` | sí |
-| 11  | `collections-update`     | Colecciones                                                                                                                           | `3:3251`                             | sí           |
+| 11  | `collections-update`     | **Implementada, pendiente de verificación y fusión (PR del usuario).** Rama `feat/collections-update`, sin archivar. `/colecciones` pinta las colecciones activas con piezas, en capítulos alternos que despliegan sus piezas con «Añadir a la cesta». Ver «Change 11: pendientes» | `3:3251` (Stitch «Colecciones - Sublime Craft Art (Updated)», `1556ec74…`; Figma sin leer) | sí |
 | 12  | `workshops-page`         | Página `/talleres`: 3 talleres, razones, formulario de reserva (D5)                                                                   | `3:1741`                             | sí           |
 | 13 | `tote-bags-page` | **Implementada, aprobada y pendiente de fusión (PR del usuario).** Rama `feat/tote-bags-page`, archivado como `2026-12-01-tote-bags-page`. Catálogo de marcador (D6 abierta) | `3:1335` | sí |
 | 14 | `policy-returns-page` | **Implementada, verificada, archivada como `2026-12-04-policy-returns-page` y pendiente de fusión (PR del usuario).** Spec en `openspec/specs/returns-policy-page/`. Rama `feat/policy-returns-page`. Página `/envios-y-devoluciones`, frase de devoluciones reescrita en `/cuidados` y `/carrito` y enlace en el pie. **Seis datos en «Pendiente de rellenar»: `main` no debe recibirla hasta rellenarlos** (ver «Change 14: pendientes»). Privacidad, términos y aviso legal quedan fuera | `3:2139`, `3:356` (Figma sin leer) | sí |
@@ -84,7 +84,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 
 ## Hallazgos abiertos fuera de alcance
 
-**2026-12-03:** SQL 1, 1b, 2, 3 y 4 (`20261203100000_revoke_remaining_privileges.sql`) de `catalog-data-model` aplicados en producción; asesor de seguridad de Supabase sin avisos. Queda la foto principal de «Pendientes Botanical Drops», guardada como URL firmada de Storage: `getPrimaryImage` le quita el `?token` y la imagen falla.
+**2026-12-03:** SQL 1, 1b, 2, 3 y 4 (`20261203100000_revoke_remaining_privileges.sql`) de `catalog-data-model` aplicados en producción; asesor de seguridad de Supabase sin avisos. Queda la foto principal de «Pendientes Botanical Drops», guardada como URL firmada de Storage: `getPrimaryImage` le quitaba el `?token` y la imagen fallaba. **Corregido en la web por el change 11** (`/object/sign/` pasa a `/object/public/`; comprobado el 2026-12-05 contra el servidor construido: 200 `image/png`). El dato sigue guardado con token: ver «Change 11: pendientes».
 
 Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 
@@ -181,6 +181,22 @@ La revisión anterior se cerró antes de este change: estas cadenas son nuevas y
 
 Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, no la maqueta.
 
+### Change 11: pendientes
+
+- **Para Ester:** ¿son reales las colecciones «Ethereal Petals» y «Oceanic Depths» y sus descripciones? Pueden ser datos de siembra; se ocultan con `is_active=false`.
+- **Para Ester:** la descripción de «Ethereal Petals» dice que cada pieza alberga una única flor, y la colección incluye un anillo («Anillo Geometric Clarity») y un llavero («Llavero Petal Garden»). Se publica tal como está en la base.
+- **Fuera de alcance, para otro change:** el pie sigue diciendo «metales nobles y textiles naturales» y «Piezas únicas», el mismo tipo de afirmación sin confirmar que se retiró de `/colecciones`.
+- **SQL propuesto, sin aplicar:** `supabase/migrations/20261204100000_fix_signed_image_url.sql` cambia la URL firmada guardada por la pública y retira el token. La web no depende de él; lo aplica el usuario si quiere.
+- **Descripciones:** `collections.items.<slug>.description` **tapa la descripción de la base**: editarla en Supabase no cambia las dos colecciones con clave. Una colección nueva sale con el texto de la base (hoy en inglés, también en la web en español) hasta añadir su clave en es y en.
+- **Fotos:** salvo «Pendientes Botanical Drops», las piezas de estas dos colecciones usan imágenes de relleno de picsum (visto el 2026-12-05), incluida la que hace de foto de los dos capítulos (D8).
+
+| Clave (pendiente de revisión) | Quién |
+| --- | --- |
+| `collections.title_section.*` (es y en), change 11 | Antecabeza «Series de 2026», título y entradilla; a la entradilla se le quitó «de alta calidad» |
+| `collections.items.ethereal-petals.description`, `collections.items.oceanic-depths.description` (es y en) | El español es una traducción de máquina de la descripción de la base; el inglés la reproduce. Ver las preguntas para Ester |
+| `collections.chapter.*`, `collections.photo.*`, `collections.states.*` (es y en) | Número de capítulo, botón de despliegue, texto alternativo, respaldo «Foto próxima» y mensajes de carga, vacío y error, escritos por una máquina |
+| `seo.collections.*` (es y en) | «…joyas de Sublime, hechas a mano en resina», revisada en el change 11 |
+
 ### Change 14: pendientes
 
 - **Seis datos en «Pendiente de rellenar»**: nombre o razón social, NIF, dirección, correo para devoluciones, quién paga el envío de vuelta y plazo de aviso de daños. Se rellenan en un único fichero, `src/app/features/returns/consts/seller.const.ts`. **`main` no debe recibir este change hasta que estén rellenos** (la página está enlazada desde el pie, `/cuidados` y `/carrito`, e informar de quién vende es obligatorio).
@@ -206,7 +222,7 @@ tiene fichero y causa.
 | **El pie no marca la sección activa** mientras la cabecera sí; y el hover difiere entre ambos (`text-on-surface` vs `text-deep-moss`) | `footer.html`, `navbar.html` | Change 16 o de limpieza |
 | **El menú pequeño no se cierra con Esc ni al pulsar fuera**, y `menuOpen` se queda en `true` al pasar a escritorio | `navbar.ts`, `navbar.html` | Change 15 (móvil) |
 | **`aria-controls` apunta a un id que no existe** con el panel plegado, consecuencia de mantenerlo en `@if` (decisión D-2) | `navbar.html` | Anotado; revisar si molesta a una AT real |
-| **Jerarquía de encabezados rota en las páginas**: `/cuidados` y `/contacto` tienen 0 `<h1>`, `/colecciones` tiene 2. El pie aporta dos `<h2>` a todas | Páginas | Changes 5+ y 16 |
+| **Jerarquía de encabezados rota en las páginas**: `/cuidados` y `/contacto` tienen 0 `<h1>`, `/colecciones` tiene 2 (**`/colecciones` resuelta en el change 11**: un `<h1>`). El pie aporta dos `<h2>` a todas | Páginas | Changes 5+ y 16 |
 | **Claves de i18n muertas preexistentes**: `hero.headline`, `hero.subheadline`, `products.*`, `about.*`, `cart.close`, `cart.continueShopping`, `common.loading/backToTop/learnMore/open/currency`, y `footer.tagline`, que solo sobrevive en un host de test | `public/i18n/*.json` | Change de limpieza |
 | **El contador del carrito es una píldora, no un círculo**, con una cifra | `navbar.html` | Decisión de diseño |
 | ~~**`app-content-card` no tiene hueco de medio con padding**~~ (retirado, D-11) | `shared/components/ui/content-card/` | `[cardMedia]` se proyecta **fuera** del cuerpo, a sangre, que es lo correcto para la foto del bento pero deja pegada al borde una caja de icono. El manifiesto lo sorteó metiendo el icono por el hueco por defecto con `order-first`. Si los grupos 4/5 o los changes 5/11/13 repiten el patrón, el primitivo necesita el hueco |

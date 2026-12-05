@@ -15,6 +15,6 @@
 
 ## 3. Verificación
 
-- [ ] 3.1 `/colecciones` en `scripts/check-ssr.mjs` (marcadores de i18n) y e2e con la petición `rest/v1/collections` interceptada (datos, error, teclado, 320 px)
-- [ ] 3.2 `openspec/ROADMAP.md`: fila 11, textos sin revisar, pendientes de Ester, SQL propuesto
-- [ ] 3.3 Pasar `test:coverage` (80 % por fichero), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` y `build:dev` + `test:e2e:hydration`; `graphify update .`
+- [x] 3.1 `/colecciones` en `scripts/check-ssr.mjs` (marcadores de i18n) y e2e con la petición `rest/v1/collections` interceptada (datos, error, teclado, 320 px)
+- [x] 3.2 `openspec/ROADMAP.md`: fila 11, textos sin revisar, pendientes de Ester, SQL propuesto
+- [x] 3.3 Pasar `test:coverage` (80 % por fichero), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` y `build:dev` + `test:e2e:hydration`; `graphify update .`

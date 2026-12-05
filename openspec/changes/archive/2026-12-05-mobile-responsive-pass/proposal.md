@@ -35,6 +35,8 @@ Ninguna bloqueante. D10 queda resuelta: `/joyeria` y `/talleres` en menú móvil
 
 ### Modified Capabilities
 - `site-navigation`: umbral de la barra, comportamiento del menú, enlaces del menú y nombre de cuidados.
+- `care-page`: banda de valores en 3 columnas desde `lg`.
+- `tote-bags-page`: 2 columnas de `md` a `lg`.
 
 ## Impact
 

@@ -39,7 +39,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | 12  | `workshops-page`         | Página `/talleres`: 3 talleres, razones, formulario de reserva (D5)                                                                   | `3:1741`                             | sí           |
 | 13 | `tote-bags-page` | **Implementada, aprobada y pendiente de fusión (PR del usuario).** Rama `feat/tote-bags-page`, archivado como `2026-12-01-tote-bags-page`. Catálogo de marcador (D6 abierta) | `3:1335` | sí |
 | 14 | `policy-returns-page` | **Implementada, verificada, archivada como `2026-12-04-policy-returns-page` y fusionada: está en `main` desde el 2026-12-05.** Spec en `openspec/specs/returns-policy-page/`. Rama `feat/policy-returns-page`. Página `/envios-y-devoluciones`, frase de devoluciones reescrita en `/cuidados` y `/carrito` y enlace en el pie. **Los seis datos del vendedor siguen en «Pendiente de rellenar» (`null`) y así se publican** (ver «Change 14: pendientes»). Privacidad, términos y aviso legal quedan fuera | `3:2139`, `3:356` (Figma sin leer) | sí |
-| ~~15~~ | ~~`mobile-responsive-pass`~~ | **HECHO 2026-12-05, pendiente de verificación (`qa`, `design-qa`, `reviewer`) y de archivo.** Rama `feat/mobile-responsive-pass`. Barra de escritorio desde 1280 y menú móvil por debajo, márgenes de 16 px por debajo de 768, zonas pulsables de 44 px y maquetas rotas o apretadas arregladas (mosaico de la portada, formulario de talleres, garantías y destacados de cuidados, `/personaliza`, fotos en tableta, tote bags y titulares móviles). Sin rejilla literal de 4 columnas ni frames móviles: se juzga contra `docs/DESIGN.md`. Pendiente: comprobación manual en móvil real (ver «Change 15: pendientes») | —                                    | no           |
+| ~~15~~ | ~~`mobile-responsive-pass`~~ | **HECHO 2026-12-05**, verificado y archivado. Rama `feat/mobile-responsive-pass`. Barra de escritorio desde 1280 y menú móvil por debajo, márgenes de 16 px por debajo de 768, zonas pulsables de 44 px y maquetas rotas o apretadas arregladas (mosaico de la portada, formulario de talleres, garantías y destacados de cuidados, `/personaliza`, fotos en tableta, tote bags y titulares móviles). Sin rejilla literal de 4 columnas ni frames móviles: se juzga contra `docs/DESIGN.md`. Pendiente: comprobación manual en móvil real (ver «Change 15: pendientes») | —                                    | no           |
 | 16  | `seo-a11y-polish`        | Metadatos, accesibilidad (WCAG AA), rendimiento de imágenes                                                                           | —                                    | no           |
 | 17  | `angular-22-migration`   | `ng update` a Angular 22 (quita las 19 vulnerabilidades moderadas de herramientas de desarrollo)                                      | —                                    | no           |
 
@@ -208,6 +208,19 @@ Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, 
 | `returns.*`, `seo.returns.*`, `footer.links.returns`, `care.shipping.returns.*` (es y en), change 14 | `/envios-y-devoluciones`, la fila de devoluciones de `/cuidados` y `/carrito` y el pie. Redacción de máquina, incluidas las frases sobre desistimiento, devolución a la dirección de «Quién vende», plazo de aviso de daños y garantía legal |
 
 ### Change 15: pendientes
+
+Hallazgos menores aceptados en la verificación (2026-12-05), sin arreglar:
+
+- Al pulsar Atrás con el foco en el menú, o al cerrarlo pulsando la capa, el foco queda en `body`.
+- A 320 px la marca va en dos líneas y «Piezas irrepetibles» (cifras del hero, es) invade su columna sin recortarse; el botón «Ver las piezas disponibles» va en dos líneas sin centrar.
+- A 1536 px la cabecera en español queda más justa (19 px) que a 1280 (37 px) por `2xl:gap-gutter`.
+- El pie es alto por debajo de 1280 (cajas de 44 px más separación).
+- De 768 a 1279 la cabecera y el pie dejan 32 px y algunas páginas 24, 40 o 48.
+- La capa del menú también queda detrás de la cabecera translúcida, que se ve algo más gris que el panel.
+- De 640 a 767 la tarjeta de tote bags del mosaico deja mucho hueco sobre el texto; se arregla con su foto.
+- `footer.html` conserva un comentario que dice que Joyería y Talleres no están en la cabecera.
+- El escenario «The navigation links to it» de `workshops-page` pide enlace en cabecera: desde 1280 la barra no lo tiene.
+- Paquete inicial 532,89 kB frente a 500 kB (change 16). Aviso NG02952 en la foto de `/personaliza`, anterior a este change.
 
 - **Comprobación manual en un móvil real y en iOS Safari (usuario).** Todo se ha medido con Chrome de escritorio emulando anchos. Mirar sobre todo el desplazamiento del menú en apaisado: durante la sección 1, en pasadas completas de las pruebas, un giro de rueda en la zona baja del menú a 667×375 se perdió de forma intermitente; `qa` demostró que es un **artefacto de la emulación de ventana de Chrome sin ventana**: se reproduce en un `div` fijo con desplazamiento de una página estática tras `setViewportSize`, y nunca si el tamaño se fija al crear el contexto, como hace ahora la prueba.
 - Los recortes con `overflow-clip` del mosaico de la portada piden Safari 16 o posterior: comprobarlo en el mismo repaso.

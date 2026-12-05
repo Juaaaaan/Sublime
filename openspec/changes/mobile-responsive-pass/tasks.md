@@ -31,5 +31,7 @@
 
 ## 4. Verificación
 
-- [ ] 4.1 `openspec/ROADMAP.md`: fila 15, D9, D10, hallazgos móviles resueltos y comprobación pendiente en dispositivo real
-- [ ] 4.2 Pasar `test:coverage` (80 % por fichero), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` y `build:dev` + `test:e2e:hydration`; `graphify update .`
+- [x] 4.1 `openspec/ROADMAP.md`: fila 15, D9, D10, hallazgos móviles resueltos y comprobación pendiente en dispositivo real
+  - Evidencia: `openspec/ROADMAP.md`: fila 15, D9, D10, hallazgos móviles, «Change 15: pendientes» (móvil real e iOS Safari) y corrección de la nota sobre la política en `main`
+- [x] 4.2 Pasar `test:coverage` (80 % por fichero), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` y `build:dev` + `test:e2e:hydration`; `graphify update .`
+  - Evidencia: `test:coverage` 1343 en verde (líneas 99,85 %; ningún fichero del informe bajo 80 %), `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` 301 pasan, `build:dev` + `test:e2e:hydration` 5/5 y `graphify update .`; el paquete inicial sigue sobre el presupuesto (531,58 kB; change 16). Falta la verificación independiente de `qa`

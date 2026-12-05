@@ -30,6 +30,10 @@ export const CHIP_STATE_CLASSES = {
  * Lo que solo aplica al chip accionable. El anillo de foco es el mismo patron que
  * `ButtonComponent`, para que el indicador de foco del sitio sea uno y no dependa
  * solo del color.
+ *
+ * Por debajo de `xl` un pseudoelemento transparente, centrado, lleva la zona pulsable a 44px
+ * sin tocar los 24px del dibujo. Sobresale 10px por arriba y por abajo, asi que quien apile
+ * chips en varias filas tiene que separarlas al menos 20px (`gap-y-5`) por debajo de `xl`.
  */
 export const CHIP_INTERACTIVE_CLASSES =
-  'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'relative cursor-pointer after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 xl:after:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';

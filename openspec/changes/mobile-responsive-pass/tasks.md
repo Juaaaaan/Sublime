@@ -13,9 +13,12 @@
 
 ## 2. Márgenes y controles
 
-- [ ] 2.1 16 px por debajo de `md` en cabecera, pie, portada y páginas; actualizar pruebas de medidas; e2e que recorre todas las rutas a 390
-- [ ] 2.2 44 px en enlaces del pie y del menú, enlaces sueltos de la portada y «Retirar» del panel; specs
-- [ ] 2.3 Zona de 44 px en chips accionables sin cambiar su dibujo ni solaparse; specs de `app-chip`, selector de idioma y filtros de `/joyeria`
+- [x] 2.1 16 px por debajo de `md` en cabecera, pie, portada y páginas; actualizar pruebas de medidas; e2e que recorre todas las rutas a 390
+  - Evidencia: `e2e/mobile.spec.ts` mide las 11 rutas a 320 y 390 (cabecera, contenido y pie a 16px); pines de 32/24 actualizados en unit y e2e; `test:e2e` 275 pasan
+- [x] 2.2 44 px en enlaces del pie y del menú, enlaces sueltos de la portada y «Retirar» del panel; specs
+  - Evidencia: `e2e/mobile.spec.ts` a 320, 390, 768, 1024 y 1279: pie, menú y enlaces de la portada con 44px sin solaparse; panel de la cesta 44×44 a 320, 390 y 1024; a 1280 el pie sigue compacto
+- [x] 2.3 Zona de 44 px en chips accionables sin cambiar su dibujo ni solaparse; specs de `app-chip`, selector de idioma y filtros de `/joyeria`
+  - Evidencia: `e2e/mobile.spec.ts`: chips de 24px, zona de 44px, `elementFromPoint` 8px arriba y abajo, filas de `/joyeria` sin solaparse; a 1280 sin zona extra; hidratación 5/5
 
 ## 3. Maquetas
 

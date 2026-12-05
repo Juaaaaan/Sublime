@@ -163,15 +163,24 @@ describe('CraftRelaxation', () => {
 
   // ─────────────── Tarea 3.2: medidas de la tabla «6.» del frame ───────────────
   describe('split 6/6 layout against the WEB frame', () => {
-    it('should wrap the section at 1200px with the safe margin and 64px of air', () => {
+    it('should wrap the section at 1200px with the safe margin and 64px of air', async () => {
       const styles = getComputedStyle(section());
 
       expect(styles.maxWidth).toBe('1200px');
-      // Esta portada usa `px-margin-safe` (32px), no el gutter de 24px de la otra pantalla.
-      expect(styles.paddingLeft).toBe('32px');
-      expect(styles.paddingRight).toBe('32px');
+      // 16px por debajo de `md` (Karma mide 756px) y el margen seguro de 32px desde ahi.
+      expect(styles.paddingLeft).toBe('16px');
+      expect(styles.paddingRight).toBe('16px');
       expect(styles.paddingTop).toBe('64px');
       expect(styles.paddingBottom).toBe('64px');
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.defaultView!.getComputedStyle(doc.querySelector('section')!);
+        expect(wide.paddingLeft).toBe('32px');
+        expect(wide.paddingRight).toBe('32px');
+      } finally {
+        dispose();
+      }
     });
 
     it('should stack the two columns on a narrow viewport', () => {
@@ -337,6 +346,10 @@ describe('CraftRelaxation', () => {
       expect(link().tagName).toBe('A');
       // D-3: la pagina de proceso del frame no existe; `/colecciones` si.
       expect(link().getAttribute('href')).toBe('/colecciones');
+    });
+
+    it('should give the link a 44px target below xl', () => {
+      expect(link().className.split(/\s+/)).toContain('max-xl:min-h-11');
     });
 
     it('should navigate when activated, and be reachable with the keyboard', async () => {

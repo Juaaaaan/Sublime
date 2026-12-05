@@ -135,13 +135,23 @@ describe('GuaranteesBand', () => {
   });
 
   describe('layout against the WEB frame', () => {
-    it('should wrap the section at 1200px with 48px above and 80px below', () => {
+    it('should wrap the section at 1200px with 48px above and 80px below', async () => {
       const s = getComputedStyle(section());
       expect(s.maxWidth).toBe('1200px');
-      expect(s.paddingLeft).toBe('32px');
-      expect(s.paddingRight).toBe('32px');
+      // 16px por debajo de `md` (Karma mide 756px) y el margen seguro de 32px desde ahi.
+      expect(s.paddingLeft).toBe('16px');
+      expect(s.paddingRight).toBe('16px');
       expect(s.paddingTop).toBe('48px');
       expect(s.paddingBottom).toBe('80px');
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.defaultView!.getComputedStyle(doc.querySelector('section')!);
+        expect(wide.paddingLeft).toBe('32px');
+        expect(wide.paddingRight).toBe('32px');
+      } finally {
+        dispose();
+      }
     });
 
     it('should put the three items inside one card of surface-container-low', () => {

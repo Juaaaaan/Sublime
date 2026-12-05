@@ -1,6 +1,6 @@
 <!--
   Seccion 4 del frame WEB. Medidas de la tabla «4. Latest Release» de design.md: seccion de
-  1200px con `px-margin-safe` (32px) y 64px de padding vertical; cabecera a 32px de la
+  1200px con `px-margin-safe` (32px desde `md`, 16px por debajo) y 64px de padding vertical; cabecera a 32px de la
   rejilla, con h2 de 32px y enlace «ver todas» en `label-md` mayusculas; rejilla de 3
   columnas con gap de 32px; tarjeta blanca de radio 8px con sombra solo al pasar; imagen
   **cuadrada** de radio 8px sobre `surface-container-low`; distintivo arriba a la izquierda;
@@ -17,14 +17,14 @@
   - **Los precios y los nombres del frame** (48,00 €, 42,00 €, 54,00 €), que son relleno: el
     precio sale del catalogo.
 -->
-<section class="mx-auto max-w-content px-margin-safe py-16">
+<section class="mx-auto max-w-content px-sm md:px-margin-safe py-16">
   <header class="mb-8 flex items-center justify-between">
     <h2 class="text-h2 tracking-h2 text-deep-moss">{{ 'latest.title' | transloco }}</h2>
 
     <!-- `/stock` existe en `app.routes.ts` (D-3), y es un ancla de verdad. -->
     <a
       routerLink="/stock"
-      class="text-label-md font-bold uppercase tracking-label-md text-deep-moss underline underline-offset-4 transition-colors duration-300 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      class="max-xl:inline-flex max-xl:min-h-11 max-xl:items-center text-label-md font-bold uppercase tracking-label-md text-deep-moss underline underline-offset-4 transition-colors duration-300 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {{ 'latest.link' | transloco }}
     </a>

@@ -157,6 +157,14 @@ describe('Jewelry', () => {
     expect(el().textContent).not.toMatch(/Anillos|Llaveros/);
   });
 
+  it('should keep wrapped filter rows far enough apart for their 44px targets', async () => {
+    await mount(() => Promise.resolve(PIECES));
+    const group = chips()[0].closest('[role="group"]')!;
+
+    expect(group.className.split(/\s+/)).toContain('gap-y-5');
+    expect(group.className.split(/\s+/)).toContain('xl:gap-y-xs');
+  });
+
   it('should have All active on entry', async () => {
     await mount(() => Promise.resolve(PIECES));
     expect(chips()[0].getAttribute('aria-pressed')).toBe('true');

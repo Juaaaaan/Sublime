@@ -173,18 +173,26 @@ describe('QuoteBand', () => {
       expect(styles.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
     });
 
-    it('should centre the content within 1200px, with the safe margin and a 12px gap', () => {
+    it('should centre the content within 1200px, with the safe margin and a 12px gap', async () => {
       const styles = getComputedStyle(container());
 
       expect(styles.maxWidth).toBe('1200px');
-      // Esta portada usa `px-margin-safe` (32px), no el gutter de 24px de la otra pantalla.
-      expect(styles.paddingLeft).toBe('32px');
-      expect(styles.paddingRight).toBe('32px');
+      // 16px por debajo de `md` (Karma mide 756px) y el margen seguro de 32px desde ahi.
+      expect(styles.paddingLeft).toBe('16px');
+      expect(styles.paddingRight).toBe('16px');
       expect(styles.display).toBe('flex');
       expect(styles.justifyContent).toBe('center');
       expect(styles.alignItems).toBe('center');
       expect(styles.columnGap).toBe('12px');
       expect(getComputedStyle(quote()).textAlign).toBe('center');
+
+      const wide = await renderAt(el().innerHTML, 1280);
+      try {
+        const box = wide.doc.querySelector('section > div') as HTMLElement;
+        expect(wide.doc.defaultView!.getComputedStyle(box).paddingLeft).toBe('32px');
+      } finally {
+        wide.dispose();
+      }
     });
 
     it('should set the quote in light italic, 16px on mobile and 18px on desktop', async () => {

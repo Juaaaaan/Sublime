@@ -523,6 +523,19 @@ describe('NavbarComponent', () => {
       }
     });
 
+    it('should give every menu link a 44px target', async () => {
+      component.toggleMenu();
+      await settle();
+
+      const links = Array.from(
+        el().querySelectorAll<HTMLAnchorElement>(`#${component.menuPanelId} nav a`),
+      );
+      expect(links.length).toBeGreaterThan(5);
+      for (const link of links) {
+        expect(link.className.split(/\s+/)).toContain('min-h-11');
+      }
+    });
+
     // La regla del proyecto pide 44px de area accionable en movil; los dos botones de solo
     // icono eran un SVG de 24x24 sin padding.
     it('should give the icon-only buttons a 44px target', () => {
@@ -541,10 +554,11 @@ describe('NavbarComponent', () => {
 
     // La cabecera usaba `px-8 md:px-12` (88px a 1280px) y el pie `px-margin-safe` (72px):
     // los dos rotulos «SUBLIME CRAFT ART» se desplazaban 16px entre si.
-    it('should use the same safe margin as the footer', () => {
+    it('should use the same side margins as the footer: 16px, the safe margin from md', () => {
       const classes = row().className.split(/\s+/);
 
-      expect(classes).toContain('px-margin-safe');
+      expect(classes).toContain('px-sm');
+      expect(classes).toContain('md:px-margin-safe');
       expect(classes).not.toContain('px-8');
       expect(classes).not.toContain('md:px-12');
     });

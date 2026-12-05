@@ -6,8 +6,12 @@
   Joyeria, Talleres, Tote Bags y la politica de envios y devoluciones tienen pagina y se listan;
   Joyeria, Talleres y la politica viven solo aqui, no en la cabecera.
 -->
+<!--
+  Por debajo de `xl` cada enlace da 44px de zona pulsable; desde `xl` el pie se dibuja como
+  antes, por eso las clases van con `max-xl:`.
+-->
 <footer class="w-full bg-surface-container-low py-xl">
-  <div class="max-w-content mx-auto px-margin-safe">
+  <div class="max-w-content mx-auto px-sm md:px-margin-safe">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter pb-xl">
       <!--
         Columna 1 (5 de 12). Las dos lineas de marca —nombre e identificador de
@@ -40,7 +44,7 @@
             <li>
               <a
                 [routerLink]="link.route"
-                class="text-body-md text-on-surface-variant hover:text-deep-moss transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                class="max-xl:inline-flex max-xl:min-h-11 max-xl:items-center text-body-md text-on-surface-variant hover:text-deep-moss transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {{ link.labelKey | transloco }}
               </a>
@@ -64,7 +68,7 @@
 
         <a
           [routerLink]="contact.route"
-          class="text-body-md text-on-surface-variant hover:text-deep-moss transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="max-xl:inline-flex max-xl:min-h-11 max-xl:items-center text-body-md text-on-surface-variant hover:text-deep-moss transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {{ contact.labelKey | transloco }}
         </a>
@@ -80,7 +84,7 @@
           [attr.aria-label]="
             'footer.connection.instagram' | transloco: { handle: instagram.handle }
           "
-          class="flex items-center gap-xs text-body-sm font-bold tracking-label text-deep-moss hover:text-primary transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="flex items-center gap-xs max-xl:min-h-11 text-body-sm font-bold tracking-label text-deep-moss hover:text-primary transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

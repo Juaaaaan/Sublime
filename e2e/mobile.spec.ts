@@ -1,0 +1,344 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { ROUTES } from './routes';
+import { stubVercelInsights } from './vercel';
+
+/**
+ * Margenes y zonas pulsables en pantallas estrechas (change `mobile-responsive-pass`,
+ * seccion 2). Se miden cajas y se pregunta al navegador que hay bajo un punto: una clase
+ * puede estar puesta y la zona seguir tapada por un vecino.
+ *
+ * `rest/v1` se intercepta (guardian de `catalog-data-model`): ni los filtros ni las tarjetas
+ * dependen del contenido de la base real.
+ */
+
+test.use({ locale: 'es-ES' });
+
+const CATEGORIES = ['pendientes', 'colgantes', 'pulseras', 'earcuff', 'chokers'].map((slug, i) => ({
+  name: slug,
+  slug,
+  sort_order: i + 1,
+}));
+
+const PRODUCTS = CATEGORIES.map((category, i) => ({
+  id: `test-${i}`,
+  name: `Pieza de prueba ${i}`,
+  slug: `pieza-prueba-${i}`,
+  description: 'Descripcion de prueba',
+  price: 10 + i,
+  is_customizable: false,
+  badge: null,
+  category: { name: category.name, slug: category.slug },
+  collection: null,
+  images: [],
+}));
+
+const COLLECTIONS = [
+  {
+    id: 'col-1',
+    name: 'Serie de prueba',
+    slug: 'serie-prueba',
+    description: '',
+    products: PRODUCTS,
+  },
+];
+
+async function serve(page: Page): Promise<void> {
+  await stubVercelInsights(page);
+  await page.route('**/rest/v1/**', (route) => {
+    const url = route.request().url();
+    if (route.request().method() !== 'GET') return route.abort();
+    const body = url.includes('/collections')
+      ? COLLECTIONS
+      : url.includes('/categories')
+        ? CATEGORIES
+        : url.includes('/products')
+          ? PRODUCTS
+          : [];
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(body),
+    });
+  });
+}
+
+async function open(page: Page, width: number, path = '/'): Promise<void> {
+  await serve(page);
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto(path, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+}
+
+/**
+ * Distancia minima a cada borde de la ventana de lo que se ve dentro de cada region: textos,
+ * imagenes, controles y cajas con fondo o borde. Las bandas a sangre (de borde a borde) no
+ * cuentan como contenido; lo que llevan dentro, si.
+ */
+function measureOffsets(page: Page) {
+  return page.evaluate(() => {
+    const width = document.documentElement.clientWidth;
+    const regions = { header: 'app-navbar header > div', main: 'main', footer: 'app-footer' };
+
+    const isHidden = (el: Element) => {
+      for (let node: Element | null = el; node; node = node.parentElement) {
+        const s = getComputedStyle(node);
+        if (s.display === 'none' || s.visibility === 'hidden' || node.matches('.sr-only')) {
+          return true;
+        }
+      }
+      return false;
+    };
+    const isPainted = (el: Element) => {
+      if (el.matches('img, input, select, textarea, button')) return true;
+      const s = getComputedStyle(el);
+      return s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderLeftWidth) > 0;
+    };
+    /** Lo que un antecesor recorta no se ve: la caja se limita a la suya. */
+    const clip = (el: Element, r: DOMRect) => {
+      let { left, right } = r;
+      for (let node = el.parentElement; node; node = node.parentElement) {
+        if (getComputedStyle(node).overflowX !== 'visible') {
+          const box = node.getBoundingClientRect();
+          left = Math.max(left, box.left);
+          right = Math.min(right, box.right);
+        }
+      }
+      return { left, right, width: r.width, height: r.height };
+    };
+
+    return Object.fromEntries(
+      Object.entries(regions).map(([name, selector]) => {
+        const root = document.querySelector(selector)!;
+        const boxes: { left: number; right: number; what: string }[] = [];
+        const add = (el: Element, r: DOMRect) => {
+          const c = clip(el, r);
+          const bleeds = c.left <= 0.5 && c.right >= width - 0.5;
+          if (c.width <= 1 || c.height <= 1 || c.right <= c.left || bleeds) return;
+          const what = `${el.tagName.toLowerCase()} ${el.textContent!.trim().slice(0, 30)}`;
+          boxes.push({ left: c.left, right: width - c.right, what });
+        };
+
+        for (const el of Array.from(root.querySelectorAll('*'))) {
+          if (isHidden(el)) continue;
+          if (isPainted(el)) add(el, el.getBoundingClientRect());
+          for (const node of Array.from(el.childNodes)) {
+            if (node.nodeType !== Node.TEXT_NODE || !node.textContent!.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const r of Array.from(range.getClientRects())) add(el, r);
+          }
+        }
+
+        const nearest = (side: 'left' | 'right') =>
+          boxes.reduce((a, b) => (b[side] < a[side] ? b : a));
+        const left = nearest('left');
+        const right = nearest('right');
+        return [
+          name,
+          {
+            left: Math.round(left.left),
+            leftBy: left.what,
+            right: Math.round(right.right),
+            rightBy: right.what,
+          },
+        ];
+      }),
+    );
+  });
+}
+
+for (const width of [320, 390]) {
+  for (const route of ROUTES) {
+    test(`${route.path} at ${width}px starts 16px from the edge`, async ({ page }) => {
+      await open(page, width, route.path);
+
+      const offsets = await measureOffsets(page);
+
+      for (const [region, m] of Object.entries(offsets)) {
+        expect(m.left, `${region}, izquierda: ${m.leftBy}`).toBe(16);
+        expect(m.right, `${region}, derecha: ${m.rightBy}`).toBeGreaterThanOrEqual(16);
+      }
+      expect(offsets['header'].right, offsets['header'].rightBy).toBe(16);
+    });
+  }
+}
+
+/** Alto de cada enlace visible, con su texto para que el fallo diga cual es. */
+function heights(links: Locator) {
+  return links.evaluateAll((all) =>
+    all
+      .map((a) => ({
+        name: a.textContent!.trim().slice(0, 40),
+        ...a.getBoundingClientRect().toJSON(),
+      }))
+      .filter((a) => a.width > 0),
+  );
+}
+
+/** Ninguna pareja de cajas se pisa (con medio pixel de holgura por redondeo). */
+function expectNoOverlap(
+  boxes: { name: string; left: number; right: number; top: number; bottom: number }[],
+): void {
+  boxes.forEach((a, i) => {
+    for (const b of boxes.slice(i + 1)) {
+      const overlap =
+        Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 &&
+        Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+      expect(overlap, `${a.name} pisa a ${b.name}`).toBe(false);
+    }
+  });
+}
+
+for (const width of [320, 390, 768, 1024, 1279]) {
+  test(`footer links are 44px targets at ${width}px`, async ({ page }) => {
+    await open(page, width, '/contacto');
+
+    const links = await heights(page.locator('app-footer a'));
+
+    expect(links.length).toBeGreaterThanOrEqual(6);
+    for (const link of links) expect(link.height, link.name).toBeGreaterThanOrEqual(44);
+    expectNoOverlap(links);
+  });
+
+  test(`menu links are 44px targets at ${width}px`, async ({ page }) => {
+    await open(page, width);
+    await page.locator('app-navbar button[aria-controls]').click();
+
+    const links = await heights(page.locator('#navbar-mobile-menu nav a'));
+
+    expect(links.length).toBe(9);
+    for (const link of links) expect(link.height, link.name).toBeGreaterThanOrEqual(44);
+    expectNoOverlap(links);
+  });
+
+  test(`every link of the home page is a 44px target at ${width}px`, async ({ page }) => {
+    await open(page, width);
+
+    const links = await heights(page.locator('main a, main button'));
+
+    expect(links.map((l) => l.name)).toEqual(
+      expect.arrayContaining(['Ver todas las piezas', 'Ver las piezas']),
+    );
+    for (const link of links) expect(link.height, link.name).toBeGreaterThanOrEqual(44);
+  });
+}
+
+test('the footer keeps its compact links at 1280px', async ({ page }) => {
+  await open(page, 1280, '/contacto');
+
+  const links = await heights(page.locator('app-footer a'));
+
+  for (const link of links) expect(link.height, link.name).toBeLessThan(30);
+});
+
+/** Que control hay 8px por encima y por debajo del dibujo de cada chip. */
+function probeChips(chips: Locator) {
+  return chips.evaluateAll((all) =>
+    all.map((chip) => {
+      chip.scrollIntoView({ block: 'center' });
+      const r = chip.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const hits = (y: number) => document.elementFromPoint(x, y)?.closest('button') === chip;
+      const zone = getComputedStyle(chip, '::after');
+      return {
+        name: chip.textContent!.trim().slice(0, 20),
+        width: r.width,
+        height: r.height,
+        above: hits(r.top - 8),
+        below: hits(r.bottom + 8),
+        zone: zone.display === 'none' ? 0 : parseFloat(zone.height) || 0,
+        left: r.left,
+        right: r.right,
+        // Posicion en el documento: la zona sobresale 10px por arriba y por abajo.
+        top: r.top + window.scrollY - 10,
+        bottom: r.bottom + window.scrollY + 10,
+      };
+    }),
+  );
+}
+
+function expectTargets(chips: Awaited<ReturnType<typeof probeChips>>): void {
+  for (const chip of chips) {
+    expect(chip.height, `${chip.name}: dibujo`).toBe(24);
+    expect(chip.zone, `${chip.name}: zona`).toBe(44);
+    expect(chip.width, `${chip.name}: ancho`).toBeGreaterThanOrEqual(44);
+    expect(chip.above, `${chip.name}: 8px por encima`).toBe(true);
+    expect(chip.below, `${chip.name}: 8px por debajo`).toBe(true);
+  }
+  expectNoOverlap(chips);
+}
+
+for (const width of [320, 390, 768, 1024]) {
+  test(`the jewellery filters keep their look and give 44px at ${width}px`, async ({ page }) => {
+    await open(page, width, '/joyeria');
+    const chips = page.locator('app-jewelry [role="group"] button');
+    await expect(chips).toHaveCount(6);
+
+    const measured = await probeChips(chips);
+
+    expectTargets(measured);
+    if (width === 320) {
+      expect(new Set(measured.map((c) => c.top)).size, 'filas de filtros').toBeGreaterThan(1);
+    }
+
+    // Pulsar fuera del dibujo, dentro de la zona, filtra.
+    await chips.nth(1).scrollIntoViewIfNeeded();
+    const box = (await chips.nth(1).boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height + 8);
+    await expect(chips.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  });
+}
+
+for (const width of [320, 390, 768, 1024]) {
+  test(`the language chips give 44px at ${width}px`, async ({ page }) => {
+    await open(page, width);
+    if (width < 640) await page.locator('app-navbar button[aria-controls]').click();
+    const chips = page.locator('app-navbar app-language-switcher:visible button');
+    await expect(chips).toHaveCount(2);
+
+    expectTargets(await probeChips(chips));
+
+    const box = (await chips.nth(1).boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y - 8);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+}
+
+test('at 1280px the chips have no extra target area', async ({ page }) => {
+  await open(page, 1280, '/joyeria');
+  const chips = page.locator('app-jewelry [role="group"] button');
+  await expect(chips).toHaveCount(6);
+
+  for (const chip of await probeChips(chips)) {
+    expect(chip.height).toBe(24);
+    expect(chip.zone).toBe(0);
+    expect(chip.above).toBe(false);
+  }
+});
+
+for (const width of [320, 390, 1024]) {
+  test(`the controls of the cart panel are 44px targets at ${width}px`, async ({ page }) => {
+    await page.addInitScript(
+      (data) => localStorage.setItem('sublime.cart.v1', data),
+      JSON.stringify({
+        lines: [{ product: PRODUCTS[0], quantity: 1, max: 10, source: 'catalogue' }],
+        shipping: 'mainland',
+      }),
+    );
+    await open(page, width, '/contacto');
+    await page.locator('app-navbar button[aria-label^="Cesta"]').click();
+    const drawer = page.locator('app-cart-drawer dialog');
+    await expect(drawer.getByTestId('remove')).toBeVisible();
+    // La entrada desliza el panel: se mide cuando ya no se mueve.
+    await page.waitForTimeout(500);
+
+    const controls = await heights(drawer.locator('a, button'));
+
+    expect(controls.length).toBeGreaterThanOrEqual(5);
+    for (const control of controls) {
+      expect(control.height, control.name).toBeGreaterThanOrEqual(44);
+      expect(control.width, control.name).toBeGreaterThanOrEqual(44);
+    }
+    expectNoOverlap(controls);
+  });
+}

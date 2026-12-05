@@ -895,7 +895,7 @@ const CHECKS_TOTES: Check[] = [
 
 const CHECKS_TOTES_390: Check[] = [
   C('rejilla', 'una columna', TOTE_GRID, 'cols', 1),
-  C('main', 'relleno lateral 32 (px-margin-safe por debajo de md)', TOTE_ROOT, 'paddingLeft', 32),
+  C('main', 'relleno lateral 16 (px-sm por debajo de md)', TOTE_ROOT, 'paddingLeft', 16),
   C('cabecera', 'relleno vertical 64 (py-16 por debajo de md)', TOTE_HEAD, 'paddingTop', 64),
   C('seccion', 'h2: variante movil de 28', 'app-tote-bags h2', 'fontSize', 28),
 ];

@@ -70,7 +70,7 @@ const SHIP_RETURNS = `${SHIP_INNER} > div:nth-child(3)`;
 
 /** Ancho de contenido de cada medida: ventana menos relleno lateral de la pagina. */
 function expected(width: number) {
-  const px = width >= 768 ? 40 : width >= 640 ? 24 : 16;
+  const px = width >= 768 ? 40 : 16;
   const content = Math.min(width, 1200) - 2 * px;
   const md = width >= 768;
   const lg = width >= 1024;

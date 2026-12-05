@@ -302,13 +302,23 @@ describe('FeaturedProducts — «Latest Release»', () => {
       await mount(() => Promise.resolve(THREE_PRODUCTS));
     });
 
-    it('should wrap the section at 1200px with the safe margin and 64px of air', () => {
+    it('should wrap the section at 1200px with the safe margin and 64px of air', async () => {
       const styles = getComputedStyle(el().querySelector('section') as HTMLElement);
 
       expect(styles.maxWidth).toBe('1200px');
-      expect(styles.paddingLeft).toBe('32px');
+      // 16px por debajo de `md` (Karma mide 756px) y el margen seguro de 32px desde ahi.
+      expect(styles.paddingLeft).toBe('16px');
       expect(styles.paddingTop).toBe('64px');
       expect(styles.paddingBottom).toBe('64px');
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.defaultView!.getComputedStyle(doc.querySelector('section')!);
+        expect(wide.paddingLeft).toBe('32px');
+        expect(wide.paddingRight).toBe('32px');
+      } finally {
+        dispose();
+      }
     });
 
     it('should head the section with a 32px title and a real link to the catalogue', () => {
@@ -319,6 +329,7 @@ describe('FeaturedProducts — «Latest Release»', () => {
       expect(link.tagName).toBe('A');
       expect(link.getAttribute('href')).toBe('/stock');
       expect(getComputedStyle(link).fontSize).toBe('14px');
+      expect(link.className.split(/\s+/)).toContain('max-xl:min-h-11');
     });
 
     it('should lay the pieces out in three columns with a 32px gap on desktop', async () => {

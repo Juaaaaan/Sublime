@@ -60,4 +60,4 @@ export const CRAFT_STEPS: readonly CraftStep[] = [
  * sin rol de enlace y sin activarse con Intro— no se repite aqui.
  */
 export const CRAFT_LINK_CLASSES =
-  'mt-2 inline-flex w-fit items-center text-label-md font-bold uppercase tracking-label-md text-deep-moss underline underline-offset-4 transition-colors duration-300 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'mt-2 inline-flex w-fit items-center max-xl:min-h-11 text-label-md font-bold uppercase tracking-label-md text-deep-moss underline underline-offset-4 transition-colors duration-300 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';

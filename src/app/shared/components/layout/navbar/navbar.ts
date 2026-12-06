@@ -1,25 +1,41 @@
+import { DOCUMENT } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
+  ElementRef,
   inject,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
-import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  IsActiveMatchOptions,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+} from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { filter } from 'rxjs';
 
 import { CartService } from '../../../../core/services/cart/cart.service';
-import { LINKS_NAVBAR } from '../../../consts/nav/navbar.const';
+import { DESKTOP_NAV_QUERY, LINKS_MENU, LINKS_NAVBAR } from '../../../consts/nav/navbar.const';
 import { Badge } from '../../ui/badge/badge';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
 
 /**
  * Cabecera persistente del sitio (nodo `3:329` del frame `3:2` «WEB Home»).
  *
- * Las secciones salen de `LINKS_NAVBAR`, que es la unica lista: la plantilla la recorre
- * para escritorio y para el panel pequeno (decisiones D-1 y D-2 del change
- * `layout-navbar-footer`). Ningun texto esta escrito en el marcado, incluidas las
+ * La barra de escritorio, desde `xl`, recorre `LINKS_NAVBAR`; por debajo la sustituye el menu,
+ * que recorre `LINKS_MENU` (la misma lista mas las paginas que no caben en la barra). El menu
+ * desplegado bloquea el desplazamiento de la pagina, cubre el resto con una capa que consume la
+ * pulsacion y se cierra con Esc, al pulsar fuera, al
+ * navegar, cuando el foco sale de la cabecera, al alcanzar el ancho de escritorio, al abrir la
+ * cesta y al volver a pulsar su control. Ningun texto esta escrito en el marcado, incluidas las
  * etiquetas accesibles de los botones de solo icono.
  */
 @Component({
@@ -27,11 +43,20 @@ import { LanguageSwitcher } from '../language-switcher/language-switcher';
   imports: [RouterLink, RouterLinkActive, TranslocoPipe, Badge, LanguageSwitcher],
   templateUrl: './navbar.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown.escape)': 'onEscape($event)',
+    '(document:pointerdown)': 'onPointerDown($event)',
+    '(focusout)': 'onFocusOut($event)',
+  },
 })
 export class NavbarComponent {
   private readonly cart = inject(CartService);
+  private readonly document = inject(DOCUMENT);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
 
   public readonly links = LINKS_NAVBAR;
+  public readonly menuLinks = LINKS_MENU;
   public menuOpen = signal(false);
   public cartClick = output<void>();
 
@@ -72,11 +97,76 @@ export class NavbarComponent {
   protected readonly exactMatch: { exact: boolean } | IsActiveMatchOptions = { exact: true };
   protected readonly prefixMatch: { exact: boolean } | IsActiveMatchOptions = { exact: false };
 
-  toggleMenu(): void {
-    this.menuOpen.update((open) => !open);
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+
+    inject(Router)
+      .events.pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.closeMenu());
+
+    // Solo en navegador: en el servidor no hay `matchMedia` ni ancho que vigilar.
+    afterNextRender(() => {
+      const desktop = this.document.defaultView?.matchMedia(DESKTOP_NAV_QUERY);
+      const onChange = (event: MediaQueryListEvent): void => {
+        if (event.matches) this.closeMenu();
+      };
+
+      desktop?.addEventListener('change', onChange);
+      destroyRef.onDestroy(() => desktop?.removeEventListener('change', onChange));
+    });
+
+    destroyRef.onDestroy(() => this.closeMenu());
   }
 
-  closeMenu(): void {
-    this.menuOpen.set(false);
+  toggleMenu(): void {
+    this.setMenu(!this.menuOpen());
+  }
+
+  /** `restoreFocus` cuando el control que tenia el foco va a desaparecer con el menu. */
+  closeMenu(restoreFocus = false): void {
+    if (!this.menuOpen()) return;
+
+    this.setMenu(false);
+    if (restoreFocus) this.menuToggle().nativeElement.focus();
+  }
+
+  openCart(): void {
+    // Se pliega antes de abrir el panel de la cesta, que trae su propio bloqueo.
+    this.closeMenu();
+    this.cartClick.emit();
+  }
+
+  onEscape(event: Event): void {
+    if (!this.menuOpen()) return;
+
+    event.preventDefault();
+    this.closeMenu(true);
+  }
+
+  onPointerDown(event: Event): void {
+    if (!this.host.contains(event.target as Node)) this.closeMenu();
+  }
+
+  /**
+   * Sin `relatedTarget` el foco no ha ido a ningun otro control (pulsar un hueco del menu,
+   * arrastrar su barra de desplazamiento): eso no es salir de la cabecera.
+   */
+  onFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+
+    if (next && !this.host.contains(next)) this.closeMenu();
+  }
+
+  /**
+   * El bloqueo de desplazamiento va en `<html>` y no en `<body>`, que es del panel de la cesta
+   * (`CartDrawerComponent`): con un elemento cada uno, soltar el menu no libera el del panel.
+   * Se escribe aqui, en el acto, y solo desde una interaccion: en el servidor nunca se abre.
+   */
+  private setMenu(open: boolean): void {
+    this.menuOpen.set(open);
+    this.document.documentElement.style.overflow = open ? 'hidden' : '';
   }
 }

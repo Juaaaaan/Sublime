@@ -206,6 +206,13 @@ describe('CartDrawerComponent', () => {
       await open();
     });
 
+    it('should give the remove control a target of at least 44px both ways', () => {
+      const classes = q('[data-testid="remove"]').className.split(/\s+/);
+
+      expect(classes).toContain('min-h-11');
+      expect(classes).toContain('min-w-11');
+    });
+
     it('should raise and lower the quantity', async () => {
       q('[data-testid="increase"]').click();
       await settle();

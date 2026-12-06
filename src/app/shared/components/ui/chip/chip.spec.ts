@@ -195,6 +195,32 @@ describe('Chip', () => {
     expect(button()!.getAttribute('aria-pressed')).toBe('true');
   });
 
+  const HIT_AREA = [
+    'relative',
+    'after:absolute',
+    'after:inset-x-0',
+    'after:top-1/2',
+    'after:h-11',
+    'after:-translate-y-1/2',
+    'xl:after:hidden',
+  ];
+
+  it('should widen the target of an interactive chip to 44px without growing its box', async () => {
+    fixture.componentRef.setInput('interactive', true);
+    await fixture.whenStable();
+
+    for (const cls of HIT_AREA) {
+      expect(classList()).toContain(cls);
+    }
+    expect(classList()).toContain('h-6');
+  });
+
+  it('should leave a static chip without a target area', () => {
+    for (const cls of HIT_AREA) {
+      expect(classList()).not.toContain(cls);
+    }
+  });
+
   it('should show a visible focus ring when interactive', async () => {
     fixture.componentRef.setInput('interactive', true);
     await fixture.whenStable();

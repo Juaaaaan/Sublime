@@ -4,10 +4,12 @@
     "studioTagline": "Handmade resin jewellery",
     "home": "Home",
     "collections": "Collections",
-    "care": "Care & Times",
+    "care": "Care & times",
     "stock": "Stock",
     "customize": "Customise",
     "totes": "Tote bags",
+    "jewelry": "Jewellery",
+    "workshops": "Workshops",
     "contact": "Contact",
     "cart": {
       "empty": "Shopping cart",
@@ -683,7 +685,7 @@
     "links": {
       "collections": "Collections",
       "workshops": "Workshops",
-      "care": "Care and shipping",
+      "care": "Care & times",
       "stock": "Stock",
       "customize": "Customise",
       "totes": "Tote bags",

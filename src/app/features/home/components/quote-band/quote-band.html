@@ -4,15 +4,14 @@
   - banda a **ancho completo** (el `max-w-content` va dentro, no en la seccion), 32px de
     padding vertical (`py-8`) y 24px de margen arriba y abajo (`my-md`);
   - fondo `bg-surface-container-low/70` y filete arriba y abajo `border-forest-mist/50`;
-  - contenido centrado con `px-margin-safe` —esta portada usa el margen seguro de 32px, no el
-    gutter de 24px— y gap de 12px;
+  - contenido centrado con `px-margin-safe` (32px desde `md`, 16px por debajo) y gap de 12px;
   - punto de 8px oculto en movil (`hidden sm:block`);
   - cita de 16px en movil y 18px en escritorio, italica y peso 300.
 
   La frase es de la tienda y **no lleva firma**: ver D-10 y la cabecera de `quote-band.ts`.
 -->
 <section class="my-md border-y border-forest-mist/50 bg-surface-container-low/70 py-8">
-  <div class="mx-auto flex max-w-content items-center justify-center gap-3 px-margin-safe">
+  <div class="mx-auto flex max-w-content items-center justify-center gap-3 px-sm md:px-margin-safe">
     <span class="hidden size-2 shrink-0 rounded-full bg-sage-leaf sm:block" aria-hidden="true"></span>
     <p class="text-center text-body-md font-light italic text-on-surface-variant md:text-body-lg">
       {{ 'quote_band.quote' | transloco }}

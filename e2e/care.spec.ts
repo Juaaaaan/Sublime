@@ -70,13 +70,15 @@ const SHIP_RETURNS = `${SHIP_INNER} > div:nth-child(3)`;
 
 /** Ancho de contenido de cada medida: ventana menos relleno lateral de la pagina. */
 function expected(width: number) {
-  const px = width >= 768 ? 40 : width >= 640 ? 24 : 16;
+  const px = width >= 768 ? 40 : 16;
   const content = Math.min(width, 1200) - 2 * px;
   const md = width >= 768;
   const lg = width >= 1024;
-  // Banda de valores: borde 1 + relleno 24/32; tres columnas con hueco de 24 desde `md:`.
+  // Banda de valores: borde 1 + relleno 16/32; tres columnas con hueco de 24 desde `lg:`.
+  const bandPad = md ? 32 : 16;
+  const hlInner = content - 2 - 2 * bandPad;
+  // Relleno de las tarjetas de linea, 24/32.
   const hlPad = md ? 32 : 24;
-  const hlInner = content - 2 - 2 * hlPad;
   // Tarjeta de linea: borde 1 de la tarjeta; columnas 4/8 sin hueco desde `lg:`.
   const artInner = content - 2;
   const leftW = lg ? (artInner * 4) / 12 : artInner;
@@ -90,6 +92,7 @@ function expected(width: number) {
     content,
     md,
     lg,
+    bandPad,
     hlPad,
     hlInner,
     artInner,
@@ -148,10 +151,10 @@ function checksFor(width: number): Check[] {
     // --- Banda de tres valores ----------------------------------------------------------
     C('banda: ancho', HL, 'w', e.content),
     C('banda: radio (rounded-lg)', HL, 'borderTopLeftRadius', 8),
-    C('banda: relleno', HL, 'paddingLeft', e.hlPad),
-    C('banda: columnas (tres desde md:, una por debajo)', HL_UL, 'cols', e.md ? 3 : 1),
+    C('banda: relleno', HL, 'paddingLeft', e.bandPad),
+    C('banda: columnas (tres desde lg:, una por debajo)', HL_UL, 'cols', e.lg ? 3 : 1),
     C('banda: hueco', HL_UL, 'columnGap', 24),
-    C('banda: ancho de columna', HL_UL, 'colw', e.md ? (e.hlInner - 48) / 3 : e.hlInner, {
+    C('banda: ancho de columna', HL_UL, 'colw', e.lg ? (e.hlInner - 48) / 3 : e.hlInner, {
       tol: 0.05,
     }),
     C('banda: tres elementos', HL_LI, 'count', 3),
@@ -571,14 +574,14 @@ for (const lang of ['es', 'en'] as const) {
 test.describe('/cuidados: la medicion muerde', () => {
   test.use({ locale: 'es-ES' });
 
-  test('una banda de valores en una columna a 800px se detecta', async ({ page }) => {
+  test('una banda de valores en tres columnas a 800px se detecta', async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 900 });
     await page.goto('/cuidados', { waitUntil: 'networkidle' });
     expect(await mismatches(page, 800)).toEqual([]);
 
-    // El caso de 5.1: `md:grid-cols-3` convertido en `lg:grid-cols-3` deja 1 columna a 800px.
+    // La regresion que se vigila: volver a `md:grid-cols-3` deja 127px de texto por columna.
     await page.addStyleTag({
-      content: 'app-care-highlights ul { grid-template-columns: 1fr !important; }',
+      content: 'app-care-highlights ul { grid-template-columns: repeat(3, 1fr) !important; }',
     });
     const bad = await mismatches(page, 800);
     expect(bad.some((m) => m.startsWith('banda: columnas'))).toBe(true);

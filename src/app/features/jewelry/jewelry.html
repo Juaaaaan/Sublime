@@ -1,9 +1,10 @@
 <!--
   Pagina de joyeria. Medidas de la tabla de design.md (change `jewelry-page`): contenedor de
-  1200 con 32px laterales; cabecera, fila de filtros, rejilla de 1 a 4 columnas y banda final.
+  1200 con 32px laterales (16px por debajo de `md`); cabecera, fila de filtros, rejilla de 1 a 4
+  columnas y banda final.
   Nada de «entrega inmediata» ni plazos de envio (D-5).
 -->
-<div class="mx-auto max-w-content px-margin-safe pb-xl pt-lg">
+<div class="mx-auto max-w-content px-sm pb-xl pt-lg md:px-margin-safe">
   <header class="mb-lg flex flex-col gap-md text-center md:text-left">
     <h1 class="text-h2 tracking-h2 text-deep-moss md:text-h1 md:tracking-h1">
       {{ 'jewelry.hero.title' | transloco }}
@@ -13,8 +14,9 @@
     </p>
   </header>
 
+  <!-- Entre filas, 20px por debajo de `xl`: las zonas de 44px de los chips no se pisan. -->
   <div
-    class="mb-lg flex flex-wrap items-center justify-center gap-xs border-b border-outline-variant pb-sm md:justify-start"
+    class="mb-lg flex flex-wrap items-center justify-center gap-x-xs gap-y-5 border-b border-outline-variant pb-sm md:justify-start xl:gap-y-xs"
     role="group"
     [attr.aria-label]="'jewelry.filter.label' | transloco"
   >

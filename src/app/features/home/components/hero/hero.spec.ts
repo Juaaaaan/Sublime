@@ -244,18 +244,27 @@ describe('Hero', () => {
    * cadena de clases: una clase inexistente no emite CSS y un test de cadenas la aprueba igual.
    */
   describe('split 6/6 layout against the WEB frame (task 2.1)', () => {
-    it('should wrap the section at 1200px with the safe margin and the frame paddings', () => {
+    it('should wrap the section at 1200px with the safe margin and the frame paddings', async () => {
       const styles = getComputedStyle(section());
 
       expect(styles.maxWidth).toBe('1200px');
-      // Esta portada usa `px-margin-safe` (32px), no el gutter de 24px de la otra pantalla.
-      expect(styles.paddingLeft).toBe('32px');
-      expect(styles.paddingRight).toBe('32px');
+      // 16px por debajo de `md` (Karma mide 756px) y el margen seguro de 32px desde ahi.
+      expect(styles.paddingLeft).toBe('16px');
+      expect(styles.paddingRight).toBe('16px');
       expect(styles.paddingTop).toBe('32px');
       // Karma mide 756px de ancho: por debajo de `lg` el pie son 64px. Los 96px de escritorio
       // se comprueban en el caso del iframe, que si cruza el punto de ruptura.
       expect(window.innerWidth).toBeLessThan(LG);
       expect(styles.paddingBottom).toBe('64px');
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.defaultView!.getComputedStyle(doc.querySelector('section')!);
+        expect(wide.paddingLeft).toBe('32px');
+        expect(wide.paddingRight).toBe('32px');
+      } finally {
+        dispose();
+      }
     });
 
     it('should stack both columns on a narrow viewport', () => {
@@ -317,14 +326,20 @@ describe('Hero', () => {
       expect(parseFloat(styles.letterSpacing)).toBeCloseTo(1.2, 1);
     });
 
-    it('should render a single h1 at 48px bold', () => {
+    it('should render a single h1 at 32px, 48px bold from md', async () => {
       const headings = el().querySelectorAll('h1');
       expect(headings.length).toBe(1);
+      expect(getComputedStyle(headings[0]).fontSize).toBe('32px');
 
-      const styles = getComputedStyle(headings[0]);
-      expect(styles.fontSize).toBe('48px');
-      expect(styles.fontWeight).toBe('700');
-      expect(parseFloat(styles.lineHeight) / 48).toBeCloseTo(1.08, 2);
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const styles = doc.defaultView!.getComputedStyle(doc.querySelector('h1')!);
+        expect(styles.fontSize).toBe('48px');
+        expect(styles.fontWeight).toBe('700');
+        expect(parseFloat(styles.lineHeight) / 48).toBeCloseTo(1.08, 2);
+      } finally {
+        dispose();
+      }
     });
 
     /**

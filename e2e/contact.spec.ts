@@ -531,7 +531,7 @@ test.describe('layout against the WEB frame', () => {
     await openContact(page);
     const m = await layout(page);
 
-    expect(m.containerPadX).toBe(24);
+    expect(m.containerPadX).toBe(16);
     expect(m.h1.top - m.container.top).toBe(48);
     // Desviacion conocida: el frame pide 36px y la escala no tiene 36 (D-5); aqui `text-h2`.
     expect(m.h1Size).toBe(32);

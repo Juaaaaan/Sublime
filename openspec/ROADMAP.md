@@ -38,8 +38,8 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | 11  | `collections-update`     | **Implementada, verificada, archivada como `2026-12-05-collections-update` y pendiente de fusión (PR del usuario).** Rama `feat/collections-update`. Spec en `openspec/specs/collections-page/`. `/colecciones` pinta las colecciones activas con piezas, en capítulos alternos que despliegan sus piezas con «Añadir a la cesta». Ver «Change 11: pendientes» | `3:3251` (Stitch «Colecciones - Sublime Craft Art (Updated)», `1556ec74…`; Figma sin leer) | sí |
 | 12  | `workshops-page`         | Página `/talleres`: 3 talleres, razones, formulario de reserva (D5)                                                                   | `3:1741`                             | sí           |
 | 13 | `tote-bags-page` | **Implementada, aprobada y pendiente de fusión (PR del usuario).** Rama `feat/tote-bags-page`, archivado como `2026-12-01-tote-bags-page`. Catálogo de marcador (D6 abierta) | `3:1335` | sí |
-| 14 | `policy-returns-page` | **Implementada, verificada, archivada como `2026-12-04-policy-returns-page` y pendiente de fusión (PR del usuario).** Spec en `openspec/specs/returns-policy-page/`. Rama `feat/policy-returns-page`. Página `/envios-y-devoluciones`, frase de devoluciones reescrita en `/cuidados` y `/carrito` y enlace en el pie. **Seis datos en «Pendiente de rellenar»: `main` no debe recibirla hasta rellenarlos** (ver «Change 14: pendientes»). Privacidad, términos y aviso legal quedan fuera | `3:2139`, `3:356` (Figma sin leer) | sí |
-| 15  | `mobile-responsive-pass` | Revisión móvil de todas las páginas (grid de 4 columnas, márgenes de 16 px). No hay frames móviles                                    | —                                    | no           |
+| 14 | `policy-returns-page` | **Implementada, verificada, archivada como `2026-12-04-policy-returns-page` y fusionada: está en `main` desde el 2026-12-05.** Spec en `openspec/specs/returns-policy-page/`. Rama `feat/policy-returns-page`. Página `/envios-y-devoluciones`, frase de devoluciones reescrita en `/cuidados` y `/carrito` y enlace en el pie. **Los seis datos del vendedor siguen en «Pendiente de rellenar» (`null`) y así se publican** (ver «Change 14: pendientes»). Privacidad, términos y aviso legal quedan fuera | `3:2139`, `3:356` (Figma sin leer) | sí |
+| ~~15~~ | ~~`mobile-responsive-pass`~~ | **HECHO 2026-12-05**, verificado y archivado. Rama `feat/mobile-responsive-pass`. Barra de escritorio desde 1280 y menú móvil por debajo, márgenes de 16 px por debajo de 768, zonas pulsables de 44 px y maquetas rotas o apretadas arregladas (mosaico de la portada, formulario de talleres, garantías y destacados de cuidados, `/personaliza`, fotos en tableta, tote bags y titulares móviles). Sin rejilla literal de 4 columnas ni frames móviles: se juzga contra `docs/DESIGN.md`. Pendiente: comprobación manual en móvil real (ver «Change 15: pendientes») | —                                    | no           |
 | 16  | `seo-a11y-polish`        | Metadatos, accesibilidad (WCAG AA), rendimiento de imágenes                                                                           | —                                    | no           |
 | 17  | `angular-22-migration`   | `ng update` a Angular 22 (quita las 19 vulnerabilidades moderadas de herramientas de desarrollo)                                      | —                                    | no           |
 
@@ -74,8 +74,8 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | D6  | Tote bags: catálogo, precios y fotos. **Decidido parcialmente el 2026-12-01 (change 13):** el catálogo es de marcador, una constante `TOTE_BAGS` con 11 entradas marcadas `TODO(D6)`; nombres genéricos (no se copian los del frame, que podían ser marcas ajenas), precios del frame (9,95 a 15,95 €) solo como marcador, material «algodón» sin calificar y recuadro «Foto próxima»; la tarjeta no hace nada al pulsarla. Se enlaza ya desde la navbar y desde la portada. **D6 sigue abierta** hasta tener catálogo, fotos y precios reales (y migrar la constante a `products` con el change 4) |
 | D7  | Pagos: el diseño ofrece Bizum, Revolut y transferencia tras hablar con la clienta. ¿Se elimina Stripe del proyecto?. **DECIDIDO 2026-12-03 (change 7):** sin pago en la web; Bizum, Revolut y transferencia tras hablar por WhatsApp; se retira Stripe del código |
 | D8  | Logo y fotos reales: pendientes. Hasta entonces, usar marcadores de posición con `NgOptimizedImage`                                              |
-| D9  | Móvil: nadie lo ha revisado. Se hace en el change 15 a partir de DESIGN.md                                                                       |
-| D10 | **ACEPTADA 2026-12-02 (change 5).** `/joyeria` vive **solo en el pie** hasta el change 15 (la cabecera ya tiene siete enlaces y con ocho el logo se parte), y la portada la enlaza desde sus tarjetas de categoría. Pantalla de Stitch confirmada por el usuario: «Joyería - Sublime Craft Art» (`250aad3d…`); la «Carrito Interactivo» (`a43f8925…`, Figma `3:750`) es del change 7 |
+| ~~D9~~ | **RESUELTA 2026-12-05 (change 15).** Móvil auditado y corregido a partir de `docs/DESIGN.md` (no hay frames móviles). Queda la comprobación manual en dispositivo real |
+| ~~D10~~ | **ACEPTADA 2026-12-02 (change 5).** `/joyeria` vive **solo en el pie** hasta el change 15 (la cabecera ya tiene siete enlaces y con ocho el logo se parte), y la portada la enlaza desde sus tarjetas de categoría. Pantalla de Stitch confirmada por el usuario: «Joyería - Sublime Craft Art» (`250aad3d…`); la «Carrito Interactivo» (`a43f8925…`, Figma `3:750`) es del change 7 **RESUELTA 2026-12-05 (change 15):** `/joyeria` y `/talleres` entran en el menú móvil (por debajo de 1280) y siguen en el pie; la barra de escritorio queda con 7 enlaces |
 | D11 | **ACEPTADA 2026-12-02 (change 5); Ester puede reabrirla.** Filtros de `/joyeria`: «Todos» + pendientes, colgantes, pulseras, earcuff y chokers. Anillos, llaveros y «Tocados y diademas» (que no existe como categoría) **no se muestran** hasta que Ester decida |
 | D12 | **ACEPTADA 2026-12-02 (change 5); Ester puede reabrirla.** La pantalla dice «Entrega inmediata», «listas para enviar en 24 horas» y «Listo para envío» en las 23 tarjetas: **no se implementan** hasta que Ester los confirme. La tarjeta pinta solo `product.badge` de la base |
 | D13 | **ACEPTADA 2026-12-02 (change 6).** `/stock` reutiliza `ProductCard`, reescrita con el marco de la tarjeta de Stitch y de `/joyeria` (foto 4:5 con `app-card-media`, insignia de la base, `<h3>`, precio en el idioma activo, sin acción). Se **retiran** `isNew`, `showAddBag`, `addToBag` y `stockStatus`, que nadie usa y llevan texto fijo en español; el carrito (change 7) volverá a pedir una acción con su diseño. Alternativa descartada: `StockCard` propia (una quinta copia). |
@@ -98,9 +98,9 @@ Detectados durante el change 1 y **no** arreglados, para que no se pierdan:
 | `max-w-[1200px]` arbitrario en `contact.html` (`stock.html` saldada en el change 6) donde existe `max-w-content`; `bg-white`, `drop-shadow-sm` y espaciado numérico en `features/**` | Change de cada página |
 | El chip accionable no tiene hover: en táctil no se distingue de una etiqueta estática | Change que lo adopte (3 o 5) |
 | ~~Copias de la tarjeta de producto y de las clases del CTA-ancla~~ **Resuelto**: foto compartida en `app-card-media` (#59) y directiva `a[appButton]` (2026-12-03, `refactor/button-anchor`) | — |
-| El chip `app-chip` mide 24 px de alto: cumple SC 2.5.8 pero no los 44 px recomendados en táctil | Change 15 (móvil) |
+| ~~El chip `app-chip` mide 24 px de alto: cumple SC 2.5.8 pero no los 44 px recomendados en táctil~~ **Resuelto (change 15)**: los chips accionables tienen zona de 44 px sin cambiar el dibujo | — |
 | ~~`contact.html:55-75` tiene un aviso a mano que debería ser `app-callout`~~ **Resuelto**: `contact.html` ya usa `app-callout` (comprobado en el change 7) | — |
-| Áreas táctiles por debajo de 44px: botón `sm` (28px) y fila de opción de radio (~20px) | Change 15 (móvil) |
+| Áreas táctiles por debajo de 44px: botón `sm` (28px) y fila de opción de radio (~20px). **Fuera del change 15**: no tienen consumidores táctiles | Quien los adopte |
 | `/contacto` mezcla idiomas: H1 «Let's connect» sobre formulario en español | Decisión D2 |
 
 ## Decidido el 2026-11-25: qué autoridad tiene el texto del Figma
@@ -199,13 +199,32 @@ Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, 
 
 ### Change 14: pendientes
 
-- **Seis datos en «Pendiente de rellenar»**: nombre o razón social, NIF, dirección, correo para devoluciones, quién paga el envío de vuelta y plazo de aviso de daños. Se rellenan en un único fichero, `src/app/features/returns/consts/seller.const.ts`. **`main` no debe recibir este change hasta que estén rellenos** (la página está enlazada desde el pie, `/cuidados` y `/carrito`, e informar de quién vende es obligatorio).
+- **Seis datos en «Pendiente de rellenar»**: nombre o razón social, NIF, dirección, correo para devoluciones, quién paga el envío de vuelta y plazo de aviso de daños. Se rellenan en un único fichero, `src/app/features/returns/consts/seller.const.ts`. **Corregido 2026-12-05:** esta nota decía que `main` no debía recibir el change hasta rellenarlos; **ya está en `main` (fusionado el 2026-12-05) con los datos del vendedor aún en `null`**. La página está enlazada desde el pie, `/cuidados` y `/carrito`, e informar de quién vende es obligatorio: rellenarlos es urgente.
 - **Texto legal escrito por una máquina** a partir de la normativa de consumo española; **sin revisión legal**. Conviene que lo lea una gestoría.
 - **Fuera de este change, para uno aparte**: `customize.dataNote`, política de privacidad, términos y aviso legal (y cookies, por Vercel Analytics).
 
 | Clave (pendiente de revisión) | Quién |
 | --- | --- |
 | `returns.*`, `seo.returns.*`, `footer.links.returns`, `care.shipping.returns.*` (es y en), change 14 | `/envios-y-devoluciones`, la fila de devoluciones de `/cuidados` y `/carrito` y el pie. Redacción de máquina, incluidas las frases sobre desistimiento, devolución a la dirección de «Quién vende», plazo de aviso de daños y garantía legal |
+
+### Change 15: pendientes
+
+Hallazgos menores aceptados en la verificación (2026-12-05), sin arreglar:
+
+- Al pulsar Atrás con el foco en el menú, o al cerrarlo pulsando la capa, el foco queda en `body`.
+- A 320 px la marca va en dos líneas y «Piezas irrepetibles» (cifras del hero, es) invade su columna sin recortarse; el botón «Ver las piezas disponibles» va en dos líneas sin centrar.
+- A 1536 px la cabecera en español queda más justa (19 px) que a 1280 (37 px) por `2xl:gap-gutter`.
+- El pie es alto por debajo de 1280 (cajas de 44 px más separación).
+- De 768 a 1279 la cabecera y el pie dejan 32 px y algunas páginas 24, 40 o 48.
+- La capa del menú también queda detrás de la cabecera translúcida, que se ve algo más gris que el panel.
+- De 640 a 767 la tarjeta de tote bags del mosaico deja mucho hueco sobre el texto; se arregla con su foto.
+- `footer.html` conserva un comentario que dice que Joyería y Talleres no están en la cabecera.
+- El escenario «The navigation links to it» de `workshops-page` pide enlace en cabecera: desde 1280 la barra no lo tiene.
+- Paquete inicial 532,89 kB frente a 500 kB (change 16). Aviso NG02952 en la foto de `/personaliza`, anterior a este change.
+
+- **Comprobación manual en un móvil real y en iOS Safari (usuario).** Todo se ha medido con Chrome de escritorio emulando anchos. Mirar sobre todo el desplazamiento del menú en apaisado: durante la sección 1, en pasadas completas de las pruebas, un giro de rueda en la zona baja del menú a 667×375 se perdió de forma intermitente; `qa` demostró que es un **artefacto de la emulación de ventana de Chrome sin ventana**: se reproduce en un `div` fijo con desplazamiento de una página estática tras `setViewportSize`, y nunca si el tamaño se fija al crear el contexto, como hace ahora la prueba.
+- Los recortes con `overflow-clip` del mosaico de la portada piden Safari 16 o posterior: comprobarlo en el mismo repaso.
+- La tarjeta de tote bags del mosaico de la portada sigue sin foto (D8): de 768 a 1023 queda bastante más baja que la de pendientes.
 
 ## Seguimiento abierto tras el change 2
 
@@ -220,7 +239,7 @@ tiene fichero y causa.
 | ~~`TranslatedTitleStrategy` sin `takeUntilDestroyed`~~ | ~~`core/services/title/`~~ | **Ya no aplica**: la estrategia se retiró al rebasar el change 2 sobre `develop`, que ya traía `SeoService` haciendo lo mismo y más |
 | **Los otros 8 primitivos siguen con `[class]="classes()"`**. Ninguno es sintomático hoy: su cadena depende de entradas estáticas. La regla de cuándo usar `[attr.class]` está en `.claude/rules/design-system.md` | `shared/components/ui/**` | Vigilar; unificar si aparece un segundo caso |
 | **El pie no marca la sección activa** mientras la cabecera sí; y el hover difiere entre ambos (`text-on-surface` vs `text-deep-moss`) | `footer.html`, `navbar.html` | Change 16 o de limpieza |
-| **El menú pequeño no se cierra con Esc ni al pulsar fuera**, y `menuOpen` se queda en `true` al pasar a escritorio | `navbar.ts`, `navbar.html` | Change 15 (móvil) |
+| ~~**El menú pequeño no se cierra con Esc ni al pulsar fuera**, y `menuOpen` se queda en `true` al pasar a escritorio~~ **Resuelto (change 15)** | `navbar.ts`, `navbar.html` | — |
 | **`aria-controls` apunta a un id que no existe** con el panel plegado, consecuencia de mantenerlo en `@if` (decisión D-2) | `navbar.html` | Anotado; revisar si molesta a una AT real |
 | **Jerarquía de encabezados rota en las páginas**: `/cuidados` y `/contacto` tienen 0 `<h1>`, `/colecciones` tiene 2 (**`/colecciones` resuelta en el change 11**: un `<h1>`). El pie aporta dos `<h2>` a todas | Páginas | Changes 5+ y 16 |
 | **Claves de i18n muertas preexistentes**: `hero.headline`, `hero.subheadline`, `products.*`, `about.*`, `cart.close`, `cart.continueShopping`, `common.loading/backToTop/learnMore/open/currency`, y `footer.tagline`, que solo sobrevive en un host de test | `public/i18n/*.json` | Change de limpieza |
@@ -236,7 +255,7 @@ tiene fichero y causa.
 
 Lo que dejaron los changes 3, 8, 9, 10 y 13 y no se arregló en ellos.
 
-- **Change 15 (móvil).** La cabecera global se desborda entre 768 y 1279 px, y el séptimo enlace «Tote bags» lo empeora; a 1024 px «CONTACTO» y el selector de idioma quedan sin separación. Priorizar el menú hamburguesa hasta `xl:`. El CTA de `/personaliza` pasa a dos líneas en móvil; la foto del aside de `/personaliza` y la de tote bags quedan apretadas a 768 px; el pie dice «Cuidados y envíos» y la cabecera «Cuidados y tiempos».
+- ~~**Change 15 (móvil).** Cabecera desbordada entre 768 y 1279 px, CTA de `/personaliza` en dos líneas, fotos apretadas o demasiado altas a 768 px y dos nombres para `/cuidados`.~~ **Resuelto en el change 15.** A 320 px la etiqueta del CTA de `/personaliza` sigue ocupando dos líneas (no cabe).
 - **Change 16 (pulido).** El bundle inicial ya supera el presupuesto de 500 kB en `develop` (509,46 kB) y crece (+1,6 kB tote bags, +7,3 kB cuidados, solo CSS). El escáner de Tailwind lee `openspec/**/*.md` y emite unas 198 clases muertas, incluidos colores prohibidos. `testing/measure.ts` se compila con el programa de la app.
 - **Change 16 (SEO).** `/carrito` se prerenderiza con título propio pero **sin `noindex`**: `data.seo` de `SeoService` solo admite una clave de texto (D-10 de `cart-whatsapp-checkout`). No está en `sitemap.xml`.
 - **Change 15/16.** `shared/animations/slide-drawer.animation.ts` es el único uso de `@angular/animations`; pasar el panel a CSS permitiría retirar `provideAnimations()` del paquete inicial. El paquete inicial queda en 525,06 kB (526,13 en `develop`) porque el panel se difiere.

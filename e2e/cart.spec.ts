@@ -253,6 +253,63 @@ for (const route of ['/stock', '/joyeria']) {
   });
 }
 
+test.describe('the open menu over the add notice', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test('a tap on the notice below the menu only closes the menu', async ({ page }) => {
+    await serve(page);
+    await page.goto('/joyeria', { waitUntil: 'networkidle' });
+    await page
+      .getByRole('button', { name: /Añadir a la cesta/ })
+      .first()
+      .tap();
+    const notice = page.locator('app-cart-notice > div');
+    await expect(notice).toContainText('añadida a la cesta');
+    const toggle = page.locator('app-navbar button[aria-controls]');
+    const menu = page.locator('#navbar-mobile-menu');
+
+    for (const target of [notice.getByRole('link'), notice.getByTestId('dismiss')]) {
+      await toggle.tap();
+      await expect(menu).toBeVisible();
+      const box = (await target.boundingBox())!;
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      expect(
+        await page.evaluate(
+          ([px, py]) => document.elementFromPoint(px, py)?.getAttribute('data-testid'),
+          [x, y],
+        ),
+      ).toBe('menu-backdrop');
+
+      await page.touchscreen.tap(x, y);
+
+      await expect(menu).toHaveCount(0);
+      await page.waitForTimeout(300);
+      expect(new URL(page.url()).pathname).toBe('/joyeria');
+      await expect(notice).toContainText('añadida a la cesta');
+    }
+
+    // Arrastrar sobre la barra fija, bajo la capa, tampoco mueve la pagina.
+    await toggle.tap();
+    await expect(menu).toBeVisible();
+    const before = await page.evaluate(() => window.scrollY);
+    const bar = (await notice.boundingBox())!;
+    const session = await page.context().newCDPSession(page);
+    await session.send('Input.synthesizeScrollGesture', {
+      x: bar.x + 40,
+      y: bar.y + bar.height / 2,
+      yDistance: -250,
+      gestureSourceType: 'touch',
+      speed: 1200,
+    });
+    await session.detach();
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.scrollY)).toBe(before);
+    await expect(menu).toBeVisible();
+    await page.screenshot({ path: 'e2e-results/menu-over-notice.png' });
+  });
+});
+
 test('the drawer is a modal dialog: focus inside, Escape and focus return', async ({ page }) => {
   await serve(page);
   await seed(page);

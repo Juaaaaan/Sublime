@@ -1,14 +1,14 @@
 <!--
   Seccion 1 del frame **WEB** (`09d998926bb6412db558fd5451572a06`). Cada medida sale de la
-  tabla «1. Hero partido 6/6» de design.md: seccion de 1200px con `px-margin-safe` (32px, no
-  `px-gutter`: esta portada usa el margen seguro) y 32px arriba / 64px abajo, 96px en `lg`;
+  tabla «1. Hero partido 6/6» de design.md: seccion de 1200px con `px-margin-safe` (32px desde
+  `md`, 16px por debajo) y 32px arriba / 64px abajo, 96px en `lg`;
   rejilla de 12 columnas con gap de 32px (48px en `lg`), **6 y 6**, centrada verticalmente.
 
   Los dos CTA son anclas con `routerLink` vestidas con `a[appButton]`, no `app-button`: el
   primitivo renderiza un `<button>`, que no tiene `href`, no se abre en otra pestana y no se
   puede copiar como enlace. La forma del frame es el tamano `frame` (`button.const.ts`).
 -->
-<section class="mx-auto max-w-content px-margin-safe pt-8 pb-16 lg:pb-24">
+<section class="mx-auto max-w-content px-sm md:px-margin-safe pt-8 pb-16 lg:pb-24">
   <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-lg">
     <!-- Columna de texto: 6 de 12, bloques separados 24px -->
     <div class="lg:col-span-6">
@@ -20,7 +20,7 @@
         {{ 'hero.eyebrow' | transloco }}
       </p>
 
-      <h1 class="mt-md text-h1 tracking-h1 text-deep-moss">
+      <h1 class="mt-md text-h2 tracking-h2 text-deep-moss md:text-h1 md:tracking-h1">
         {{ 'hero.title_before' | transloco }}
         <em class="italic">{{ 'hero.title_emphasis' | transloco }}</em>
         {{ 'hero.title_after' | transloco }}
@@ -73,7 +73,10 @@
       difusa y zoom al pasar por encima. Es `<figure>` porque la ficha de abajo describe la
       foto, y asi el navegador la asocia con ella en vez de dejarla como un parrafo suelto.
     -->
-    <figure class="group relative aspect-reel overflow-hidden rounded-lg shadow-ambient lg:col-span-6">
+    <!-- Por debajo de `lg` va sola en su fila: sin tope mediria 880px de alto a 768. -->
+    <figure
+      class="group relative aspect-reel overflow-hidden rounded-lg shadow-ambient max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md lg:col-span-6"
+    >
       <img
         ngSrc="images/home/rc-hero-background.png"
         fill

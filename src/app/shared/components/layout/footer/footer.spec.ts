@@ -198,7 +198,7 @@ describe('FooterComponent', () => {
     it('should render the link labels in the active language, Spanish by default', () => {
       expect(transloco.getActiveLang()).toBe('es');
       expect(labels()).toContain('Colecciones');
-      expect(labels()).toContain('Cuidados y envíos');
+      expect(labels()).toContain('Cuidados y tiempos');
       expect(labels()).toContain('Contacto de Estudio');
     });
 
@@ -206,7 +206,7 @@ describe('FooterComponent', () => {
       transloco.setActiveLang('en');
       await fixture.whenStable();
 
-      expect(labels()).toContain('Care and shipping');
+      expect(labels()).toContain('Care & times');
       expect(labels()).toContain('Studio Contact');
 
       // Todo el pie esta traducido, incluidos el manifiesto y los titulos de columna, que
@@ -237,10 +237,22 @@ describe('FooterComponent', () => {
       expect(wordmark.className.split(/\s+/)).toContain('tracking-h1');
     });
 
-    it('should hang the content from the same safe margin as the header', () => {
-      expect(el().querySelector('footer > div')!.className.split(/\s+/)).toContain(
-        'px-margin-safe',
-      );
+    it('should hang the content from the same side margins as the header', () => {
+      const classes = el().querySelector('footer > div')!.className.split(/\s+/);
+
+      expect(classes).toContain('px-sm');
+      expect(classes).toContain('md:px-margin-safe');
+    });
+
+    it('should give every link a 44px target below xl only', () => {
+      const links = Array.from(el().querySelectorAll<HTMLAnchorElement>('a'));
+
+      expect(links.length).toBe(LINKS_FOOTER.length + 2);
+      for (const link of links) {
+        const classes = link.className.split(/\s+/);
+        expect(classes).withContext(link.textContent!.trim()).toContain('max-xl:min-h-11');
+        expect(classes).not.toContain('min-h-11');
+      }
     });
 
     // El punto decorativo mide 8px y es un circulo: `rounded-chip` son 12px, mas que su

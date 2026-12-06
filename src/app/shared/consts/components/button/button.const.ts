@@ -11,7 +11,7 @@ export type ButtonVariant =
   | 'primary-ivory'
   | 'secondary-moss';
 
-export type ButtonSize = 'sm' | 'md' | 'lg' | 'narrow' | 'frame';
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'narrow' | 'narrow-to-lg' | 'frame';
 
 /** Lo comun a todo boton: caja, transicion, anillo de foco (sin color) y estado desactivado. */
 const BUTTON_BASE_CLASSES =
@@ -60,6 +60,11 @@ export const BUTTON_SIZE_CLASSES: Readonly<Record<ButtonSize, string>> = {
   lg: `${BUTTON_CTA_SHAPE_CLASSES} px-lg py-md`,
   /** Alto de `md` con 16px laterales, para etiquetas largas en columnas estrechas. */
   narrow: `${BUTTON_CTA_SHAPE_CLASSES} px-sm py-cta-y`,
+  /**
+   * `narrow` por debajo de `md` (la etiqueta cabe en una linea en movil) y `lg` desde ahi.
+   * `min-h-11`: 14 + 16 + 14 se redondea a 43,98px y la zona pulsable pide 44.
+   */
+  'narrow-to-lg': `${BUTTON_CTA_SHAPE_CLASSES} min-h-11 px-sm py-cta-y md:px-lg md:py-md`,
   /**
    * Los CTA de la portada (frame WEB, seccion 1): 32/14px, radio de 4px (`rounded`; el
    * `rounded-lg` del frame son 4px y el nuestro 8px) y etiqueta de 14px en negrita.

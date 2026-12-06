@@ -83,6 +83,14 @@ describe('LanguageSwitcher', () => {
     expect(group.getAttribute('aria-label')).toBe('Idioma');
   });
 
+  it('should give both language controls the 44px target area of an interactive chip', () => {
+    for (const button of buttons()) {
+      const classes = button.className.split(/\s+/);
+      expect(classes).toContain('after:h-11');
+      expect(classes).toContain('h-6');
+    }
+  });
+
   // Escenario «Current language is identifiable».
   it('should distinguish the active language and expose it with aria-pressed', async () => {
     expect(component.activeLang()).toBe('es');

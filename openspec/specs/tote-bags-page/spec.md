@@ -48,7 +48,7 @@ Cada tote bag SHALL mostrarse como una tarjeta con su foto (o el estado sin foto
 
 #### Scenario: Grid columns
 - **WHEN** la ventana mide 1280px
-- **THEN** las tarjetas se disponen en 3 columnas; por debajo de `md` se apilan en 1
+- **THEN** las tarjetas se disponen en 3 columnas; de `md` a `lg` en 2 y por debajo de `md` se apilan en 1
 
 ### Requirement: Prices use the Spanish format
 

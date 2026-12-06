@@ -52,7 +52,25 @@ La tarea 1.1 la reconfirmó con comandos el 2026-12-06 antes de tocar nada: 1367
 
 | Fichero | Cambio | Motivo / error que lo provocó |
 |---|---|---|
-| _(ninguno todavía)_ | | |
+| `package.json` | `@angular/*` 21 a 22.3.2 (`build` y `ssr` 22.3.0), `typescript` 6.0.3, `typescript-eslint` 8.74.0, `@angular/cli` fijado a 22.3.0 | `ng update` rechazó la migración por peers `^21` de `build` y `ssr`; `build` 22 exige TypeScript `>=6.0 <6.1` |
+| `package.json` | `istanbul-lib-instrument` 6.0.3 (devDependency nueva) | `npm run test:coverage` fallaba tras subir `@angular/build`: «The 'istanbul-lib-instrument' package is ...» (en la 22 es peer opcional y ya no viene incluido) |
+| `package.json` | `@types/node` 24.19.4, `karma` 6.4.4, `jasmine-core` 5.13.0 | Tarea 2.3: `ng update` había subido `@types/node` a 26; se deja en la 24 por el Node de Vercel |
+| `tsconfig*.json`, `angular.json`, `eslint.config.js` | Ninguno | `ng update` quiso suprimir `nullishCoalescingNotNullable` y `optionalChainNotNullable` en `tsconfig.app.json` y `tsconfig.spec.json`: revertido, sin error asociado (`tsc` y `ng build` pasan sin ellos) |
+
+### Migraciones de `ng update` (22.3.2)
+
+| Migración | Resultado |
+|---|---|
+| `canMatch` tercer argumento | sin cambios |
+| `ChangeDetectionStrategy.Eager` | Aplicada a `app.ts` y 12 specs. Revertidas en los specs (componentes anfitriones de test; los 1340 tests pasan con el nuevo valor por defecto OnPush). En `app.ts` se usa `OnPush` en vez de `Eager` porque el lint `prefer-on-push-component-change-detection` rechaza `Eager` y el raíz solo contiene `<router-outlet />` |
+| `withXhr` | Solo tocaba `transloco-loader.spec.ts`: revertido (el spec usa `provideHttpClientTesting`, pasa igual) |
+| `withNoIncrementalHydration()` en `app.config.ts` | Conservada: mantiene el comportamiento previo a la 22; la hidratación incremental es de la sección 4 |
+| `$safeNavigationMigration()` | Aplicada a `collection-chapter.html` y `tote-bag-card.html`; revertida: es una ayuda transitoria y las entradas de `app-card-media` aceptan `undefined` |
+| Extended diagnostics en tsconfig | Revertido (ver tabla de arriba) |
+| `strictTemplates: false` | sin cambios |
+| `withFetch()` | No señalado por la herramienta ni el compilador: se deja |
+
+Notas de la 22 que afectan: el valor por defecto de `changeDetection` es OnPush (el proyecto ya lo declara); `@angular/build` pide `istanbul-lib-instrument` como peer para la cobertura.
 
 ## Risks / Trade-offs
 
@@ -77,3 +95,16 @@ Marcha atrás: cada sección es un commit independiente en verde, así que se pu
 ## Open Questions
 
 - Cuáles de los obsoletos que señale la 22 aparecerán: se sabrá al compilar. No cambia el alcance, solo qué ficheros toca la tarea 3.1.
+
+
+### Resultado de la sección 2 (Angular 22.3.2, TypeScript 6.0.3)
+
+| Medida | Antes (tras sección 1) | Después |
+|---|---|---|
+| Tests unitarios | 1340, sentencias 99,61 % | 1340, sentencias 99,61 % (ramas 96,07 %, funciones 98,97 %) |
+| Paquete inicial | 444,44 kB | 452,88 kB (presupuesto 500 kB, sin aviso) |
+| `test:ssr` | 11 rutas | 11 rutas |
+| e2e (`--grep-invert @dev`) | 370 | 370 en verde |
+| `npm audit` | 11: 1 crítica, 3 altas, 6 moderadas, 1 baja | 11: 1 crítica, 3 altas, 6 moderadas, 1 baja (igual) |
+
+Auditoría tras la migración: crítica `cross-spawn`; altas `engine.io`, `socket.io-adapter`, `ws`; moderadas `@angular/build`, `glob`, `karma`, `karma-jasmine`, `karma-jasmine-html-reporter`, `rimraf`; baja `minimatch`. Todas cuelgan de Karma (cadena `glob` 7 / `rimraf` 3 / `socket.io`) y de `@angular/build` por su dependencia opcional de Karma; no llegan al bundle ni a producción. Se resuelven al dejar Karma (Vitest), pendiente de la sección 4. `karma-jasmine` 5.1.0 sigue anclado a su propio `jasmine-core` 4.6.1.

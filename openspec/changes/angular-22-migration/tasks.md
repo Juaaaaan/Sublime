@@ -12,13 +12,13 @@
 
 ## 2. Migrar a Angular 22 y TypeScript 6
 
-- [ ] 2.1 Con `git status` limpio, ejecutar `npx ng update @angular/core@22 @angular/cli@22` y registrar en el commit cada migración que reporte. Leer la guía oficial de actualización de la versión 22 y anotar en `design.md` lo que afecte al proyecto. Verificar con `npx ng version` (todos los `@angular/*` en 22) y que no queda ningún `@angular/*` en 21.
-- [ ] 2.2 Fijar TypeScript en `6.0.3` (y `typescript-eslint` en 8.74.0 si la peer lo pide) y compilar. Corregir primero el código y relajar `tsconfig` solo si no hay alternativa, anotando cada cambio de configuración en la tabla de `design.md`. Verificar con `npx tsc -p tsconfig.app.json --noEmit` y `npx tsc -p tsconfig.spec.json --noEmit` sin errores.
-- [ ] 2.3 Alinear el resto de herramientas: `@types/node` con Node 24, `karma` 6.4.4 y `jasmine-core` en la última versión compatible con `karma-jasmine` (comprobar las peers antes de subir de major). Verificar con `npm ls` sin `invalid` ni `ERESOLVE` y `npm test` en verde.
-- [ ] 2.4 Volver a fijar sin `^` las versiones de `@angular/*` y TypeScript que `ng update` haya dejado con rango. Verificar con `grep '"@angular/' package.json` (versiones exactas) y `npm ci` limpio en un directorio temporal o con `npm ls`.
-- [ ] 2.5 Arreglar lo que rompan las migraciones o la 22 en código, specs y e2e sin tocar el comportamiento. Verificar con `npm run lint`, `npm run lint:tokens`, `npm run test:coverage`, `npm run build` (sin aviso de presupuesto), `npm run test:ssr` y `npx playwright test --grep-invert @dev` en verde.
-- [ ] 2.6 Registrar `npm audit` después de la migración junto a la línea base y compararlas en `design.md`. Verificar que críticas y altas no aumentan; las que queden se anotan con su causa.
-- [ ] 2.7 Cierre de la sección: un commit con la tabla de cambios de configuración completa y las cifras de paquete inicial y auditoría.
+- [x] 2.1 Con `git status` limpio, ejecutar `npx ng update @angular/core@22 @angular/cli@22` y registrar en el commit cada migración que reporte. Leer la guía oficial de actualización de la versión 22 y anotar en `design.md` lo que afecte al proyecto. Verificar con `npx ng version` (todos los `@angular/*` en 22) y que no queda ningún `@angular/*` en 21.
+- [x] 2.2 Fijar TypeScript en `6.0.3` (y `typescript-eslint` en 8.74.0 si la peer lo pide) y compilar. Corregir primero el código y relajar `tsconfig` solo si no hay alternativa, anotando cada cambio de configuración en la tabla de `design.md`. Verificar con `npx tsc -p tsconfig.app.json --noEmit` y `npx tsc -p tsconfig.spec.json --noEmit` sin errores.
+- [x] 2.3 Alinear el resto de herramientas: `@types/node` con Node 24, `karma` 6.4.4 y `jasmine-core` en la última versión compatible con `karma-jasmine` (comprobar las peers antes de subir de major). Verificar con `npm ls` sin `invalid` ni `ERESOLVE` y `npm test` en verde.
+- [x] 2.4 Volver a fijar sin `^` las versiones de `@angular/*` y TypeScript que `ng update` haya dejado con rango. Verificar con `grep '"@angular/' package.json` (versiones exactas) y `npm ci` limpio en un directorio temporal o con `npm ls`.
+- [x] 2.5 Arreglar lo que rompan las migraciones o la 22 en código, specs y e2e sin tocar el comportamiento. Verificar con `npm run lint`, `npm run lint:tokens`, `npm run test:coverage`, `npm run build` (sin aviso de presupuesto), `npm run test:ssr` y `npx playwright test --grep-invert @dev` en verde.
+- [x] 2.6 Registrar `npm audit` después de la migración junto a la línea base y compararlas en `design.md`. Verificar que críticas y altas no aumentan; las que queden se anotan con su causa.
+- [x] 2.7 Cierre de la sección: un commit con la tabla de cambios de configuración completa y las cifras de paquete inicial y auditoría.
 
 ## 3. Obsoletos, runtime declarado y guardia
 

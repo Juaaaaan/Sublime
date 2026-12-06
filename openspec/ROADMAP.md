@@ -206,7 +206,6 @@ Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, 
 | Clave (pendiente de revisión) | Quién |
 | --- | --- |
 | `returns.*`, `seo.returns.*`, `footer.links.returns`, `care.shipping.returns.*` (es y en), change 14 | `/envios-y-devoluciones`, la fila de devoluciones de `/cuidados` y `/carrito` y el pie. Redacción de máquina, incluidas las frases sobre desistimiento, devolución a la dirección de «Quién vende», plazo de aviso de daños y garantía legal |
-
 | `seo.imageAlt` (es y en) y `seo.care.title` («Cuidados y tiempos \| Sublime» / «Care & times \| Sublime»), change 16 | `seo.imageAlt` es el texto alternativo de la imagen social (`og:image:alt`), redactado mirando la foto, **sin revisar**. El título de care iguala el nombre de la sección; lo escribió una máquina |
 
 ### Change 16: pendientes

@@ -12,7 +12,7 @@
 
 - [x] 2.1 Pie: `routerLinkActive` + `ariaCurrentWhenActive="page"` en sus enlaces; tests del pie (activo y no activo) y comprobación e2e de `aria-current` en pie y cabecera.
 - [x] 2.2 Navbar: `aria-controls` solo con el menú desplegado (invertir el test de `navbar.spec.ts` que lo fijaba) y foco al botón al cerrar por la capa o por Atrás **solo si el foco estaba dentro del menú**; tests unitarios de los tres casos (foco dentro, foco en otro control, Esc) y e2e del foco tras cerrar.
-- [x] 2.3 `priority` en la foto de `/personaliza`; comprobar con `npm run build:dev` que desaparece NG02952.
+- [x] 2.3 `priority` en la foto de `/personaliza`; comprobar con `npm run build:dev` que desaparece NG02952. _Nota: `priority` cierra NG02955 (LCP); NG02952 persiste (foto 512x512 pintada a 457x572 con `object-cover`) y queda en «Change 16: pendientes» del ROADMAP._
 - [x] 2.4 Lint, tests y commit de la sección.
 
 ## 3. Paquete inicial ≤ 500 kB
@@ -33,4 +33,6 @@
 
 ## 5. Verificación final
 
-- [ ] 5.1 `npm run test:coverage` (≥ 80 % por fichero tocado), `npm run lint`, `npm run lint:tokens`, `npm run build`, `npm run test:ssr`, `npm run test:e2e` y `npm run test:e2e:hydration` (tras `build:dev`) en verde, con las cifras anotadas.
+- [x] 5.1 `npm run test:coverage` (≥ 80 % por fichero tocado), `npm run lint`, `npm run lint:tokens`, `npm run build`, `npm run test:ssr`, `npm run test:e2e` y `npm run test:e2e:hydration` (tras `build:dev`) en verde, con las cifras anotadas.
+
+_Verificación 5.1 (qa, 2.ª pasada, HEAD 85c12bf + tests 93063c5): 1364 tests unitarios, lint, lint:tokens, build sin aviso de presupuesto (paquete inicial 445,12 kB), test:ssr, 363 e2e y hidratación 5/5, todo en verde._

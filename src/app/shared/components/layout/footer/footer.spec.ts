@@ -76,8 +76,7 @@ describe('FooterComponent', () => {
     });
 
     it('should render the brand manifesto from the translations', () => {
-      // Texto real del nodo 3:292. `footer.tagline` era el provisional que se uso mientras
-      // el literal del manifiesto no estaba disponible en el repositorio.
+      // Texto real del nodo 3:292.
       expect(el().textContent).toContain('Celebración del arte botánico');
     });
   });

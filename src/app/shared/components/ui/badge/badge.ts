@@ -5,7 +5,6 @@ import { BadgeSize, BadgeVariant } from '../../../consts/components/badge/badge.
   selector: 'app-badge',
   imports: [],
   templateUrl: './badge.html',
-  styleUrl: './badge.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Badge {

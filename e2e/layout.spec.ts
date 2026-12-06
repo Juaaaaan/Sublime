@@ -524,6 +524,7 @@ const CHECKS_800: Check[] = [
   ),
   C('3 Elements', 'hueco cabecera / mosaico', 'app-category-tabs header + div', 'gapAbove', 32),
   C('3 Elements', 'mosaico: columnas desde md', 'app-category-tabs section > div', 'cols', 12),
+  C('3 Elements', 'tarjeta 1: titulo desde md', 'app-category-tabs a h3', 'fontSize', 32),
   C(
     '3 Elements',
     'tarjeta 1: ancho (7 col)',
@@ -540,13 +541,23 @@ const CHECKS_800: Check[] = [
     292.67,
     { tol: 0.1 },
   ),
+  // Entre `md` y `lg` la tarjeta lisa no se estira hasta la de foto: arranca a su altura y mide
+  // lo que mide su texto.
   C(
     '3 Elements',
-    'tarjeta 1: proporcion 16/10',
-    'app-category-tabs section > div > :nth-child(1)',
-    'ratio',
-    1.6,
-    { tol: 0.01 },
+    'tarjeta 2: alineada arriba con la 1',
+    'app-category-tabs section > div > :nth-child(2)',
+    'top',
+    0,
+    { rel: 'app-category-tabs section > div > :nth-child(1)' },
+  ),
+  C(
+    '3 Elements',
+    'tarjeta 2: sin hueco sobre el texto',
+    'app-category-tabs section > div > :nth-child(2) > span',
+    'top',
+    0,
+    { rel: 'app-category-tabs section > div > :nth-child(2)' },
   ),
   C('4 Latest', 'rejilla: 3 columnas desde md', 'app-featured-products article', 'cols', 3, {
     get: 'parentCols',
@@ -579,7 +590,8 @@ const CHECKS_800: Check[] = [
   C('5 Taller', 'hueco h2 / entradilla (space-y-2)', 'app-workshop header h2 + p', 'gapAbove', 8),
   C('5 Taller', 'entradilla: ancho 576 (max-w-lead-lg)', 'app-workshop header h2 + p', 'w', 576),
   C('5 Taller', 'hueco cabecera / galeria', 'app-workshop header + div', 'gapAbove', 48),
-  C('7 Garantias', 'rejilla: 3 columnas desde md', 'app-guarantees-band ul', 'cols', 3),
+  // Tres columnas desde `lg`: a 800 cada texto quedaba en unos 130px.
+  C('7 Garantias', 'rejilla: una columna hasta lg', 'app-guarantees-band ul', 'cols', 1),
 ];
 
 /** A 390px: por debajo de `md:` la cabecera de «Elements» se apila con 16px entre titulo y pildoras. */
@@ -593,6 +605,7 @@ const CHECKS_390: Check[] = [
     16,
   ),
   C('3 Elements', 'mosaico: una columna', 'app-category-tabs section > div', 'cols', 1),
+  C('3 Elements', 'tarjeta 1: titulo bajo md', 'app-category-tabs a h3', 'fontSize', 24),
   C('4 Latest', 'rejilla: una columna', 'app-featured-products article', 'cols', 1, {
     get: 'parentCols',
   }),
@@ -895,7 +908,7 @@ const CHECKS_TOTES: Check[] = [
 
 const CHECKS_TOTES_390: Check[] = [
   C('rejilla', 'una columna', TOTE_GRID, 'cols', 1),
-  C('main', 'relleno lateral 32 (px-margin-safe por debajo de md)', TOTE_ROOT, 'paddingLeft', 32),
+  C('main', 'relleno lateral 16 (px-sm por debajo de md)', TOTE_ROOT, 'paddingLeft', 16),
   C('cabecera', 'relleno vertical 64 (py-16 por debajo de md)', TOTE_HEAD, 'paddingTop', 64),
   C('seccion', 'h2: variante movil de 28', 'app-tote-bags h2', 'fontSize', 28),
 ];
@@ -951,8 +964,9 @@ test('/tote-bags at 390px has no horizontal overflow', async ({ page }) => {
  * Hallazgo de QA del change `tote-bags-page` (tarea 4.4), ya corregido: con el septimo enlace
  * («Tote bags») la cabecera de **1280px en español** dejaba de caber en una linea: la marca
  * pasaba a dos lineas, «Cuidados y tiempos» y «Tote bags» se partian y «Contacto» quedaba pegado
- * al selector de idioma. Con la marca en 18px y `xl:gap-4.5` (18px) todo cabe, y desde `xl`
- * marca y enlaces son `nowrap`.
+ * al selector de idioma. Con la marca en 18px y `gap-4.5` (18px) todo cabe, y marca y enlaces son
+ * `nowrap`. Desde el change `mobile-responsive-pass` los enlaces van a 12px con `tracking-label`, y
+ * la barra solo existe desde `xl`.
  */
 for (const lang of ['es', 'en'] as const) {
   test(`the header at 1280px keeps the brand and every link on one line, clear of the language switch (${lang})`, async ({
@@ -982,7 +996,9 @@ for (const lang of ['es', 'en'] as const) {
       );
       const last = links[links.length - 1].getBoundingClientRect();
       const firstButton = bar.querySelector('button')!.getBoundingClientRect();
+      const fonts = Array.from(new Set(links.map((a) => getComputedStyle(a).fontSize)));
       return {
+        fonts,
         brandLines: lines(brand),
         links: links.length,
         wrapped: links.filter((a) => lines(a) > 1).map((a) => a.textContent!.trim()),
@@ -990,6 +1006,7 @@ for (const lang of ['es', 'en'] as const) {
       };
     });
     expect(header.links, 'no se midieron los siete enlaces').toBe(7);
+    expect(header.fonts, 'la barra va a 12px').toEqual(['12px']);
     expect(header.brandLines, 'el nombre de la marca ocupa mas de una linea').toBe(1);
     expect(header.wrapped, 'enlaces partidos en dos lineas').toEqual([]);
     expect(header.gapToSwitch, 'Contacto pegado al selector de idioma').toBeGreaterThanOrEqual(16);

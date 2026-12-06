@@ -180,6 +180,12 @@ describe('ButtonComponent', () => {
       expect(classes).toContain('py-md');
     });
 
+    it('should be narrow below md and lg from there for narrow-to-lg', () => {
+      fixture.componentRef.setInput('size', 'narrow-to-lg');
+      const classes = component.classes().split(' ');
+      expect(classes).toEqual(jasmine.arrayContaining(['px-sm', 'py-cta-y', 'md:px-lg', 'md:py-md']));
+    });
+
     it('should reflect a size change in the rendered markup', async () => {
       fixture.componentRef.setInput('size', 'lg');
       await fixture.whenStable();

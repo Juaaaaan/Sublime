@@ -77,9 +77,12 @@ const WHITE = [255, 255, 255];
  * movil. Tambien rodea el fallo intermitente de la suite completa, en el que un elemento
  * desanclado devuelve los valores por defecto del navegador con las clases intactas.
  */
-async function renderAtDesktop(html: string): Promise<{ doc: Document; dispose: () => void }> {
+async function renderAtDesktop(
+  html: string,
+  width = 1280,
+): Promise<{ doc: Document; dispose: () => void }> {
   const frame = document.createElement('iframe');
-  frame.style.cssText = 'width:1280px;height:1400px;border:0;position:absolute;left:-9999px';
+  frame.style.cssText = `width:${width}px;height:1400px;border:0;position:absolute;left:-9999px`;
   document.body.appendChild(frame);
 
   const doc = frame.contentDocument!;
@@ -170,17 +173,27 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
 
   // ─────────────── Tarea 4.1: medidas de la tabla «3.» del frame WEB ───────────────
   describe('layout against the WEB frame', () => {
-    it('should wrap the section at 1200px with the safe margin and 64px of air', () => {
+    it('should wrap the section at 1200px with the safe margin and 64px of air', async () => {
       const styles = getComputedStyle(section());
 
       expect(styles.maxWidth).toBe('1200px');
-      expect(styles.paddingLeft).toBe('32px');
-      expect(styles.paddingRight).toBe('32px');
+      // 16px por debajo de `md` (Karma mide 756px) y el margen seguro de 32px desde ahi.
+      expect(styles.paddingLeft).toBe('16px');
+      expect(styles.paddingRight).toBe('16px');
       expect(styles.paddingTop).toBe('64px');
       expect(styles.paddingBottom).toBe('64px');
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.defaultView!.getComputedStyle(doc.querySelector('section')!);
+        expect(wide.paddingLeft).toBe('32px');
+        expect(wide.paddingRight).toBe('32px');
+      } finally {
+        dispose();
+      }
     });
 
-    it('should head the section with a 12px eyebrow and a 32px title 4px below', () => {
+    it('should head the section with a 12px eyebrow and a title of 28px, 32px from md', async () => {
       const eyebrowStyles = getComputedStyle(eyebrow());
       expect(eyebrowStyles.fontSize).toBe('12px');
       expect(eyebrowStyles.fontWeight).toBe('700');
@@ -189,9 +202,17 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
 
       expect(el().querySelectorAll('h2').length).toBe(1);
       const headingStyles = getComputedStyle(heading());
-      // `headline-lg` del frame: 32px, no los 48px del titular del hero.
-      expect(headingStyles.fontSize).toBe('32px');
+      // `headline-lg-mobile` (28px) por debajo de `md`; `headline-lg` del frame (32px) desde ahi.
+      expect(headingStyles.fontSize).toBe('28px');
       expect(headingStyles.marginTop).toBe('4px');
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.defaultView!.getComputedStyle(doc.querySelector('h2')!);
+        expect(wide.fontSize).toBe('32px');
+      } finally {
+        dispose();
+      }
     });
 
     it('should lay the mosaic out as 7 and 5 columns of 12 on a desktop viewport', async () => {
@@ -224,7 +245,7 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       expect(second.top).toBeGreaterThanOrEqual(first.bottom);
     });
 
-    it('should shape both cards in 16/10 with an 8px radius, with a photo only on the first', () => {
+    it('should shape both cards in at least 16/10 with an 8px radius, with a photo only on the first', async () => {
       // Sin esto, el bucle de abajo pasaria en vacio si las tarjetas desaparecieran.
       expect(cards().length).toBe(2);
       const images = Array.from(el().querySelectorAll('img')) as HTMLImageElement[];
@@ -239,9 +260,70 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
 
       for (const card of cards()) {
         const box = card.getBoundingClientRect();
-        expect(box.width / box.height).toBeCloseTo(16 / 10, 2);
+        // Por debajo de `lg` la tarjeta crece: la lisa con su texto, la de foto con foto y texto.
+        expect(box.width / box.height).toBeLessThanOrEqual(16 / 10 + 0.01);
+        expect(card.lastElementChild!.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+          box.top - 0.5,
+        );
         expect(getComputedStyle(card).borderRadius).toBe('8px');
-        expect(getComputedStyle(card).overflow).toBe('hidden');
+        expect(getComputedStyle(card).overflow).toBe('clip');
+      }
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        for (const card of Array.from(doc.querySelectorAll('section > div > *'))) {
+          const box = card.getBoundingClientRect();
+          expect(box.width / box.height).toBeCloseTo(16 / 10, 2);
+        }
+      } finally {
+        dispose();
+      }
+    });
+
+    it('should let the tote bags card be only as tall as its text between md and lg', async () => {
+      for (const width of [768, 900, 1023]) {
+        const { doc, dispose } = await renderAtDesktop(el().innerHTML, width);
+        try {
+          const [photo, plain] = Array.from(doc.querySelectorAll('section > div > *'));
+          const photoBox = photo.getBoundingClientRect();
+          const plainBox = plain.getBoundingClientRect();
+          const text = plain.lastElementChild!.getBoundingClientRect();
+
+          // Comparten fila y arrancan a la misma altura, pero la lisa no se estira.
+          expect(plainBox.left).toBeGreaterThan(photoBox.right);
+          expect(plainBox.top).toBeCloseTo(photoBox.top, 0);
+          expect(plainBox.height).withContext(`${width}px`).toBeCloseTo(text.height, 0);
+          expect(plainBox.height).toBeLessThan(photoBox.height);
+        } finally {
+          dispose();
+        }
+      }
+    });
+
+    it('should put the photo clean above its text below lg, and fill the card with it from lg', async () => {
+      const card = cards()[0];
+      const media = () => card.querySelector('img')!.parentElement as HTMLElement;
+      const photo = media().getBoundingClientRect();
+
+      expect(window.innerWidth).toBeLessThan(LG);
+      expect(photo.width / photo.height).toBeCloseTo(4 / 3, 2);
+      expect(photo.top).toBeCloseTo(card.getBoundingClientRect().top, 0);
+      expect(card.lastElementChild!.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        photo.bottom - 0.5,
+      );
+      // Ni velo ni fundido sobre la foto.
+      const overlays = Array.from(card.querySelectorAll<HTMLElement>('[aria-hidden="true"]'));
+      expect(overlays.filter((o) => getComputedStyle(o).display !== 'none')).toEqual([]);
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const wide = doc.querySelector('section > div > a') as HTMLElement;
+        const box = wide.getBoundingClientRect();
+        const full = wide.querySelector('img')!.parentElement!.getBoundingClientRect();
+        expect(full.width).toBeCloseTo(box.width, 0);
+        expect(full.height).toBeCloseTo(box.height, 0);
+      } finally {
+        dispose();
       }
     });
 
@@ -346,12 +428,23 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       }
     });
 
-    it('should keep the heading of each card in the heading tree', () => {
+    it('should keep each card heading in the tree, 24px and under the title below md, 32px from md', async () => {
       expect(cards().length).toBe(2);
       for (const card of cards()) {
         const title = card.querySelector('h3');
         expect(title).toBeTruthy();
-        expect(getComputedStyle(title as HTMLElement).fontSize).toBe('32px');
+        const size = parseFloat(getComputedStyle(title as HTMLElement).fontSize);
+        expect(size).toBe(24);
+        expect(size).toBeLessThan(parseFloat(getComputedStyle(heading()).fontSize));
+      }
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        for (const title of Array.from(doc.querySelectorAll('h3'))) {
+          expect(doc.defaultView!.getComputedStyle(title).fontSize).toBe('32px');
+        }
+      } finally {
+        dispose();
       }
     });
   });
@@ -364,24 +457,41 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
      * en 75% solo en el borde inferior; aqui se exige que el bloque de texto quepa entero
      * en la mitad donde el velo no baja del 75%.
      */
-    it('should keep the veil at 75% or more wherever the text sits', () => {
+    it('should keep the veil at 75% or more wherever the text sits', async () => {
       // El velo solo existe donde hay foto: la tarjeta lisa no lo necesita.
       const photoCards = cards().filter((card) => card.querySelector('img'));
       expect(photoCards.length).toBe(1);
-      for (const card of photoCards) {
-        const veil = card.querySelector('[aria-hidden="true"]') as HTMLElement;
-        const alphas = stopAlphas(getComputedStyle(veil).backgroundImage);
+      const card = photoCards[0];
+      const veil = () => card.querySelector(':scope > span[aria-hidden="true"]') as HTMLElement;
+      const text = card.lastElementChild as HTMLElement;
+
+      // Por debajo de `lg` (Karma mide 756px) el velo de la tarjeta se retira y el texto sale
+      // de la foto, sobre Deep Moss liso.
+      expect(window.innerWidth).toBeLessThan(LG);
+      expect(getComputedStyle(veil()).display).toBe('none');
+      const solid = channels(getComputedStyle(text).backgroundColor);
+      expect(solid.slice(0, 3)).toEqual([44, 53, 40]);
+      expect(solid[3] ?? 1).toBe(1);
+
+      const { doc, dispose } = await renderAtDesktop(el().innerHTML);
+      try {
+        const view = doc.defaultView!;
+        const wide = doc.querySelector('section > div > a') as HTMLElement;
+        const wideVeil = wide.querySelector(':scope > span[aria-hidden="true"]') as HTMLElement;
+        const alphas = stopAlphas(view.getComputedStyle(wideVeil).backgroundImage);
 
         // Tres paradas: `from`, `via` y el `to-transparent` del final.
         expect(alphas.length).toBeGreaterThanOrEqual(3);
         // `from` al 90% y `via` al 75%: el minimo visible del degradado es el `via`.
         expect(Math.min(...alphas.filter((alpha) => alpha > 0))).toBeGreaterThanOrEqual(0.75);
 
-        const cardBox = card.getBoundingClientRect();
-        const textBox = (card.lastElementChild as HTMLElement).getBoundingClientRect();
-        const topOfText = (cardBox.bottom - textBox.top) / cardBox.height;
-        // El `via` esta al 50% de la altura: por debajo, el velo solo sube.
-        expect(topOfText).toBeLessThanOrEqual(0.5);
+        const cardBox = wide.getBoundingClientRect();
+        const textBox = wide.lastElementChild!.getBoundingClientRect();
+        // El `via` esta al 50% de la altura: por debajo, el velo solo sube. En el iframe el
+        // texto, con 32px de relleno, empieza como muy arriba en esa mitad.
+        expect((cardBox.bottom - textBox.top) / cardBox.height).toBeLessThanOrEqual(0.5);
+      } finally {
+        dispose();
       }
     });
 
@@ -401,7 +511,9 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       for (const card of cards()) {
         // Con foto, el peor caso es el velo sobre blanco; sin ella, el fondo es Deep Moss liso.
         const worstBackground = card.querySelector('img') ? worstOverPhoto : moss.slice(0, 3);
-        const texts = Array.from(card.lastElementChild!.querySelectorAll('*')) as HTMLElement[];
+        const texts = Array.from(
+          card.lastElementChild!.querySelectorAll(':not([aria-hidden="true"])'),
+        ) as HTMLElement[];
         // Antecabeza, titulo y descripcion, mas el rotulo del enlace si la tarjeta enlaza.
         expect(texts.length).toBeGreaterThanOrEqual(3);
 

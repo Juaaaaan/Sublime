@@ -118,9 +118,8 @@ for (const width of WIDTHS) {
 }
 
 /**
- * Hallazgo: con el septimo enlace la cabecera se parte entre ~768 y ~1150px (la marca pasa a 2-3
- * lineas y los enlaces a 2). A 1280 y 1440 cabe. Con 6 enlaces ya cabia desde 1024; es un
- * efecto de anadir «Talleres» (O-7) que esta spec NO arregla: la cabecera es del change 15.
+ * La barra de escritorio se partia entre ~768 y ~1150px; desde el change `mobile-responsive-pass`
+ * solo existe desde 1280px (los anchos menores se miden en `header.spec.ts`).
  */
 test('the header does not wrap or overflow at 1280 and 1440 with the Talleres link', async ({ page }) => {
   await stubVercelInsights(page);
@@ -139,11 +138,15 @@ test('the header does not wrap or overflow at 1280 and 1440 with the Talleres li
         navRight: Math.round(nav.right),
         actionsLeft: Math.round(nextRight.left),
         linkHeights: links.map((l) => Math.round(l.getBoundingClientRect().height)),
+        linkCount: links.length,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       };
     });
     console.log(`Cabecera a ${width}px: ${JSON.stringify(r)}`);
     expect(r.overflow).toBeLessThanOrEqual(0);
+    expect(r.linkCount, 'la barra se queda en siete enlaces').toBe(7);
+    // 12px de caja mas 1px de relleno: una sola linea.
+    expect(Math.max(...r.linkHeights), 'un enlace se parte en dos lineas').toBeLessThanOrEqual(13);
     expect(r.navRight, 'enlaces solapan las acciones').toBeLessThanOrEqual(r.actionsLeft);
     expect(r.navLeft, 'la marca solapa los enlaces').toBeGreaterThanOrEqual(r.brandRight);
   }

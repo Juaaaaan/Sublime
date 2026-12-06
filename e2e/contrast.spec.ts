@@ -274,18 +274,10 @@ async function measure(page: Page, root = '#rc-home'): Promise<Omit<Row, 'viewpo
 }
 
 test.describe('home contrast, computed with the SC 1.4.3 formula', () => {
-  for (const width of [1280, 390]) {
+  for (const width of [1280, 768, 390, 320]) {
     test(`every text, control border and icon of the home passes at ${width}px`, async ({
       page,
     }) => {
-      // A 390px la tarjeta del mosaico mide 204px de alto y su texto, con 32px de padding, no
-      // cabe en la mitad inferior donde el velo vale 75% o mas: el rotulo y el titulo caen en
-      // el tramo del degradado casi transparente y el contraste baja a 1,4:1 y 1,7:1. Es un
-      // hallazgo de la revision movil (change 15), que `design.md` no define. Se marca como
-      // fallo esperado: si alguien lo arregla, este caso pasa a rojo y avisa de que hay que
-      // quitar la marca. Quitarla ahora esconderia el fallo; arreglarlo aqui es una decision
-      // de diseno que no es de este change.
-      test.fail(width === 390, 'mosaic card text overflows the veil on mobile (change 15)');
       await page.route('**/rest/v1/products*', (route) =>
         route.fulfill({
           status: 200,

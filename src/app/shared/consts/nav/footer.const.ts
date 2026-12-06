@@ -8,8 +8,8 @@ import { NavLink } from '../../models/nav/nav.model';
  * que no la tenga seria mandar a la portada por el comodin de `app.routes.ts`. Del nodo
  * entran todas las secciones con pagina: `/personaliza` y `/tote-bags` (changes
  * `customize-piece` y `tote-bags-page`) tras `stock`, y `/joyeria` (change `jewelry-page`) al
- * final, **solo en el pie** hasta que el change 15 revise la cabecera (D-1). La politica de envios
- * y devoluciones (change `policy-returns-page`) tambien vive solo aqui.
+ * final; joyeria y talleres estan tambien en el menu desplegable, no en la barra. La politica de
+ * envios y devoluciones (change `policy-returns-page`) vive solo aqui.
  */
 export const LINKS_FOOTER: NavLink[] = [
   { labelKey: 'footer.links.collections', route: '/colecciones' },

@@ -4,10 +4,12 @@
     "studioTagline": "Joyería artesanal en resina",
     "home": "Inicio",
     "collections": "Colecciones",
-    "care": "Cuidados y Tiempos",
+    "care": "Cuidados y tiempos",
     "stock": "Stock",
     "customize": "Personaliza",
     "totes": "Tote bags",
+    "jewelry": "Joyería",
+    "workshops": "Talleres",
     "contact": "Contacto",
     "cart": {
       "empty": "Cesta de la compra",
@@ -683,7 +685,7 @@
     "links": {
       "collections": "Colecciones",
       "workshops": "Talleres",
-      "care": "Cuidados y envíos",
+      "care": "Cuidados y tiempos",
       "stock": "Stock",
       "customize": "Personaliza",
       "totes": "Tote bags",

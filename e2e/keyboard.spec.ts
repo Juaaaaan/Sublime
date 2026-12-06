@@ -58,7 +58,7 @@ test('below the desktop width the pages are reached with Tab through the menu', 
 }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
   await page.goto('/', { waitUntil: 'networkidle' });
-  const control = page.locator('app-navbar button[aria-controls]');
+  const control = page.locator('app-navbar button[aria-expanded]');
 
   for (let i = 0; i < 10; i++) {
     await page.keyboard.press('Tab');

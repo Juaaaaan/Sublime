@@ -1,4 +1,6 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+@source "../src";
+@source "../public";
 
 @theme {
   /* ── Colors (Material Design 3 tonal palette — "Sublime Craft Art", Botanical Minimalism) ── */

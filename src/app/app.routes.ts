@@ -72,7 +72,7 @@ export const routes: Routes = [
       {
         path: 'carrito',
         pathMatch: 'full',
-        data: { seo: 'cart' },
+        data: { seo: 'cart', noindex: true },
         loadComponent: () => import('./features/cart/cart').then((m) => m.Cart),
       },
 

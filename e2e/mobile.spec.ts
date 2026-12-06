@@ -202,7 +202,7 @@ for (const width of [320, 390, 768, 1024, 1279]) {
 
   test(`menu links are 44px targets at ${width}px`, async ({ page }) => {
     await open(page, width);
-    await page.locator('app-navbar button[aria-controls]').click();
+    await page.locator('app-navbar button[aria-expanded]').click();
     const anchors = page.locator('#navbar-mobile-menu nav a');
     // El menu se pinta despues del clic: `evaluateAll` no espera y podia medir cero enlaces.
     await expect(anchors).toHaveCount(9);
@@ -295,7 +295,7 @@ for (const width of [320, 390, 768, 1024]) {
 for (const width of [320, 390, 768, 1024]) {
   test(`the language chips give 44px at ${width}px`, async ({ page }) => {
     await open(page, width);
-    if (width < 640) await page.locator('app-navbar button[aria-controls]').click();
+    if (width < 640) await page.locator('app-navbar button[aria-expanded]').click();
     const chips = page.locator('app-navbar app-language-switcher:visible button');
     await expect(chips).toHaveCount(2);
 

@@ -619,3 +619,8 @@ test.describe('/cuidados: la medicion muerde', () => {
     expect(after.scroll).toBeGreaterThan(after.client);
   });
 });
+
+test('/cuidados titles the document after its section, in both languages', async ({ page }) => {
+  await page.goto('/cuidados', { waitUntil: 'networkidle' });
+  await expect(page).toHaveTitle(/^(Cuidados y tiempos|Care & times) \| Sublime$/);
+});

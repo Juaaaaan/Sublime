@@ -7,9 +7,7 @@ import { ROUTES } from './routes';
  *
  * Antes hay que **recorrer la pagina**: `NgOptimizedImage` pone `loading="lazy"` a todas las
  * imagenes que no son `priority`, asi que una captura directa deja en blanco las fotos que
- * estan por debajo del pliegue. (Antes tambien lo hacia `ScrollRevealDirective`, que dejaba
- * el contenido a opacidad 0 hasta entrar en pantalla; ya no tiene consumidores en la
- * portada, pero el recorrido sigue haciendo falta por las fotos.)
+ * estan por debajo del pliegue.
  *
  * La portada se captura ademas a 390px, el ancho de movil con el que se revisa.
  */

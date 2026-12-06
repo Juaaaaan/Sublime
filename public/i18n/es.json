@@ -670,7 +670,6 @@
     }
   },
   "footer": {
-    "tagline": "Hecho a mano con intención.",
     "rights": "Todos los derechos reservados.",
     "manifesto": "Celebración del arte botánico y los procesos artesanales lentos. Piezas elaboradas cuidadosamente a mano con texturas orgánicas, metales nobles y textiles naturales que honran la serenidad y la belleza atemporal.",
     "studio": "Estudio & Taller · Piezas únicas",
@@ -843,6 +842,7 @@
     }
   },
   "seo": {
+    "imageAlt": "Colgante redondo dorado con una margarita seca en resina, sobre tela de lino clara con un rayo de luz.",
     "returns": {
       "title": "Envíos y devoluciones | Sublime",
       "description": "Envíos, derecho de desistimiento de 14 días, daños en el transporte y garantía legal en tus pedidos a Sublime."
@@ -860,7 +860,7 @@
       "description": "Descubre las colecciones de joyas de Sublime, hechas a mano en resina."
     },
     "care": {
-      "title": "Cuidados y envíos | Sublime",
+      "title": "Cuidados y tiempos | Sublime",
       "description": "Cómo cuidar tus joyas de resina y acero inoxidable, y tiempos de fabricación y envío."
     },
     "stock": {

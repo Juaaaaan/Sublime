@@ -4,19 +4,23 @@ import {
   Component,
   effect,
   inject,
+  linkedSignal,
   model,
   PLATFORM_ID,
   signal,
+  untracked,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CartService } from '../../../core/services/cart/cart.service';
 import { LangDetectorService } from '../../../core/services/transloco/lang-detector.service';
-import { slideDrawer } from '../../animations/slide-drawer.animation';
 import { formatEuro, roundToCents } from '../../consts/shipping/shipping.const';
 import { CartItem } from '../../models/cart/cart.model';
 import { ButtonLinkDirective } from '../ui/button/button-link';
 import { ModalDialog } from './modal-dialog';
+
+/** Duracion de la transicion de `duration-300`, mas un margen para que acabe antes de desmontar. */
+const SLIDE_MS = 320;
 
 /**
  * Panel lateral: resumen de la cesta. La entrega y el pedido viven en `/carrito`.
@@ -30,7 +34,6 @@ import { ModalDialog } from './modal-dialog';
   templateUrl: './cart-drawer.html',
   styleUrl: './cart-drawer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [slideDrawer],
 })
 export class CartDrawerComponent {
   private readonly platformId = inject(PLATFORM_ID);
@@ -50,15 +53,42 @@ export class CartDrawerComponent {
     isPlatformBrowser(this.platformId) &&
     this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches === true;
 
-  private readonly scrollLock = isPlatformBrowser(this.platformId)
-    ? effect(() => {
-        this.document.body.style.overflow = this.isOpen() ? 'hidden' : '';
+  /**
+   * El panel sigue montado mientras sale deslizandose: `isOpen` pasa a falso al cerrar, y
+   * `mounted` espera lo que dura la transicion (o nada, con movimiento reducido).
+   */
+  protected readonly mounted = linkedSignal<boolean, boolean>({
+    source: this.isOpen,
+    computation: (open, previous) => open || (previous?.value ?? false),
+  });
+
+  private lastDialog: HTMLDialogElement | null = null;
+
+  private readonly lifecycle = isPlatformBrowser(this.platformId)
+    ? effect((onCleanup) => {
+        const open = this.isOpen();
+        this.document.body.style.overflow = open ? 'hidden' : '';
+        if (open) {
+          // Reabrir durante la salida: el dialogo sigue montado pero ya cerrado.
+          const dialog = untracked(() => this.lastDialog);
+          if (dialog && !dialog.open) dialog.showModal();
+        } else if (untracked(() => this.mounted())) {
+          const timer = setTimeout(
+            () => {
+              this.lastDialog = null;
+              this.mounted.set(false);
+            },
+            this.reducedMotion ? 0 : SLIDE_MS,
+          );
+          onCleanup(() => clearTimeout(timer));
+        }
       })
     : null;
 
   close(dialog: HTMLDialogElement): void {
     // Cerrar antes de quitarlo del DOM es lo que devuelve el foco a quien lo abrio.
     dialog.close();
+    this.lastDialog = dialog;
     this.announcement.set(null);
     this.isOpen.set(false);
   }

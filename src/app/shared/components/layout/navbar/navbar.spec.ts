@@ -78,7 +78,7 @@ describe('NavbarComponent', () => {
   const navLinks = (): HTMLAnchorElement[] =>
     anchors().filter((a) => a.querySelector('span') === null);
   const hamburger = (): HTMLButtonElement =>
-    el().querySelector<HTMLButtonElement>('button[aria-controls]')!;
+    el().querySelector<HTMLButtonElement>('button[aria-expanded]')!;
   const panel = (): HTMLElement | null =>
     el().querySelector<HTMLElement>(`#${component.menuPanelId}`);
   const openMenu = async (): Promise<void> => {
@@ -350,6 +350,25 @@ describe('NavbarComponent', () => {
     expect(stockLink.className).toContain('underline');
   });
 
+  // `text-deep-moss` iba antes de `text-on-surface-variant` en la hoja generada y perdia: el
+  // color del enlace activo era el del inactivo. Solo el subrayado distingue la pagina actual.
+  it('should distinguish the active link by underline only, in the bar and in the mobile menu', async () => {
+    await router.navigateByUrl('/stock');
+    await settle();
+    component.toggleMenu();
+    await settle();
+
+    const links = Array.from(
+      fixture.nativeElement.querySelectorAll('a[aria-current="page"]'),
+    ) as HTMLAnchorElement[];
+    const hrefs = links.map((a) => a.getAttribute('href'));
+    expect(hrefs.length).toBeGreaterThanOrEqual(2);
+    for (const a of links) {
+      expect(a.classList).toContain('underline');
+      expect(a.classList).not.toContain('text-deep-moss');
+    }
+  });
+
   // Requirement: The tote bags page exists and is reachable
   // Scenario: Entering from the navigation
   it('should link /tote-bags, translated, and mark it as the current page there', async () => {
@@ -485,7 +504,8 @@ describe('NavbarComponent', () => {
   // Scenario: Menu state is exposed
   it('should expose the state of the menu control and the region it controls', async () => {
     expect(hamburger().getAttribute('aria-expanded')).toBe('false');
-    expect(hamburger().getAttribute('aria-controls')).toBe(component.menuPanelId);
+    // Cerrado el panel no esta en el DOM: apuntar a un id inexistente es una referencia rota.
+    expect(hamburger().hasAttribute('aria-controls')).toBeFalse();
 
     component.toggleMenu();
     await settle();
@@ -834,6 +854,89 @@ describe('NavbarComponent', () => {
 
       expect(panel()).toBeNull();
       expect(document.activeElement).toBe(hamburger());
+    });
+
+    describe('focus when the menu closes by the layer or by Back', () => {
+      it('should give the focus to its control when it was inside the menu (Back)', async () => {
+        await openMenu();
+        panel()!.querySelector<HTMLAnchorElement>('a')!.focus();
+
+        await router.navigateByUrl('/joyeria');
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(hamburger());
+      });
+
+      it('should give the focus to its control when the layer is pressed with focus inside', async () => {
+        await openMenu();
+        panel()!.querySelector<HTMLAnchorElement>('a')!.focus();
+
+        el().querySelector<HTMLElement>('[data-testid="menu-backdrop"]')!.click();
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(hamburger());
+      });
+
+      it('should keep the focus where it was on mousedown of the layer, so the click can return it', async () => {
+        await openMenu();
+        const link = panel()!.querySelector<HTMLAnchorElement>('a')!;
+        link.focus();
+        const layer = el().querySelector<HTMLElement>('[data-testid="menu-backdrop"]')!;
+
+        layer.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        const down = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
+        layer.dispatchEvent(down);
+        expect(down.defaultPrevented).toBeTrue();
+        expect(document.activeElement).toBe(link);
+
+        layer.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(hamburger());
+      });
+
+      it('should give the focus to its control when pressing outside with focus inside', async () => {
+        await openMenu();
+        panel()!.querySelector<HTMLAnchorElement>('a')!.focus();
+
+        outside.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(hamburger());
+      });
+
+      it('should not take the focus from another control the visitor went to', async () => {
+        await openMenu();
+        outside.focus();
+
+        outside.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        await settle();
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(outside);
+
+        await openMenu();
+        outside.focus();
+        await router.navigateByUrl('/joyeria');
+        await settle();
+        expect(document.activeElement).toBe(outside);
+      });
+
+      it('should not restore the focus when it leaves the header by itself', async () => {
+        await openMenu();
+        const link = panel()!.querySelector<HTMLAnchorElement>('a')!;
+        link.focus();
+        outside.focus();
+
+        link.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: outside }));
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(outside);
+      });
     });
 
     it('should close before asking for the cart', async () => {

@@ -24,14 +24,17 @@
   `pointerdown`: si se retirase al apoyar el dedo, el `click` caeria sobre el contenido. Va antes
   de la cabecera y en su mismo plano (`z-50`), de modo que la cabecera queda encima y sigue
   operable, y por delante de las barras fijas de abajo (`z-40`). Fuera de `<header>` porque su
-  `backdrop-filter` la encerraria. `touch-none`: arrastrar sobre ella no desplaza la pagina.
+  `backdrop-filter` la encerraria. `touch-none`: arrastrar sobre ella no desplaza la pagina. `mousedown` se cancela: pulsar un
+  elemento no enfocable manda el foco al `<body>` antes del `click`, y el cierre ya no sabria que
+  estaba dentro.
 -->
 @if (menuOpen()) {
   <div
     data-testid="menu-backdrop"
     class="xl:hidden fixed inset-0 z-50 touch-none bg-on-surface/30 transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none"
     aria-hidden="true"
-    (click)="closeMenu()"
+    (mousedown)="$event.preventDefault()"
+    (click)="closeMenu(hasFocusInside())"
   ></div>
 }
 
@@ -97,7 +100,7 @@
       @for (link of links; track link.route) {
         <a
           [routerLink]="link.route"
-          routerLinkActive="text-deep-moss underline underline-offset-4"
+          routerLinkActive="underline underline-offset-4"
           [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
           ariaCurrentWhenActive="page"
           class="xl:whitespace-nowrap text-label-sm font-extrabold tracking-label uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -167,7 +170,7 @@
         class="xl:hidden inline-flex min-h-11 min-w-11 items-center justify-center text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         [attr.aria-label]="menuLabelKey() | transloco"
         [attr.aria-expanded]="menuOpen()"
-        [attr.aria-controls]="menuPanelId"
+        [attr.aria-controls]="menuOpen() ? menuPanelId : null"
         (click)="toggleMenu()"
       >
         @if (menuOpen()) {
@@ -217,7 +220,7 @@
         @for (link of menuLinks; track link.route) {
           <a
             [routerLink]="link.route"
-            routerLinkActive="text-deep-moss underline underline-offset-4"
+            routerLinkActive="underline underline-offset-4"
             [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
             ariaCurrentWhenActive="page"
             class="flex min-h-11 items-center text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

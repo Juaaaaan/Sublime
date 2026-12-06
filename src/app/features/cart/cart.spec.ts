@@ -122,7 +122,7 @@ describe('Cart page', () => {
     it('should be a lazy child route with its own title key', async () => {
       const route = routes[0].children!.find((r) => r.path === 'carrito')!;
 
-      expect(route.data).toEqual({ seo: 'cart' });
+      expect(route.data).toEqual({ seo: 'cart', noindex: true });
       expect(route.component).toBeUndefined();
       expect(await route.loadComponent!()).toBe(Cart);
     });

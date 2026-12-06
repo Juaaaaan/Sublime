@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { Router, provideRouter } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { TRANSLOCO_CONST_CONFIG } from '../../consts/translations/transloco.const';
@@ -61,7 +60,7 @@ describe('CartDrawerComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [CartDrawerComponent, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
-      providers: [provideZonelessChangeDetection(), provideNoopAnimations(), provideRouter([])],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CartDrawerComponent);
@@ -296,22 +295,120 @@ describe('CartDrawerComponent', () => {
     });
   });
 
-  describe('reduced motion', () => {
-    for (const reduce of [true, false]) {
-      it(`should ${reduce ? 'disable' : 'keep'} the slide`, async () => {
-        const real = window.matchMedia.bind(window);
-        spyOn(window, 'matchMedia').and.callFake((query: string) =>
-          query.includes('reduced-motion') ? ({ matches: reduce } as MediaQueryList) : real(query),
-        );
-        const other = TestBed.createComponent(CartDrawerComponent);
-        other.componentRef.setInput('isOpen', true);
-        other.detectChanges();
-        await other.whenStable();
+  describe('slide', () => {
+    const classes = () => Array.from(dialog()!.classList);
 
-        const wrapper = (other.nativeElement as HTMLElement).firstElementChild!;
-        expect(wrapper.classList.contains('ng-animate-disabled')).toBe(reduce);
-        other.destroy();
-      });
+    function stubReducedMotion(reduce: boolean): void {
+      const real = window.matchMedia.bind(window);
+      spyOn(window, 'matchMedia').and.callFake((query: string) =>
+        query.includes('reduced-motion') ? ({ matches: reduce } as MediaQueryList) : real(query),
+      );
     }
+
+    async function openFresh(reduce: boolean) {
+      stubReducedMotion(reduce);
+      const other = TestBed.createComponent(CartDrawerComponent);
+      other.componentRef.setInput('isOpen', true);
+      other.detectChanges();
+      await other.whenStable();
+      return other;
+    }
+
+    it('should slide in from the right with CSS and no animation module', async () => {
+      await open();
+
+      expect(classes()).toContain('translate-x-0');
+      expect(classes()).not.toContain('translate-x-full');
+      expect(classes()).toContain('transition-transform');
+      expect(classes()).toContain('duration-300');
+      expect(classes()).toContain('starting:translate-x-full');
+    });
+
+    it('should let a reduced-motion preference skip the transition', async () => {
+      await open();
+
+      expect(classes()).toContain('motion-reduce:transition-none');
+    });
+
+    it('should slide out and stay mounted until the exit has finished', async () => {
+      jasmine.clock().install();
+      try {
+        await open();
+        component.close(dialog()!);
+        await settle();
+
+        expect(dialog()).not.toBeNull();
+        expect(classes()).toContain('translate-x-full');
+        expect(classes()).not.toContain('translate-x-0');
+
+        jasmine.clock().tick(319);
+        await settle();
+        expect(dialog()).not.toBeNull();
+
+        jasmine.clock().tick(1);
+        await settle();
+        expect(dialog()).toBeNull();
+      } finally {
+        jasmine.clock().uninstall();
+      }
+    });
+
+    it('should unmount at once with reduced motion', async () => {
+      jasmine.clock().install();
+      try {
+        const other = await openFresh(true);
+        other.componentRef.setInput('isOpen', false);
+        other.detectChanges();
+        jasmine.clock().tick(0);
+        other.detectChanges();
+
+        expect((other.nativeElement as HTMLElement).querySelector('dialog')).toBeNull();
+        other.destroy();
+      } finally {
+        jasmine.clock().uninstall();
+      }
+    });
+
+    it('should reopen as a modal when reopened during the exit', async () => {
+      jasmine.clock().install();
+      try {
+        await open();
+        component.close(dialog()!);
+        await settle();
+        expect(dialog()!.open).toBeFalse();
+
+        component.isOpen.set(true);
+        await settle();
+        jasmine.clock().tick(1000);
+        await settle();
+
+        expect(dialog()!.matches(':modal')).toBeTrue();
+        expect(classes()).toContain('translate-x-0');
+        expect(document.body.style.overflow).toBe('hidden');
+      } finally {
+        jasmine.clock().uninstall();
+      }
+    });
+
+    it('should leave the dialog mounted when closed from outside and then remove it', async () => {
+      jasmine.clock().install();
+      try {
+        await open();
+        component.isOpen.set(false);
+        await settle();
+        expect(dialog()).not.toBeNull();
+
+        jasmine.clock().tick(320);
+        await settle();
+        expect(dialog()).toBeNull();
+        expect(document.body.style.overflow).toBe('');
+
+        component.isOpen.set(true);
+        await settle();
+        expect(dialog()!.matches(':modal')).toBeTrue();
+      } finally {
+        jasmine.clock().uninstall();
+      }
+    });
   });
 });

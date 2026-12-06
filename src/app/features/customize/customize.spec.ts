@@ -134,8 +134,12 @@ describe('Customize', () => {
       const img = images[0];
       expect(img.getAttribute('src')).toContain('images/home/');
       expect(img.getAttribute('src')).not.toMatch(/^https?:/);
-      expect(img.getAttribute('width')).toBe('512');
-      expect(img.getAttribute('height')).toBe('512');
+      // Modo `fill`: la caja 4:5 manda y la foto la rellena, asi que no hay width/height
+      // intrinsecos que contradigan la proporcion renderizada (NG02952).
+      expect(img.hasAttribute('width')).toBeFalse();
+      expect(img.hasAttribute('height')).toBeFalse();
+      expect(img.getAttribute('sizes')).toBeTruthy();
+      expect(img.getAttribute('fetchpriority')).toBe('high');
       expect(img.getAttribute('alt')).toContain('margarita seca');
     });
 

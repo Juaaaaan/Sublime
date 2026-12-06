@@ -40,7 +40,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | 13 | `tote-bags-page` | **Implementada, aprobada y pendiente de fusión (PR del usuario).** Rama `feat/tote-bags-page`, archivado como `2026-12-01-tote-bags-page`. Catálogo de marcador (D6 abierta) | `3:1335` | sí |
 | 14 | `policy-returns-page` | **Implementada, verificada, archivada como `2026-12-04-policy-returns-page` y fusionada: está en `main` desde el 2026-12-05.** Spec en `openspec/specs/returns-policy-page/`. Rama `feat/policy-returns-page`. Página `/envios-y-devoluciones`, frase de devoluciones reescrita en `/cuidados` y `/carrito` y enlace en el pie. **Los seis datos del vendedor siguen en «Pendiente de rellenar» (`null`) y así se publican** (ver «Change 14: pendientes»). Privacidad, términos y aviso legal quedan fuera | `3:2139`, `3:356` (Figma sin leer) | sí |
 | ~~15~~ | ~~`mobile-responsive-pass`~~ | **HECHO 2026-12-05**, verificado y archivado. Rama `feat/mobile-responsive-pass`. Barra de escritorio desde 1280 y menú móvil por debajo, márgenes de 16 px por debajo de 768, zonas pulsables de 44 px y maquetas rotas o apretadas arregladas (mosaico de la portada, formulario de talleres, garantías y destacados de cuidados, `/personaliza`, fotos en tableta, tote bags y titulares móviles). Sin rejilla literal de 4 columnas ni frames móviles: se juzga contra `docs/DESIGN.md`. Pendiente: comprobación manual en móvil real (ver «Change 15: pendientes») | —                                    | no           |
-| 16  | `seo-a11y-polish`        | Metadatos, accesibilidad (WCAG AA), rendimiento de imágenes                                                                           | —                                    | no           |
+| ~~16~~ | ~~`seo-a11y-polish`~~ | **HECHO 2026-12-06.** Rama `feat/seo-a11y-polish`. Paquete inicial 533.770 → 445.545 B tras las secciones 1-3 (palanca A, fuentes de Tailwind acotadas: -23,2 kB; B, Vercel Analytics tras la hidratación: -1,4 kB; C, panel del carrito con CSS y sin `@angular/animations`: -63,6 kB). Título de care «Cuidados y tiempos \| Sublime», `/carrito` con `noindex`, `/talleres` en el sitemap, `twitter:*` y `og:image:alt`, pie con `aria-current`, `aria-controls` condicional y foco al cerrar el menú, `ScrollRevealDirective` borrada | — | no |
 | 17  | `angular-22-migration`   | `ng update` a Angular 22 (quita las 19 vulnerabilidades moderadas de herramientas de desarrollo)                                      | —                                    | no           |
 
 ## Mapa de frames de Figma
@@ -206,6 +206,22 @@ Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, 
 | Clave (pendiente de revisión) | Quién |
 | --- | --- |
 | `returns.*`, `seo.returns.*`, `footer.links.returns`, `care.shipping.returns.*` (es y en), change 14 | `/envios-y-devoluciones`, la fila de devoluciones de `/cuidados` y `/carrito` y el pie. Redacción de máquina, incluidas las frases sobre desistimiento, devolución a la dirección de «Quién vende», plazo de aviso de daños y garantía legal |
+| `seo.imageAlt` (es y en) y `seo.care.title` («Cuidados y tiempos \| Sublime» / «Care & times \| Sublime»), change 16 | `seo.imageAlt` es el texto alternativo de la imagen social (`og:image:alt`), redactado mirando la foto, **sin revisar**. El título de care iguala el nombre de la sección; lo escribió una máquina |
+
+### Change 16: pendientes
+
+Arreglados después de la verificación (2026-12-06): ~~NG02952 en `/personaliza`~~ (la foto pasa a `fill`; `e2e/image-ratio.spec.ts` vigila NG02952 y NG02955 con `build:dev`), ~~panel del carrito sin deslizar~~ y ~~foco al pulsar la capa del menú~~ (encontrados por `qa`), ~~e2e de entrada del panel débil~~ (muestreador rAF en `e2e/motion-and-touch.spec.ts`), ~~fondo del panel sin fundido~~, ~~pie sin señal visual de la página actual~~ (subrayado, como la cabecera), ~~clase `text-deep-moss` muerta en la cabecera~~ y ~~regex frágil de `e2e/sitemap.spec.ts`~~ (ahora lee el árbol de TypeScript).
+
+Siguen abiertos:
+
+- `starting:translate-x-full` y `@starting-style` del panel del carrito y su fondo requieren Chromium 117+, Safari 17.5+ o Firefox 129+: en navegadores más viejos aparecen de golpe, sin deslizar ni fundirse, pero funcionan.
+- Comprobar el panel del carrito y el foco del menú en iOS Safari y en un móvil real.
+- El foco al pulsar fuera del menú se ha probado con clic real de ratón y toque emulado de Chrome, no con la secuencia nativa de iOS.
+- El enlace activo del pie y de la cabecera se distingue solo por el subrayado: `text-deep-moss` pierde contra `text-on-surface-variant` por orden en la hoja de estilos. Si se quiere color, hace falta una variante propia (p. ej. `@custom-variant` sobre `aria-current`).
+- El hover del pie difiere del de la cabecera.
+- `e2e/sitemap.spec.ts` solo entiende rutas escritas como literales; un `loadChildren` o un `data` en una variable no se leen (el test falla con error si `routes` no tiene la forma esperada).
+- Controles bajo 44 px que ya eran así: botones ES/EN del menú móvil, chip «Todos» de `/joyeria` y un enlace «Stock».
+- `@angular/animations` sigue en `package.json` sin uso en `src/`: retirarlo con permiso, por ejemplo en el change 17.
 
 ### Change 15: pendientes
 
@@ -220,7 +236,7 @@ Hallazgos menores aceptados en la verificación (2026-12-05), sin arreglar:
 - De 640 a 767 la tarjeta de tote bags del mosaico deja mucho hueco sobre el texto; se arregla con su foto.
 - `footer.html` conserva un comentario que dice que Joyería y Talleres no están en la cabecera.
 - El escenario «The navigation links to it» de `workshops-page` pide enlace en cabecera: desde 1280 la barra no lo tiene.
-- Paquete inicial 532,89 kB frente a 500 kB (change 16). Aviso NG02952 en la foto de `/personaliza`, anterior a este change.
+- ~~Paquete inicial 532,89 kB frente a 500 kB~~ **Resuelto en el change 16** (445.545 B). Aviso NG02952 en la foto de `/personaliza`: **resuelto en el change 16**.
 
 - **Comprobación manual en un móvil real y en iOS Safari (usuario).** Todo se ha medido con Chrome de escritorio emulando anchos. Mirar sobre todo el desplazamiento del menú en apaisado: durante la sección 1, en pasadas completas de las pruebas, un giro de rueda en la zona baja del menú a 667×375 se perdió de forma intermitente; `qa` demostró que es un **artefacto de la emulación de ventana de Chrome sin ventana**: se reproduce en un `div` fijo con desplazamiento de una página estática tras `setViewportSize`, y nunca si el tamaño se fija al crear el contexto, como hace ahora la prueba.
 - Los recortes con `overflow-clip` del mosaico de la portada piden Safari 16 o posterior: comprobarlo en el mismo repaso.
@@ -238,27 +254,27 @@ tiene fichero y causa.
 | **Fotos de producto de relleno y una rota**: picsum devuelve montañas y un reloj; una URL firmada de Supabase caducada sale como recuadro vacío | Portada | Decisión D8 y change 4 |
 | ~~`TranslatedTitleStrategy` sin `takeUntilDestroyed`~~ | ~~`core/services/title/`~~ | **Ya no aplica**: la estrategia se retiró al rebasar el change 2 sobre `develop`, que ya traía `SeoService` haciendo lo mismo y más |
 | **Los otros 8 primitivos siguen con `[class]="classes()"`**. Ninguno es sintomático hoy: su cadena depende de entradas estáticas. La regla de cuándo usar `[attr.class]` está en `.claude/rules/design-system.md` | `shared/components/ui/**` | Vigilar; unificar si aparece un segundo caso |
-| **El pie no marca la sección activa** mientras la cabecera sí; y el hover difiere entre ambos (`text-on-surface` vs `text-deep-moss`) | `footer.html`, `navbar.html` | Change 16 o de limpieza |
+| ~~**El pie no marca la sección activa**~~ **Resuelto (change 16)**; el hover sigue difiriendo entre pie y cabecera (`text-on-surface` vs `text-deep-moss`) | `footer.html`, `navbar.html` | Ver «Change 16: pendientes» |
 | ~~**El menú pequeño no se cierra con Esc ni al pulsar fuera**, y `menuOpen` se queda en `true` al pasar a escritorio~~ **Resuelto (change 15)** | `navbar.ts`, `navbar.html` | — |
-| **`aria-controls` apunta a un id que no existe** con el panel plegado, consecuencia de mantenerlo en `@if` (decisión D-2) | `navbar.html` | Anotado; revisar si molesta a una AT real |
-| **Jerarquía de encabezados rota en las páginas**: `/cuidados` y `/contacto` tienen 0 `<h1>`, `/colecciones` tiene 2 (**`/colecciones` resuelta en el change 11**: un `<h1>`). El pie aporta dos `<h2>` a todas | Páginas | Changes 5+ y 16 |
-| **Claves de i18n muertas preexistentes**: `hero.headline`, `hero.subheadline`, `products.*`, `about.*`, `cart.close`, `cart.continueShopping`, `common.loading/backToTop/learnMore/open/currency`, y `footer.tagline`, que solo sobrevive en un host de test | `public/i18n/*.json` | Change de limpieza |
+| ~~**`aria-controls` apunta a un id que no existe** con el panel plegado~~ **Resuelto (change 16)**: solo existe con el menú desplegado | `navbar.html` | — |
+| ~~**Jerarquía de encabezados rota en las páginas**~~ **Resuelta**: `/cuidados`, `/contacto` y `/colecciones` ya tienen un `<h1>`. El pie aporta dos `<h2>` a todas | Páginas | — |
+| ~~**Claves de i18n muertas preexistentes**~~ **Resueltas**: `hero.headline`, `products.*`, `about.*` y `cart.close` ya estaban borradas y `footer.tagline` se borró en el change 16 | `public/i18n/*.json` | — |
 | **El contador del carrito es una píldora, no un círculo**, con una cifra | `navbar.html` | Decisión de diseño |
 | ~~**`app-content-card` no tiene hueco de medio con padding**~~ (retirado, D-11) | `shared/components/ui/content-card/` | `[cardMedia]` se proyecta **fuera** del cuerpo, a sangre, que es lo correcto para la foto del bento pero deja pegada al borde una caja de icono. El manifiesto lo sorteó metiendo el icono por el hueco por defecto con `order-first`. Si los grupos 4/5 o los changes 5/11/13 repiten el patrón, el primitivo necesita el hueco |
 | **El hook de pre-commit no se ejecuta** | `.husky/`, `package.json` | `husky` no está en `devDependencies` ni en `node_modules`, y `prepare` lo tapa con `|| true`. Sin `core.hooksPath`, los ficheros de `.husky/` son inertes: **la puerta que CLAUDE.md da por automática nunca corrió**. Apañado en local con `git config core.hooksPath .husky` —los hooks son shell plano y no necesitan husky—, pero `develop` tiene el mismo agujero para cualquiera que clone |
-| **Vercel Analytics ensucia la consola fuera de Vercel** | `src/main.ts` | `inject()` pide `/_vercel/insights/script.js`; fuera de Vercel el servidor responde con el HTML de la aplicación y el navegador lo parsea como JS: `SyntaxError: Unexpected token '<'` **en todas las rutas**. Comprobado: sin analytics pasan los 5 casos de consola, con él fallan los 5 |
+| ~~**Vercel Analytics ensucia la consola fuera de Vercel**~~ **Resuelto (change 16)**: se carga tras la hidratación | `src/main.ts` | `inject()` pide `/_vercel/insights/script.js`; fuera de Vercel el servidor responde con el HTML de la aplicación y el navegador lo parsea como JS: `SyntaxError: Unexpected token '<'` **en todas las rutas**. Comprobado: sin analytics pasan los 5 casos de consola, con él fallan los 5 |
 | **Un test mide fuera del documento 1 de cada 4 pasadas** | `features/home/**/*.spec.ts` | En la suite completa, un caso que mide estilos computados leía los valores que Chrome da a un elemento desanclado, con las clases intactas. Rodeado moviéndolo a un iframe aislado; la causa sigue sin encontrarse y afecta a todos los casos que miden sobre el documento vivo |
 | ~~**`app-button` no sabe ser un enlace**~~ **Resuelto 2026-12-03** | `shared/components/ui/button/` | Directiva `a[appButton]` con las clases en `button.const.ts` |
-| **`badge.scss` sigue vacío** (0 bytes) con su `styleUrl` | `ui/badge/` | Trivial |
+| ~~**`badge.scss` sigue vacío** con su `styleUrl`~~ **Resuelto (change 16)** | `ui/badge/` | — |
 
 ## Seguimiento acumulado (2026-12-01)
 
 Lo que dejaron los changes 3, 8, 9, 10 y 13 y no se arregló en ellos.
 
 - ~~**Change 15 (móvil).** Cabecera desbordada entre 768 y 1279 px, CTA de `/personaliza` en dos líneas, fotos apretadas o demasiado altas a 768 px y dos nombres para `/cuidados`.~~ **Resuelto en el change 15.** A 320 px la etiqueta del CTA de `/personaliza` sigue ocupando dos líneas (no cabe).
-- **Change 16 (pulido).** El bundle inicial ya supera el presupuesto de 500 kB en `develop` (509,46 kB) y crece (+1,6 kB tote bags, +7,3 kB cuidados, solo CSS). El escáner de Tailwind lee `openspec/**/*.md` y emite unas 198 clases muertas, incluidos colores prohibidos. `testing/measure.ts` se compila con el programa de la app.
-- **Change 16 (SEO).** `/carrito` se prerenderiza con título propio pero **sin `noindex`**: `data.seo` de `SeoService` solo admite una clave de texto (D-10 de `cart-whatsapp-checkout`). No está en `sitemap.xml`.
-- **Change 15/16.** `shared/animations/slide-drawer.animation.ts` es el único uso de `@angular/animations`; pasar el panel a CSS permitiría retirar `provideAnimations()` del paquete inicial. El paquete inicial queda en 525,06 kB (526,13 en `develop`) porque el panel se difiere.
+- ~~**Change 16 (pulido).**~~ **Resuelto en el change 16** (paquete inicial en 445.545 B; Tailwind ya solo lee `src/` y `public/`). Antes: el bundle inicial ya superaba el presupuesto de 500 kB en `develop` (509,46 kB) y crece (+1,6 kB tote bags, +7,3 kB cuidados, solo CSS). El escáner de Tailwind lee `openspec/**/*.md` y emite unas 198 clases muertas, incluidos colores prohibidos. `testing/measure.ts` se compila con el programa de la app.
+- ~~**Change 16 (SEO).**~~ **Resuelto en el change 16** (`noindex` por `data.noindex`; `/talleres` en el sitemap). Antes: `/carrito` se prerenderizaba con título propio pero **sin `noindex`**: `data.seo` de `SeoService` solo admite una clave de texto (D-10 de `cart-whatsapp-checkout`). No está en `sitemap.xml`.
+- ~~**Change 15/16.**~~ **Resuelto en el change 16**: el panel usa CSS y `@angular/animations` se retiró. Antes: `shared/animations/slide-drawer.animation.ts` era el único uso de `@angular/animations`; pasar el panel a CSS permitiría retirar `provideAnimations()` del paquete inicial. El paquete inicial queda en 525,06 kB (526,13 en `develop`) porque el panel se difiere.
 - **Pedidos (posterior).** El change 7 no guarda pedidos ni reserva stock; los pedidos de varias piezas (hallazgos D1/D2 de `catalog-data-model`) siguen pendientes. Prueba manual abierta: pedido real por WhatsApp con tres líneas (tarea 4.5).
 - **Políticas legales (posterior al change 14).** La fila de devoluciones de `/cuidados` se reescribió en el change 14, sin revisión legal; la frase de datos (`customize.dataNote`) de `/personaliza`, la privacidad, los términos y el aviso legal van en un change aparte.
 - ~~**Decisión del usuario pendiente.** Si el pie debe llevar un enlace a «Tote bags».~~ **Resuelta 2026-12-02:** el pie enlaza «Tote bags» (`footer.links.totes`, commit `ee65ab2` de `feat/tote-bags-page`).

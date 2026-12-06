@@ -265,7 +265,7 @@ test.describe('the open menu over the add notice', () => {
       .tap();
     const notice = page.locator('app-cart-notice > div');
     await expect(notice).toContainText('añadida a la cesta');
-    const toggle = page.locator('app-navbar button[aria-controls]');
+    const toggle = page.locator('app-navbar button[aria-expanded]');
     const menu = page.locator('#navbar-mobile-menu');
 
     for (const target of [notice.getByRole('link'), notice.getByTestId('dismiss')]) {
@@ -359,6 +359,64 @@ test('the drawer is a modal dialog: focus inside, Escape and focus return', asyn
   expect(errors).toEqual([]);
 });
 
+for (const reduced of [false, true]) {
+  test(`the drawer ${reduced ? 'appears and leaves without sliding' : 'slides in and out'} (reduced motion ${reduced ? 'on' : 'off'})`, async ({
+    page,
+  }) => {
+    await serve(page);
+    await seed(page);
+    await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    await page.goto('/cuidados', { waitUntil: 'networkidle' });
+
+    const translate = () =>
+      page.evaluate(() => {
+        const panel = document.querySelector('dialog');
+        return panel ? parseFloat(getComputedStyle(panel).translate.split(' ')[0] || '0') : null;
+      });
+
+    await cartButton(page).click();
+    const dialog = page.getByRole('dialog', { name: 'Tu cesta' });
+    await expect(dialog).toBeVisible();
+    await expect.poll(translate).toBeLessThanOrEqual(0.5);
+
+    // Muestreador rAF de la salida: `left` del panel frame a frame hasta que desaparece.
+    await page.evaluate(() => {
+      const w = window as unknown as { __out: number[] };
+      w.__out = [];
+      const until = performance.now() + 1500;
+      const tick = () => {
+        const dialog = document.querySelector('dialog');
+        const box = dialog?.getBoundingClientRect();
+        // Un panel ya oculto mide 0: no es un frame de la animacion.
+        if (box && box.width > 0) w.__out.push(box.left);
+        if (performance.now() < until) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    const { rest, panelWidth } = await page.evaluate(() => {
+      const w = document.querySelector('dialog')!.offsetWidth;
+      return { rest: window.innerWidth - w, panelWidth: w };
+    });
+
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await page.waitForTimeout(100);
+    const out = await page.evaluate(() => (window as unknown as { __out: number[] }).__out);
+    if (reduced) {
+      // Sin transicion no hay frames intermedios entre el sitio y la salida.
+      expect(out.filter((left) => left > rest + 5)).toEqual([]);
+    } else {
+      expect(out.length, 'el muestreador vio la salida').toBeGreaterThan(2);
+      expect(
+        out.some((left) => left > rest + 5 && left < rest + panelWidth - 5),
+        'algun frame intermedio, deslizando hacia fuera',
+      ).toBe(true);
+      for (let i = 1; i < out.length; i++) expect(out[i]).toBeGreaterThanOrEqual(out[i - 1] - 0.5);
+    }
+    await expect(cartButton(page)).toBeFocused();
+  });
+}
+
 test('unreadable or blocked storage leaves an empty cart and a clean console', async ({ page }) => {
   await serve(page);
   const errors = watch(page);
@@ -399,3 +457,79 @@ test('@dev /carrito with a saved cart hydrates without mismatch warnings', async
   await page.goto('/carrito', { waitUntil: 'networkidle' });
   await expect(page.locator('app-cart-line')).toHaveCount(2);
 });
+
+test('/carrito asks not to be indexed and the next page does not inherit it', async ({ page }) => {
+  await serve(page);
+  const robots = page.locator('head meta[name="robots"]');
+
+  await page.goto('/carrito', { waitUntil: 'networkidle' });
+  await expect(robots).toHaveAttribute('content', 'noindex');
+
+  await page.locator('a[href="/stock"]:visible').first().click();
+  await page.waitForURL((url) => url.pathname === '/stock');
+  await expect(robots).toHaveCount(0);
+});
+
+/**
+ * Tarea 5.1 de `seo-a11y-polish`: la entrada del panel, medida frame a frame. Un muestreador
+ * `requestAnimationFrame` registra `left` y `transition-property` del `<dialog>` desde que
+ * existe; no hay esperas con `.catch`, y el resultado se compara con numeros.
+ */
+for (const reduced of [false, true]) {
+  test(`the drawer enters ${reduced ? 'in one frame, with no transition' : 'sliding from the right'} (reduced motion ${reduced ? 'on' : 'off'})`, async ({
+    page,
+  }) => {
+    await serve(page);
+    await seed(page);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    await page.goto('/cuidados', { waitUntil: 'networkidle' });
+
+    await page.evaluate(() => {
+      const w = window as unknown as { __frames: { left: number; property: string }[] };
+      w.__frames = [];
+      const until = performance.now() + 1500;
+      const tick = () => {
+        const dialog = document.querySelector('dialog');
+        if (dialog) {
+          w.__frames.push({
+            left: dialog.getBoundingClientRect().left,
+            property: getComputedStyle(dialog).transitionProperty,
+          });
+        }
+        if (performance.now() < until) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+
+    await cartButton(page).click();
+    await expect(page.getByRole('dialog', { name: 'Tu cesta' })).toBeVisible();
+    await page.waitForTimeout(1500);
+
+    const { frames, width, innerWidth } = await page.evaluate(() => ({
+      frames: (window as unknown as { __frames: { left: number; property: string }[] }).__frames,
+      width: document.querySelector('dialog')!.offsetWidth,
+      innerWidth: window.innerWidth,
+    }));
+    const rest = innerWidth - width;
+    expect(frames.length, 'el muestreador vio el panel').toBeGreaterThan(5);
+    const last = frames[frames.length - 1];
+    expect(last.left, 'el panel acaba pegado a la derecha').toBeCloseTo(rest, 0);
+
+    if (reduced) {
+      expect(frames.every((f) => f.property === 'none')).toBe(true);
+      expect(Math.max(...frames.map((f) => Math.abs(f.left - rest)))).toBeLessThanOrEqual(0.5);
+    } else {
+      // La hoja del componente no debe pisar la transicion del desplazamiento.
+      expect(frames[0].property).toMatch(/translate|transform|all/);
+      // Empieza fuera de su sitio, a la derecha, y solo se acerca.
+      expect(frames[0].left, 'primer frame desplazado a la derecha').toBeGreaterThan(rest + 50);
+      for (let i = 1; i < frames.length; i++) {
+        expect(frames[i].left, `frame ${i} no retrocede`).toBeLessThanOrEqual(
+          frames[i - 1].left + 0.5,
+        );
+      }
+      expect(frames.some((f) => f.left > rest + 5 && f.left < frames[0].left)).toBe(true);
+    }
+  });
+}

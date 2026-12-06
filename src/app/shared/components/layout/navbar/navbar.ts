@@ -105,7 +105,7 @@ export class NavbarComponent {
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => this.closeMenu());
+      .subscribe(() => this.closeMenu(this.hasFocusInside()));
 
     // Solo en navegador: en el servidor no hay `matchMedia` ni ancho que vigilar.
     afterNextRender(() => {
@@ -147,7 +147,16 @@ export class NavbarComponent {
   }
 
   onPointerDown(event: Event): void {
-    if (!this.host.contains(event.target as Node)) this.closeMenu();
+    if (!this.host.contains(event.target as Node)) this.closeMenu(this.hasFocusInside());
+  }
+
+  /**
+   * Cierres que no los provoca un control del menu (la capa, pulsar fuera, Atras): el foco
+   * solo vuelve al boton si estaba dentro de la cabecera. Si la visitante ya iba a otro control,
+   * no se le quita.
+   */
+  hasFocusInside(): boolean {
+    return this.host.contains(this.document.activeElement);
   }
 
   /**

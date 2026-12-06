@@ -109,13 +109,14 @@
       -->
       <aside class="flex flex-col gap-md lg:col-span-5 lg:col-start-1 lg:row-start-1">
         <div
-          class="aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md"
+          class="aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md relative"
         >
           <img
             ngSrc="images/home/rc-hero-background.png"
-            width="512"
-            height="512"
-            class="size-full object-cover"
+            fill
+            sizes="(min-width: 1024px) 36vw, 100vw"
+            priority
+            class="object-cover"
             [alt]="t('customize.image_alt')"
           />
         </div>

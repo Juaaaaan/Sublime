@@ -6,7 +6,6 @@ import {
   TestBed,
 } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
 import { LayoutComponent } from './layout';
 import { NavbarComponent } from '../navbar/navbar';
@@ -23,7 +22,7 @@ describe('LayoutComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LayoutComponent, TranslocoTestingModule.forRoot(translocoOptions)],
-      providers: [provideZonelessChangeDetection(), provideRouter([]), provideNoopAnimations()],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LayoutComponent);
@@ -129,7 +128,7 @@ describe('LayoutComponent', () => {
       TestBed.resetTestingModule();
       TestBed.configureTestingModule({
         imports: [LayoutComponent, TranslocoTestingModule.forRoot(translocoOptions)],
-        providers: [provideZonelessChangeDetection(), provideRouter([]), provideNoopAnimations()],
+        providers: [provideZonelessChangeDetection(), provideRouter([])],
         deferBlockBehavior: DeferBlockBehavior.Manual,
       });
       const other = TestBed.createComponent(LayoutComponent);

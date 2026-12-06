@@ -18,7 +18,7 @@ import { LanguageSwitcher } from './language-switcher';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-language-switcher (langChange)="chosen.push($event)" />
-    <p data-testid="copy">{{ 'footer.tagline' | transloco }}</p>
+    <p data-testid="copy">{{ 'footer.rights' | transloco }}</p>
   `,
 })
 class SwitcherHost {
@@ -119,12 +119,12 @@ describe('LanguageSwitcher', () => {
         b.textContent!.trim().startsWith(code),
       )!;
 
-    expect(copy().textContent!.trim()).toBe('Hecho a mano con intención.');
+    expect(copy().textContent!.trim()).toBe('Todos los derechos reservados.');
 
     control('EN').click();
     await host.whenStable();
 
-    expect(copy().textContent!.trim()).toBe('Handmade with intention.');
+    expect(copy().textContent!.trim()).toBe('All rights reserved.');
     expect(host.componentInstance.chosen).toEqual(['en']);
   });
 

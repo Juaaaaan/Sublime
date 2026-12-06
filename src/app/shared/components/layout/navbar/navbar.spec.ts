@@ -860,6 +860,25 @@ describe('NavbarComponent', () => {
         expect(document.activeElement).toBe(hamburger());
       });
 
+      it('should keep the focus where it was on mousedown of the layer, so the click can return it', async () => {
+        await openMenu();
+        const link = panel()!.querySelector<HTMLAnchorElement>('a')!;
+        link.focus();
+        const layer = el().querySelector<HTMLElement>('[data-testid="menu-backdrop"]')!;
+
+        layer.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        const down = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
+        layer.dispatchEvent(down);
+        expect(down.defaultPrevented).toBeTrue();
+        expect(document.activeElement).toBe(link);
+
+        layer.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(hamburger());
+      });
+
       it('should give the focus to its control when pressing outside with focus inside', async () => {
         await openMenu();
         panel()!.querySelector<HTMLAnchorElement>('a')!.focus();

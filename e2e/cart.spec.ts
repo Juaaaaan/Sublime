@@ -373,33 +373,45 @@ for (const reduced of [false, true]) {
         const panel = document.querySelector('dialog');
         return panel ? parseFloat(getComputedStyle(panel).translate.split(' ')[0] || '0') : null;
       });
-    const width = () => page.evaluate(() => document.querySelector('dialog')!.offsetWidth);
 
     await cartButton(page).click();
     const dialog = page.getByRole('dialog', { name: 'Tu cesta' });
     await expect(dialog).toBeVisible();
-    if (!reduced) {
-      // Mientras entra, el panel aun esta desplazado hacia la derecha.
-      await page
-        .waitForFunction(
-          () => {
-            const t = getComputedStyle(document.querySelector('dialog')!).translate;
-            return t !== 'none' && parseFloat(t) > 0;
-          },
-          undefined,
-          { timeout: 1000 },
-        )
-        .catch(() => undefined);
-    }
     await expect.poll(translate).toBeLessThanOrEqual(0.5);
 
+    // Muestreador rAF de la salida: `left` del panel frame a frame hasta que desaparece.
+    await page.evaluate(() => {
+      const w = window as unknown as { __out: number[] };
+      w.__out = [];
+      const until = performance.now() + 1500;
+      const tick = () => {
+        const dialog = document.querySelector('dialog');
+        const box = dialog?.getBoundingClientRect();
+        // Un panel ya oculto mide 0: no es un frame de la animacion.
+        if (box && box.width > 0) w.__out.push(box.left);
+        if (performance.now() < until) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    const { rest, panelWidth } = await page.evaluate(() => {
+      const w = document.querySelector('dialog')!.offsetWidth;
+      return { rest: window.innerWidth - w, panelWidth: w };
+    });
+
     await page.keyboard.press('Escape');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await page.waitForTimeout(100);
+    const out = await page.evaluate(() => (window as unknown as { __out: number[] }).__out);
     if (reduced) {
-      await expect(page.locator('dialog')).toHaveCount(0, { timeout: 150 });
+      // Sin transicion no hay frames intermedios entre el sitio y la salida.
+      expect(out.filter((left) => left > rest + 5)).toEqual([]);
     } else {
-      await expect.poll(async () => (await translate()) ?? 0, { timeout: 150 }).toBeGreaterThan(0);
-      expect(await width()).toBeGreaterThan(0);
-      await expect(page.locator('dialog')).toHaveCount(0);
+      expect(out.length, 'el muestreador vio la salida').toBeGreaterThan(2);
+      expect(
+        out.some((left) => left > rest + 5 && left < rest + panelWidth - 5),
+        'algun frame intermedio, deslizando hacia fuera',
+      ).toBe(true);
+      for (let i = 1; i < out.length; i++) expect(out[i]).toBeGreaterThanOrEqual(out[i - 1] - 0.5);
     }
     await expect(cartButton(page)).toBeFocused();
   });

@@ -3,6 +3,7 @@
 @media (prefers-reduced-motion: no-preference) {
   dialog {
     transition:
+      translate 300ms ease-in-out,
       display 300ms allow-discrete,
       overlay 300ms allow-discrete;
   }

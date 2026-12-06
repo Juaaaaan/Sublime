@@ -225,7 +225,7 @@ describe('LanguageSwitcher', () => {
     configure();
     await TestBed.compileComponents();
 
-    // Lo que hace el `APP_INITIALIZER` en cada arranque de la aplicacion.
+    // Lo que hace `provideAppInitializer` en cada arranque de la aplicacion.
     TestBed.inject(LangDetectorService).detect();
     const reloaded = TestBed.createComponent(LanguageSwitcher);
     await reloaded.whenStable();

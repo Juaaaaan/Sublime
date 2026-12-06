@@ -2,13 +2,13 @@
 
 ## 1. Retirar lo que no se usa (antes de migrar)
 
-- [ ] 1.1 Reconfirmar la línea base con comandos y anotarla en `design.md`: `npm run test:coverage`, `npm run build` (paquete inicial), `npm run test:ssr`, `npm audit --json` (resumen por severidad) y el recuento de e2e. Verificar que las cifras coinciden con la tabla de «Línea base» o corregirla.
-- [ ] 1.2 Borrar `src/app/shared/components/ui/modal/` (componente, plantilla, estilos y spec) y quitar sus citas de `docs/SPEC.md`. Verificar con `grep -rn "app-modal\|ui/modal" src docs e2e` (vacío) y `npm test` en verde.
-- [ ] 1.3 `npm uninstall @angular/animations @angular/cdk`. Verificar que `grep -rn "@angular/animations\|@angular/cdk" src e2e scripts *.json *.js *.ts` no devuelve imports, que `npm run build` pasa y que el paquete inicial no sube de 444,84 kB.
-- [ ] 1.4 Borrar `DEFAULT_LIMIT` de `numbers.const.ts`, `public/icons/rc-wind.png`, `public/icons/rc-paintbrush.png` (y `public/icons/` si queda vacío) y el launcher `ChromeHeadlessNoSandbox` de `karma.config.js`. Verificar con `grep` (0 referencias) y `npm test` y `npm run build` en verde.
-- [ ] 1.5 En `app.config.ts`, sustituir `APP_INITIALIZER` por `provideAppInitializer` para la detección de idioma y el provider `'APP_INIT'` por `provideAppInitializer(() => registerLocaleData(localeEs))`, conservando el orden. Escribir antes un test unitario que compruebe que el locale `es` queda registrado y que la detección de idioma se ejecuta al arrancar; verificar con `npx ng test --include='**/app.config*.spec.ts'`, `e2e/language.spec.ts` y que `grep APP_INITIALIZER src` solo devuelve comentarios.
-- [ ] 1.6 Retirar «modal» del Purpose de `openspec/specs/ui-primitives/spec.md` (línea 4). Verificar con `openspec validate --specs --strict`.
-- [ ] 1.7 Cierre de la sección: `npm run lint`, `npm run lint:tokens`, `npm run test:coverage`, `npm run build`, `npm run test:ssr` y `npx playwright test --grep-invert @dev` en verde; un commit con la línea base y el paquete inicial medido.
+- [x] 1.1 Reconfirmar la línea base con comandos y anotarla en `design.md`: `npm run test:coverage`, `npm run build` (paquete inicial), `npm run test:ssr`, `npm audit --json` (resumen por severidad) y el recuento de e2e. Verificar que las cifras coinciden con la tabla de «Línea base» o corregirla.
+- [x] 1.2 Borrar `src/app/shared/components/ui/modal/` (componente, plantilla, estilos y spec) y quitar sus citas de `docs/SPEC.md`. Verificar con `grep -rn "app-modal\|ui/modal" src docs e2e` (vacío) y `npm test` en verde.
+- [x] 1.3 `npm uninstall @angular/animations @angular/cdk`. Verificar que `grep -rn "@angular/animations\|@angular/cdk" src e2e scripts *.json *.js *.ts` no devuelve imports, que `npm run build` pasa y que el paquete inicial no sube de 444,84 kB.
+- [x] 1.4 Borrar `DEFAULT_LIMIT` de `numbers.const.ts`, `public/icons/rc-wind.png`, `public/icons/rc-paintbrush.png` (y `public/icons/` si queda vacío) y el launcher `ChromeHeadlessNoSandbox` de `karma.config.js`. Verificar con `grep` (0 referencias) y `npm test` y `npm run build` en verde.
+- [x] 1.5 En `app.config.ts`, sustituir `APP_INITIALIZER` por `provideAppInitializer` para la detección de idioma y el provider `'APP_INIT'` por `provideAppInitializer(() => registerLocaleData(localeEs))`, conservando el orden. Escribir antes un test unitario que compruebe que el locale `es` queda registrado y que la detección de idioma se ejecuta al arrancar; verificar con `npx ng test --include='**/app.config*.spec.ts'`, `e2e/language.spec.ts` y que `grep APP_INITIALIZER src` solo devuelve comentarios.
+- [x] 1.6 Retirar «modal» del Purpose de `openspec/specs/ui-primitives/spec.md` (línea 4). Verificar con `openspec validate --specs --strict`.
+- [x] 1.7 Cierre de la sección: `npm run lint`, `npm run lint:tokens`, `npm run test:coverage`, `npm run build`, `npm run test:ssr` y `npx playwright test --grep-invert @dev` en verde; un commit con la línea base y el paquete inicial medido.
 
 ## 2. Migrar a Angular 22 y TypeScript 6
 

@@ -17,10 +17,10 @@ Ver `proposal.md`. Estado medido el 2026-12-06 sobre `develop` (`bf6fabf`), Node
 | e2e (`--grep-invert @dev`) | 370 en verde |
 | Hidratación (`@dev`) | 8 en verde |
 | Paquete inicial | 444,84 kB (presupuesto 500 kB) |
-| `test:ssr` | 7 rutas renderizadas |
+| `test:ssr` | 11 rutas renderizadas (reconfirmado el 2026-12-06; la cifra anterior, 7, estaba desfasada) |
 | `npm audit` | 11 paquetes: 1 crítica, 3 altas, 6 moderadas, 1 baja (todas de herramientas de desarrollo) |
 
-La tarea 1.1 la reconfirma con comandos antes de tocar nada.
+La tarea 1.1 la reconfirmó con comandos el 2026-12-06 antes de tocar nada: 1367 unitarios en verde (sentencias 99,61 %, ramas 96,15 %, funciones 98,97 %, líneas 99,85 %), paquete inicial 444,84 kB (118,59 kB transferidos), 370 e2e listados en 25 ficheros, y `npm audit` con 11 paquetes (1 crítica, 3 altas, 6 moderadas, 1 baja). Solo difería el recuento de `test:ssr`. Tras la sección 1 (sin `app-modal`, `@angular/animations` ni `@angular/cdk`) el paquete inicial mide 444,44 kB.
 
 ## Goals / Non-Goals
 

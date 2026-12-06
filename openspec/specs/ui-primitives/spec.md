@@ -1,7 +1,7 @@
 # ui-primitives Specification
 
 ## Purpose
-Define el contrato visible de los componentes base compartidos de Sublime (botón, chip, badge, campos de formulario, grupo de radios, modal y aviso) y de la capa de tokens de diseño que consumen, de modo que cualquier página del sitio herede la misma tipografía, forma, estados y accesibilidad sin repetir decisiones de estilo.
+Define el contrato visible de los componentes base compartidos de Sublime (botón, chip, badge, campos de formulario, grupo de radios y aviso) y de la capa de tokens de diseño que consumen, de modo que cualquier página del sitio herede la misma tipografía, forma, estados y accesibilidad sin repetir decisiones de estilo.
 
 ## Requirements
 

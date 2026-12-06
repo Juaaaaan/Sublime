@@ -60,8 +60,7 @@ src/
 │   │   │   ├── app-textarea/
 │   │   │   ├── app-select/
 │   │   │   ├── app-radio-group/
-│   │   │   ├── app-badge/
-│   │   │   └── app-modal/
+│   │   │   └── app-badge/
 │   │   └── domain/               # Componentes de dominio
 │   │       ├── app-product-card/
 │   │       └── app-cart-drawer/
@@ -97,7 +96,7 @@ supabase/
 
 | Tipo | Prefijo | Ejemplo |
 |------|---------|---------|
-| UI primitivo | `app-` | `app-button`, `app-modal` |
+| UI primitivo | `app-` | `app-button`, `app-chip` |
 | Dominio | `app-` | `app-product-card`, `app-cart-drawer` |
 | Layout | `app-` | `app-navbar`, `app-footer` |
 | Página | (sin prefijo, en carpeta `/pages`) | `home.component.ts` |
@@ -302,7 +301,6 @@ Todos los componentes primitivos están disponibles. Úsalos siempre en lugar de
 | `app-select` | `label`, `options: {value, label}[]`, `formControlName` | Accesible, opciones dinámicas |
 | `app-radio-group` | `options: {value, label}[]`, `formControlName` | Reactive forms |
 | `app-badge` | `variant: 'default' \| 'success' \| 'warning' \| 'danger'` | Variantes de color |
-| `app-modal` | `isOpen`, `title`, `(closed)` | CDK FocusTrap + portal overlay |
 
 ---
 

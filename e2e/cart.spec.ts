@@ -265,7 +265,7 @@ test.describe('the open menu over the add notice', () => {
       .tap();
     const notice = page.locator('app-cart-notice > div');
     await expect(notice).toContainText('añadida a la cesta');
-    const toggle = page.locator('app-navbar button[aria-controls]');
+    const toggle = page.locator('app-navbar button[aria-expanded]');
     const menu = page.locator('#navbar-mobile-menu');
 
     for (const target of [notice.getByRole('link'), notice.getByTestId('dismiss')]) {

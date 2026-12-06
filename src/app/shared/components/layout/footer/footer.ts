@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import {
@@ -18,7 +18,7 @@ import {
  */
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [RouterLink, RouterLinkActive, TranslocoPipe],
   templateUrl: './footer.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

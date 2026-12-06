@@ -25,7 +25,7 @@ test('the chosen language survives a reload', async ({ page }) => {
 test('the language chosen in the phone menu survives a reload', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'networkidle' });
-  const control = page.locator('app-navbar button[aria-controls]');
+  const control = page.locator('app-navbar button[aria-expanded]');
 
   await control.click();
   await page.getByRole('button', { name: /switch to spanish|cambiar a espa/i }).click();

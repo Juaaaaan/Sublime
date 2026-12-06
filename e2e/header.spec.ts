@@ -26,7 +26,7 @@ const MENU_ROUTES = [
   '/contacto',
 ];
 
-const toggle = (page: Page) => page.locator('app-navbar button[aria-controls]');
+const toggle = (page: Page) => page.locator('app-navbar button[aria-expanded]');
 const panel = (page: Page) => page.locator('#navbar-mobile-menu');
 const bar = (page: Page) => page.locator('app-navbar header > div > nav');
 const visibleSwitchers = (page: Page) => page.locator('app-navbar app-language-switcher:visible');
@@ -510,7 +510,8 @@ test.describe('menu, after the cart panel and without scripts', () => {
     for (const route of ROUTES) {
       const html = await (await request.get(route.path)).text();
 
-      expect(html, route.path).toContain('aria-controls="navbar-mobile-menu"');
+      // Plegado, el panel no existe: el control no apunta a un id que no esta en el DOM.
+      expect(html, route.path).not.toContain('aria-controls');
       expect(html, route.path).toContain('aria-expanded="false"');
       expect(html, route.path).not.toContain('id="navbar-mobile-menu"');
       expect(html, route.path).not.toContain('menu-backdrop');
@@ -643,6 +644,81 @@ test.describe('menu with a finger in a short screen', () => {
     await expect(page).toHaveURL(/\/contacto$/);
     await expect(panel(page)).toHaveCount(0);
     expect(await scrollLock(page)).toBe('');
+    expect(failures).toEqual([]);
+  });
+});
+
+/**
+ * Change `seo-a11y-polish`, seccion 2: pagina actual en cabecera y pie, y foco al cerrar el
+ * menu por Atras.
+ */
+test.describe('current page and focus (seo-a11y-polish)', () => {
+  test.beforeEach(async ({ page }) => {
+    await stubVercelInsights(page);
+  });
+
+  test('header and footer mark the current page with aria-current, and only it', async ({
+    page,
+  }) => {
+    const failures = await open(page, 1440, 900, '/stock');
+
+    const header = page.locator('app-navbar header nav a[aria-current="page"]');
+    const footer = page.locator('app-footer a[aria-current="page"]');
+    await expect(header).toHaveCount(1);
+    await expect(header).toHaveAttribute('href', '/stock');
+    await expect(footer).toHaveCount(1);
+    await expect(footer).toHaveAttribute('href', '/stock');
+
+    await page.locator('app-footer a[href="/talleres"]').click();
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/talleres');
+    await expect(footer).toHaveAttribute('href', '/talleres');
+    await expect(footer).toHaveCount(1);
+    await expect(header).toHaveCount(0);
+
+    await open(page, 1440, 900, '/');
+    await expect(footer).toHaveCount(0);
+    await expect(page.locator('app-navbar header nav a[aria-current="page"]')).toHaveAttribute(
+      'href',
+      '/',
+    );
+    expect(failures).toEqual([]);
+  });
+
+  test('Back with the focus inside the menu gives it to its control; elsewhere it does not', async ({
+    page,
+  }) => {
+    const failures = await open(page, 390, 844, '/stock');
+    await page.locator('app-footer a[href="/talleres"]').click();
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/talleres');
+
+    // Foco dentro del menu.
+    await openMenu(page);
+    await panel(page).locator('a').first().focus();
+    await page.goBack();
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/stock');
+    await expect(panel(page)).toHaveCount(0);
+    await expect(toggle(page)).toBeFocused();
+
+    // Foco en otro control fuera de la cabecera: no se le quita.
+    await page.goForward();
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/talleres');
+    await openMenu(page);
+    const other = page.locator('app-footer a[href="/stock"]');
+    await other.focus();
+    await page.goBack();
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/stock');
+    await expect(panel(page)).toHaveCount(0);
+    await expect(toggle(page)).not.toBeFocused();
+    expect(failures).toEqual([]);
+  });
+
+  test('aria-controls appears only while the menu is open', async ({ page }) => {
+    const failures = await open(page, 390, 844);
+    await expect(toggle(page)).not.toHaveAttribute('aria-controls', /.+/);
+    await openMenu(page);
+    await expect(toggle(page)).toHaveAttribute('aria-controls', 'navbar-mobile-menu');
+    await page.keyboard.press('Escape');
+    await expect(toggle(page)).not.toHaveAttribute('aria-controls', /.+/);
     expect(failures).toEqual([]);
   });
 });

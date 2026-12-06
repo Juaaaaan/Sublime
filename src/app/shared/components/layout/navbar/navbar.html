@@ -31,7 +31,7 @@
     data-testid="menu-backdrop"
     class="xl:hidden fixed inset-0 z-50 touch-none bg-on-surface/30 transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none"
     aria-hidden="true"
-    (click)="closeMenu()"
+    (click)="closeMenu(hasFocusInside())"
   ></div>
 }
 
@@ -167,7 +167,7 @@
         class="xl:hidden inline-flex min-h-11 min-w-11 items-center justify-center text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         [attr.aria-label]="menuLabelKey() | transloco"
         [attr.aria-expanded]="menuOpen()"
-        [attr.aria-controls]="menuPanelId"
+        [attr.aria-controls]="menuOpen() ? menuPanelId : null"
         (click)="toggleMenu()"
       >
         @if (menuOpen()) {

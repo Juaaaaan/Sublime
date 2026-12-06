@@ -78,7 +78,7 @@ describe('NavbarComponent', () => {
   const navLinks = (): HTMLAnchorElement[] =>
     anchors().filter((a) => a.querySelector('span') === null);
   const hamburger = (): HTMLButtonElement =>
-    el().querySelector<HTMLButtonElement>('button[aria-controls]')!;
+    el().querySelector<HTMLButtonElement>('button[aria-expanded]')!;
   const panel = (): HTMLElement | null =>
     el().querySelector<HTMLElement>(`#${component.menuPanelId}`);
   const openMenu = async (): Promise<void> => {
@@ -485,7 +485,8 @@ describe('NavbarComponent', () => {
   // Scenario: Menu state is exposed
   it('should expose the state of the menu control and the region it controls', async () => {
     expect(hamburger().getAttribute('aria-expanded')).toBe('false');
-    expect(hamburger().getAttribute('aria-controls')).toBe(component.menuPanelId);
+    // Cerrado el panel no esta en el DOM: apuntar a un id inexistente es una referencia rota.
+    expect(hamburger().hasAttribute('aria-controls')).toBeFalse();
 
     component.toggleMenu();
     await settle();
@@ -834,6 +835,70 @@ describe('NavbarComponent', () => {
 
       expect(panel()).toBeNull();
       expect(document.activeElement).toBe(hamburger());
+    });
+
+    describe('focus when the menu closes by the layer or by Back', () => {
+      it('should give the focus to its control when it was inside the menu (Back)', async () => {
+        await openMenu();
+        panel()!.querySelector<HTMLAnchorElement>('a')!.focus();
+
+        await router.navigateByUrl('/joyeria');
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(hamburger());
+      });
+
+      it('should give the focus to its control when the layer is pressed with focus inside', async () => {
+        await openMenu();
+        panel()!.querySelector<HTMLAnchorElement>('a')!.focus();
+
+        el().querySelector<HTMLElement>('[data-testid="menu-backdrop"]')!.click();
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(hamburger());
+      });
+
+      it('should give the focus to its control when pressing outside with focus inside', async () => {
+        await openMenu();
+        panel()!.querySelector<HTMLAnchorElement>('a')!.focus();
+
+        outside.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(hamburger());
+      });
+
+      it('should not take the focus from another control the visitor went to', async () => {
+        await openMenu();
+        outside.focus();
+
+        outside.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        await settle();
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(outside);
+
+        await openMenu();
+        outside.focus();
+        await router.navigateByUrl('/joyeria');
+        await settle();
+        expect(document.activeElement).toBe(outside);
+      });
+
+      it('should not restore the focus when it leaves the header by itself', async () => {
+        await openMenu();
+        const link = panel()!.querySelector<HTMLAnchorElement>('a')!;
+        link.focus();
+        outside.focus();
+
+        link.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: outside }));
+        await settle();
+
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(outside);
+      });
     });
 
     it('should close before asking for the cart', async () => {

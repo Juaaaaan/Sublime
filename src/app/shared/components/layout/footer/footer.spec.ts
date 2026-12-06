@@ -1,6 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Route, Routes } from '@angular/router';
+import { provideRouter, Route, Router, Routes } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { routes as appRoutes } from '../../../../app.routes';
@@ -269,5 +269,62 @@ describe('FooterComponent', () => {
 
       expect(def.ɵcmp.styles ?? []).toEqual([]);
     });
+  });
+});
+
+describe('FooterComponent active section', () => {
+  let fixture: ComponentFixture<FooterComponent>;
+  let router: Router;
+
+  const current = (): string[] =>
+    Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('a[aria-current]'),
+    ).map((a) => a.getAttribute('href') ?? '');
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [FooterComponent, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [provideZonelessChangeDetection(), provideRouter([{ path: '**', children: [] }])],
+    }).compileComponents();
+
+    router = TestBed.inject(Router);
+    fixture = TestBed.createComponent(FooterComponent);
+    await fixture.whenStable();
+  });
+
+  it('should mark no link as current on a page the footer does not list', async () => {
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+
+    expect(current()).toEqual([]);
+  });
+
+  it('should mark only the link of the current page with aria-current="page"', async () => {
+    await router.navigateByUrl('/stock');
+    await fixture.whenStable();
+
+    expect(current()).toEqual(['/stock']);
+    expect(
+      fixture.nativeElement.querySelector('a[href="/stock"]')!.getAttribute('aria-current'),
+    ).toBe('page');
+    expect(
+      fixture.nativeElement.querySelector('a[href="/cuidados"]')!.hasAttribute('aria-current'),
+    ).toBeFalse();
+  });
+
+  it('should mark the contact link in its own column', async () => {
+    await router.navigateByUrl('/contacto');
+    await fixture.whenStable();
+
+    expect(current()).toEqual(['/contacto']);
+  });
+
+  it('should move the mark when the page changes', async () => {
+    await router.navigateByUrl('/stock');
+    await fixture.whenStable();
+    await router.navigateByUrl('/talleres');
+    await fixture.whenStable();
+
+    expect(current()).toEqual(['/talleres']);
   });
 });

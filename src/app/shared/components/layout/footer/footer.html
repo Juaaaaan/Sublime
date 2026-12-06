@@ -44,6 +44,8 @@
             <li>
               <a
                 [routerLink]="link.route"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
                 class="max-xl:inline-flex max-xl:min-h-11 max-xl:items-center text-body-md text-on-surface-variant hover:text-deep-moss transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {{ link.labelKey | transloco }}
@@ -68,6 +70,8 @@
 
         <a
           [routerLink]="contact.route"
+          routerLinkActive
+          ariaCurrentWhenActive="page"
           class="max-xl:inline-flex max-xl:min-h-11 max-xl:items-center text-body-md text-on-surface-variant hover:text-deep-moss transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {{ contact.labelKey | transloco }}

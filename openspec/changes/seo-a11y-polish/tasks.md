@@ -10,10 +10,10 @@
 
 ## 2. Accesibilidad
 
-- [ ] 2.1 Pie: `routerLinkActive` + `ariaCurrentWhenActive="page"` en sus enlaces; tests del pie (activo y no activo) y comprobación e2e de `aria-current` en pie y cabecera.
-- [ ] 2.2 Navbar: `aria-controls` solo con el menú desplegado (invertir el test de `navbar.spec.ts` que lo fijaba) y foco al botón al cerrar por la capa o por Atrás **solo si el foco estaba dentro del menú**; tests unitarios de los tres casos (foco dentro, foco en otro control, Esc) y e2e del foco tras cerrar.
-- [ ] 2.3 `priority` en la foto de `/personaliza`; comprobar con `npm run build:dev` que desaparece NG02952.
-- [ ] 2.4 Lint, tests y commit de la sección.
+- [x] 2.1 Pie: `routerLinkActive` + `ariaCurrentWhenActive="page"` en sus enlaces; tests del pie (activo y no activo) y comprobación e2e de `aria-current` en pie y cabecera.
+- [x] 2.2 Navbar: `aria-controls` solo con el menú desplegado (invertir el test de `navbar.spec.ts` que lo fijaba) y foco al botón al cerrar por la capa o por Atrás **solo si el foco estaba dentro del menú**; tests unitarios de los tres casos (foco dentro, foco en otro control, Esc) y e2e del foco tras cerrar.
+- [x] 2.3 `priority` en la foto de `/personaliza`; comprobar con `npm run build:dev` que desaparece NG02952.
+- [x] 2.4 Lint, tests y commit de la sección.
 
 ## 3. Paquete inicial ≤ 500 kB
 

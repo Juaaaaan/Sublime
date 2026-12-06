@@ -1,4 +1,4 @@
-// `close()` ocultaria el dialogo al instante y la salida de `slideDrawer` no se veria: `display`
+// `close()` ocultaria el dialogo al instante y la salida del panel (`translate-x-full`) no se veria: `display`
 // y la capa superior esperan lo que dura la animacion.
 @media (prefers-reduced-motion: no-preference) {
   dialog {

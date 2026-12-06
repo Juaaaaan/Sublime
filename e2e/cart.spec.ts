@@ -359,6 +359,52 @@ test('the drawer is a modal dialog: focus inside, Escape and focus return', asyn
   expect(errors).toEqual([]);
 });
 
+for (const reduced of [false, true]) {
+  test(`the drawer ${reduced ? 'appears and leaves without sliding' : 'slides in and out'} (reduced motion ${reduced ? 'on' : 'off'})`, async ({
+    page,
+  }) => {
+    await serve(page);
+    await seed(page);
+    await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    await page.goto('/cuidados', { waitUntil: 'networkidle' });
+
+    const translate = () =>
+      page.evaluate(() => {
+        const panel = document.querySelector('dialog');
+        return panel ? parseFloat(getComputedStyle(panel).translate.split(' ')[0] || '0') : null;
+      });
+    const width = () => page.evaluate(() => document.querySelector('dialog')!.offsetWidth);
+
+    await cartButton(page).click();
+    const dialog = page.getByRole('dialog', { name: 'Tu cesta' });
+    await expect(dialog).toBeVisible();
+    if (!reduced) {
+      // Mientras entra, el panel aun esta desplazado hacia la derecha.
+      await page
+        .waitForFunction(
+          () => {
+            const t = getComputedStyle(document.querySelector('dialog')!).translate;
+            return t !== 'none' && parseFloat(t) > 0;
+          },
+          undefined,
+          { timeout: 1000 },
+        )
+        .catch(() => undefined);
+    }
+    await expect.poll(translate).toBeLessThanOrEqual(0.5);
+
+    await page.keyboard.press('Escape');
+    if (reduced) {
+      await expect(page.locator('dialog')).toHaveCount(0, { timeout: 150 });
+    } else {
+      await expect.poll(async () => (await translate()) ?? 0, { timeout: 150 }).toBeGreaterThan(0);
+      expect(await width()).toBeGreaterThan(0);
+      await expect(page.locator('dialog')).toHaveCount(0);
+    }
+    await expect(cartButton(page)).toBeFocused();
+  });
+}
+
 test('unreadable or blocked storage leaves an empty cart and a clean console', async ({ page }) => {
   await serve(page);
   const errors = watch(page);

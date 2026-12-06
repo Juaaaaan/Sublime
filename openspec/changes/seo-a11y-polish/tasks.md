@@ -20,7 +20,7 @@
 - [x] 3.1 Medir y registrar la base (suma de los ficheros que carga `dist/Sublime/browser/index.html`) y la lista de clases CSS generadas; guardar ambas en el commit message o en `design.md`.
 - [x] 3.2 Palanca A: acotar las fuentes de Tailwind a `src/` y `public/`; comparar clases antes y después (ninguna usada desaparece), `lint:tokens`, e2e de capturas; medir.
 - [x] 3.3 Palanca B: cargar Vercel Analytics tras la hidratación y solo en navegador (fuera de `main.ts`); test de que no se carga en servidor y de que no hay error de consola fuera de Vercel; medir.
-- [ ] 3.4 Palanca C: panel del carrito con transiciones CSS (con `motion-reduce`), retirar `provideAnimations()` y `slide-drawer.animation.ts`; tests del panel (abrir, cerrar, Esc, bloqueo de desplazamiento, movimiento reducido) y e2e del carrito; medir.
+- [x] 3.4 Palanca C: panel del carrito con transiciones CSS (con `motion-reduce`), retirar `provideAnimations()` y `slide-drawer.animation.ts`; tests del panel (abrir, cerrar, Esc, bloqueo de desplazamiento, movimiento reducido) y e2e del carrito; medir.
 - [ ] 3.5 Palanca D solo si el margen es inferior a 5 kB tras A-C: locale `es` bajo demanda; si aun así no se llega a 500 kB, parar y consultar al usuario.
 - [ ] 3.6 `npm run build` sin aviso de presupuesto, `npm run test:ssr`, `npm run test:e2e` y lint verdes; commit de la sección con las cifras medidas.
 

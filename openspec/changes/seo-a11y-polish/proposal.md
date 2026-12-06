@@ -26,7 +26,7 @@ Sin frames de Figma ni de Stitch: se juzga contra `docs/DESIGN.md` y el estado a
 
 ## Decisiones
 
-- **ScrollRevealDirective: borrar (usuario, 2026-12-06).** Razones: Recomendación: **borrarla** (directiva, spec unitario y `openspec/specs/scroll-reveal-directive`). No la usa ninguna plantilla, el tree-shaking ya la deja fuera del paquete, y su requisito «los elementos se renderizan visibles en el servidor» describe un comportamiento que nadie ejerce. El historial de git la conserva. Alternativa: conservarla tal cual y anotar que sigue sin usarse (decisión del 2026-12-01).
+- **ScrollRevealDirective: borrar (usuario, 2026-12-06).** Se borran la directiva, su spec unitario y `openspec/specs/scroll-reveal-directive` (delta `REMOVED` con razón y migración). Ninguna plantilla la usa, el tree-shaking ya la deja fuera del paquete y su requisito «los elementos se renderizan visibles en el servidor» describe un comportamiento que nadie ejerce. El historial de git la conserva. La alternativa descartada era conservarla tal cual y anotar que sigue sin usarse (decisión del 2026-12-01).
 
 ## Capabilities
 

@@ -457,3 +457,67 @@ test('/carrito asks not to be indexed and the next page does not inherit it', as
   await page.waitForURL((url) => url.pathname === '/stock');
   await expect(robots).toHaveCount(0);
 });
+
+/**
+ * Tarea 5.1 de `seo-a11y-polish`: la entrada del panel, medida frame a frame. Un muestreador
+ * `requestAnimationFrame` registra `left` y `transition-property` del `<dialog>` desde que
+ * existe; no hay esperas con `.catch`, y el resultado se compara con numeros.
+ */
+for (const reduced of [false, true]) {
+  test(`the drawer enters ${reduced ? 'in one frame, with no transition' : 'sliding from the right'} (reduced motion ${reduced ? 'on' : 'off'})`, async ({
+    page,
+  }) => {
+    await serve(page);
+    await seed(page);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    await page.goto('/cuidados', { waitUntil: 'networkidle' });
+
+    await page.evaluate(() => {
+      const w = window as unknown as { __frames: { left: number; property: string }[] };
+      w.__frames = [];
+      const until = performance.now() + 1500;
+      const tick = () => {
+        const dialog = document.querySelector('dialog');
+        if (dialog) {
+          w.__frames.push({
+            left: dialog.getBoundingClientRect().left,
+            property: getComputedStyle(dialog).transitionProperty,
+          });
+        }
+        if (performance.now() < until) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+
+    await cartButton(page).click();
+    await expect(page.getByRole('dialog', { name: 'Tu cesta' })).toBeVisible();
+    await page.waitForTimeout(1500);
+
+    const { frames, width, innerWidth } = await page.evaluate(() => ({
+      frames: (window as unknown as { __frames: { left: number; property: string }[] }).__frames,
+      width: document.querySelector('dialog')!.offsetWidth,
+      innerWidth: window.innerWidth,
+    }));
+    const rest = innerWidth - width;
+    expect(frames.length, 'el muestreador vio el panel').toBeGreaterThan(5);
+    const last = frames[frames.length - 1];
+    expect(last.left, 'el panel acaba pegado a la derecha').toBeCloseTo(rest, 0);
+
+    if (reduced) {
+      expect(frames.every((f) => f.property === 'none')).toBe(true);
+      expect(Math.max(...frames.map((f) => Math.abs(f.left - rest)))).toBeLessThanOrEqual(0.5);
+    } else {
+      // La hoja del componente no debe pisar la transicion del desplazamiento.
+      expect(frames[0].property).toMatch(/translate|transform|all/);
+      // Empieza fuera de su sitio, a la derecha, y solo se acerca.
+      expect(frames[0].left, 'primer frame desplazado a la derecha').toBeGreaterThan(rest + 50);
+      for (let i = 1; i < frames.length; i++) {
+        expect(frames[i].left, `frame ${i} no retrocede`).toBeLessThanOrEqual(
+          frames[i - 1].left + 0.5,
+        );
+      }
+      expect(frames.some((f) => f.left > rest + 5 && f.left < frames[0].left)).toBe(true);
+    }
+  });
+}

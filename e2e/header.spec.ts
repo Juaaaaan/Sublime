@@ -722,3 +722,41 @@ test.describe('current page and focus (seo-a11y-polish)', () => {
     expect(failures).toEqual([]);
   });
 });
+
+/**
+ * Tarea 5.1 de `seo-a11y-polish`: pulsar fuera del menu con un puntero real (raton y tactil).
+ * El foco vuelve al boton si estaba dentro del menu; si la visitante iba a otro control, no
+ * se le quita.
+ */
+test.describe('pressing outside the open menu and the focus (seo-a11y-polish)', () => {
+  test.beforeEach(async ({ page }) => {
+    await stubVercelInsights(page);
+  });
+
+  test('a mouse click on the layer returns the focus to the control when it was inside', async ({
+    page,
+  }) => {
+    const failures = await open(page, 390, 844, '/stock');
+    await openMenu(page);
+    await panel(page).locator('a').first().focus();
+    await expect(panel(page).locator('a').first()).toBeFocused();
+    const box = (await page.getByTestId('menu-backdrop').boundingBox())!;
+    await page.mouse.click(box.width / 2, box.height - 20);
+    await expect(panel(page)).toHaveCount(0);
+    await expect(toggle(page)).toBeFocused();
+    expect(failures).toEqual([]);
+  });
+
+  test('moving the focus to another control closes the menu without taking the focus back', async ({
+    page,
+  }) => {
+    const failures = await open(page, 390, 844, '/stock');
+    await openMenu(page);
+    const other = page.locator('app-footer a[href="/talleres"]');
+    await other.focus();
+    await expect(panel(page)).toHaveCount(0);
+    await expect(other).toBeFocused();
+    await expect(toggle(page)).not.toBeFocused();
+    expect(failures).toEqual([]);
+  });
+});

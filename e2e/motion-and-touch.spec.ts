@@ -144,6 +144,88 @@ test.describe('cart panel motion, sampled frame by frame at 1280px', () => {
   });
 });
 
+/** Alfa de `dialog::backdrop` en cada frame mientras el dialogo exista. */
+function sampleBackdrop(page: Page, key: string) {
+  return page.evaluate((k) => {
+    const w = window as unknown as Record<string, number[]>;
+    w[k] = [];
+    const until = performance.now() + 2000;
+    const alpha = (color: string) => {
+      const match = /\/\s*([\d.e+-]+)\)$/.exec(color) ?? /,\s*([\d.e+-]+)\)$/.exec(color);
+      return match ? Number(match[1]) : 1;
+    };
+    const tick = () => {
+      const dialog = document.querySelector('dialog');
+      if (dialog) w[k].push(alpha(getComputedStyle(dialog, '::backdrop').backgroundColor));
+      if (performance.now() < until) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, key);
+}
+
+test.describe('cart panel backdrop, sampled frame by frame at 1280px', () => {
+  test('without reduced motion the backdrop fades in and out', async ({ page }) => {
+    const failures = await prepare(page);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/cuidados', { waitUntil: 'networkidle' });
+
+    await sampleBackdrop(page, '__bin');
+    await cartButton(page).click();
+    await expect(page.locator('dialog')).toBeVisible();
+    await page.waitForTimeout(600);
+    const entry = await samples(page, '__bin');
+    const shown = Math.max(...entry);
+    expect(shown, `alfa de reposo: ${entry.join(',')}`).toBeGreaterThan(0.2);
+    expect(
+      entry.filter((a) => a > 0.02 && a < shown - 0.02).length,
+      `entrada: ${entry}`,
+    ).toBeGreaterThan(2);
+    // Sube sin retroceder.
+    for (let i = 1; i < entry.length; i++)
+      expect(entry[i]).toBeGreaterThanOrEqual(entry[i - 1] - 0.01);
+
+    await sampleBackdrop(page, '__bout');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await page.waitForTimeout(100);
+    const exit = await samples(page, '__bout');
+    expect(
+      exit.filter((a) => a > 0.02 && a < shown - 0.02).length,
+      `salida: ${exit}`,
+    ).toBeGreaterThan(2);
+    for (let i = 1; i < exit.length; i++) expect(exit[i]).toBeLessThanOrEqual(exit[i - 1] + 0.01);
+    expect(failures).toEqual([]);
+  });
+
+  test('with reduced motion the backdrop does not fade', async ({ page }) => {
+    const failures = await prepare(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/cuidados', { waitUntil: 'networkidle' });
+
+    await sampleBackdrop(page, '__bin');
+    await cartButton(page).click();
+    await expect(page.locator('dialog')).toBeVisible();
+    await page.waitForTimeout(400);
+    const entry = await samples(page, '__bin');
+    expect(
+      entry.filter((a) => a > 0.02 && a < 0.28),
+      `entrada: ${entry}`,
+    ).toEqual([]);
+    expect(Math.max(...entry)).toBeGreaterThan(0.2);
+
+    await sampleBackdrop(page, '__bout');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await page.waitForTimeout(100);
+    const exit = await samples(page, '__bout');
+    expect(
+      exit.filter((a) => a > 0.02 && a < 0.28),
+      `salida: ${exit}`,
+    ).toEqual([]);
+    expect(failures).toEqual([]);
+  });
+});
+
 test.describe('touch on the menu layer at 390px', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
 

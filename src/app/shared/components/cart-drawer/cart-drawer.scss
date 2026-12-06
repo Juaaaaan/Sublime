@@ -8,3 +8,31 @@
       overlay 300ms allow-discrete;
   }
 }
+
+// El fondo (`::backdrop`) se funde con el mismo ritmo que el panel. El color vive aqui y no en
+// `backdrop:bg-on-surface/30` porque una clase de Tailwind no puede declarar la transicion de
+// la capa superior; es el mismo `on-surface` al 30 %, pasado por `color-mix` como hace Tailwind.
+// Sin movimiento reducido arranca transparente (`@starting-style`) y, al cerrar, la clase
+// `translate-x-full` lo devuelve a transparente mientras `display`/`overlay` lo mantienen.
+dialog::backdrop {
+  background-color: transparent;
+}
+
+dialog.translate-x-0::backdrop {
+  background-color: color-mix(in srgb, var(--color-on-surface) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog::backdrop {
+    transition:
+      background-color 300ms ease-in-out,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+
+  @starting-style {
+    dialog.translate-x-0::backdrop {
+      background-color: transparent;
+    }
+  }
+}

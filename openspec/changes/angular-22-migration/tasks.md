@@ -22,10 +22,10 @@
 
 ## 3. Obsoletos, runtime declarado y guardia
 
-- [ ] 3.1 Recoger los avisos de obsolescencia que emitan `ng build`, `ng test` y el lint tras la migración y corregir los que tengan un sustituto directo (por ejemplo `DOCUMENT` desde `@angular/common`, si la 22 lo señala). Verificar con las mismas órdenes, sin avisos nuevos, y listar en `design.md` los que se dejan y por qué.
-- [ ] 3.2 Añadir `engines.node` a `package.json` con `^22.22.3 || ^24.15.0 || >=26`. Verificar con `node -e "console.log(require('./package.json').engines)"` y `npm install --dry-run` sin avisos de `EBADENGINE`.
-- [ ] 3.3 Escribir `e2e/toolchain.spec.ts` (Playwright en Node, sin navegador): mismo major en `@angular/*`, `engines.node` presente, `typescript` dentro de la peer de `@angular/compiler-cli`, y ausencia de `@angular/animations` y `@angular/cdk` en `package.json` y en los imports de `src/`. Verificar en rojo con una mutación (añadir un `import '@angular/cdk/a11y'` en un fichero temporal, o bajar `engines`) y en verde al restaurarla; `npx playwright test e2e/toolchain.spec.ts` pasa.
-- [ ] 3.4 Cierre de la sección: lint, tests y build en verde y un commit.
+- [x] 3.1 Recoger los avisos de obsolescencia que emitan `ng build`, `ng test` y el lint tras la migración y corregir los que tengan un sustituto directo (por ejemplo `DOCUMENT` desde `@angular/common`, si la 22 lo señala). Verificar con las mismas órdenes, sin avisos nuevos, y listar en `design.md` los que se dejan y por qué.
+- [x] 3.2 Añadir `engines.node` a `package.json` con `^22.22.3 || ^24.15.0 || >=26`. Verificar con `node -e "console.log(require('./package.json').engines)"` y `npm install --dry-run` sin avisos de `EBADENGINE`.
+- [x] 3.3 Escribir `e2e/toolchain.spec.ts` (Playwright en Node, sin navegador): mismo major en `@angular/*`, `engines.node` presente, `typescript` dentro de la peer de `@angular/compiler-cli`, y ausencia de `@angular/animations` y `@angular/cdk` en `package.json` y en los imports de `src/`. Verificar en rojo con una mutación (añadir un `import '@angular/cdk/a11y'` en un fichero temporal, o bajar `engines`) y en verde al restaurarla; `npx playwright test e2e/toolchain.spec.ts` pasa.
+- [x] 3.4 Cierre de la sección: lint, tests y build en verde y un commit.
 
 ## 4. Verificación y cierre
 

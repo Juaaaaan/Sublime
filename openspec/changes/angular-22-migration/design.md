@@ -68,7 +68,7 @@ La tarea 1.1 la reconfirmó con comandos el 2026-12-06 antes de tocar nada: 1367
 | `$safeNavigationMigration()` | Aplicada a `collection-chapter.html` y `tote-bag-card.html`; revertida: es una ayuda transitoria y las entradas de `app-card-media` aceptan `undefined` |
 | Extended diagnostics en tsconfig | Revertido (ver tabla de arriba) |
 | `strictTemplates: false` | sin cambios |
-| `withFetch()` | No señalado por la herramienta ni el compilador: se deja |
+| `withFetch()` | No lo reportó `ng update`, pero el `.d.ts` de `@angular/common/http` lo marca `@deprecated` («`FetchBackend` is the default»): retirado en la tarea 3.1 |
 
 Notas de la 22 que afectan: el valor por defecto de `changeDetection` es OnPush (el proyecto ya lo declara); `@angular/build` pide `istanbul-lib-instrument` como peer para la cobertura.
 
@@ -108,3 +108,17 @@ Marcha atrás: cada sección es un commit independiente en verde, así que se pu
 | `npm audit` | 11: 1 crítica, 3 altas, 6 moderadas, 1 baja | 11: 1 crítica, 3 altas, 6 moderadas, 1 baja (igual) |
 
 Auditoría tras la migración: crítica `cross-spawn`; altas `engine.io`, `socket.io-adapter`, `ws`; moderadas `@angular/build`, `glob`, `karma`, `karma-jasmine`, `karma-jasmine-html-reporter`, `rimraf`; baja `minimatch`. Todas cuelgan de Karma (cadena `glob` 7 / `rimraf` 3 / `socket.io`) y de `@angular/build` por su dependencia opcional de Karma; no llegan al bundle ni a producción. Se resuelven al dejar Karma (Vitest), pendiente de la sección 4. `karma-jasmine` 5.1.0 sigue anclado a su propio `jasmine-core` 4.6.1.
+
+### Obsoletos (tarea 3.1)
+
+Avisos recogidos con `npm run build`, `npx ng test --watch=false` y `npm run lint` (2026-12-06, Angular 22.3.2, Node 26.10.0).
+
+| Aviso | Qué se hizo |
+|---|---|
+| `withFetch()` marcado `@deprecated` en `node_modules/@angular/common/types/http.d.ts` (`FetchBackend` es ya el backend por defecto) | Retirado de `app.config.ts` (`provideHttpClient()`); `transloco-loader.spec.ts`, `e2e/language.spec.ts` y el resto de la batería siguen en verde |
+| `DEP0205 module.register() is deprecated` (Node 26) en build y test | Se deja: lo emite una herramienta (CLI/esbuild) al arrancar, no código del proyecto, y no tiene sustituto que podamos aplicar |
+| `404: /test-piece.jpg` de Karma | Se deja: es un aviso de un fixture de test, no una obsolescencia |
+| `DOCUMENT` desde `@angular/common` | No aplica: la 22 no emite aviso y el proyecto no lo importa |
+| `ɵcmp` en specs | Se deja: uso interno deliberado en tests |
+
+`engines.node` se copia literalmente de `@angular/core` 22.3.2: `^22.22.3 || ^24.15.0 || >=26.0.0` (equivale a `>=26`).

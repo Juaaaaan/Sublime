@@ -100,7 +100,7 @@
       @for (link of links; track link.route) {
         <a
           [routerLink]="link.route"
-          routerLinkActive="text-deep-moss underline underline-offset-4"
+          routerLinkActive="underline underline-offset-4"
           [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
           ariaCurrentWhenActive="page"
           class="xl:whitespace-nowrap text-label-sm font-extrabold tracking-label uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 pb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -220,7 +220,7 @@
         @for (link of menuLinks; track link.route) {
           <a
             [routerLink]="link.route"
-            routerLinkActive="text-deep-moss underline underline-offset-4"
+            routerLinkActive="underline underline-offset-4"
             [routerLinkActiveOptions]="link.exact ? exactMatch : prefixMatch"
             ariaCurrentWhenActive="page"
             class="flex min-h-11 items-center text-label-sm font-extrabold tracking-eyebrow uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

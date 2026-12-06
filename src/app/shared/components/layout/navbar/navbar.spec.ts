@@ -350,6 +350,25 @@ describe('NavbarComponent', () => {
     expect(stockLink.className).toContain('underline');
   });
 
+  // `text-deep-moss` iba antes de `text-on-surface-variant` en la hoja generada y perdia: el
+  // color del enlace activo era el del inactivo. Solo el subrayado distingue la pagina actual.
+  it('should distinguish the active link by underline only, in the bar and in the mobile menu', async () => {
+    await router.navigateByUrl('/stock');
+    await settle();
+    component.toggleMenu();
+    await settle();
+
+    const links = Array.from(
+      fixture.nativeElement.querySelectorAll('a[aria-current="page"]'),
+    ) as HTMLAnchorElement[];
+    const hrefs = links.map((a) => a.getAttribute('href'));
+    expect(hrefs.length).toBeGreaterThanOrEqual(2);
+    for (const a of links) {
+      expect(a.classList).toContain('underline');
+      expect(a.classList).not.toContain('text-deep-moss');
+    }
+  });
+
   // Requirement: The tote bags page exists and is reachable
   // Scenario: Entering from the navigation
   it('should link /tote-bags, translated, and mark it as the current page there', async () => {

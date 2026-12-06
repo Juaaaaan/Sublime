@@ -684,6 +684,18 @@ test.describe('current page and focus (seo-a11y-polish)', () => {
     expect(failures).toEqual([]);
   });
 
+  test('the footer underlines the current page like the header does', async ({ page }) => {
+    const failures = await open(page, 1440, 900, '/stock');
+
+    const underline = (selector: string) =>
+      page.locator(selector).evaluate((el) => getComputedStyle(el).textDecorationLine);
+
+    expect(await underline('app-footer a[href="/stock"]')).toBe('underline');
+    expect(await underline('app-footer a[href="/cuidados"]')).toBe('none');
+    expect(await underline('app-navbar header nav a[href="/stock"]')).toBe('underline');
+    expect(failures).toEqual([]);
+  });
+
   test('Back with the focus inside the menu gives it to its control; elsewhere it does not', async ({
     page,
   }) => {

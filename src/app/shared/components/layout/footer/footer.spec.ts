@@ -311,6 +311,27 @@ describe('FooterComponent active section', () => {
     ).toBeFalse();
   });
 
+  it('should underline the current page, not only announce it', async () => {
+    await router.navigateByUrl('/stock');
+    await fixture.whenStable();
+
+    const link = (href: string): HTMLAnchorElement =>
+      fixture.nativeElement.querySelector(`a[href="${href}"]`)!;
+
+    // El subrayado de la cabecera. No se le suma un color: `text-deep-moss` pierde contra el
+    // `text-on-surface-variant` base por orden en la hoja de estilos, y el subrayado ya basta.
+    expect(link('/stock').classList).toContain('underline');
+    expect(link('/cuidados').classList).not.toContain('underline');
+  });
+
+  it('should show the current contact link in its own column', async () => {
+    await router.navigateByUrl('/contacto');
+    await fixture.whenStable();
+
+    const contact: HTMLAnchorElement = fixture.nativeElement.querySelector('a[href="/contacto"]')!;
+    expect(contact.classList).toContain('underline');
+  });
+
   it('should mark the contact link in its own column', async () => {
     await router.navigateByUrl('/contacto');
     await fixture.whenStable();

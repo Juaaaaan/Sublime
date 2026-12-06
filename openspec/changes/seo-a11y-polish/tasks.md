@@ -2,11 +2,11 @@
 
 ## 1. Metadatos y rastreo (SEO)
 
-- [ ] 1.1 Cambiar `seo.care.title` a «Cuidados y tiempos | Sublime» / «Care & times | Sublime» en es y en; test unitario del título de care en los dos idiomas y e2e del título del documento de `/cuidados`.
-- [ ] 1.2 `SeoService`: añadir `twitter:title`, `twitter:description`, `twitter:image` y `og:image:alt` (clave nueva `seo.imageAlt` en es y en, texto redactado mirando la foto); tests de que `twitter:*` coincide con `og:*` y de que cambia con el idioma.
-- [ ] 1.3 `noindex` por dato de ruta (`data.noindex`) en `/carrito`; `SeoService` añade y retira `<meta name="robots">` en cada navegación; actualizar `cart.spec.ts` y tests de `SeoService`; e2e carrito → otra página sin `noindex`.
-- [ ] 1.4 Añadir `/talleres` a `public/sitemap.xml` y escribir un test que compara sitemap y `robots.txt` con las rutas con `seo` y sin `noindex` de `app.routes.ts` (falla si falta una ruta o sobra `/carrito`).
-- [ ] 1.5 `npm test`, `npm run lint`, `npm run lint:tokens` en verde; commit de la sección.
+- [x] 1.1 Cambiar `seo.care.title` a «Cuidados y tiempos | Sublime» / «Care & times | Sublime» en es y en; test unitario del título de care en los dos idiomas y e2e del título del documento de `/cuidados`.
+- [x] 1.2 `SeoService`: añadir `twitter:title`, `twitter:description`, `twitter:image` y `og:image:alt` (clave nueva `seo.imageAlt` en es y en, texto redactado mirando la foto); tests de que `twitter:*` coincide con `og:*` y de que cambia con el idioma.
+- [x] 1.3 `noindex` por dato de ruta (`data.noindex`) en `/carrito`; `SeoService` añade y retira `<meta name="robots">` en cada navegación; actualizar `cart.spec.ts` y tests de `SeoService`; e2e carrito → otra página sin `noindex`.
+- [x] 1.4 Añadir `/talleres` a `public/sitemap.xml` y escribir un test que compara sitemap y `robots.txt` con las rutas con `seo` y sin `noindex` de `app.routes.ts` (falla si falta una ruta o sobra `/carrito`).
+- [x] 1.5 `npm test`, `npm run lint`, `npm run lint:tokens` en verde; commit de la sección.
 
 ## 2. Accesibilidad
 

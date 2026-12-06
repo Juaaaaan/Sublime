@@ -29,6 +29,8 @@ describe('SeoService', () => {
           { path: 'contacto', component: Page, data: { seo: 'contact' } },
           { path: 'stock', component: Page, data: { seo: 'stock' } },
           { path: 'joyeria', component: Page, data: { seo: 'jewelry' } },
+          { path: 'carrito', component: Page, data: { seo: 'cart', noindex: true } },
+          { path: 'cuidados', component: Page, data: { seo: 'care' } },
           { path: 'sin-seo', component: Page },
         ]),
       ],
@@ -39,7 +41,12 @@ describe('SeoService', () => {
     TestBed.inject(SeoService).init();
   });
 
-  afterEach(() => document.head.querySelector('link[rel="canonical"]')?.remove());
+  afterEach(() => {
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+    TestBed.inject(Meta).removeTag('name="robots"');
+  });
+
+  const tag = (selector: string) => TestBed.inject(Meta).getTag(selector)?.content;
 
   it('should set title, description and canonical for the current route', async () => {
     await router.navigateByUrl('/contacto?utm=x');
@@ -116,5 +123,46 @@ describe('SeoService', () => {
     await router.navigateByUrl('/stock');
 
     expect(TestBed.inject(Meta).getTag('property="og:locale"')?.content).toBe('es_ES');
+  });
+
+  it('should title /cuidados after its section in both languages', async () => {
+    await router.navigateByUrl('/cuidados');
+    expect(TestBed.inject(Title).getTitle()).toBe('Cuidados y tiempos | Sublime');
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    expect(TestBed.inject(Title).getTitle()).toBe('Care & times | Sublime');
+  });
+
+  it('should mirror the Open Graph tags in the Twitter ones and follow the language', async () => {
+    await router.navigateByUrl('/stock');
+
+    expect(tag('name="twitter:title"')).toBe(tag('property="og:title"'));
+    expect(tag('name="twitter:description"')).toBe(tag('property="og:description"'));
+    expect(tag('name="twitter:image"')).toBe(tag('property="og:image"'));
+    expect(tag('property="og:image:alt"')).toBe(es.seo.imageAlt);
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+
+    expect(tag('name="twitter:title"')).toBe(en.seo.stock.title);
+    expect(tag('name="twitter:description"')).toBe(en.seo.stock.description);
+    expect(tag('property="og:image:alt"')).toBe(en.seo.imageAlt);
+    expect(en.seo.imageAlt).not.toBe(es.seo.imageAlt);
+  });
+
+  it('should add noindex on a noindex route and drop it on the next navigation', async () => {
+    await router.navigateByUrl('/carrito');
+    expect(tag('name="robots"')).toBe('noindex');
+
+    await router.navigateByUrl('/stock');
+    expect(TestBed.inject(Meta).getTag('name="robots"')).toBeNull();
+  });
+
+  it('should never duplicate the robots tag', async () => {
+    await router.navigateByUrl('/carrito');
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    await router.navigateByUrl('/stock');
+    await router.navigateByUrl('/carrito');
+
+    expect(document.head.querySelectorAll('meta[name="robots"]').length).toBe(1);
   });
 });

@@ -399,3 +399,15 @@ test('@dev /carrito with a saved cart hydrates without mismatch warnings', async
   await page.goto('/carrito', { waitUntil: 'networkidle' });
   await expect(page.locator('app-cart-line')).toHaveCount(2);
 });
+
+test('/carrito asks not to be indexed and the next page does not inherit it', async ({ page }) => {
+  await serve(page);
+  const robots = page.locator('head meta[name="robots"]');
+
+  await page.goto('/carrito', { waitUntil: 'networkidle' });
+  await expect(robots).toHaveAttribute('content', 'noindex');
+
+  await page.locator('a[href="/stock"]:visible').first().click();
+  await page.waitForURL((url) => url.pathname === '/stock');
+  await expect(robots).toHaveCount(0);
+});

@@ -843,6 +843,7 @@
     }
   },
   "seo": {
+    "imageAlt": "Round gold pendant with a dried daisy set in resin, resting on light linen fabric in a ray of sunlight.",
     "returns": {
       "title": "Shipping and returns | Sublime",
       "description": "Shipping, the 14-day right of withdrawal, transit damage and the legal guarantee on your Sublime orders."
@@ -860,7 +861,7 @@
       "description": "Discover Sublime jewelry collections, handmade in resin."
     },
     "care": {
-      "title": "Care and shipping | Sublime",
+      "title": "Care & times | Sublime",
       "description": "How to care for your resin and stainless steel jewelry, plus making and shipping times."
     },
     "stock": {

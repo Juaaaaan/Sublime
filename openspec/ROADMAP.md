@@ -210,12 +210,18 @@ Si Ester pide cambios más adelante, son cambios de texto: se cambia la cadena, 
 
 ### Change 16: pendientes
 
-- El aviso NG02952 en `/personaliza` persiste: la foto es de 512x512 y se pinta a 457x572 con `object-cover`; `priority` solo cierra NG02955.
-- `starting:translate-x-full` del panel del carrito requiere Chromium 117+, Safari 17.5+ o Firefox 129+: en navegadores más viejos el panel aparece sin deslizar.
-- Comprobar el panel del carrito y el foco del menú en iOS Safari.
-- El foco al pulsar fuera del menú solo está probado con eventos sintéticos.
-- El e2e de entrada del panel del carrito es débil.
+Arreglados después de la verificación (2026-12-06): ~~NG02952 en `/personaliza`~~ (la foto pasa a `fill`; `e2e/image-ratio.spec.ts` vigila NG02952 y NG02955 con `build:dev`), ~~panel del carrito sin deslizar~~ y ~~foco al pulsar la capa del menú~~ (encontrados por `qa`), ~~e2e de entrada del panel débil~~ (muestreador rAF en `e2e/motion-and-touch.spec.ts`), ~~fondo del panel sin fundido~~, ~~pie sin señal visual de la página actual~~ (subrayado, como la cabecera), ~~clase `text-deep-moss` muerta en la cabecera~~ y ~~regex frágil de `e2e/sitemap.spec.ts`~~ (ahora lee el árbol de TypeScript).
+
+Siguen abiertos:
+
+- `starting:translate-x-full` y `@starting-style` del panel del carrito y su fondo requieren Chromium 117+, Safari 17.5+ o Firefox 129+: en navegadores más viejos aparecen de golpe, sin deslizar ni fundirse, pero funcionan.
+- Comprobar el panel del carrito y el foco del menú en iOS Safari y en un móvil real.
+- El foco al pulsar fuera del menú se ha probado con clic real de ratón y toque emulado de Chrome, no con la secuencia nativa de iOS.
+- El enlace activo del pie y de la cabecera se distingue solo por el subrayado: `text-deep-moss` pierde contra `text-on-surface-variant` por orden en la hoja de estilos. Si se quiere color, hace falta una variante propia (p. ej. `@custom-variant` sobre `aria-current`).
 - El hover del pie difiere del de la cabecera.
+- `e2e/sitemap.spec.ts` solo entiende rutas escritas como literales; un `loadChildren` o un `data` en una variable no se leen (el test falla con error si `routes` no tiene la forma esperada).
+- Controles bajo 44 px que ya eran así: botones ES/EN del menú móvil, chip «Todos» de `/joyeria` y un enlace «Stock».
+- `@angular/animations` sigue en `package.json` sin uso en `src/`: retirarlo con permiso, por ejemplo en el change 17.
 
 ### Change 15: pendientes
 
@@ -230,7 +236,7 @@ Hallazgos menores aceptados en la verificación (2026-12-05), sin arreglar:
 - De 640 a 767 la tarjeta de tote bags del mosaico deja mucho hueco sobre el texto; se arregla con su foto.
 - `footer.html` conserva un comentario que dice que Joyería y Talleres no están en la cabecera.
 - El escenario «The navigation links to it» de `workshops-page` pide enlace en cabecera: desde 1280 la barra no lo tiene.
-- ~~Paquete inicial 532,89 kB frente a 500 kB~~ **Resuelto en el change 16** (445.545 B). Aviso NG02952 en la foto de `/personaliza`: ver «Change 16: pendientes».
+- ~~Paquete inicial 532,89 kB frente a 500 kB~~ **Resuelto en el change 16** (445.545 B). Aviso NG02952 en la foto de `/personaliza`: **resuelto en el change 16**.
 
 - **Comprobación manual en un móvil real y en iOS Safari (usuario).** Todo se ha medido con Chrome de escritorio emulando anchos. Mirar sobre todo el desplazamiento del menú en apaisado: durante la sección 1, en pasadas completas de las pruebas, un giro de rueda en la zona baja del menú a 667×375 se perdió de forma intermitente; `qa` demostró que es un **artefacto de la emulación de ventana de Chrome sin ventana**: se reproduce en un `div` fijo con desplazamiento de una página estática tras `setViewportSize`, y nunca si el tamaño se fija al crear el contexto, como hace ahora la prueba.
 - Los recortes con `overflow-clip` del mosaico de la portada piden Safari 16 o posterior: comprobarlo en el mismo repaso.

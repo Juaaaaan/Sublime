@@ -12,7 +12,7 @@ Cierre del rediseño (change 16). La web funciona y se ve bien, pero: el título
 - **Paquete inicial ≤ 500 kB** (hoy 532.892 B; hay que quitar ≥ 33 kB), midiendo tras cada palanca: (a) limitar las fuentes que escanea Tailwind a `src/` (hoy lee `openspec/`, `docs/`, `odd/`, `graphify-out/`, `e2e/`); (b) cargar Vercel Analytics tras el arranque en vez de en `main.ts`; (c) pasar el panel del carrito de `@angular/animations` a CSS y retirar `provideAnimations()`; (d) registrar el locale `es` fuera del camino crítico si aún falta margen. Se aplican en ese orden y se paran al bajar de 500 kB con margen.
 - **Accesibilidad**: el pie marca la página actual (`aria-current="page"`); `aria-controls` del botón de menú solo existe mientras el panel existe; el foco vuelve al botón del menú al cerrar por clic fuera, salida de foco o Esc, y al navegar con un enlace del menú el foco queda en un lugar útil (principio de la página); `priority` en la foto de `/personaliza` (avisa NG02952).
 - **Limpieza**: eliminar `footer.tagline` (es y en) y su uso en el host de test; quitar `styleUrl` y el `badge.scss` vacío; actualizar en `openspec/ROADMAP.md` las filas desfasadas (`/cuidados` y `/contacto` ya tienen `<h1>`; claves muertas ya borradas; `/talleres` y bundle).
-- **ScrollRevealDirective** (0 usos): decisión del usuario, ver «Decisiones pendientes». Las tareas cubren las dos salidas.
+- **ScrollRevealDirective** (0 usos): decisión del usuario, ver «Decisiones pendientes». Decidido el 2026-12-06: se borra.
 
 Sin frames de Figma ni de Stitch: se juzga contra `docs/DESIGN.md` y el estado actual.
 
@@ -24,9 +24,9 @@ Sin frames de Figma ni de Stitch: se juzga contra `docs/DESIGN.md` y el estado a
 - Tocar `angular.json` (el presupuesto de 500 kB no se cambia), `tsconfig*`, `eslint.config.*` o `.gitignore`.
 - Rediseño visual: el panel del carrito conserva su movimiento (300 ms, deslizar desde la derecha).
 
-## Decisiones pendientes
+## Decisiones
 
-- **ScrollRevealDirective** (del usuario). Recomendación: **borrarla** (directiva, spec unitario y `openspec/specs/scroll-reveal-directive`). No la usa ninguna plantilla, el tree-shaking ya la deja fuera del paquete, y su requisito «los elementos se renderizan visibles en el servidor» describe un comportamiento que nadie ejerce. El historial de git la conserva. Alternativa: conservarla tal cual y anotar que sigue sin usarse (decisión del 2026-12-01).
+- **ScrollRevealDirective: borrar (usuario, 2026-12-06).** Razones: Recomendación: **borrarla** (directiva, spec unitario y `openspec/specs/scroll-reveal-directive`). No la usa ninguna plantilla, el tree-shaking ya la deja fuera del paquete, y su requisito «los elementos se renderizan visibles en el servidor» describe un comportamiento que nadie ejerce. El historial de git la conserva. Alternativa: conservarla tal cual y anotar que sigue sin usarse (decisión del 2026-12-01).
 
 ## Capabilities
 

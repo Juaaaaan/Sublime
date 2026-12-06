@@ -35,7 +35,7 @@ Se detiene al bajar de 500 kB con al menos 5 kB de margen. Si tras 1-3 no se lle
 
 **D9 — `priority` en la foto de `/personaliza`** (`NgOptimizedImage`, es la imagen que más pinta y avisa NG02952). Una línea; se comprueba que el aviso desaparece en `build:dev`.
 
-**D10 — ScrollReveal: decisión del usuario.** Si se borra: directiva, `scroll-reveal.spec.ts`, `openspec/specs/scroll-reveal-directive/` (REMOVED con razón y migración) y la nota de memoria; el comentario de `e2e/screenshots.spec.ts:10` se ajusta. Si se conserva: no se toca nada y se anota en el ROADMAP «sin usos, conservada a propósito».
+**D10 — ScrollReveal: el usuario decidió borrarla (2026-12-06).** Se borra: directiva, `scroll-reveal.spec.ts`, `openspec/specs/scroll-reveal-directive/` (REMOVED con razón y migración) y la nota de memoria; el comentario de `e2e/screenshots.spec.ts:10` se ajusta.
 
 ## Risks / Trade-offs
 

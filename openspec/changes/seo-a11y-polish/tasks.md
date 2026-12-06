@@ -27,7 +27,7 @@
 ## 4. Limpieza y decisión de ScrollReveal
 
 - [ ] 4.1 Eliminar `footer.tagline` (es y en) y su uso en el host de `language-switcher.spec.ts` y el comentario de `footer.spec.ts`; quitar `styleUrl` y `badge.scss` vacío; tests y lint verdes.
-- [ ] 4.2 **Solo tras la respuesta del usuario.** Si borrar: eliminar `ScrollRevealDirective`, su spec, `openspec/specs/scroll-reveal-directive` (delta REMOVED con razón y migración) y ajustar el comentario de `e2e/screenshots.spec.ts`; si conservar: anotarlo en el ROADMAP y no tocar código.
+- [ ] 4.2 **Decidido por el usuario (2026-12-06): borrar.** Eliminar `ScrollRevealDirective`, su spec, `openspec/specs/scroll-reveal-directive` (delta REMOVED con razón y migración: git conserva el historial) y ajustar el comentario de `e2e/screenshots.spec.ts`; verificar con `grep -r appScrollReveal src e2e` vacío y tests verdes.
 - [ ] 4.3 Actualizar `openspec/ROADMAP.md`: fila 16 (hecho, cifras), `/cuidados` y `/contacto` ya con `<h1>`, claves muertas ya borradas, bundle, `/carrito` noindex, `aria-controls`, pie activo y decisión de ScrollReveal; añadir el texto nuevo a la tabla de «texto pendiente de revisión» (`seo.imageAlt`, título de care).
 - [ ] 4.4 Commit de la sección.
 

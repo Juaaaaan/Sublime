@@ -13,8 +13,8 @@ Ver `proposal.md`. Estado medido el 2026-12-06 sobre `develop` (`bf6fabf`), Node
 
 | Medida | Valor |
 |---|---|
-| Tests unitarios | 1367 en verde, cobertura de sentencias 99,61 % |
-| e2e (`--grep-invert @dev`) | 370 en verde |
+| Tests unitarios | 1367 en verde, cobertura de sentencias 99,61 % (final: 1340; 1367 − 30 del componente `app-modal` borrado + 3 nuevos; sin regresión) |
+| e2e (`--grep-invert @dev`) | 370 en verde (final: 374, con los 4 de `toolchain.spec.ts`) |
 | Hidratación (`@dev`) | 8 en verde |
 | Paquete inicial | 444,84 kB (presupuesto 500 kB) |
 | `test:ssr` | 11 rutas renderizadas (reconfirmado el 2026-12-06; la cifra anterior, 7, estaba desfasada) |
@@ -40,7 +40,7 @@ La tarea 1.1 la reconfirmó con comandos el 2026-12-06 antes de tocar nada: 1367
 
 **D5 — Cambios de configuración solo los forzados.** `angular.json`, `tsconfig*.json` y `eslint.config.js` se tocan únicamente si `ng update`, el compilador de TypeScript 6 o el lint los exigen, con el mínimo cambio. Cada uno se anota en la tabla «Cambios de configuración» de abajo, con el motivo y el error que lo provocó. Un cambio que no tenga error asociado no entra.
 
-**D6 — `provideAppInitializer` para el idioma y el locale.** `APP_INITIALIZER` con `multi: true` (`app.config.ts:~47-53`) pasa a `provideAppInitializer(() => inject(LangDetectorService).detect())`, y el provider de cadena `'APP_INIT'` (que ejecuta `registerLocaleData` al evaluar el fichero) pasa a `provideAppInitializer(() => registerLocaleData(localeEs))`. El orden relativo se conserva (locale primero, idioma después, SEO al final). Test unitario del locale registrado y e2e de idioma existentes.
+**D6 — `provideAppInitializer` para el idioma y el locale.** `APP_INITIALIZER` con `multi: true` (en `app.config.ts`, antes de esta migración) pasa a `provideAppInitializer(() => inject(LangDetectorService).detect())`, y el provider de cadena `'APP_INIT'` (que ejecuta `registerLocaleData` al evaluar el fichero) pasa a `provideAppInitializer(() => registerLocaleData(localeEs))`. El orden relativo se conserva (locale primero, idioma después, SEO al final). Test unitario del locale registrado y e2e de idioma existentes.
 
 **D7 — Guardia de coherencia como spec de Playwright en Node**, como el del sitemap (`e2e/sitemap.spec.ts`): lee `package.json`, `node_modules/@angular/compiler-cli/package.json` y recorre `src/` buscando imports. Comprueba tres cosas: mismo major en `@angular/*`, `engines.node` presente y `typescript` dentro de la peer de `compiler-cli` (comparación sencilla de `>=A <B`, sin dependencia nueva), y ausencia de `@angular/animations` y `@angular/cdk` en `package.json` y en los imports de `src/`.
 
@@ -102,7 +102,7 @@ Marcha atrás: cada sección es un commit independiente en verde, así que se pu
 | Medida | Antes (tras sección 1) | Después |
 |---|---|---|
 | Tests unitarios | 1340, sentencias 99,61 % | 1340, sentencias 99,61 % (ramas 96,07 %, funciones 98,97 %) |
-| Paquete inicial | 444,44 kB | 452,88 kB (presupuesto 500 kB, sin aviso) |
+| Paquete inicial | 444,44 kB | 452,39 kB (presupuesto 500 kB, sin aviso). Subida de unos 8 kB tras pasar a Angular 22; no se ha aislado su causa y queda holgura de 47 kB |
 | `test:ssr` | 11 rutas | 11 rutas |
 | e2e (`--grep-invert @dev`) | 370 | 370 en verde |
 | `npm audit` | 11: 1 crítica, 3 altas, 6 moderadas, 1 baja | 11: 1 crítica, 3 altas, 6 moderadas, 1 baja (igual) |

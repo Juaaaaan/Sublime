@@ -36,8 +36,8 @@ Tras la migración, la compilación de producción, los tests unitarios, los e2e
 
 #### Scenario: Quality gates
 - **WHEN** se ejecutan `lint`, `lint:tokens`, `test:coverage`, `build`, `test:ssr`, `test:e2e` y `test:e2e:hydration`
-- **THEN** todos terminan en verde, el paquete inicial no supera 500 kB y la cobertura no baja del umbral de 80 % por fichero
+- **THEN** todos terminan en verde, la compilación no emite aviso de presupuesto (el paquete inicial queda por debajo de 500 kB) y la cobertura no baja del umbral de 80 % por fichero que impone `karma.config.js`
 
 #### Scenario: Vulnerability report is compared
-- **WHEN** se ejecuta `npm audit` antes y después de la migración
-- **THEN** el número de paquetes con vulnerabilidades críticas o altas no aumenta, y el resultado se registra con las cifras reales
+- **WHEN** se ejecuta `npm audit` tras la migración
+- **THEN** el resultado queda registrado con cifras reales en `design.md`, el número de paquetes con vulnerabilidades críticas o altas no supera el de la línea base y `npm audit --omit=dev` no encuentra ninguna

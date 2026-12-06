@@ -337,7 +337,7 @@ Sidebar deslizante con el carrito. Estado gestionado con Signals desde `CartServ
 // - Subtotal y total calculados como computed()
 // - Selector de modalidad de envío (ShippingService)
 // - Botón "Finalizar compra" abre CheckoutModalComponent
-// - Animación de entrada/salida con @angular/animations
+// - Animación de entrada/salida con CSS (translate y @starting-style)
 ```
 
 ### 8.3 `app-navbar` (RCA-20 — en curso)

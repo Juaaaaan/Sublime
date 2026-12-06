@@ -29,5 +29,5 @@
 
 ## 4. Verificación y cierre
 
-- [ ] 4.1 Batería completa sobre el árbol final: `test:coverage` (≥ 80 % por fichero tocado), `lint`, `lint:tokens`, `build` (paquete inicial ≤ 500 kB y comparado con 444,84 kB), `test:ssr`, `test:e2e` completo, `build:dev` y `test:e2e:hydration`; dejar `dist/` con el build de producción. Anotar cada cifra.
-- [ ] 4.2 Actualizar `openspec/ROADMAP.md` (fila 17 como hecha con fecha y cifras, hallazgos abiertos sobre Vitest y la cadena `glob`/`rimraf`, la comprobación del Node de Vercel en la vista previa) y retirar las notas que ya no apliquen.
+- [x] 4.1 Batería completa sobre el árbol final: `test:coverage` (≥ 80 % por fichero tocado), `lint`, `lint:tokens`, `build` (paquete inicial ≤ 500 kB y comparado con 444,84 kB), `test:ssr`, `test:e2e` completo, `build:dev` y `test:e2e:hydration`; dejar `dist/` con el build de producción. Anotar cada cifra.
+- [x] 4.2 Actualizar `openspec/ROADMAP.md` (fila 17 como hecha con fecha y cifras, hallazgos abiertos sobre Vitest y la cadena `glob`/`rimraf`, la comprobación del Node de Vercel en la vista previa) y retirar las notas que ya no apliquen.

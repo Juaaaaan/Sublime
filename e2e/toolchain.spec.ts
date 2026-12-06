@@ -89,7 +89,9 @@ test.describe('cadena de herramientas', () => {
 
   test('engines.node esta declarado y es el que admite @angular/core', () => {
     expect(pkg.engines?.node, 'falta engines.node en package.json').toBeTruthy();
-    expect(pkg.engines?.node).toBe(readJson('node_modules/@angular/core/package.json').engines?.node);
+    expect(pkg.engines?.node).toBe(
+      readJson('node_modules/@angular/core/package.json').engines?.node,
+    );
   });
 
   test('typescript instalado satisface la peer de @angular/compiler-cli', () => {

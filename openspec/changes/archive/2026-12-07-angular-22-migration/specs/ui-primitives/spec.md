@@ -18,4 +18,4 @@ Ningún primitivo SHALL incluir texto de interfaz fijo. Todo el texto visible SH
 
 ### Requirement: Modal is safe during server rendering
 **Reason**: el componente `app-modal` no lo usa ninguna página ni ruta (el panel de la cesta usa la directiva `appModalDialog`, cubierta por los requisitos «The drawer behaves as a dialog» y «SSR compatibility» del spec `cart-drawer`) y era el único consumidor de `@angular/cdk`. Se retira el componente y la dependencia.
-**Migration**: el comportamiento de un diálogo modal accesible (foco atrapado, Escape, bloqueo de scroll) sigue cubierto por esos requisitos del panel de la cesta. Si hiciera falta un modal genérico, se recupera `ui/modal/` desde git y se vuelve a añadir `@angular/cdk`.
+**Migration**: el comportamiento de un diálogo modal accesible (foco atrapado y cierre con Escape) sigue cubierto por el requisito «The drawer behaves as a dialog» del panel de la cesta. Si hiciera falta un modal genérico, se recupera `ui/modal/` desde git y se vuelve a añadir `@angular/cdk`.

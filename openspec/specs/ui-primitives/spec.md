@@ -1,7 +1,7 @@
 # ui-primitives Specification
 
 ## Purpose
-Define el contrato visible de los componentes base compartidos de Sublime (botón, chip, badge, campos de formulario, grupo de radios, modal y aviso) y de la capa de tokens de diseño que consumen, de modo que cualquier página del sitio herede la misma tipografía, forma, estados y accesibilidad sin repetir decisiones de estilo.
+Define el contrato visible de los componentes base compartidos de Sublime (botón, chip, badge, campos de formulario, grupo de radios y aviso) y de la capa de tokens de diseño que consumen, de modo que cualquier página del sitio herede la misma tipografía, forma, estados y accesibilidad sin repetir decisiones de estilo.
 
 ## Requirements
 
@@ -125,30 +125,6 @@ El grupo de radios SHALL producir el mismo marcado en servidor y en cliente, agr
 - **WHEN** se navega el grupo con las flechas del teclado
 - **THEN** la selección cambia y se emite el nuevo valor
 
-### Requirement: Modal is safe during server rendering
-
-El modal SHALL poder renderizarse en servidor sin acceder a APIs del navegador, atrapar el foco mientras está abierto y devolverlo al cerrarse.
-
-#### Scenario: Server render does not touch the document
-- **WHEN** la página que contiene el modal se prerenderiza
-- **THEN** el prerender termina sin errores y sin tocar el documento ni el scroll del `body`
-
-#### Scenario: Scroll lock in the browser
-- **WHEN** el modal se abre en el navegador
-- **THEN** el scroll de la página queda bloqueado, y al cerrarse se restaura el valor previo
-
-#### Scenario: Focus trap
-- **WHEN** el modal está abierto y se tabula
-- **THEN** el foco permanece dentro del modal
-
-#### Scenario: Closing the modal
-- **WHEN** se pulsa Escape, el botón de cierre o el fondo, estando el modal marcado como cerrable
-- **THEN** emite su evento de cierre y el foco vuelve al elemento que lo abrió
-
-#### Scenario: Non-closeable modal
-- **WHEN** el modal no es cerrable y se pulsa Escape o el fondo
-- **THEN** no emite su evento de cierre
-
 ### Requirement: Callout highlights an advisory message
 
 SHALL existir un componente de aviso con fondo tenue, borde izquierdo de 4px en verde de marca, esquinas de 2px y texto en itálica de 14px, usable para advertencias de proceso.
@@ -170,7 +146,7 @@ Ningún primitivo SHALL incluir texto de interfaz fijo. Todo el texto visible SH
 - **THEN** no contiene cadenas de UI en español ni en inglés, salvo las que recibe por entrada
 
 #### Scenario: Icon-only controls are labelled
-- **WHEN** un primitivo renderiza un control sin texto visible, como el cierre del modal
+- **WHEN** un primitivo renderiza un control sin texto visible, como el botón de cierre del panel de la cesta
 - **THEN** recibe su etiqueta accesible desde quien lo usa
 
 ### Requirement: Primitives use OnPush and signal-based state

@@ -74,7 +74,7 @@ export class LangDetectorService {
    */
   readonly activeLang = computed<SupportedLang>(() => this.activeLangSource() as SupportedLang);
 
-  /** Activa el idioma que manda la precedencia. Lo llama el `APP_INITIALIZER`. */
+  /** Activa el idioma que manda la precedencia. Lo llama `provideAppInitializer`. */
   detect(): void {
     this.transloco.setActiveLang(this.resolve());
   }

@@ -1,5 +1,4 @@
 import {
-  APP_INITIALIZER,
   ApplicationConfig,
   inject,
   provideAppInitializer,
@@ -7,8 +6,12 @@ import {
   provideZonelessChangeDetection,
 } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
-import { provideHttpClient, withFetch } from '@angular/common/http';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { provideHttpClient } from '@angular/common/http';
+import {
+  provideClientHydration,
+  withEventReplay,
+  withNoIncrementalHydration,
+} from '@angular/platform-browser';
 import { provideTransloco } from '@jsverse/transloco';
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
@@ -20,18 +23,15 @@ import { LangDetectorService } from './core/services/transloco/lang-detector.ser
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    {
-      provide: 'APP_INIT',
-      useValue: registerLocaleData(localeEs),
-    },
+    provideAppInitializer(() => registerLocaleData(localeEs)),
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(
       routes,
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
-    provideClientHydration(withEventReplay()),
-    provideHttpClient(withFetch()),
+    provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
+    provideHttpClient(),
     provideTransloco({
       config: {
         availableLangs: ['en', 'es'],
@@ -43,14 +43,7 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
-    {
-      provide: APP_INITIALIZER,
-      useFactory: () => {
-        const detector = inject(LangDetectorService);
-        return () => detector.detect();
-      },
-      multi: true,
-    },
+    provideAppInitializer(() => inject(LangDetectorService).detect()),
     provideAppInitializer(() => inject(SeoService).init()),
   ],
 };

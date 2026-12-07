@@ -41,7 +41,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | 14 | `policy-returns-page` | **Implementada, verificada, archivada como `2026-12-04-policy-returns-page` y fusionada: está en `main` desde el 2026-12-05.** Spec en `openspec/specs/returns-policy-page/`. Rama `feat/policy-returns-page`. Página `/envios-y-devoluciones`, frase de devoluciones reescrita en `/cuidados` y `/carrito` y enlace en el pie. **Los seis datos del vendedor siguen en «Pendiente de rellenar» (`null`) y así se publican** (ver «Change 14: pendientes»). Privacidad, términos y aviso legal quedan fuera | `3:2139`, `3:356` (Figma sin leer) | sí |
 | ~~15~~ | ~~`mobile-responsive-pass`~~ | **HECHO 2026-12-05**, verificado y archivado. Rama `feat/mobile-responsive-pass`. Barra de escritorio desde 1280 y menú móvil por debajo, márgenes de 16 px por debajo de 768, zonas pulsables de 44 px y maquetas rotas o apretadas arregladas (mosaico de la portada, formulario de talleres, garantías y destacados de cuidados, `/personaliza`, fotos en tableta, tote bags y titulares móviles). Sin rejilla literal de 4 columnas ni frames móviles: se juzga contra `docs/DESIGN.md`. Pendiente: comprobación manual en móvil real (ver «Change 15: pendientes») | —                                    | no           |
 | ~~16~~ | ~~`seo-a11y-polish`~~ | **HECHO 2026-12-06.** Rama `feat/seo-a11y-polish`. Paquete inicial 533.770 → 445.545 B tras las secciones 1-3 (palanca A, fuentes de Tailwind acotadas: -23,2 kB; B, Vercel Analytics tras la hidratación: -1,4 kB; C, panel del carrito con CSS y sin `@angular/animations`: -63,6 kB). Título de care «Cuidados y tiempos \| Sublime», `/carrito` con `noindex`, `/talleres` en el sitemap, `twitter:*` y `og:image:alt`, pie con `aria-current`, `aria-controls` condicional y foco al cerrar el menú, `ScrollRevealDirective` borrada | — | no |
-| 17  | `angular-22-migration`   | `ng update` a Angular 22 (quita las 19 vulnerabilidades moderadas de herramientas de desarrollo)                                      | —                                    | no           |
+| ~~17~~ | ~~`angular-22-migration`~~ | **HECHO 2026-12-07.** Rama `feat/angular-22-migration`. Angular 22.3.2 (build y ssr 22.3.0), TypeScript 6.0.3, `engines.node` declarado, retirados `app-modal`, `@angular/animations`, `@angular/cdk`, `DEFAULT_LIMIT`, dos PNG y `APP_INITIALIZER`; guardia `e2e/toolchain.spec.ts`. 1340 unitarios (99,61 %), 374 e2e, hidratación 8/8, paquete inicial 452,39 kB. `npm audit`: 11 paquetes, igual que antes (solo de Karma y desarrollo); `--omit=dev` da 0. | — | no |
 
 ## Mapa de frames de Figma
 
@@ -221,7 +221,6 @@ Siguen abiertos:
 - El hover del pie difiere del de la cabecera.
 - `e2e/sitemap.spec.ts` solo entiende rutas escritas como literales; un `loadChildren` o un `data` en una variable no se leen (el test falla con error si `routes` no tiene la forma esperada).
 - Controles bajo 44 px que ya eran así: botones ES/EN del menú móvil, chip «Todos» de `/joyeria` y un enlace «Stock».
-- `@angular/animations` sigue en `package.json` sin uso en `src/`: retirarlo con permiso, por ejemplo en el change 17.
 
 ### Change 15: pendientes
 
@@ -291,3 +290,10 @@ Lo que dejaron los changes 3, 8, 9, 10 y 13 y no se arregló en ellos.
 - Textos en es y en; sin colores hex ni valores arbitrarios.
 - Revisión del agente `reviewer` sin hallazgos bloqueantes.
 - Change archivado con `/opsx:archive`.
+
+### Change 17: pendientes
+
+- **Vitest.** Las 11 vulnerabilidades de `npm audit` (1 crítica `cross-spawn`, 3 altas `engine.io`, `socket.io-adapter`, `ws`) son de la cadena de Karma, solo de desarrollo. Karma 6.4.4 mantiene `glob` 7 y `rimraf` 3. Quitarlas de verdad exige pasar el runner a Vitest (`@angular/build:unit-test`): change aparte. Producción: `npm audit --omit=dev` da 0.
+- **Node en Vercel.** El proyecto usa `24.x` y Angular 22 pide `^24.15.0`. Comprobar en la vista previa de la PR que el build resuelve un parche válido.
+- **Hidratación incremental.** `ng update` dejó `withNoIncrementalHydration()` en `app.config.ts` para conservar el comportamiento previo. Hoy no tiene efecto observable (el único `@defer` no usa `hydrate`). Retirarlo si se adopta `@defer (hydrate ...)`.
+- **Paquete inicial.** Subió de 444,44 a 452,39 kB tras pasar a Angular 22; no se aisló la causa. Holgura: 47 kB.

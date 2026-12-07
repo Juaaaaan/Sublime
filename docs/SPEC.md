@@ -60,8 +60,7 @@ src/
 │   │   │   ├── app-textarea/
 │   │   │   ├── app-select/
 │   │   │   ├── app-radio-group/
-│   │   │   ├── app-badge/
-│   │   │   └── app-modal/
+│   │   │   └── app-badge/
 │   │   └── domain/               # Componentes de dominio
 │   │       ├── app-product-card/
 │   │       └── app-cart-drawer/
@@ -97,7 +96,7 @@ supabase/
 
 | Tipo | Prefijo | Ejemplo |
 |------|---------|---------|
-| UI primitivo | `app-` | `app-button`, `app-modal` |
+| UI primitivo | `app-` | `app-button`, `app-chip` |
 | Dominio | `app-` | `app-product-card`, `app-cart-drawer` |
 | Layout | `app-` | `app-navbar`, `app-footer` |
 | Página | (sin prefijo, en carpeta `/pages`) | `home.component.ts` |
@@ -302,7 +301,6 @@ Todos los componentes primitivos están disponibles. Úsalos siempre en lugar de
 | `app-select` | `label`, `options: {value, label}[]`, `formControlName` | Accesible, opciones dinámicas |
 | `app-radio-group` | `options: {value, label}[]`, `formControlName` | Reactive forms |
 | `app-badge` | `variant: 'default' \| 'success' \| 'warning' \| 'danger'` | Variantes de color |
-| `app-modal` | `isOpen`, `title`, `(closed)` | CDK FocusTrap + portal overlay |
 
 ---
 
@@ -339,7 +337,7 @@ Sidebar deslizante con el carrito. Estado gestionado con Signals desde `CartServ
 // - Subtotal y total calculados como computed()
 // - Selector de modalidad de envío (ShippingService)
 // - Botón "Finalizar compra" abre CheckoutModalComponent
-// - Animación de entrada/salida con @angular/animations
+// - Animación de entrada/salida con CSS (translate y @starting-style)
 ```
 
 ### 8.3 `app-navbar` (RCA-20 — en curso)

@@ -40,6 +40,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/legal-notice/legal-notice').then((m) => m.LegalNotice),
       },
+      {
+        path: 'politica-de-privacidad',
+        pathMatch: 'full',
+        data: { seo: 'privacy' },
+        loadComponent: () => import('./features/privacy/privacy').then((m) => m.Privacy),
+      },
 
       {
         path: 'stock',

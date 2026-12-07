@@ -16,10 +16,10 @@
 
 ## 3. Política de privacidad
 
-- [ ] 3.1 Crear `src/app/features/privacy/` (componente, plantilla, spec) y `consts/privacy.const.ts` con `PRIVACY_STORAGE_KEYS` (lista de las dos claves, importando `LANG_STORAGE_KEY` y `CART_STORAGE_KEY`) y `PRIVACY_THIRD_PARTIES`. Apartados del diseño D4 (responsable, formularios y WhatsApp, navegador, terceros, conservación, derechos, cambios). Claves `privacy.*` y `seo.privacy.*` en es y en. Solo hechos comprobables: sin «sin cookies», sin «anonimizado», sin región ni plazo inventados; `rightsEmail` y `conversationRetention` desde `LEGAL_DATA` con marcador de pendiente. Verificar con su spec, incluido un test que compara `PRIVACY_STORAGE_KEYS` con las constantes reales y otro que busca en es y en las palabras prohibidas.
-- [ ] 3.2 Añadir la ruta `/politica-de-privacidad` (`data: { seo: 'privacy' }`), `sitemap.xml`, `scripts/check-ssr.mjs` y `e2e/routes.ts`. Verificar con `npm run build`, `npm run test:ssr` y `e2e/sitemap.spec.ts`.
-- [ ] 3.3 Escribir `e2e/privacy.spec.ts` (es y en): título y h1 propios, las dos claves nombradas en la página, los terceros nombrados, 320 px sin desbordamiento, contraste, teclado y marcadores de pendiente de derechos y conservación. Verificar con `npx playwright test e2e/privacy.spec.ts`.
-- [ ] 3.4 Cierre de la sección: lint, lint:tokens, test:coverage, build, test:ssr y e2e en verde. Un commit.
+- [x] 3.1 Crear `src/app/features/privacy/` (componente, plantilla, spec) y `consts/privacy.const.ts` con `PRIVACY_STORAGE_KEYS` (lista de las dos claves, importando `LANG_STORAGE_KEY` y `CART_STORAGE_KEY`) y `PRIVACY_THIRD_PARTIES`. Apartados del diseño D4 (responsable, formularios y WhatsApp, navegador, terceros, conservación, derechos, cambios). Claves `privacy.*` y `seo.privacy.*` en es y en. Solo hechos comprobables: sin «sin cookies», sin «anonimizado», sin región ni plazo inventados; `rightsEmail` y `conversationRetention` desde `LEGAL_DATA` con marcador de pendiente. Verificar con su spec, incluido un test que compara `PRIVACY_STORAGE_KEYS` con las constantes reales y otro que busca en es y en las palabras prohibidas.
+- [x] 3.2 Añadir la ruta `/politica-de-privacidad` (`data: { seo: 'privacy' }`), `sitemap.xml`, `scripts/check-ssr.mjs` y `e2e/routes.ts`. Verificar con `npm run build`, `npm run test:ssr` y `e2e/sitemap.spec.ts`.
+- [x] 3.3 Escribir `e2e/privacy.spec.ts` (es y en): título y h1 propios, las dos claves nombradas en la página, los terceros nombrados, 320 px sin desbordamiento, contraste, teclado y marcadores de pendiente de derechos y conservación. Verificar con `npx playwright test e2e/privacy.spec.ts`.
+- [x] 3.4 Cierre de la sección: lint, lint:tokens, test:coverage, build, test:ssr y e2e en verde. Un commit.
 
 ## 4. Términos y condiciones
 

@@ -70,6 +70,11 @@ const ROUTES = [
   },
   // Dos apartados del aviso, de i18n: el titular y las fotos, textos y marca.
   { path: '/aviso-legal', markers: ['Titular del sitio', 'Fotos, textos y marca'] },
+  // Dos apartados de la politica, de i18n: los formularios y los servicios de terceros.
+  {
+    path: '/politica-de-privacidad',
+    markers: ['Qué se guarda en tu navegador', 'Servicios de terceros'],
+  },
 ];
 
 const failures = [];

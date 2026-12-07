@@ -887,6 +887,62 @@
       "p1": "Para saber cómo tratamos los datos y cómo se hace un pedido, consulta la política de privacidad y los términos y condiciones de esta web."
     }
   },
+  "privacy": {
+    "title": "Política de privacidad",
+    "intro": "Qué datos se manejan cuando usas esta web, quién los trata y cómo puedes ejercer tus derechos.",
+    "controller": {
+      "title": "Quién es el responsable",
+      "p1": "Estos son los datos de quien decide para qué se usan tus datos.",
+      "rightsEmail": "Correo para ejercer tus derechos"
+    },
+    "forms": {
+      "title": "Qué pasa con lo que escribes en los formularios",
+      "p1": "Al pulsar el botón de un formulario, se abre WhatsApp con el mensaje ya escrito. La web no lo guarda ni lo envía a ningún servicio propio.",
+      "p2": "A partir de ahí, el mensaje lo trata WhatsApp y quien atiende la conversación. La web no sabe si lo envías o no. Los formularios piden estos datos:",
+      "contact": "Contacto: nombre, correo, teléfono, asunto y mensaje.",
+      "workshops": "Talleres: taller, modalidad, número de personas, nombre y notas.",
+      "customize": "Personaliza: categoría y una descripción libre.",
+      "cart": "Cesta: piezas, importes y modalidad de entrega."
+    },
+    "storage": {
+      "title": "Qué se guarda en tu navegador",
+      "p1": "La web usa el almacenamiento local del navegador (localStorage) con dos claves:",
+      "lang": "{{key}}: el idioma que has elegido, español o inglés.",
+      "cart": "{{key}}: tu cesta y la modalidad de entrega.",
+      "p2": "Estos datos no salen de tu dispositivo ni se envían a ningún servidor. Puedes borrarlos desde los ajustes de tu navegador."
+    },
+    "thirdParties": {
+      "title": "Servicios de terceros",
+      "p1": "Al cargar la web, estos servicios reciben datos técnicos, como tu dirección IP:",
+      "vercel": "Vercel: aloja la web y mide las visitas. La medición se carga después de abrir la página.",
+      "supabase": "Supabase: se consulta para mostrar el catálogo y descargar las imágenes de las piezas.",
+      "googleFonts": "Google Fonts: las fuentes tipográficas se piden a Google en cada carga de la web.",
+      "whatsapp": "WhatsApp: solo recibe algo si pulsas un enlace o abres el mensaje que preparamos.",
+      "instagram": "Instagram: solo recibe algo si pulsas un enlace hacia su web."
+    },
+    "retention": {
+      "title": "Cuánto tiempo se conservan las conversaciones",
+      "p1": "Las conversaciones con quien atiende el negocio se conservan durante este tiempo:",
+      "months": "{{amount}} meses",
+      "years": "{{amount}} años"
+    },
+    "rights": {
+      "title": "Tus derechos y cómo ejercerlos",
+      "p1": "Sobre tus datos, la normativa de protección de datos te permite:",
+      "access": "Acceso: saber qué datos tuyos se tratan.",
+      "rectification": "Rectificación: corregir los datos que sean incorrectos.",
+      "erasure": "Supresión: pedir que se borren tus datos.",
+      "objection": "Oposición: pedir que dejen de tratarse tus datos por un motivo concreto.",
+      "restriction": "Limitación: pedir que se pause el uso de tus datos.",
+      "portability": "Portabilidad: recibir tus datos en un formato que puedas reutilizar.",
+      "how": "Para ejercerlos, escribe a este correo:",
+      "complaint": "Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos."
+    },
+    "changes": {
+      "title": "Cambios en esta política",
+      "p1": "Si esta política cambia, se actualiza en esta misma página y se cambia la fecha de última actualización."
+    }
+  },
   "seo": {
     "imageAlt": "Colgante redondo dorado con una margarita seca en resina, sobre tela de lino clara con un rayo de luz.",
     "returns": {
@@ -936,6 +992,10 @@
     "legalNotice": {
       "title": "Aviso legal | Sublime",
       "description": "Titular, contacto, dominio y condiciones básicas de uso de la web de Sublime, tienda y taller de joyería artesanal."
+    },
+    "privacy": {
+      "title": "Política de privacidad | Sublime",
+      "description": "Qué datos maneja la web de Sublime, qué servicios de terceros intervienen y cómo ejercer tus derechos de protección de datos."
     }
   }
 }

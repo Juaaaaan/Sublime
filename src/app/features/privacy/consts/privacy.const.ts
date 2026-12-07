@@ -1,0 +1,23 @@
+import { CART_STORAGE_KEY } from '../../../shared/consts/cart/cart.const';
+import { LANG_STORAGE_KEY } from '../../../shared/consts/translations/language.const';
+
+/**
+ * Lo que la web guarda en `localStorage`, con la clave **importada de las constantes reales**
+ * para que la politica no se desincronice del codigo. Si aparece una clave nueva en el codigo,
+ * hay que anadirla aqui y su texto en `privacy.storage.*`.
+ */
+export const PRIVACY_STORAGE_ITEMS = [
+  { key: LANG_STORAGE_KEY, textKey: 'privacy.storage.lang' },
+  { key: CART_STORAGE_KEY, textKey: 'privacy.storage.cart' },
+] as const;
+
+export const PRIVACY_STORAGE_KEYS: readonly string[] = PRIVACY_STORAGE_ITEMS.map((i) => i.key);
+
+/** Ids de los terceros de la politica; el texto de cada uno es `privacy.thirdParties.<id>`. */
+export const PRIVACY_THIRD_PARTIES = [
+  'vercel',
+  'supabase',
+  'googleFonts',
+  'whatsapp',
+  'instagram',
+] as const;

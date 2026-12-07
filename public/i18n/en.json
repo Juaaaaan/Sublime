@@ -887,6 +887,62 @@
       "p1": "To learn how we handle data and how an order works, see this website’s privacy policy and terms and conditions."
     }
   },
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": "What data is handled when you use this website, who handles it and how you can exercise your rights.",
+    "controller": {
+      "title": "Who is responsible",
+      "p1": "These are the details of whoever decides how your data is used.",
+      "rightsEmail": "Email to exercise your rights"
+    },
+    "forms": {
+      "title": "What happens to what you write in the forms",
+      "p1": "When you press a form button, WhatsApp opens with the message already written. The website does not store it or send it to any service of its own.",
+      "p2": "From there, the message is handled by WhatsApp and whoever answers the conversation. The website does not know whether you send it. The forms ask for this data:",
+      "contact": "Contact: name, email, phone, subject and message.",
+      "workshops": "Workshops: workshop, format, number of people, name and notes.",
+      "customize": "Customise: category and a free description.",
+      "cart": "Cart: pieces, amounts and delivery method."
+    },
+    "storage": {
+      "title": "What is stored in your browser",
+      "p1": "The website uses the local storage of your browser (localStorage) with two keys:",
+      "lang": "{{key}}: the language you chose, Spanish or English.",
+      "cart": "{{key}}: your cart and the delivery method.",
+      "p2": "This data does not leave your device and is not sent to any server. You can delete it from your browser settings."
+    },
+    "thirdParties": {
+      "title": "Third-party services",
+      "p1": "When the website loads, these services receive technical data, such as your IP address:",
+      "vercel": "Vercel: hosts the website and measures visits. The measurement loads after the page opens.",
+      "supabase": "Supabase: queried to show the catalogue and to download the images of the pieces.",
+      "googleFonts": "Google Fonts: the typefaces are requested from Google every time the website loads.",
+      "whatsapp": "WhatsApp: only receives something if you press a link or open the message we prepare.",
+      "instagram": "Instagram: only receives something if you press a link to its website."
+    },
+    "retention": {
+      "title": "How long conversations are kept",
+      "p1": "Conversations with whoever runs the business are kept for this long:",
+      "months": "{{amount}} months",
+      "years": "{{amount}} years"
+    },
+    "rights": {
+      "title": "Your rights and how to exercise them",
+      "p1": "Regarding your data, data protection regulations allow you to:",
+      "access": "Access: find out what data about you is handled.",
+      "rectification": "Rectification: correct any data that is wrong.",
+      "erasure": "Erasure: ask for your data to be deleted.",
+      "objection": "Objection: ask for your data to stop being handled for a specific reason.",
+      "restriction": "Restriction: ask for the use of your data to be paused.",
+      "portability": "Portability: receive your data in a format you can reuse.",
+      "how": "To exercise them, write to this email:",
+      "complaint": "If you think your rights have not been respected, you can complain to the Spanish Data Protection Agency (Agencia Española de Protección de Datos)."
+    },
+    "changes": {
+      "title": "Changes to this policy",
+      "p1": "If this policy changes, it is updated on this same page and the last updated date is changed."
+    }
+  },
   "seo": {
     "imageAlt": "Round gold pendant with a dried daisy set in resin, resting on light linen fabric in a ray of sunlight.",
     "returns": {
@@ -936,6 +992,10 @@
     "legalNotice": {
       "title": "Legal notice | Sublime",
       "description": "Owner, contact, domain and basic terms of use of the Sublime website, a handmade jewellery shop and workshop."
+    },
+    "privacy": {
+      "title": "Privacy policy | Sublime",
+      "description": "What data the Sublime website handles, which third-party services are involved and how to exercise your data protection rights."
     }
   }
 }

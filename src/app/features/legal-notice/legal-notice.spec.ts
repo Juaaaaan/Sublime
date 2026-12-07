@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { environment } from '../../../environments/environment';
+import { routes } from '../../app.routes';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
 import { SELLER_DATA, SELLER_DATA_PENDING } from '../returns/consts/seller.const';
 import { LegalNotice } from './legal-notice';
@@ -74,5 +75,11 @@ describe('LegalNotice', () => {
     expect(text).not.toContain('legalNotice.');
     expect(text).not.toContain('legal.');
     expect(text).not.toContain('Titular');
+  });
+
+  it('should be routed with its own SEO key and lazy load this component', async () => {
+    const route = routes[0].children?.find((r) => r.path === 'aviso-legal');
+    expect(route?.data?.['seo']).toBe('legalNotice');
+    expect(await route?.loadComponent?.()).toBe(LegalNotice);
   });
 });

@@ -852,6 +852,41 @@
       "address": "Address"
     }
   },
+  "legalNotice": {
+    "title": "Legal notice",
+    "intro": "Who is behind this website, how to reach us and the basic rules for using it.",
+    "owner": {
+      "title": "Site owner",
+      "p1": "These are the details of whoever is behind this website."
+    },
+    "contact": {
+      "title": "Contact",
+      "p1": "You can write to us or call us by these means.",
+      "email": "Email",
+      "phone": "Phone"
+    },
+    "domain": {
+      "title": "Domain and trade name",
+      "p1": "This website is at {{host}} and its trade name is “Sublime Craft Art”."
+    },
+    "purpose": {
+      "title": "What this site is",
+      "p1": "Sublime is a shop and workshop of handmade jewellery in resin and stainless steel, with personalised tote bags and workshops.",
+      "p2": "Orders are first discussed over WhatsApp or by email. You do not pay on the website."
+    },
+    "content": {
+      "title": "Photos, texts and brand",
+      "p1": "The photos, texts and brand on this website belong to Sublime. They cannot be reused without permission."
+    },
+    "thirdParties": {
+      "title": "Links to other websites",
+      "p1": "This website links to third-party services, such as WhatsApp or Instagram. We do not control their content or their policies."
+    },
+    "others": {
+      "title": "Other documents",
+      "p1": "To learn how we handle data and how an order works, see this website’s privacy policy and terms and conditions."
+    }
+  },
   "seo": {
     "imageAlt": "Round gold pendant with a dried daisy set in resin, resting on light linen fabric in a ray of sunlight.",
     "returns": {
@@ -897,6 +932,10 @@
     "cart": {
       "title": "Your cart | Sublime",
       "description": "Review the pieces in your cart and send your order to Sublime on WhatsApp."
+    },
+    "legalNotice": {
+      "title": "Legal notice | Sublime",
+      "description": "Owner, contact, domain and basic terms of use of the Sublime website, a handmade jewellery shop and workshop."
     }
   }
 }

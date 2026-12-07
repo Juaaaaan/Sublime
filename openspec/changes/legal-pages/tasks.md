@@ -9,10 +9,10 @@
 
 ## 2. Aviso legal
 
-- [ ] 2.1 Crear `src/app/features/legal-notice/` (componente `LegalNotice`, plantilla, spec) con `app-legal-page`, `app-seller-details` y los apartados del aviso (titular, contacto publicado desde `environment`, dominio, objeto del sitio, contenidos, enlaces a terceros, remisión a privacidad y términos). Claves `legalNotice.*` y `seo.legalNotice.{title,description}` en es y en, redactadas por el developer sin copiar textos ajenos ni inventar datos. Verificar con su spec (marcadores de pendiente, un solo h1, h2 por apartado, sin saltos de nivel) y `translations.spec.ts`.
-- [ ] 2.2 Añadir la ruta `/aviso-legal` (`loadComponent`, `data: { seo: 'legalNotice' }`) en `src/app/app.routes.ts`, la entrada de `public/sitemap.xml`, la de `scripts/check-ssr.mjs` (dos marcadores del texto) y la de `e2e/routes.ts` (y su comentario de recuento). Verificar con `npm run build`, `npm run test:ssr` y `npx playwright test e2e/sitemap.spec.ts`.
-- [ ] 2.3 Escribir `e2e/legal-notice.spec.ts` (es y en): título y h1 propios, `<html lang>`, sin desbordamiento horizontal a 320 px, contraste de texto ≥ 4,5:1, foco visible por teclado y marcadores de pendiente visibles. Seguir `e2e/returns.spec.ts`. Verificar con `npx playwright test e2e/legal-notice.spec.ts`.
-- [ ] 2.4 Cierre de la sección: lint, lint:tokens, test:coverage, build, `test:ssr` y los e2e de esta sección en verde. Un commit.
+- [x] 2.1 Crear `src/app/features/legal-notice/` (componente `LegalNotice`, plantilla, spec) con `app-legal-page`, `app-seller-details` y los apartados del aviso (titular, contacto publicado desde `environment`, dominio, objeto del sitio, contenidos, enlaces a terceros, remisión a privacidad y términos). Claves `legalNotice.*` y `seo.legalNotice.{title,description}` en es y en, redactadas por el developer sin copiar textos ajenos ni inventar datos. Verificar con su spec (marcadores de pendiente, un solo h1, h2 por apartado, sin saltos de nivel) y `translations.spec.ts`.
+- [x] 2.2 Añadir la ruta `/aviso-legal` (`loadComponent`, `data: { seo: 'legalNotice' }`) en `src/app/app.routes.ts`, la entrada de `public/sitemap.xml`, la de `scripts/check-ssr.mjs` (dos marcadores del texto) y la de `e2e/routes.ts` (y su comentario de recuento). Verificar con `npm run build`, `npm run test:ssr` y `npx playwright test e2e/sitemap.spec.ts`.
+- [x] 2.3 Escribir `e2e/legal-notice.spec.ts` (es y en): título y h1 propios, `<html lang>`, sin desbordamiento horizontal a 320 px, contraste de texto ≥ 4,5:1, foco visible por teclado y marcadores de pendiente visibles. Seguir `e2e/returns.spec.ts`. Verificar con `npx playwright test e2e/legal-notice.spec.ts`.
+- [x] 2.4 Cierre de la sección: lint, lint:tokens, test:coverage, build, `test:ssr` y los e2e de esta sección en verde. Un commit.
 
 ## 3. Política de privacidad
 
@@ -30,6 +30,7 @@
 
 ## 5. Pie, enlaces desde los formularios y guardia de hechos
 
+- [ ] 5.0 Añadir en `legal-notice.html` los enlaces `routerLink` a `/politica-de-privacidad` y `/terminos-y-condiciones` en el apartado «Otros documentos» (en la sección 2 ese apartado es solo texto porque las rutas aún no existen); ajustar `legal-notice.spec.ts` y `e2e/legal-notice.spec.ts` (enlaces operativos, ≥ 44 px, foco).
 - [ ] 5.1 Añadir `LINKS_LEGAL` a `footer.const.ts` y la fila legal en `footer.html`, con claves `footer.links.{legalNotice,privacy,terms}` en es y en. Zonas pulsables de ≥ 44 px, `aria-current="page"` en la página actual, sin desbordar a 320 px, sin enlaces en cabecera ni menú móvil. Ajustar `footer.spec.ts` (el recuento de enlaces totales y el de 44 px) y `e2e/header.spec.ts` si recorre el pie. Verificar con `footer.spec.ts` y `npx playwright test e2e/header.spec.ts e2e/mobile.spec.ts`.
 - [ ] 5.2 Añadir `legal.privacyLink` en es y en y el enlace `routerLink="/politica-de-privacidad"` tras la frase de datos en `contact.html`, `customize.html` y `booking.html`, sin cambiar las frases existentes. Ajustar `contact.spec.ts`, `customize.spec.ts` y `booking.spec.ts`: hay enlace, ≥ 44 px, la frase original no cambia. Verificar con esos specs y `e2e/contact.spec.ts`.
 - [ ] 5.3 Escribir `e2e/legal-facts.spec.ts` (Node, sin navegador) con las comprobaciones de D8. Demostrar el rojo con mutaciones temporales reales (una clave nueva de `localStorage`, un `document.cookie`, un `<link href="https://example.com/...">` en `index.html`, un `.insert(`), anotar las salidas y restaurar. Verificar con `npx playwright test e2e/legal-facts.spec.ts` en verde y `git status` sin restos.

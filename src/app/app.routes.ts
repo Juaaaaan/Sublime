@@ -33,6 +33,13 @@ export const routes: Routes = [
         data: { seo: 'returns' },
         loadComponent: () => import('./features/returns/returns').then((m) => m.Returns),
       },
+      {
+        path: 'aviso-legal',
+        pathMatch: 'full',
+        data: { seo: 'legalNotice' },
+        loadComponent: () =>
+          import('./features/legal-notice/legal-notice').then((m) => m.LegalNotice),
+      },
 
       {
         path: 'stock',

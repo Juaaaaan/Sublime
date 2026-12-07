@@ -852,6 +852,41 @@
       "address": "Dirección"
     }
   },
+  "legalNotice": {
+    "title": "Aviso legal",
+    "intro": "Quién está detrás de esta web, cómo contactar y qué reglas básicas de uso tiene.",
+    "owner": {
+      "title": "Titular del sitio",
+      "p1": "Estos son los datos de quien está detrás de esta web."
+    },
+    "contact": {
+      "title": "Contacto",
+      "p1": "Puedes escribirnos o llamarnos por estos medios.",
+      "email": "Correo",
+      "phone": "Teléfono"
+    },
+    "domain": {
+      "title": "Dominio y nombre comercial",
+      "p1": "Esta web está en {{host}} y su nombre comercial es «Sublime Craft Art»."
+    },
+    "purpose": {
+      "title": "Qué es este sitio",
+      "p1": "Sublime es una tienda y un taller de joyería artesanal en resina y acero inoxidable, con tote bags personalizadas y talleres.",
+      "p2": "Los pedidos se hablan antes por WhatsApp o por correo. En la web no se paga."
+    },
+    "content": {
+      "title": "Fotos, textos y marca",
+      "p1": "Las fotos, los textos y la marca de esta web son de Sublime. No se pueden reutilizar sin permiso."
+    },
+    "thirdParties": {
+      "title": "Enlaces a otras webs",
+      "p1": "Esta web enlaza a servicios de terceros, como WhatsApp o Instagram. No controlamos sus contenidos ni sus políticas."
+    },
+    "others": {
+      "title": "Otros documentos",
+      "p1": "Para saber cómo tratamos los datos y cómo se hace un pedido, consulta la política de privacidad y los términos y condiciones de esta web."
+    }
+  },
   "seo": {
     "imageAlt": "Colgante redondo dorado con una margarita seca en resina, sobre tela de lino clara con un rayo de luz.",
     "returns": {
@@ -897,6 +932,10 @@
     "cart": {
       "title": "Tu cesta | Sublime",
       "description": "Revisa las piezas de tu cesta y envía tu pedido a Sublime por WhatsApp."
+    },
+    "legalNotice": {
+      "title": "Aviso legal | Sublime",
+      "description": "Titular, contacto, dominio y condiciones básicas de uso de la web de Sublime, tienda y taller de joyería artesanal."
     }
   }
 }

@@ -943,6 +943,54 @@
       "p1": "If this policy changes, it is updated on this same page and the last updated date is changed."
     }
   },
+  "terms": {
+    "title": "Terms and conditions",
+    "intro": "How an order works at Sublime, how it is paid and where to find the rest: shipping, returns and data.",
+    "seller": {
+      "title": "Purpose and who sells",
+      "p1": "These conditions cover the orders made through this website. The seller is:"
+    },
+    "order": {
+      "title": "How an order works",
+      "p1": "You pick pieces in the cart or fill in a form. At the end, WhatsApp opens with your message already written and you decide whether to send it.",
+      "p2": "Then we talk with you to agree the details. Price and availability are confirmed in that conversation.",
+      "p3": "The order is not formalised until we have spoken in person.",
+      "p4": "Nothing is paid on this website and no order is sent from it: the website only opens WhatsApp with your message."
+    },
+    "payment": {
+      "title": "Payment",
+      "p1": "Once everything is agreed, you pay for the order by Bizum, Revolut or bank transfer.",
+      "p2": "We start preparing the order when the payment is confirmed."
+    },
+    "delivery": {
+      "title": "Shipping and hand delivery",
+      "p1": "Shipping or hand delivery is agreed with you before you pay. The conditions are on the shipping and returns page.",
+      "care": "To look after your pieces, see the care page."
+    },
+    "custom": {
+      "title": "Custom pieces",
+      "p1": "Custom pieces have their own conditions. They are explained on the shipping and returns page, in the custom pieces section."
+    },
+    "withdrawal": {
+      "title": "Withdrawal, damage and warranty",
+      "p1": "The right of withdrawal, what to do if the order arrives damaged and the legal warranty are explained on the shipping and returns page."
+    },
+    "content": {
+      "title": "Content, brand and personal data",
+      "p1": "The photos, texts and brand of the website are described in the legal notice.",
+      "p2": "What data is handled when you use the website is in the privacy policy."
+    },
+    "changes": {
+      "title": "Changes to these conditions",
+      "p1": "If these conditions change, they are updated on this page and the last updated date changes."
+    },
+    "links": {
+      "returns": "Shipping and returns",
+      "care": "Care & times",
+      "notice": "Legal notice",
+      "privacy": "Privacy policy"
+    }
+  },
   "seo": {
     "imageAlt": "Round gold pendant with a dried daisy set in resin, resting on light linen fabric in a ray of sunlight.",
     "returns": {
@@ -996,6 +1044,10 @@
     "privacy": {
       "title": "Privacy policy | Sublime",
       "description": "What data the Sublime website handles, which third-party services are involved and how to exercise your data protection rights."
+    },
+    "terms": {
+      "title": "Terms and conditions | Sublime",
+      "description": "How an order works at Sublime: no payment on the website, agreement over WhatsApp, payment by Bizum, Revolut or transfer, and where to see shipping and returns."
     }
   }
 }

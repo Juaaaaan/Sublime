@@ -23,10 +23,10 @@
 
 ## 4. Términos y condiciones
 
-- [ ] 4.1 Crear `src/app/features/terms/` (componente, plantilla, spec) con los apartados de D4 (objeto y quién vende, cómo se hace un pedido, pago, envío y entrega en mano, piezas personalizadas, desistimiento y garantía, propiedad intelectual, cambios). Claves `terms.*` y `seo.terms.*` en es y en. Remite a `/envios-y-devoluciones` y `/cuidados` con `routerLink`, sin repetir lo que dicen. Sin plazos ni «entrega inmediata». Verificar con su spec, incluido un test que busca «24 h», «entrega inmediata» y plazos de entrega en es y en.
-- [ ] 4.2 Añadir la ruta `/terminos-y-condiciones` (`data: { seo: 'terms' }`), `sitemap.xml`, `scripts/check-ssr.mjs` y `e2e/routes.ts`. Verificar con `npm run build`, `npm run test:ssr` y `e2e/sitemap.spec.ts`.
-- [ ] 4.3 Escribir `e2e/terms.spec.ts` (es y en): título y h1, enlaces a `/envios-y-devoluciones` operativos, 320 px, contraste, teclado y que el apartado de pedidos dice que no se paga en la web. Verificar con `npx playwright test e2e/terms.spec.ts`.
-- [ ] 4.4 Cierre de la sección: lint, lint:tokens, test:coverage, build, test:ssr y e2e en verde. Un commit.
+- [x] 4.1 Crear `src/app/features/terms/` (componente, plantilla, spec) con los apartados de D4 (objeto y quién vende, cómo se hace un pedido, pago, envío y entrega en mano, piezas personalizadas, desistimiento y garantía, propiedad intelectual, cambios). Claves `terms.*` y `seo.terms.*` en es y en. Remite a `/envios-y-devoluciones` y `/cuidados` con `routerLink`, sin repetir lo que dicen. Sin plazos ni «entrega inmediata». Verificar con su spec, incluido un test que busca «24 h», «entrega inmediata» y plazos de entrega en es y en.
+- [x] 4.2 Añadir la ruta `/terminos-y-condiciones` (`data: { seo: 'terms' }`), `sitemap.xml`, `scripts/check-ssr.mjs` y `e2e/routes.ts`. Verificar con `npm run build`, `npm run test:ssr` y `e2e/sitemap.spec.ts`.
+- [x] 4.3 Escribir `e2e/terms.spec.ts` (es y en): título y h1, enlaces a `/envios-y-devoluciones` operativos, 320 px, contraste, teclado y que el apartado de pedidos dice que no se paga en la web. Verificar con `npx playwright test e2e/terms.spec.ts`.
+- [x] 4.4 Cierre de la sección: lint, lint:tokens, test:coverage, build, test:ssr y e2e en verde. Un commit.
 
 ## 5. Pie, enlaces desde los formularios y guardia de hechos
 

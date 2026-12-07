@@ -75,6 +75,11 @@ const ROUTES = [
     path: '/politica-de-privacidad',
     markers: ['Qué se guarda en tu navegador', 'Servicios de terceros'],
   },
+  // Dos apartados de los terminos, de i18n: como se hace un pedido y el pago.
+  {
+    path: '/terminos-y-condiciones',
+    markers: ['Cómo se hace un pedido', 'Cambios en las condiciones'],
+  },
 ];
 
 const failures = [];

@@ -46,6 +46,12 @@ export const routes: Routes = [
         data: { seo: 'privacy' },
         loadComponent: () => import('./features/privacy/privacy').then((m) => m.Privacy),
       },
+      {
+        path: 'terminos-y-condiciones',
+        pathMatch: 'full',
+        data: { seo: 'terms' },
+        loadComponent: () => import('./features/terms/terms').then((m) => m.Terms),
+      },
 
       {
         path: 'stock',

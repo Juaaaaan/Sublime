@@ -841,6 +841,17 @@
       "costs": "Los gastos de devolver una pieza dañada o defectuosa nunca corren por tu cuenta."
     }
   },
+  "legal": {
+    "common": {
+      "pending": "Pendiente de rellenar",
+      "updated": "Última actualización: {{date}}"
+    },
+    "seller": {
+      "legal_name": "Razón social",
+      "tax_id": "NIF",
+      "address": "Dirección"
+    }
+  },
   "seo": {
     "imageAlt": "Colgante redondo dorado con una margarita seca en resina, sobre tela de lino clara con un rayo de luz.",
     "returns": {

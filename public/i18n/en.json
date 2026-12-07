@@ -841,6 +841,17 @@
       "costs": "The cost of returning a damaged or defective piece is never yours to pay."
     }
   },
+  "legal": {
+    "common": {
+      "pending": "To be completed",
+      "updated": "Last updated: {{date}}"
+    },
+    "seller": {
+      "legal_name": "Legal name",
+      "tax_id": "Tax ID",
+      "address": "Address"
+    }
+  },
   "seo": {
     "imageAlt": "Round gold pendant with a dried daisy set in resin, resting on light linen fabric in a ray of sunlight.",
     "returns": {

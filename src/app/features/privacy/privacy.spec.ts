@@ -29,6 +29,36 @@ describe('Privacy', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
+  it('should switch to English live, after mounting in Spanish', () => {
+    TestBed.configureTestingModule({
+      imports: [Privacy, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [
+        provideZonelessChangeDetection(),
+        { provide: SELLER_DATA, useValue: SELLER_DATA_PENDING },
+      ],
+    });
+    const transloco = TestBed.inject(TranslocoService);
+    transloco.setActiveLang('es');
+    const fixture = TestBed.createComponent(Privacy);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('h1')?.textContent?.trim()).not.toBe('Privacy policy');
+
+    transloco.setActiveLang('en');
+    fixture.detectChanges();
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('Privacy policy');
+    expect(el.querySelector('[data-section="rights"] h2')?.textContent?.trim()).toBe(
+      en.privacy.rights.title,
+    );
+  });
+
+  it('should put the rights email in a description list', () => {
+    const el = mount();
+    const dt = el.querySelector('[data-section="controller"] dl > dt');
+    expect(dt?.textContent?.trim()).toBe(es.privacy.controller.rightsEmail);
+    expect(el.querySelector('[data-section="controller"] dl > dd [data-pending]')).not.toBeNull();
+  });
+
   it('should show the pending markers by default: seller (3), rights email and retention', () => {
     const el = mount();
     expect(el.querySelectorAll('[data-pending]').length).toBe(3 + 1 + 1 + 1);

@@ -920,7 +920,7 @@
     },
     "thirdParties": {
       "title": "Servicios de terceros",
-      "p1": "Al cargar la web, estos servicios reciben datos técnicos, como tu dirección IP:",
+      "p1": "Estos servicios intervienen en la web. Vercel, Supabase y Google Fonts reciben datos técnicos, como tu dirección IP, al cargarla. WhatsApp e Instagram solo reciben algo si pulsas un enlace.",
       "vercel": "Vercel: aloja la web y mide las visitas. La medición se carga después de abrir la página.",
       "supabase": "Supabase: se consulta para mostrar el catálogo y descargar las imágenes de las piezas.",
       "googleFonts": "Google Fonts: las fuentes tipográficas se piden a Google en cada carga de la web.",

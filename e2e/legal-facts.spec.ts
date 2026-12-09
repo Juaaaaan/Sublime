@@ -71,9 +71,36 @@ test.describe('legal facts that the privacy policy states', () => {
     expect(find(/\.insert\s*\(/), `.insert( en el codigo. ${FIX}`).toEqual([]);
   });
 
-  test('no code uses document.cookie or sessionStorage', () => {
-    expect(find(/\bdocument\s*\.\s*cookie\b/), `document.cookie. ${FIX}`).toEqual([]);
+  test('no code uses cookies or sessionStorage', () => {
+    // `.cookie` sobre cualquier objeto (document, inject(DOCUMENT), un alias) o `['cookie']`.
+    expect(find(/\.\s*cookie\b|\[\s*['"`]cookie['"`]\s*\]/), `cookie. ${FIX}`).toEqual([]);
     expect(find(/\bsessionStorage\b/), `sessionStorage. ${FIX}`).toEqual([]);
+  });
+
+  test('localStorage is only used through getItem, setItem and removeItem', () => {
+    const bad = files.flatMap(({ file, code }) =>
+      [...code.matchAll(/\blocalStorage\b(?!\s*\.\s*(?:getItem|setItem|removeItem)\s*\()/g)].map(
+        () => file,
+      ),
+    );
+    expect(
+      bad,
+      `localStorage usado de otra forma (alias, corchetes, key, clear): la guardia no lo ve. ${FIX}`,
+    ).toEqual([]);
+    expect(find(/\bStorage\s*\.\s*prototype\b/), `Storage.prototype. ${FIX}`).toEqual([]);
+  });
+
+  test('no code sends data to a service (fetch, rpc, upsert, functions, HTTP writes)', () => {
+    expect(find(/\bfetch\s*\(/), `fetch(. ${FIX}`).toEqual([]);
+    expect(find(/\.\s*rpc\s*\(/), `.rpc(. ${FIX}`).toEqual([]);
+    expect(find(/\.\s*upsert\s*\(/), `.upsert(. ${FIX}`).toEqual([]);
+    expect(find(/\.\s*functions\s*\.\s*invoke\s*\(/), `.functions.invoke(. ${FIX}`).toEqual([]);
+    // Un `.delete(` lo usan Map y Set: solo cuenta en ficheros que usan HttpClient.
+    const writes = files
+      .filter(({ code }) => /\bHttpClient\b/.test(code))
+      .filter(({ code }) => /\.\s*(?:post|put|patch|delete)\s*[<(]/.test(code))
+      .map(({ file }) => file);
+    expect(writes, `escritura HTTP con HttpClient. ${FIX}`).toEqual([]);
   });
 
   test('the localStorage keys in use are exactly the ones the policy names', () => {

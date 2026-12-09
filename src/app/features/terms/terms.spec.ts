@@ -11,13 +11,13 @@ import { SELLER_DATA, SELLER_DATA_PENDING } from '../returns/consts/seller.const
 import { Terms } from './terms';
 
 describe('Terms', () => {
-  function mount(lang: 'es' | 'en' = 'es') {
+  function mount(lang: 'es' | 'en' = 'es', data = SELLER_DATA_PENDING) {
     TestBed.configureTestingModule({
       imports: [Terms, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
       providers: [
         provideZonelessChangeDetection(),
         provideRouter([]),
-        { provide: SELLER_DATA, useValue: SELLER_DATA_PENDING },
+        { provide: SELLER_DATA, useValue: data },
       ],
     });
     TestBed.inject(TranslocoService).setActiveLang(lang);
@@ -30,6 +30,19 @@ describe('Terms', () => {
     const el = mount();
     expect(el.querySelectorAll('[data-pending]').length).toBe(3);
     expect(el.querySelector('[data-section="seller"] [data-pending]')).not.toBeNull();
+  });
+
+  it('should show the seller values, and no markers, when SELLER_DATA is filled in', () => {
+    const el = mount('es', {
+      ...SELLER_DATA_PENDING,
+      legalName: 'Nombre De Prueba',
+      taxId: '00000000T',
+      address: 'Calle de prueba 1',
+    });
+    expect(el.querySelectorAll('[data-pending]').length).toBe(0);
+    for (const value of ['Nombre De Prueba', '00000000T', 'Calle de prueba 1']) {
+      expect(el.textContent).toContain(value);
+    }
   });
 
   it('should have a single h1 and one h2 per section, without skipping levels', () => {

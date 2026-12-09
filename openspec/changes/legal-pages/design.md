@@ -82,3 +82,7 @@ Marcha atrás: cada sección es un commit independiente en verde; las secciones 
 - ¿Hay datos reales en `orders` y `custom_orders` de Supabase?
 - Ley aplicable y jurisdicción, venta fuera de España, textos sobre menores (talleres).
 - ¿Google Fonts se autoalojan (change aparte)?
+
+## Ronda 1 de correccion: enlace de privacidad en los formularios
+
+Decision: la region viva pierde su `gap` y el panel de envio recibe el mismo espacio como `mt-*`, de modo que la nota y el enlace quedan pegados sin cambiar el DOM que esperan los tests. El enlace pasa de `items-center` a `items-start`: la caja sigue midiendo 44px (`min-h-11`) pero el texto queda arriba, pegado a la nota, y el relleno de la zona pulsable cae por debajo. Medido en Chrome (e2e/privacy-link.spec.ts): 4px de solape entre cajas de texto, es decir, sin aire visible, y 44px de alto, a 320 y a 1280px en contacto, personaliza y talleres. Se mantiene el color deep-moss subrayado: el enlace es el unico elemento interactivo de la frase y el subrayado mas el color distinto lo anuncian como tal; igualarlo al de la nota lo ocultaria.

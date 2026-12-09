@@ -920,7 +920,7 @@
     },
     "thirdParties": {
       "title": "Third-party services",
-      "p1": "When the website loads, these services receive technical data, such as your IP address:",
+      "p1": "These services are involved in the website. Vercel, Supabase and Google Fonts receive technical data, such as your IP address, when it loads. WhatsApp and Instagram only receive something if you press a link.",
       "vercel": "Vercel: hosts the website and measures visits. The measurement loads after the page opens.",
       "supabase": "Supabase: queried to show the catalogue and to download the images of the pieces.",
       "googleFonts": "Google Fonts: the typefaces are requested from Google every time the website loads.",

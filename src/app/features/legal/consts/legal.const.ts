@@ -34,4 +34,4 @@ export const LEGAL_LAST_UPDATED = '2026-12-07';
  * zona pulsable de 44px, subrayado visible y el anillo de foco compartido.
  */
 export const PRIVACY_LINK_CLASS =
-  'inline-flex min-h-11 items-center self-start text-label-sm text-deep-moss underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'inline-flex min-h-11 items-start self-start text-label-sm text-deep-moss underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';

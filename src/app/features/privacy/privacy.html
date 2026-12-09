@@ -18,12 +18,14 @@
       {{ 'privacy.controller.p1' | transloco }}
     </p>
     <app-seller-details />
-    <p class="mb-xs mt-sm text-label-sm font-semibold uppercase tracking-label text-deep-moss">
-      {{ 'privacy.controller.rightsEmail' | transloco }}
-    </p>
-    <p class="text-body-md text-on-surface-variant">
-      <ng-container [ngTemplateOutlet]="rightsEmail" />
-    </p>
+    <dl class="mt-sm">
+      <dt class="mb-xs text-label-sm font-semibold uppercase tracking-label text-deep-moss">
+        {{ 'privacy.controller.rightsEmail' | transloco }}
+      </dt>
+      <dd class="text-body-md text-on-surface-variant">
+        <ng-container [ngTemplateOutlet]="rightsEmail" />
+      </dd>
+    </dl>
   </section>
 
   <section data-section="forms" class="rounded-lg bg-surface-container-low p-md">

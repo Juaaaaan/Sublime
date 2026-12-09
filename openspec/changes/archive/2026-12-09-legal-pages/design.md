@@ -86,3 +86,17 @@ Marcha atrás: cada sección es un commit independiente en verde; las secciones 
 ## Ronda 1 de correccion: enlace de privacidad en los formularios
 
 Decision: la region viva pierde su `gap` y el panel de envio recibe el mismo espacio como `mt-*`, de modo que la nota y el enlace quedan pegados sin cambiar el DOM que esperan los tests. El enlace pasa de `items-center` a `items-start`: la caja sigue midiendo 44px (`min-h-11`) pero el texto queda arriba, pegado a la nota, y el relleno de la zona pulsable cae por debajo. Medido en Chrome (e2e/privacy-link.spec.ts): 4px de solape entre cajas de texto, es decir, sin aire visible, y 44px de alto, a 320 y a 1280px en contacto, personaliza y talleres. Se mantiene el color deep-moss subrayado: el enlace es el unico elemento interactivo de la frase y el subrayado mas el color distinto lo anuncian como tal; igualarlo al de la nota lo ocultaria.
+
+## Cifras finales (6.1, 2026-12-09, árbol `bb2055a` más los ajustes de specs)
+
+| Medida | Resultado |
+|---|---|
+| Unitarios | 1393 en verde |
+| Cobertura | sentencias 99,62 %, ramas 96,08 %, funciones 98,99 %, líneas 99,85 % |
+| e2e (`--grep-invert @dev`) | 442 en verde, en una sola pasada |
+| Hidratación (`@dev`) | 8/8 (el test de consola recorre las 14 rutas, incluidas las tres legales) |
+| `test:ssr` | 14 rutas |
+| Paquete inicial | 453,88 kB (antes 452,39; tope propio ampliado a 455; presupuesto 500) |
+| `lint`, `lint:tokens` | ok |
+
+Subida de 1,49 kB sobre la línea base: la ruta de las tres páginas y la fila legal del pie, que vive en el paquete inicial. Las páginas son perezosas (el chunk del aviso pesa unos 6,6 kB).

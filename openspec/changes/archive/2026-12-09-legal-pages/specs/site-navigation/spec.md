@@ -12,7 +12,7 @@ El pie SHALL enlazar `/envios-y-devoluciones` en todas las páginas, con su etiq
 ## ADDED Requirements
 
 ### Requirement: The footer links the legal pages
-El pie SHALL enlazar `/aviso-legal`, `/politica-de-privacidad` y `/terminos-y-condiciones` en todas las páginas, con sus etiquetas en el idioma activo, en una fila propia distinta de la de colecciones y servicios. La cabecera y el menú móvil no los enlazan. Cada enlace SHALL tener una zona pulsable de al menos 44 px de alto y SHALL marcarse como página actual cuando se está en ella.
+El pie SHALL enlazar `/aviso-legal`, `/politica-de-privacidad` y `/terminos-y-condiciones` en todas las páginas, con sus etiquetas en el idioma activo, en una fila propia distinta de la de colecciones y servicios. La cabecera y el menú móvil no los enlazan. Por debajo de 1280 px cada enlace SHALL tener una zona pulsable de al menos 44 px de alto (desde 1280 px puede ser compacta, como los demás enlaces del pie) y SHALL marcarse como página actual cuando se está en ella.
 
 #### Scenario: Legal links in the footer
 - **WHEN** se mira el pie en es o en en

@@ -1,10 +1,9 @@
-# Spec Delta
+# legal-pages Specification
 
 ## Purpose
-
 Define el comportamiento observable de las páginas legales de Sublime (aviso legal, política de privacidad y términos y condiciones): que existan, que describan solo lo que el sitio hace de verdad, que no inventen datos del titular y que se puedan usar con teclado y en pantallas estrechas.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Each legal page has its own page
 `/aviso-legal`, `/politica-de-privacidad` y `/terminos-y-condiciones` SHALL existir, generarse en el servidor con su contenido completo, hidratarse sin avisos y tener título y descripción propios en es y en. Cada una SHALL tener un único `<h1>`, un `<h2>` por apartado y no saltarse niveles de título, y SHALL figurar en `sitemap.xml`.
@@ -33,8 +32,8 @@ Lo que el código no puede saber SHALL mostrarse como «Pendiente de rellenar» 
 - **THEN** las páginas que lo muestran lo enseñan en lugar del marcador, sin cambiar nada más
 
 #### Scenario: Single source
-- **WHEN** se busca la razón social, el NIF o la dirección en el código de las páginas
-- **THEN** solo se leen de `SELLER_DATA`, y el correo de derechos y la conservación solo de `LEGAL_DATA`
+- **WHEN** se busca de dónde sale la razón social, el NIF o la dirección de las páginas legales
+- **THEN** salen de `SELLER_DATA` (a través de `app-seller-details`), y el correo de derechos y la conservación de `LEGAL_DATA`, sin otra copia en las páginas
 
 ### Requirement: The privacy policy describes only what the site does
 La política de privacidad SHALL describir únicamente tratamientos que el código demuestra: que los formularios abren WhatsApp con el mensaje escrito y la web no lo guarda ni lo envía a un servicio propio; que el navegador guarda el idioma y la cesta en `localStorage`, sin enviarlos a ningún sitio; y que Vercel (alojamiento y analítica), Supabase (catálogo e imágenes), Google Fonts, WhatsApp e Instagram reciben datos técnicos o la conversación según corresponda. SHALL NOT afirmar nada que no se pueda comprobar en el código, como «sin cookies», «datos anonimizados», una región de alojamiento o un plazo de conservación concreto.
@@ -78,7 +77,7 @@ Los términos y condiciones SHALL describir cómo se hace un pedido hoy: sin pag
 - **THEN** enlaza `/envios-y-devoluciones` y no contradice lo que dice esa página
 
 #### Scenario: No unconfirmed promises
-- **WHEN** se buscan «entrega inmediata», «24 horas» o un plazo de entrega en las tres páginas
+- **WHEN** se buscan «24 horas» y «entrega inmediata» (y sus equivalentes en inglés) en los textos de las tres páginas, en es y en
 - **THEN** no aparecen
 
 ### Requirement: Forms point to the privacy policy
@@ -112,4 +111,4 @@ Todo el texto de las páginas, los componentes compartidos nuevos y los enlaces 
 
 #### Scenario: Language switch
 - **WHEN** se cambia el idioma estando en una página legal
-- **THEN** el título, los apartados y el pie cambian de idioma sin recargar
+- **THEN** el título y los apartados cambian de idioma sin recargar

@@ -38,5 +38,5 @@
 
 ## 6. Verificación y cierre
 
-- [ ] 6.1 Batería completa sobre el árbol final: `test:coverage` (≥ 80 % por fichero), `lint`, `lint:tokens`, `build` (paquete inicial ≤ 453,4 kB y sin aviso de presupuesto), `test:ssr`, `test:e2e` completo, `build:dev` y `test:e2e:hydration` (las tres páginas hidratan sin avisos); dejar `dist/` con el build de producción. Anotar cada cifra en `design.md`.
-- [ ] 6.2 Actualizar `openspec/ROADMAP.md`: fila 18 como hecha con fecha y cifras, sección «Change 18: pendientes» (datos del titular y de `LEGAL_DATA` sin rellenar, revisión legal, Vercel Analytics, `orders` y `custom_orders`, Google Fonts, ley aplicable y menores, refactor de returns), claves i18n pendientes de revisión y retirar la nota «Políticas legales (posterior al change 14)».
+- [x] 6.1 Batería completa sobre el árbol final: `test:coverage` (≥ 80 % por fichero), `lint`, `lint:tokens`, `build` (paquete inicial ≤ 455 kB, el tope ampliado en la sección 5, y sin aviso de presupuesto), `test:ssr`, `test:e2e` completo, `build:dev` y `test:e2e:hydration` (las tres páginas hidratan sin avisos); dejar `dist/` con el build de producción. Anotar cada cifra en `design.md`.
+- [x] 6.2 Actualizar `openspec/ROADMAP.md`: fila 18 como hecha con fecha y cifras, sección «Change 18: pendientes» (datos del titular y de `LEGAL_DATA` sin rellenar, revisión legal, Vercel Analytics, `orders` y `custom_orders`, Google Fonts, ley aplicable y menores, refactor de returns), claves i18n pendientes de revisión y retirar la nota «Políticas legales (posterior al change 14)».

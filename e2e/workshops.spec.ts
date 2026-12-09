@@ -47,6 +47,21 @@ test.beforeEach(async ({ page }) => {
   await stubVercelInsights(page);
 });
 
+test('the privacy link under the data line is a 44px target and opens the privacy policy', async ({
+  page,
+}) => {
+  await page.goto('/talleres', { waitUntil: 'networkidle' });
+
+  const link = page.locator('#reserva [aria-live="polite"] a[href="/politica-de-privacidad"]');
+  await expect(link).toBeVisible();
+  expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+  await link.click();
+  await expect(page).toHaveURL(/\/politica-de-privacidad$/);
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText(/privacy policy/i);
+});
+
 test.describe('sending (5.3)', () => {
   test('Enter in a single-line field opens WhatsApp with the data', async ({ page, context }) => {
     const requested = await stubWhatsApp(page);
@@ -71,10 +86,9 @@ test.describe('sending (5.3)', () => {
     expect(requested, 'la ventana abierta no pidio la URL de WhatsApp').toHaveLength(1);
 
     await expect(page.locator(ID.name)).toHaveValue(VALID.name);
-    await expect(page.locator('#reserva [aria-live="polite"] a')).toHaveAttribute(
-      'href',
-      popup.url(),
-    );
+    await expect(
+      page.locator('#reserva [aria-live="polite"] a[href^="https://wa.me"]'),
+    ).toHaveAttribute('href', popup.url());
   });
 
   test('Enter with the name empty opens nothing and leaves the focus on the name', async ({
@@ -116,7 +130,7 @@ test.describe('keyboard (5.4)', () => {
     await page.locator('app-home-band button').focus();
 
     const stops = [await stop(page)];
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 16; i++) {
       await page.keyboard.press('Tab');
       stops.push(await stop(page));
     }
@@ -139,7 +153,8 @@ test.describe('keyboard (5.4)', () => {
       'textarea:workshop-field-notes',
     ]);
     expect(labels[11]).toMatch(/^button:Open WhatsApp with my request/);
-    expect(labels.slice(12, 15).every((l) => l.startsWith('summary:'))).toBe(true);
+    expect(labels[12]).toMatch(/^a:Privacy policy/);
+    expect(labels.slice(13, 16).every((l) => l.startsWith('summary:'))).toBe(true);
     for (const s of stops) expect(s.outline, `${s.label} sin contorno`).toBeGreaterThanOrEqual(2);
     expect(await page.locator('[tabindex]:not([tabindex="0"]):not([tabindex="-1"])').count()).toBe(
       0,
@@ -192,6 +207,8 @@ test.describe('keyboard (5.4)', () => {
     await (await popupOpened).close();
 
     await page.locator('#reserva form app-button button').focus();
+    await page.keyboard.press('Tab');
+    expect((await stop(page)).label).toMatch(/^a:Privacy policy/);
     await page.keyboard.press('Tab');
     expect((await stop(page)).label).toMatch(/^a:Open WhatsApp again/);
   });

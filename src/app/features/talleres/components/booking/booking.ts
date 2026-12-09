@@ -7,6 +7,7 @@ import {
   Injector,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -35,12 +36,14 @@ import {
 import { WORKSHOPS } from '../../consts/workshops.const';
 import { composeWorkshopMessage } from '../../utils/workshop-message';
 import { WorkshopIcon } from '../workshop-icon/workshop-icon';
+import { PRIVACY_LINK_CLASS } from '../../../legal/consts/legal.const';
 
 const WORKSHOP_KEYS = buildWorkshopOptionKeys(WORKSHOPS);
 
 @Component({
   selector: 'app-workshop-booking',
   imports: [
+    RouterLink,
     TranslocoDirective,
     ReactiveFormsModule,
     ButtonComponent,
@@ -55,6 +58,8 @@ const WORKSHOP_KEYS = buildWorkshopOptionKeys(WORKSHOPS);
   host: { class: 'mt-xl block' },
 })
 export class WorkshopBooking {
+  protected readonly privacyLinkClass = PRIVACY_LINK_CLASS;
+
   private readonly doc = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private readonly transloco = inject(TranslocoService);

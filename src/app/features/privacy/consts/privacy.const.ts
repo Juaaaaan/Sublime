@@ -21,3 +21,10 @@ export const PRIVACY_THIRD_PARTIES = [
   'whatsapp',
   'instagram',
 ] as const;
+
+/**
+ * Hosts `https://` que `src/index.html` carga o precarga y que la politica nombra bajo «Google
+ * Fonts». `e2e/legal-facts.spec.ts` falla si `index.html` apunta a otro host: antes de anadirlo
+ * aqui hay que describirlo en `privacy.thirdParties.*`.
+ */
+export const PRIVACY_INDEX_HOSTS: readonly string[] = ['fonts.googleapis.com', 'fonts.gstatic.com'];

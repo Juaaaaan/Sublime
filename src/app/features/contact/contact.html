@@ -93,6 +93,9 @@
           -->
           <div class="flex flex-col gap-md" aria-live="polite">
             <p class="text-label-sm text-secondary">{{ t('contact.dataNote') }}</p>
+            <a [class]="privacyLinkClass" routerLink="/politica-de-privacidad">{{
+              t('legal.privacyLink')
+            }}</a>
             @if (draftUrl(); as url) {
               <div class="flex flex-col gap-xs border-t border-outline-variant pt-md">
                 <p class="text-body-sm text-on-surface">{{ t('contact.sent.body') }}</p>

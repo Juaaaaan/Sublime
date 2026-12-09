@@ -675,7 +675,8 @@
     "studio": "Studio & workshop · One-of-a-kind pieces",
     "sections": {
       "collections": "Collections & services",
-      "connection": "Connection"
+      "connection": "Connection",
+      "legal": "Legal information"
     },
     "connection": {
       "intro": "Follow the daily making, workshop openings and new botanical editions.",
@@ -690,7 +691,10 @@
       "totes": "Tote bags",
       "jewelry": "Jewellery",
       "returns": "Shipping and returns",
-      "contact": "Studio Contact"
+      "contact": "Studio Contact",
+      "legalNotice": "Legal notice",
+      "privacy": "Privacy policy",
+      "terms": "Terms and conditions"
     }
   },
   "totes": {
@@ -846,6 +850,7 @@
       "pending": "To be completed",
       "updated": "Last updated: {{date}}"
     },
+    "privacyLink": "Privacy policy",
     "seller": {
       "legal_name": "Legal name",
       "tax_id": "Tax ID",
@@ -883,6 +888,8 @@
       "p1": "This website links to third-party services, such as WhatsApp or Instagram. We do not control their content or their policies."
     },
     "others": {
+      "privacyLink": "Privacy policy",
+      "termsLink": "Terms and conditions",
       "title": "Other documents",
       "p1": "To learn how we handle data and how an order works, see this website’s privacy policy and terms and conditions."
     }

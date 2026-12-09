@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { TRANSLOCO_CONST_CONFIG } from '../../../../shared/consts/translations/transloco.const';
@@ -14,6 +15,7 @@ describe('WorkshopCard', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Talleres, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [provideRouter([])],
     }).compileComponents();
     fixture = TestBed.createComponent(Talleres);
     el = fixture.nativeElement;

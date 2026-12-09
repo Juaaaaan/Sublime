@@ -28,3 +28,10 @@ export const LEGAL_DATA = new InjectionToken<LegalData>('LEGAL_DATA', {
 
 /** Fecha ISO de la ultima revision del texto de las tres paginas legales. */
 export const LEGAL_LAST_UPDATED = '2026-12-07';
+
+/**
+ * Clases del enlace a la politica de privacidad que va tras la frase de datos de los formularios:
+ * zona pulsable de 44px, subrayado visible y el anillo de foco compartido.
+ */
+export const PRIVACY_LINK_CLASS =
+  'inline-flex min-h-11 items-center self-start text-label-sm text-deep-moss underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';

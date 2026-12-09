@@ -44,9 +44,16 @@ Contenido por página:
 
 **D8 — Guardia de hechos en Node.** `e2e/legal-facts.spec.ts`, sin navegador, en el estilo de `e2e/toolchain.spec.ts`: recorre `src/**/*.ts` sin specs y comprueba (a) ninguna llamada `.insert(`, (b) ningún `document.cookie` ni `sessionStorage`, (c) las claves de `localStorage` leídas o escritas son exactamente `sublime.lang` y `sublime.cart.v1`, comparando con las constantes exportadas y con la lista que usa la política (`PRIVACY_STORAGE_KEYS`), y (d) los hosts `https://` de `src/index.html` son un subconjunto de los que la política nombra (`fonts.googleapis.com`, `fonts.gstatic.com`). El mensaje de fallo dice «actualiza la política de privacidad y este test». Falsos negativos conocidos: no detecta un host nuevo cargado desde un servicio; aceptable.
 
-**D9 — Rendimiento.** Rutas con `loadComponent` perezoso; los dos componentes compartidos solo los usan las páginas perezosas, así que el paquete inicial no cambia. Se mide en la tarea de cierre y no debe subir más de 1 kB sobre 452,39 kB.
+**D9 — Rendimiento.** Rutas con `loadComponent` perezoso; los componentes compartidos solo los usan las páginas perezosas. El pie, en cambio, vive en el paquete inicial y crece con su fila legal y los tres enlaces de formulario (`RouterLink` en contacto, personaliza y reservas, que son perezosos). Tope propio ampliado en la sección 5 de 453,4 kB a ≤ 455 kB (el presupuesto real de `angular.json` es 500 kB). Medido tras la sección 5: **paquete inicial 453,88 kB** (antes 453,12 kB, +0,76 kB), sin aviso de presupuesto.
 
 **D10 — Datos del titular ya publicados.** El aviso legal muestra el correo y el teléfono que `environment` ya publica en `/contacto`. No añade ningún dato nuevo del titular.
+
+## Decisiones de la sección 5
+
+- **Aviso legal (5.0):** dos enlaces `routerLink` en párrafos propios bajo `legalNotice.others.p1` (que no cambia), con claves nuevas `legalNotice.others.privacyLink` y `legalNotice.others.termsLink` y la misma clase de enlace que `terms.html` (`min-h-11`, subrayado).
+- **Pie (D6):** la fila legal va en un `<nav aria-label>` propio (`footer.sections.legal`) junto al copyright, separada de las columnas por `border-t border-outline-variant`. Los enlaces llevan las mismas clases que los de las columnas (`max-xl:min-h-11`: 44 px por debajo de `xl`, compactos desde `xl`, como el resto del pie), con `routerLinkActive` y `ariaCurrentWhenActive="page"`. Con `flex-wrap` caben a 320 px. `LINKS_FOOTER` no cambia.
+- **Formularios (D7):** `legal.privacyLink` y la constante `PRIVACY_LINK_CLASS` (en `legal.const.ts`) se comparten entre los tres formularios. El enlace va dentro de la región `aria-live` justo tras la frase; los specs que buscaban «el enlace» del panel enviado ahora lo seleccionan por `a[href^="https://wa.me"]`. Se añadió `provideRouter([])` a los specs que montan esos componentes.
+- **Guardia (D8):** `e2e/legal-facts.spec.ts` quita los comentarios antes de buscar, resuelve los argumentos de `localStorage` contra las constantes `const NOMBRE = '…'` de `src/` y compara con `PRIVACY_STORAGE_KEYS`; los hosts de `index.html` se comparan con `PRIVACY_INDEX_HOSTS` (nuevo en `privacy.const.ts`). Demostrado en rojo con cuatro mutaciones temporales.
 
 ## Risks / Trade-offs
 

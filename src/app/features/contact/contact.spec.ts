@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { Contact } from './contact';
@@ -81,6 +82,7 @@ describe('Contact', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Contact, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Contact);
@@ -358,7 +360,7 @@ describe('Contact', () => {
       // La region viva existe, pero aun no lleva el panel de envio.
       const region = el.querySelector('[aria-live="polite"]');
       expect(region).not.toBeNull();
-      expect(region?.querySelector('a')).toBeNull();
+      expect(region?.querySelector('a[href^="https://wa.me"]')).toBeNull();
       expect(region?.textContent).not.toContain('Se ha abierto');
     });
 
@@ -423,8 +425,12 @@ describe('Contact', () => {
         await type('contact-message', blank);
         await submit();
 
-        expect(errorOf('contact-name')).withContext(JSON.stringify(blank)).toBe('Escribe tu nombre.');
-        expect(errorOf('contact-message')).withContext(JSON.stringify(blank)).toBe('Escribe tu mensaje.');
+        expect(errorOf('contact-name'))
+          .withContext(JSON.stringify(blank))
+          .toBe('Escribe tu nombre.');
+        expect(errorOf('contact-message'))
+          .withContext(JSON.stringify(blank))
+          .toBe('Escribe tu mensaje.');
         expect(openSpy).not.toHaveBeenCalled();
       }
     });
@@ -546,6 +552,28 @@ describe('Contact', () => {
         expect(note.textContent).toContain('opens WhatsApp');
       });
 
+      it('should link the privacy policy after the data line, with a 44px target, in es and en', async () => {
+        const link = () =>
+          formEl().querySelector<HTMLAnchorElement>('a[href="/politica-de-privacidad"]')!;
+        const note = Array.from(formEl().querySelectorAll('p')).find((p) =>
+          p.textContent?.includes('no guarda tus datos'),
+        ) as Element;
+
+        expect(link().textContent?.trim()).toBe('Política de privacidad');
+        expect(link().className).toContain('min-h-11');
+        expect(link().className).toContain('underline');
+        expect(note.textContent).toContain('se abre WhatsApp');
+        expect(
+          note.compareDocumentPosition(link()) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+
+        TestBed.inject(TranslocoService).setActiveLang('en');
+        await fixture.whenStable();
+
+        expect(link().textContent?.trim()).toBe('Privacy policy');
+        expect(link().getAttribute('href')).toBe('/politica-de-privacidad');
+      });
+
       it('should say that WhatsApp opens and that the site keeps nothing, after the button', () => {
         const button = formEl().querySelector('app-button') as Element;
         const note = Array.from(formEl().querySelectorAll('p')).find((p) =>
@@ -624,14 +652,14 @@ describe('Contact', () => {
 
       it('should show a polite live panel with a fallback link to the same URL', async () => {
         const region = el.querySelector('[aria-live="polite"]') as HTMLElement;
-        expect(region.querySelector('a')).toBeNull();
+        expect(region.querySelector('a[href^="https://wa.me"]')).toBeNull();
         expect(region.textContent).not.toContain('Se ha abierto');
 
         await fillValid();
         await submit();
 
         const url = openSpy.calls.mostRecent().args[0];
-        const link = region.querySelector('a') as HTMLAnchorElement;
+        const link = region.querySelector('a[href^="https://wa.me"]') as HTMLAnchorElement;
         expect(region.textContent).toContain('Hemos intentado abrir WhatsApp');
         expect(region.textContent).toContain('cuando pulses enviar allí');
         expect(link.getAttribute('href')).toBe(url);

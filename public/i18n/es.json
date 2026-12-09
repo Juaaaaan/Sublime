@@ -675,7 +675,8 @@
     "studio": "Estudio & Taller · Piezas únicas",
     "sections": {
       "collections": "Colecciones & Servicios",
-      "connection": "Conexión"
+      "connection": "Conexión",
+      "legal": "Información legal"
     },
     "connection": {
       "intro": "Sigue el proceso creativo diario, aperturas de taller y nuevas ediciones botánicas.",
@@ -690,7 +691,10 @@
       "totes": "Tote bags",
       "jewelry": "Joyería",
       "returns": "Envíos y devoluciones",
-      "contact": "Contacto de Estudio"
+      "contact": "Contacto de Estudio",
+      "legalNotice": "Aviso legal",
+      "privacy": "Política de privacidad",
+      "terms": "Términos y condiciones"
     }
   },
   "totes": {
@@ -846,6 +850,7 @@
       "pending": "Pendiente de rellenar",
       "updated": "Última actualización: {{date}}"
     },
+    "privacyLink": "Política de privacidad",
     "seller": {
       "legal_name": "Razón social",
       "tax_id": "NIF",
@@ -883,6 +888,8 @@
       "p1": "Esta web enlaza a servicios de terceros, como WhatsApp o Instagram. No controlamos sus contenidos ni sus políticas."
     },
     "others": {
+      "privacyLink": "Política de privacidad",
+      "termsLink": "Términos y condiciones",
       "title": "Otros documentos",
       "p1": "Para saber cómo tratamos los datos y cómo se hace un pedido, consulta la política de privacidad y los términos y condiciones de esta web."
     }

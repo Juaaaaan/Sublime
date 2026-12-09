@@ -79,6 +79,9 @@
             -->
             <div class="flex flex-col gap-md" aria-live="polite">
               <p class="text-label-sm text-secondary">{{ t('customize.dataNote') }}</p>
+              <a [class]="privacyLinkClass" routerLink="/politica-de-privacidad">{{
+                t('legal.privacyLink')
+              }}</a>
               @if (draftUrl(); as url) {
                 <div
                   [id]="sentPanelId"

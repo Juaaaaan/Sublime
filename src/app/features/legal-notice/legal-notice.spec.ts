@@ -1,5 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { environment } from '../../../environments/environment';
@@ -12,7 +13,11 @@ describe('LegalNotice', () => {
   function mount(lang: 'es' | 'en' = 'es', data = SELLER_DATA_PENDING) {
     TestBed.configureTestingModule({
       imports: [LegalNotice, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
-      providers: [provideZonelessChangeDetection(), { provide: SELLER_DATA, useValue: data }],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        { provide: SELLER_DATA, useValue: data },
+      ],
     });
     TestBed.inject(TranslocoService).setActiveLang(lang);
     const fixture = TestBed.createComponent(LegalNotice);
@@ -56,6 +61,24 @@ describe('LegalNotice', () => {
     expect(mail?.textContent?.trim()).toBe(environment.contact.email);
     expect(tel?.getAttribute('href')).toBe(`tel:+${environment.contact.whatsappNumber}`);
     expect(tel?.textContent?.trim()).toBe(environment.contact.whatsappDisplay);
+  });
+
+  it('should link the privacy policy and the terms, with a 44px target, in es and en', () => {
+    for (const [lang, privacy, terms] of [
+      ['es', 'Política de privacidad', 'Términos y condiciones'],
+      ['en', 'Privacy policy', 'Terms and conditions'],
+    ] as const) {
+      TestBed.resetTestingModule();
+      const el = mount(lang);
+      const section = el.querySelector('[data-section="others"]')!;
+      const links = Array.from(section.querySelectorAll('a'));
+      expect(links.map((a) => a.getAttribute('href'))).toEqual([
+        '/politica-de-privacidad',
+        '/terminos-y-condiciones',
+      ]);
+      expect(links.map((a) => a.textContent?.trim())).toEqual([privacy, terms]);
+      for (const a of links) expect(a.className).toContain('min-h-11');
+    }
   });
 
   it('should show the domain from the environment', () => {

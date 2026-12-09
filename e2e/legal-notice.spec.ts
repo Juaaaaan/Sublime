@@ -107,6 +107,21 @@ for (const { locale, title, h1, pending } of LANGS) {
       }
     });
 
+    for (const href of ['/politica-de-privacidad', '/terminos-y-condiciones']) {
+      test(`the link to ${href} is operable and lands on a different page`, async ({ page }) => {
+        await page.goto(PAGE, { waitUntil: 'networkidle' });
+        const link = page.locator(`app-legal-notice a[href="${href}"]`);
+        await expect(link).toBeVisible();
+        expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+        await link.click();
+        await expect(page).toHaveURL(new RegExp(`${href}$`));
+        const heading = page.locator('h1');
+        await expect(heading).toHaveCount(1);
+        await expect(heading).not.toHaveText(h1);
+      });
+    }
+
     for (const width of [320, 390]) {
       test(`does not scroll sideways at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
@@ -143,7 +158,12 @@ for (const { locale, title, h1, pending } of LANGS) {
       console.log(`${locale}: lowest text contrast ${lowest.toFixed(2)}`);
       expect(lowest).toBeGreaterThanOrEqual(4.5);
 
-      for (const href of ['mailto:', 'tel:']) {
+      for (const href of [
+        'mailto:',
+        'tel:',
+        '/politica-de-privacidad',
+        '/terminos-y-condiciones',
+      ]) {
         const link = page.locator(`app-legal-notice a[href^="${href}"]`);
         await tabTo(page, link);
         await page.waitForTimeout(500);

@@ -44,6 +44,21 @@ async function chooseTotesWithArrows(page: Page): Promise<void> {
   await expect(page.locator('input[type="radio"][value="totes"]')).toBeFocused();
 }
 
+test('the privacy link under the data line is a 44px target and opens the privacy policy', async ({
+  page,
+}) => {
+  await page.goto('/personaliza', { waitUntil: 'networkidle' });
+
+  const link = page.locator('[aria-live="polite"] a[href="/politica-de-privacidad"]');
+  await expect(link).toBeVisible();
+  expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+  await link.click();
+  await expect(page).toHaveURL(/\/politica-de-privacidad$/);
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText(/privacy policy/i);
+});
+
 test('Tab to the button and Enter opens WhatsApp with the category and the description', async ({
   page,
   context,
@@ -76,7 +91,10 @@ test('Tab to the button and Enter opens WhatsApp with the category and the descr
   expect(requested, 'la ventana abierta no pidio la URL de WhatsApp').toHaveLength(1);
   // No se vacia el formulario y aparece el enlace de reserva.
   await expect(page.locator('#customize-description')).toHaveValue(DESCRIPTION);
-  await expect(page.locator('[aria-live="polite"] a')).toHaveAttribute('href', popup.url());
+  await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toHaveAttribute(
+    'href',
+    popup.url(),
+  );
 });
 
 test('an empty description opens nothing and leaves the focus on the description', async ({
@@ -117,7 +135,7 @@ test('Enter inside the text area writes a line break and opens nothing', async (
   await page.waitForTimeout(500);
   expect(context.pages(), 'Intro en el area de texto abrio una ventana').toHaveLength(1);
   expect(requested).toHaveLength(0);
-  await expect(page.locator('[aria-live="polite"] a')).toHaveCount(0);
+  await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toHaveCount(0);
 });
 
 test('on a phone the panel scrolls into view after sending and the focus stays on the button', async ({

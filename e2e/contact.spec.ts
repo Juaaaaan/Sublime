@@ -41,6 +41,21 @@ async function openContact(page: Page): Promise<void> {
   await page.goto('/contacto', { waitUntil: 'networkidle' });
 }
 
+test('the privacy link under the data line is a 44px target and opens the privacy policy', async ({
+  page,
+}) => {
+  await page.goto('/contacto', { waitUntil: 'networkidle' });
+
+  const link = page.locator('[aria-live="polite"] a[href="/politica-de-privacidad"]');
+  await expect(link).toBeVisible();
+  expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+  await link.click();
+  await expect(page).toHaveURL(/\/politica-de-privacidad$/);
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText(/privacy policy/i);
+});
+
 test('Enter in a single-line field opens WhatsApp with the five data', async ({
   page,
   context,
@@ -66,7 +81,10 @@ test('Enter in a single-line field opens WhatsApp with the five data', async ({
   expect(requested, 'la ventana abierta no pidio la URL de WhatsApp').toHaveLength(1);
   // No se vacia el formulario y aparece el enlace de reserva.
   await expect(page.locator('#contact-name')).toHaveValue(VALID.name);
-  await expect(page.locator('[aria-live="polite"] a')).toHaveAttribute('href', popup.url());
+  await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toHaveAttribute(
+    'href',
+    popup.url(),
+  );
 });
 
 test('Enter with the phone empty opens nothing and leaves the focus on the phone', async ({
@@ -125,7 +143,7 @@ test.describe('keyboard', () => {
     // el primer control tras el, que es el nombre.
     await page.locator('h1').click();
 
-    const stops = await tabThrough(page, 8);
+    const stops = await tabThrough(page, 9);
     console.log('Orden de foco en /contacto:\n  ' + stops.map((s) => s.what).join('\n  '));
 
     expect(stops.map((s) => s.what)).toEqual([
@@ -135,6 +153,7 @@ test.describe('keyboard', () => {
       'contact-subject',
       'contact-message',
       'button[submit]',
+      'a[/politica-de-privacidad]',
       expect.stringMatching(/^a\[https:\/\/wa\.me\/\d+\]$/),
       expect.stringMatching(/^a\[mailto:.+\]$/),
     ] as string[]);
@@ -147,23 +166,24 @@ test.describe('keyboard', () => {
     await fillValid(page);
 
     await page.locator('#contact-phone').press('Enter');
-    await expect(page.locator('[aria-live="polite"] a')).toBeVisible();
+    await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toBeVisible();
 
     // El foco sigue en el telefono: de ahi, asunto, mensaje, boton y el enlace del panel.
-    const stops = await tabThrough(page, 4);
+    const stops = await tabThrough(page, 5);
     console.log('Orden tras enviar:\n  ' + stops.map((s) => s.what).join('\n  '));
 
     expect(stops.map((s) => s.what)).toEqual([
       'contact-subject',
       'contact-message',
       'button[submit]',
+      'a[/politica-de-privacidad]',
       expect.stringMatching(/^a\[https:\/\/wa\.me\/\d+\]$/),
     ] as string[]);
     const reopen = await page.evaluate(
       () => document.activeElement?.closest('[aria-live="polite"]') !== null,
     );
     expect(reopen, 'el cuarto Tab no cae dentro del panel').toBe(true);
-    expect(stops[3].ring).toBe(true);
+    expect(stops[4].ring).toBe(true);
   });
 });
 
@@ -399,13 +419,13 @@ test.describe('contrast', () => {
     // Panel de envio: formulario valido.
     await fillValid(page);
     await page.locator('button[type="submit"]').click();
-    await expect(page.locator('[aria-live="polite"] a')).toBeVisible();
+    await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toBeVisible();
     rows.push(...(await measureContrast(page, 'enviado')));
 
     // Anillo de foco de cada parada del recorrido con teclado (SC 1.4.11 / 2.4.11).
     await page.reload({ waitUntil: 'networkidle' });
     await page.locator('h1').click();
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 9; i++) {
       await page.keyboard.press('Tab');
       rows.push(...(await measureContrast(page, 'foco', true)));
     }
@@ -419,7 +439,7 @@ test.describe('contrast', () => {
     // Una tabla vacia pasaria sin medir nada.
     expect(rows.filter((r) => r.kind === 'text').length).toBeGreaterThan(20);
     expect(rows.filter((r) => r.kind === 'control').length).toBeGreaterThan(5);
-    expect(rows.filter((r) => r.kind === 'focus').length).toBe(8);
+    expect(rows.filter((r) => r.kind === 'focus').length).toBe(9);
   });
 });
 

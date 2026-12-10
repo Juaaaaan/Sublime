@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { environment } from '../../../../../environments/environment';
@@ -15,6 +16,7 @@ describe('WorkshopBooking, inside the page', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Talleres, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [provideRouter([])],
     }).compileComponents();
     fixture = TestBed.createComponent(Talleres);
     el = fixture.nativeElement;
@@ -218,6 +220,26 @@ describe('WorkshopBooking, inside the page', () => {
       expect(live().textContent).toContain('no guarda tus datos');
     });
 
+    it('should link the privacy policy after the data line, with a 44px target, in es and en', async () => {
+      const link = () =>
+        live().querySelector<HTMLAnchorElement>('a[href="/politica-de-privacidad"]')!;
+      const note = Array.from(live().querySelectorAll('p')).find((p) =>
+        p.textContent?.includes('no guarda tus datos'),
+      ) as Element;
+
+      expect(link().textContent?.trim()).toBe('Política de privacidad');
+      expect(link().className).toContain('min-h-11');
+      expect(link().className).toContain('underline');
+      expect(note.textContent).toContain('WhatsApp');
+      expect(note.compareDocumentPosition(link()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      TestBed.inject(TranslocoService).setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(link().textContent?.trim()).toBe('Privacy policy');
+      expect(link().getAttribute('href')).toBe('/politica-de-privacidad');
+    });
+
     it('should send the data nowhere but the WhatsApp URL', async () => {
       const urls: string[] = [];
       spyOn(window, 'fetch').and.callFake((input) => {
@@ -266,17 +288,17 @@ describe('WorkshopBooking, inside the page', () => {
       } finally {
         delete (doc as { defaultView?: unknown }).defaultView;
       }
-      expect(live().querySelector('a')).not.toBeNull();
+      expect(live().querySelector('a[href^="https://wa.me"]')).not.toBeNull();
     });
   });
 
   describe('after sending (4.3)', () => {
     it('should keep the live region in the DOM from the start, with the panel only after sending', async () => {
       expect(live()).not.toBeNull();
-      expect(live().querySelector('a')).toBeNull();
+      expect(live().querySelector('a[href^="https://wa.me"]')).toBeNull();
       await fillValid();
       await submit();
-      const link = live().querySelector('a') as HTMLAnchorElement;
+      const link = live().querySelector('a[href^="https://wa.me"]') as HTMLAnchorElement;
       expect(link.href).toBe(urlOfLastOpen());
       expect(link.rel).toBe('noopener noreferrer');
       expect(live().textContent).toContain('Hemos intentado abrir WhatsApp');
@@ -295,7 +317,7 @@ describe('WorkshopBooking, inside the page', () => {
       await fillValid();
       await submit();
       await type('workshop-field-name', 'Otra persona');
-      expect(live().querySelector('a')).toBeNull();
+      expect(live().querySelector('a[href^="https://wa.me"]')).toBeNull();
     });
 
     it('should never claim that anything was sent, received, delivered, booked or confirmed', async () => {

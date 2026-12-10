@@ -6,6 +6,7 @@ import {
   INSTAGRAM_SUBLIME,
   LINK_FOOTER_CONTACT,
   LINKS_FOOTER,
+  LINKS_LEGAL,
 } from '../../../consts/nav/footer.const';
 
 /**
@@ -24,12 +25,14 @@ import {
 })
 export class FooterComponent {
   public readonly links = LINKS_FOOTER;
+  public readonly legalLinks = LINKS_LEGAL;
   public readonly contact = LINK_FOOTER_CONTACT;
   public readonly instagram = INSTAGRAM_SUBLIME;
 
   /** Id del titulo de cada columna, para que su `nav` pueda nombrarse con el. */
   public readonly collectionsTitleId = 'footer-collections-title';
   public readonly connectionTitleId = 'footer-connection-title';
+  public readonly legalLabelKey = 'footer.sections.legal';
 
   /**
    * Año del copyright, calculado al construir el componente y no escrito a mano como el

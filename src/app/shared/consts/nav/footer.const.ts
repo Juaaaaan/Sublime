@@ -22,6 +22,17 @@ export const LINKS_FOOTER: NavLink[] = [
   { labelKey: 'footer.links.returns', route: '/envios-y-devoluciones' },
 ];
 
+/**
+ * Fila legal de la parte inferior del pie (change `legal-pages`): aviso legal, politica de
+ * privacidad y terminos y condiciones, en ese orden. Solo vive en el pie: ni la cabecera ni el
+ * menu movil los enlazan.
+ */
+export const LINKS_LEGAL: NavLink[] = [
+  { labelKey: 'footer.links.legalNotice', route: '/aviso-legal' },
+  { labelKey: 'footer.links.privacy', route: '/politica-de-privacidad' },
+  { labelKey: 'footer.links.terms', route: '/terminos-y-condiciones' },
+];
+
 /** Enlace de contacto de la columna «Conexion», la unica seccion del nodo con pagina. */
 export const LINK_FOOTER_CONTACT: NavLink = {
   labelKey: 'footer.links.contact',

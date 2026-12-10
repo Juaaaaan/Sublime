@@ -1,0 +1,83 @@
+<!-- Esquema de encabezados: h1 (app-legal-page) -> un h2 por apartado, sin h3. -->
+<app-legal-page
+  [title]="'terms.title' | transloco"
+  [intro]="'terms.intro' | transloco"
+  [updated]="lastUpdated"
+>
+  <section data-section="seller" class="rounded-lg bg-surface-container-low p-md">
+    <h2 class="mb-sm text-h3 text-deep-moss">{{ 'terms.seller.title' | transloco }}</h2>
+    <p class="mb-sm text-body-md text-on-surface-variant">{{ 'terms.seller.p1' | transloco }}</p>
+    <app-seller-details />
+  </section>
+
+  <section data-section="order" class="rounded-lg bg-surface-container-low p-md">
+    <h2 class="mb-sm text-h3 text-deep-moss">{{ 'terms.order.title' | transloco }}</h2>
+    <p class="mb-sm text-body-md text-on-surface-variant">{{ 'terms.order.p1' | transloco }}</p>
+    <p class="mb-sm text-body-md text-on-surface-variant">{{ 'terms.order.p2' | transloco }}</p>
+    <p class="mb-sm text-body-md text-on-surface-variant">{{ 'terms.order.p3' | transloco }}</p>
+    <p class="text-body-md text-on-surface-variant">{{ 'terms.order.p4' | transloco }}</p>
+  </section>
+
+  <section data-section="payment" class="rounded-lg bg-surface-container-low p-md">
+    <h2 class="mb-sm text-h3 text-deep-moss">{{ 'terms.payment.title' | transloco }}</h2>
+    <p class="mb-sm text-body-md text-on-surface-variant">{{ 'terms.payment.p1' | transloco }}</p>
+    <p class="text-body-md text-on-surface-variant">{{ 'terms.payment.p2' | transloco }}</p>
+  </section>
+
+  <section data-section="delivery" class="rounded-lg bg-surface-container-low p-md">
+    <h2 class="mb-sm text-h3 text-deep-moss">{{ 'terms.delivery.title' | transloco }}</h2>
+    <p class="mb-sm text-body-md text-on-surface-variant">{{ 'terms.delivery.p1' | transloco }}</p>
+    <p>
+      <a [class]="linkClass" routerLink="/envios-y-devoluciones">{{
+        'terms.links.returns' | transloco
+      }}</a>
+    </p>
+    <p class="mb-sm text-body-md text-on-surface-variant">
+      {{ 'terms.delivery.care' | transloco }}
+    </p>
+    <p>
+      <a [class]="linkClass" routerLink="/cuidados">{{ 'terms.links.care' | transloco }}</a>
+    </p>
+  </section>
+
+  <section data-section="custom" class="rounded-lg bg-surface-container-low p-md">
+    <h2 class="mb-sm text-h3 text-deep-moss">{{ 'terms.custom.title' | transloco }}</h2>
+    <p class="mb-sm text-body-md text-on-surface-variant">{{ 'terms.custom.p1' | transloco }}</p>
+    <p>
+      <a [class]="linkClass" routerLink="/envios-y-devoluciones">{{
+        'terms.links.returns' | transloco
+      }}</a>
+    </p>
+  </section>
+
+  <section data-section="withdrawal" class="rounded-lg bg-surface-container-low p-md">
+    <h2 class="mb-sm text-h3 text-deep-moss">{{ 'terms.withdrawal.title' | transloco }}</h2>
+    <p class="mb-sm text-body-md text-on-surface-variant">
+      {{ 'terms.withdrawal.p1' | transloco }}
+    </p>
+    <p>
+      <a [class]="linkClass" routerLink="/envios-y-devoluciones">{{
+        'terms.links.returns' | transloco
+      }}</a>
+    </p>
+  </section>
+
+  <section data-section="content" class="rounded-lg bg-surface-container-low p-md">
+    <h2 class="mb-sm text-h3 text-deep-moss">{{ 'terms.content.title' | transloco }}</h2>
+    <p class="mb-sm text-body-md text-on-surface-variant">{{ 'terms.content.p1' | transloco }}</p>
+    <p>
+      <a [class]="linkClass" routerLink="/aviso-legal">{{ 'terms.links.notice' | transloco }}</a>
+    </p>
+    <p class="mb-sm text-body-md text-on-surface-variant">{{ 'terms.content.p2' | transloco }}</p>
+    <p>
+      <a [class]="linkClass" routerLink="/politica-de-privacidad">{{
+        'terms.links.privacy' | transloco
+      }}</a>
+    </p>
+  </section>
+
+  <section data-section="changes" class="rounded-lg bg-surface-container-low p-md">
+    <h2 class="mb-sm text-h3 text-deep-moss">{{ 'terms.changes.title' | transloco }}</h2>
+    <p class="text-body-md text-on-surface-variant">{{ 'terms.changes.p1' | transloco }}</p>
+  </section>
+</app-legal-page>

@@ -77,12 +77,15 @@
               La region viva envuelve la linea de datos: una region vacia sola seria un hijo mas
               del flex y dejaria un hueco de 24px. Lo que se anuncia al enviar es solo el panel.
             -->
-            <div class="flex flex-col gap-md" aria-live="polite">
+            <div class="flex flex-col" aria-live="polite">
               <p class="text-label-sm text-secondary">{{ t('customize.dataNote') }}</p>
+              <a [class]="privacyLinkClass" routerLink="/politica-de-privacidad">{{
+                t('legal.privacyLink')
+              }}</a>
               @if (draftUrl(); as url) {
                 <div
                   [id]="sentPanelId"
-                  class="flex flex-col gap-xs border-t border-outline-variant pt-md"
+                  class="mt-md flex flex-col gap-xs border-t border-outline-variant pt-md"
                 >
                   <p class="text-body-sm text-on-surface">{{ t('customize.sent.body') }}</p>
                   <a

@@ -675,7 +675,8 @@
     "studio": "Estudio & Taller · Piezas únicas",
     "sections": {
       "collections": "Colecciones & Servicios",
-      "connection": "Conexión"
+      "connection": "Conexión",
+      "legal": "Información legal"
     },
     "connection": {
       "intro": "Sigue el proceso creativo diario, aperturas de taller y nuevas ediciones botánicas.",
@@ -690,7 +691,10 @@
       "totes": "Tote bags",
       "jewelry": "Joyería",
       "returns": "Envíos y devoluciones",
-      "contact": "Contacto de Estudio"
+      "contact": "Contacto de Estudio",
+      "legalNotice": "Aviso legal",
+      "privacy": "Política de privacidad",
+      "terms": "Términos y condiciones"
     }
   },
   "totes": {
@@ -841,6 +845,159 @@
       "costs": "Los gastos de devolver una pieza dañada o defectuosa nunca corren por tu cuenta."
     }
   },
+  "legal": {
+    "common": {
+      "pending": "Pendiente de rellenar",
+      "updated": "Última actualización: {{date}}"
+    },
+    "privacyLink": "Política de privacidad",
+    "seller": {
+      "legal_name": "Razón social",
+      "tax_id": "NIF",
+      "address": "Dirección"
+    }
+  },
+  "legalNotice": {
+    "title": "Aviso legal",
+    "intro": "Quién está detrás de esta web, cómo contactar y qué reglas básicas de uso tiene.",
+    "owner": {
+      "title": "Titular del sitio",
+      "p1": "Estos son los datos de quien está detrás de esta web."
+    },
+    "contact": {
+      "title": "Contacto",
+      "p1": "Puedes escribirnos o llamarnos por estos medios.",
+      "email": "Correo",
+      "phone": "Teléfono"
+    },
+    "domain": {
+      "title": "Dominio y nombre comercial",
+      "p1": "Esta web está en {{host}} y su nombre comercial es «Sublime Craft Art»."
+    },
+    "purpose": {
+      "title": "Qué es este sitio",
+      "p1": "Sublime es una tienda y un taller de joyería artesanal en resina y acero inoxidable, con tote bags personalizadas y talleres.",
+      "p2": "Los pedidos se hablan antes por WhatsApp o por correo. En la web no se paga."
+    },
+    "content": {
+      "title": "Fotos, textos y marca",
+      "p1": "Las fotos, los textos y la marca de esta web son de Sublime. No se pueden reutilizar sin permiso."
+    },
+    "thirdParties": {
+      "title": "Enlaces a otras webs",
+      "p1": "Esta web enlaza a servicios de terceros, como WhatsApp o Instagram. No controlamos sus contenidos ni sus políticas."
+    },
+    "others": {
+      "privacyLink": "Política de privacidad",
+      "termsLink": "Términos y condiciones",
+      "title": "Otros documentos",
+      "p1": "Para saber cómo tratamos los datos y cómo se hace un pedido, consulta la política de privacidad y los términos y condiciones de esta web."
+    }
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "intro": "Qué datos se manejan cuando usas esta web, quién los trata y cómo puedes ejercer tus derechos.",
+    "controller": {
+      "title": "Quién es el responsable",
+      "p1": "Estos son los datos de quien decide para qué se usan tus datos.",
+      "rightsEmail": "Correo para ejercer tus derechos"
+    },
+    "forms": {
+      "title": "Qué pasa con lo que escribes en los formularios",
+      "p1": "Al pulsar el botón de un formulario, se abre WhatsApp con el mensaje ya escrito. La web no lo guarda ni lo envía a ningún servicio propio.",
+      "p2": "A partir de ahí, el mensaje lo trata WhatsApp y quien atiende la conversación. La web no sabe si lo envías o no. Los formularios piden estos datos:",
+      "contact": "Contacto: nombre, correo, teléfono, asunto y mensaje.",
+      "workshops": "Talleres: taller, modalidad, número de personas, nombre y notas.",
+      "customize": "Personaliza: categoría y una descripción libre.",
+      "cart": "Cesta: piezas, importes y modalidad de entrega."
+    },
+    "storage": {
+      "title": "Qué se guarda en tu navegador",
+      "p1": "La web usa el almacenamiento local del navegador (localStorage) con dos claves:",
+      "lang": "{{key}}: el idioma que has elegido, español o inglés.",
+      "cart": "{{key}}: tu cesta y la modalidad de entrega.",
+      "p2": "Estos datos no salen de tu dispositivo ni se envían a ningún servidor. Puedes borrarlos desde los ajustes de tu navegador."
+    },
+    "thirdParties": {
+      "title": "Servicios de terceros",
+      "p1": "Estos servicios intervienen en la web. Vercel, Supabase y Google Fonts reciben datos técnicos, como tu dirección IP, al cargarla. WhatsApp e Instagram solo reciben algo si pulsas un enlace.",
+      "vercel": "Vercel: aloja la web y mide las visitas. La medición se carga después de abrir la página.",
+      "supabase": "Supabase: se consulta para mostrar el catálogo y descargar las imágenes de las piezas.",
+      "googleFonts": "Google Fonts: las fuentes tipográficas se piden a Google en cada carga de la web.",
+      "whatsapp": "WhatsApp: solo recibe algo si pulsas un enlace o abres el mensaje que preparamos.",
+      "instagram": "Instagram: solo recibe algo si pulsas un enlace hacia su web."
+    },
+    "retention": {
+      "title": "Cuánto tiempo se conservan las conversaciones",
+      "p1": "Las conversaciones con quien atiende el negocio se conservan durante este tiempo:",
+      "months": "{{amount}} meses",
+      "years": "{{amount}} años"
+    },
+    "rights": {
+      "title": "Tus derechos y cómo ejercerlos",
+      "p1": "Sobre tus datos, la normativa de protección de datos te permite:",
+      "access": "Acceso: saber qué datos tuyos se tratan.",
+      "rectification": "Rectificación: corregir los datos que sean incorrectos.",
+      "erasure": "Supresión: pedir que se borren tus datos.",
+      "objection": "Oposición: pedir que dejen de tratarse tus datos por un motivo concreto.",
+      "restriction": "Limitación: pedir que se pause el uso de tus datos.",
+      "portability": "Portabilidad: recibir tus datos en un formato que puedas reutilizar.",
+      "how": "Para ejercerlos, escribe a este correo:",
+      "complaint": "Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos."
+    },
+    "changes": {
+      "title": "Cambios en esta política",
+      "p1": "Si esta política cambia, se actualiza en esta misma página y se cambia la fecha de última actualización."
+    }
+  },
+  "terms": {
+    "title": "Términos y condiciones",
+    "intro": "Cómo se hace un pedido en Sublime, cómo se paga y dónde está el resto: envíos, devoluciones y datos.",
+    "seller": {
+      "title": "Objeto y quién vende",
+      "p1": "Estas condiciones regulan los pedidos hechos a través de esta web. Quien vende es:"
+    },
+    "order": {
+      "title": "Cómo se hace un pedido",
+      "p1": "Eliges las piezas en la cesta o rellenas un formulario. Al terminar, se abre WhatsApp con tu mensaje ya escrito y tú decides si lo envías.",
+      "p2": "Después hablamos contigo para acordar los detalles. Precio y disponibilidad se confirman en esa conversación.",
+      "p3": "El pedido no queda formalizado hasta que hablamos personalmente.",
+      "p4": "En esta web no se paga nada y no se envía ningún pedido: la web solo abre WhatsApp con tu mensaje."
+    },
+    "payment": {
+      "title": "Pago",
+      "p1": "Con todo acordado, abonas el pedido por Bizum, Revolut o transferencia bancaria.",
+      "p2": "Empezamos a preparar el pedido cuando el pago está confirmado."
+    },
+    "delivery": {
+      "title": "Envío y entrega en mano",
+      "p1": "El envío o la entrega en mano se acuerdan contigo antes de pagar. Las condiciones están en la página de envíos y devoluciones.",
+      "care": "Para cuidar tus piezas, consulta la página de cuidados."
+    },
+    "custom": {
+      "title": "Piezas personalizadas",
+      "p1": "Las piezas personalizadas tienen condiciones propias. Están explicadas en la página de envíos y devoluciones, en el apartado de piezas personalizadas."
+    },
+    "withdrawal": {
+      "title": "Desistimiento, daños y garantía",
+      "p1": "El derecho de desistimiento, qué hacer si el pedido llega dañado y la garantía legal están explicados en la página de envíos y devoluciones."
+    },
+    "content": {
+      "title": "Contenidos, marca y datos personales",
+      "p1": "Las fotos, los textos y la marca de la web están descritos en el aviso legal.",
+      "p2": "Qué datos se manejan al usar la web está en la política de privacidad."
+    },
+    "changes": {
+      "title": "Cambios en las condiciones",
+      "p1": "Si estas condiciones cambian, se actualizan en esta página y cambia la fecha de última actualización."
+    },
+    "links": {
+      "returns": "Envíos y devoluciones",
+      "care": "Cuidados y tiempos",
+      "notice": "Aviso legal",
+      "privacy": "Política de privacidad"
+    }
+  },
   "seo": {
     "imageAlt": "Colgante redondo dorado con una margarita seca en resina, sobre tela de lino clara con un rayo de luz.",
     "returns": {
@@ -886,6 +1043,18 @@
     "cart": {
       "title": "Tu cesta | Sublime",
       "description": "Revisa las piezas de tu cesta y envía tu pedido a Sublime por WhatsApp."
+    },
+    "legalNotice": {
+      "title": "Aviso legal | Sublime",
+      "description": "Titular, contacto, dominio y condiciones básicas de uso de la web de Sublime, tienda y taller de joyería artesanal."
+    },
+    "privacy": {
+      "title": "Política de privacidad | Sublime",
+      "description": "Qué datos maneja la web de Sublime, qué servicios de terceros intervienen y cómo ejercer tus derechos de protección de datos."
+    },
+    "terms": {
+      "title": "Términos y condiciones | Sublime",
+      "description": "Cómo se hace un pedido en Sublime: sin pago en la web, acuerdo por WhatsApp, pago por Bizum, Revolut o transferencia, y dónde ver envíos y devoluciones."
     }
   }
 }

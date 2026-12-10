@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { TRANSLOCO_CONST_CONFIG } from '../../../../shared/consts/translations/transloco.const';
@@ -18,6 +19,7 @@ describe('WorkshopBooking edge cases', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Talleres, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [provideRouter([])],
     }).compileComponents();
     fixture = TestBed.createComponent(Talleres);
     el = fixture.nativeElement;
@@ -107,7 +109,8 @@ describe('WorkshopBooking edge cases', () => {
   });
 
   describe('the panel after sending', () => {
-    const panelLink = () => el.querySelector('#reserva [aria-live="polite"] a');
+    const panelLink = () =>
+      el.querySelector('#reserva [aria-live="polite"] a[href^="https://wa.me"]');
 
     it('should link to exactly the URL that was opened', async () => {
       await fillValid();

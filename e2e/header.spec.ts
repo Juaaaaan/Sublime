@@ -156,6 +156,24 @@ for (const { locale, menu } of LANGS) {
           .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')));
         expect(hrefs).toEqual(MENU_ROUTES);
         await expect(page.locator('header a[href="/envios-y-devoluciones"]')).toHaveCount(0);
+
+        // Paginas legales (change `legal-pages`): solo en el pie, ni en la cabecera ni en el menu.
+        const legal = [
+          ['/aviso-legal', locale === 'es' ? 'Aviso legal' : 'Legal notice'],
+          [
+            '/politica-de-privacidad',
+            locale === 'es' ? 'Política de privacidad' : 'Privacy policy',
+          ],
+          [
+            '/terminos-y-condiciones',
+            locale === 'es' ? 'Términos y condiciones' : 'Terms and conditions',
+          ],
+        ] as const;
+        for (const [href, label] of legal) {
+          await expect(page.locator(`footer a[href="${href}"]`)).toHaveText(label);
+          await expect(page.locator(`header a[href="${href}"]`)).toHaveCount(0);
+          await expect(panel(page).locator(`a[href="${href}"]`)).toHaveCount(0);
+        }
         await expect(visibleSwitchers(page)).toHaveCount(1);
         await expect(panel(page).locator('app-language-switcher')).toBeVisible({
           visible: width < 640,

@@ -7,6 +7,7 @@ import {
   Injector,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { DOCUMENT, NgOptimizedImage } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -27,6 +28,7 @@ import {
   CustomizeCategoryKey,
 } from './consts/customize-form.const';
 import { composeCustomizeMessage } from './utils/customize-message';
+import { PRIVACY_LINK_CLASS } from '../legal/consts/legal.const';
 
 /** Id del area de texto, para devolverle el foco tras un envio fallido. */
 const DESCRIPTION_ID = 'customize-description';
@@ -37,6 +39,7 @@ const SENT_PANEL_ID = 'customize-sent';
 @Component({
   selector: 'app-customize',
   imports: [
+    RouterLink,
     TranslocoDirective,
     NgOptimizedImage,
     ReactiveFormsModule,
@@ -52,6 +55,8 @@ const SENT_PANEL_ID = 'customize-sent';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Customize {
+  protected readonly privacyLinkClass = PRIVACY_LINK_CLASS;
+
   private readonly doc = inject(DOCUMENT);
   private readonly transloco = inject(TranslocoService);
 

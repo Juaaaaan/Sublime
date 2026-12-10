@@ -200,6 +200,27 @@ for (const width of [320, 390, 768, 1024, 1279]) {
     expectNoOverlap(links);
   });
 
+  test(`the legal row of the footer stays on screen at ${width}px`, async ({ page }) => {
+    await open(page, width, '/contacto');
+
+    const legal = page.locator('app-footer nav[aria-label] a');
+    await expect(legal).toHaveCount(3);
+    const boxes = await legal.evaluateAll((all) =>
+      all.map((a) => {
+        const box = a.getBoundingClientRect();
+        return { left: box.left, right: box.right, height: box.height };
+      }),
+    );
+    for (const box of boxes) {
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(width);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+  });
+
   test(`menu links are 44px targets at ${width}px`, async ({ page }) => {
     await open(page, width);
     await page.locator('app-navbar button[aria-expanded]').click();

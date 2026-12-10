@@ -4,7 +4,7 @@ import { provideRouter, Route, Router, Routes } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { routes as appRoutes } from '../../../../app.routes';
-import { INSTAGRAM_SUBLIME, LINKS_FOOTER } from '../../../consts/nav/footer.const';
+import { INSTAGRAM_SUBLIME, LINKS_FOOTER, LINKS_LEGAL } from '../../../consts/nav/footer.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../../consts/translations/transloco.const';
 import { FooterComponent } from './footer';
 
@@ -65,8 +65,10 @@ describe('FooterComponent', () => {
     });
 
     it('should name each column navigation with its own heading', () => {
-      const navs = Array.from(el().querySelectorAll<HTMLElement>('nav'));
+      const navs = Array.from(el().querySelectorAll<HTMLElement>('nav[aria-labelledby]'));
       expect(navs.length).toBe(2);
+      // La tercera navegacion es la fila legal, que se nombra con `aria-label`.
+      expect(el().querySelectorAll('nav').length).toBe(3);
 
       for (const nav of navs) {
         const headingId = nav.getAttribute('aria-labelledby');
@@ -222,6 +224,59 @@ describe('FooterComponent', () => {
     });
   });
 
+  describe('legal row (change legal-pages)', () => {
+    const legalAnchors = (): HTMLAnchorElement[] =>
+      Array.from(el().querySelectorAll<HTMLAnchorElement>('nav[aria-label] ul a'));
+
+    it('should link the notice, the privacy policy and the terms, in that order', () => {
+      expect(LINKS_LEGAL.map((l) => l.route)).toEqual([
+        '/aviso-legal',
+        '/politica-de-privacidad',
+        '/terminos-y-condiciones',
+      ]);
+      expect(legalAnchors().map((a) => a.getAttribute('href'))).toEqual(
+        LINKS_LEGAL.map((l) => l.route),
+      );
+    });
+
+    it('should label them in Spanish and in English', async () => {
+      expect(legalAnchors().map((a) => a.textContent!.trim())).toEqual([
+        'Aviso legal',
+        'Política de privacidad',
+        'Términos y condiciones',
+      ]);
+      expect(el().querySelector('nav[aria-label="Información legal"]')).not.toBeNull();
+
+      transloco.setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(legalAnchors().map((a) => a.textContent!.trim())).toEqual([
+        'Legal notice',
+        'Privacy policy',
+        'Terms and conditions',
+      ]);
+      expect(el().querySelector('nav[aria-label="Legal information"]')).not.toBeNull();
+    });
+
+    it('should point only at pages that exist and keep LINKS_FOOTER without them', () => {
+      const urls = declaredUrls(appRoutes);
+      for (const link of LINKS_LEGAL) {
+        expect(urls).toContain(link.route);
+      }
+      const footerRoutes = LINKS_FOOTER.map((l) => l.route);
+      for (const link of LINKS_LEGAL) {
+        expect(footerRoutes).not.toContain(link.route);
+      }
+    });
+
+    it('should sit in the bottom row with the copyright, apart from the columns', () => {
+      const row = legalAnchors()[0].closest('div')!;
+      expect(row.textContent).toContain('Todos los derechos reservados.');
+      expect(row.className.split(/\s+/)).toContain('border-t');
+      expect(row.querySelectorAll('a').length).toBe(LINKS_LEGAL.length);
+    });
+  });
+
   describe('tokens of the node 3:285', () => {
     /**
      * El rotulo del pie y el de la cabecera tienen que coincidir: los dos cuelgan de
@@ -246,7 +301,7 @@ describe('FooterComponent', () => {
     it('should give every link a 44px target below xl only', () => {
       const links = Array.from(el().querySelectorAll<HTMLAnchorElement>('a'));
 
-      expect(links.length).toBe(LINKS_FOOTER.length + 2);
+      expect(links.length).toBe(LINKS_FOOTER.length + LINKS_LEGAL.length + 2);
       for (const link of links) {
         const classes = link.className.split(/\s+/);
         expect(classes).withContext(link.textContent!.trim()).toContain('max-xl:min-h-11');
@@ -309,6 +364,13 @@ describe('FooterComponent active section', () => {
     expect(
       fixture.nativeElement.querySelector('a[href="/cuidados"]')!.hasAttribute('aria-current'),
     ).toBeFalse();
+  });
+
+  it('should mark a legal page as current with aria-current="page"', async () => {
+    await router.navigateByUrl('/politica-de-privacidad');
+    await fixture.whenStable();
+
+    expect(current()).toEqual(['/politica-de-privacidad']);
   });
 
   it('should underline the current page, not only announce it', async () => {

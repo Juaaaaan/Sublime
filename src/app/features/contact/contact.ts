@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { DOCUMENT, NgOptimizedImage } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -27,6 +28,7 @@ import {
   isValidPhone,
 } from './consts/contact-form.const';
 import { composeContactMessage } from './utils/contact-message';
+import { PRIVACY_LINK_CLASS } from '../legal/consts/legal.const';
 
 type ContactField = 'name' | 'email' | 'phone' | 'subject' | 'message';
 
@@ -56,6 +58,7 @@ const subjectValidator: ValidatorFn = (control: AbstractControl): ValidationErro
 @Component({
   selector: 'app-contact',
   imports: [
+    RouterLink,
     TranslocoDirective,
     NgOptimizedImage,
     ReactiveFormsModule,
@@ -70,6 +73,8 @@ const subjectValidator: ValidatorFn = (control: AbstractControl): ValidationErro
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact {
+  protected readonly privacyLinkClass = PRIVACY_LINK_CLASS;
+
   private readonly doc = inject(DOCUMENT);
   private readonly transloco = inject(TranslocoService);
 

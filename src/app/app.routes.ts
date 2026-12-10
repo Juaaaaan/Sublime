@@ -33,6 +33,25 @@ export const routes: Routes = [
         data: { seo: 'returns' },
         loadComponent: () => import('./features/returns/returns').then((m) => m.Returns),
       },
+      {
+        path: 'aviso-legal',
+        pathMatch: 'full',
+        data: { seo: 'legalNotice' },
+        loadComponent: () =>
+          import('./features/legal-notice/legal-notice').then((m) => m.LegalNotice),
+      },
+      {
+        path: 'politica-de-privacidad',
+        pathMatch: 'full',
+        data: { seo: 'privacy' },
+        loadComponent: () => import('./features/privacy/privacy').then((m) => m.Privacy),
+      },
+      {
+        path: 'terminos-y-condiciones',
+        pathMatch: 'full',
+        data: { seo: 'terms' },
+        loadComponent: () => import('./features/terms/terms').then((m) => m.Terms),
+      },
 
       {
         path: 'stock',

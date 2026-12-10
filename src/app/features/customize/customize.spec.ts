@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { Customize } from './customize';
@@ -77,6 +78,7 @@ describe('Customize', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Customize, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Customize);
@@ -338,6 +340,26 @@ describe('Customize', () => {
       expect(live().textContent).toContain('no guarda tus datos');
     });
 
+    it('should link the privacy policy after the data line, with a 44px target, in es and en', async () => {
+      const link = () =>
+        live().querySelector<HTMLAnchorElement>('a[href="/politica-de-privacidad"]')!;
+      const note = Array.from(live().querySelectorAll('p')).find((p) =>
+        p.textContent?.includes('no guarda tus datos'),
+      ) as Element;
+
+      expect(link().textContent?.trim()).toBe('Política de privacidad');
+      expect(link().className).toContain('min-h-11');
+      expect(link().className).toContain('underline');
+      expect(note.textContent).toContain('WhatsApp');
+      expect(note.compareDocumentPosition(link()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      TestBed.inject(TranslocoService).setActiveLang('en');
+      await fixture.whenStable();
+
+      expect(link().textContent?.trim()).toBe('Privacy policy');
+      expect(link().getAttribute('href')).toBe('/politica-de-privacidad');
+    });
+
     it('should send the data nowhere but the WhatsApp URL', async () => {
       const urls: string[] = [];
       const record = (url: unknown) => urls.push(String(url));
@@ -404,12 +426,12 @@ describe('Customize', () => {
     });
 
     it('should show a polite live panel with a fallback link to the same URL', async () => {
-      expect(live().querySelector('a')).toBeNull();
+      expect(live().querySelector('a[href^="https://wa.me"]')).toBeNull();
 
       await type(DESCRIPTION);
       await submit();
 
-      const link = live().querySelector('a') as HTMLAnchorElement;
+      const link = live().querySelector('a[href^="https://wa.me"]') as HTMLAnchorElement;
       expect(live().textContent).toContain('Hemos intentado abrir WhatsApp');
       expect(live().textContent).toContain('cuando pulses enviar allí');
       expect(link.getAttribute('href')).toBe(openSpy.calls.mostRecent().args[0]);
@@ -422,17 +444,17 @@ describe('Customize', () => {
     it('should drop the panel when the description or the category changes, so the link never points at an old draft', async () => {
       await type(DESCRIPTION);
       await submit();
-      expect(live().querySelector('a')).not.toBeNull();
+      expect(live().querySelector('a[href^="https://wa.me"]')).not.toBeNull();
 
       await type('Otra idea distinta');
-      expect(live().querySelector('a')).toBeNull();
+      expect(live().querySelector('a[href^="https://wa.me"]')).toBeNull();
       expect(live().textContent).not.toContain('Hemos intentado abrir');
 
       await submit();
-      expect(live().querySelector('a')).not.toBeNull();
+      expect(live().querySelector('a[href^="https://wa.me"]')).not.toBeNull();
       radios()[1].click();
       await fixture.whenStable();
-      expect(live().querySelector('a')).toBeNull();
+      expect(live().querySelector('a[href^="https://wa.me"]')).toBeNull();
     });
 
     it('should bring the panel into view without moving the focus or animating', async () => {
@@ -479,7 +501,7 @@ describe('Customize', () => {
       } finally {
         delete (doc() as { defaultView?: unknown }).defaultView;
       }
-      expect(live().querySelector('a')).not.toBeNull();
+      expect(live().querySelector('a[href^="https://wa.me"]')).not.toBeNull();
     });
 
     /**

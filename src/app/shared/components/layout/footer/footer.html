@@ -1,8 +1,9 @@
 <!--
   Pie del nodo `3:285`: rejilla de 12 columnas repartida 5/4/3 sobre `#f3f5eb`
   (`bg-surface-container-low`) con 80px de aire arriba y abajo (`py-xl`).
-  Del nodo quedan fuera las secciones sin pagina —«Atencion al Coleccionista», la privacidad y
-  los terminos—: enlazarlas hoy mandaria a la portada por el comodin de `app.routes.ts`.
+  Del nodo queda fuera la seccion sin pagina, «Atencion al Coleccionista»: enlazarla mandaria a
+  la portada por el comodin de `app.routes.ts`. La privacidad y los terminos si tienen pagina
+  (change `legal-pages`) y van, con el aviso legal, en la fila inferior.
   Joyeria, Talleres, Tote Bags y la politica de envios y devoluciones tienen pagina y se listan;
   Joyeria, Talleres y la politica viven solo aqui, no en la cabecera.
 -->
@@ -109,12 +110,33 @@
     </div>
 
     <!--
-      Fila inferior. El nodo pone dos enlaces legales a la derecha, pero ni la politica de
-      privacidad ni los terminos tienen pagina todavia, y la navegacion no ofrece lo que no
-      existe: se queda el copyright, con el año calculado.
+      Fila inferior: el copyright, con el año calculado, y la fila legal (aviso legal, privacidad
+      y terminos), separada de las columnas por el borde superior. Los enlaces llevan las mismas
+      clases que los de las columnas y pasan a lo ancho a 320px sin salirse de la pantalla.
     -->
-    <p class="pt-md text-label-sm font-extrabold tracking-eyebrow text-on-surface-variant">
-      © {{ year }} Sublime Craft Art. {{ 'footer.rights' | transloco }}
-    </p>
+    <div
+      class="flex flex-col gap-xs border-t border-outline-variant pt-md md:flex-row md:items-center md:justify-between"
+    >
+      <p class="text-label-sm font-extrabold tracking-eyebrow text-on-surface-variant">
+        © {{ year }} Sublime Craft Art. {{ 'footer.rights' | transloco }}
+      </p>
+
+      <nav [attr.aria-label]="legalLabelKey | transloco">
+        <ul class="flex flex-wrap gap-x-md gap-y-xs">
+          @for (link of legalLinks; track link.route) {
+            <li>
+              <a
+                [routerLink]="link.route"
+                routerLinkActive="underline underline-offset-4"
+                ariaCurrentWhenActive="page"
+                class="max-xl:inline-flex max-xl:min-h-11 max-xl:items-center text-body-sm text-on-surface-variant hover:text-deep-moss transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {{ link.labelKey | transloco }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+    </div>
   </div>
 </footer>

@@ -126,7 +126,7 @@ El pie SHALL enlazar `/envios-y-devoluciones` en todas las páginas, con su etiq
 
 #### Scenario: Footer link
 - **WHEN** se mira el pie en es o en en
-- **THEN** hay un enlace a la política con su etiqueta traducida, y sigue sin haber enlaces de privacidad ni de términos
+- **THEN** hay un enlace a la política con su etiqueta traducida
 
 ### Requirement: The header fits at every width
 La cabecera SHALL caber en su fila sin que ningún control salga de la ventana ni la marca quede recortada desde 320 px. La barra de enlaces SHALL mostrarse desde 1280 px, en una línea; por debajo SHALL sustituirse por el menú.
@@ -179,3 +179,14 @@ La cabecera, el menú, el pie y el título del documento SHALL llamar igual a `/
 #### Scenario: Same name in the document title
 - **WHEN** se abre `/cuidados`
 - **THEN** el título del documento empieza por el mismo nombre que la cabecera
+
+### Requirement: The footer links the legal pages
+El pie SHALL enlazar `/aviso-legal`, `/politica-de-privacidad` y `/terminos-y-condiciones` en todas las páginas, con sus etiquetas en el idioma activo, en una fila propia distinta de la de colecciones y servicios. La cabecera y el menú móvil no los enlazan. Por debajo de 1280 px cada enlace SHALL tener una zona pulsable de al menos 44 px de alto (desde 1280 px puede ser compacta, como los demás enlaces del pie) y SHALL marcarse como página actual cuando se está en ella.
+
+#### Scenario: Legal links in the footer
+- **WHEN** se mira el pie en es o en en
+- **THEN** hay tres enlaces legales con su etiqueta traducida, y cada uno lleva a una página que existe
+
+#### Scenario: Not in the header
+- **WHEN** se inspecciona la cabecera y el menú móvil
+- **THEN** no contienen enlaces a las páginas legales

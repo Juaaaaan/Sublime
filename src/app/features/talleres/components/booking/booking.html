@@ -120,12 +120,15 @@
             flex y su hueco dejaria espacio de mas bajo la ultima linea. Lo que se anuncia al
             enviar es solo el panel, que es lo unico que se inserta.
           -->
-          <div class="flex flex-col gap-sm" aria-live="polite">
+          <div class="flex flex-col" aria-live="polite">
             <p class="text-label-sm text-on-surface-variant">
               {{ t('workshops.booking.privacy') }}
             </p>
+            <a [class]="privacyLinkClass" routerLink="/politica-de-privacidad">{{
+              t('legal.privacyLink')
+            }}</a>
             @if (draftUrl(); as url) {
-              <div class="flex flex-col gap-xs border-t border-outline-variant pt-sm">
+              <div class="mt-sm flex flex-col gap-xs border-t border-outline-variant pt-sm">
                 <p class="text-body-sm text-on-surface">{{ t('workshops.booking.sent.body') }}</p>
                 <a
                   [href]="url"

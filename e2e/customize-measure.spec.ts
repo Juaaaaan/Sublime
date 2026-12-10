@@ -256,11 +256,16 @@ test('focus order: category group, description, button, then the fallback link a
   await page.bringToFront();
   // Tras enviar el foco sigue en el boton, y el siguiente Tab es el enlace de reserva.
   await expect(page.locator('button[type="submit"]')).toBeFocused();
+  // Primero el enlace a la politica de privacidad, que va tras la frase de datos.
   await page.keyboard.press('Tab');
-  await expect(page.locator('[aria-live="polite"] a')).toBeFocused();
+  await expect(
+    page.locator('[aria-live="polite"] a[href="/politica-de-privacidad"]'),
+  ).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toBeFocused();
 
   // El anillo de foco del enlace es visible (contorno de 2px, no solo color).
-  const ring = await page.locator('[aria-live="polite"] a').evaluate((a) => {
+  const ring = await page.locator('[aria-live="polite"] a[href^="https://wa.me"]').evaluate((a) => {
     const s = getComputedStyle(a);
     return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
   });
@@ -694,7 +699,7 @@ test('contrast of the error message and of the panel after sending', async ({ pa
   await page.locator('button[type="submit"]').click();
   await popup;
   await page.bringToFront();
-  await expect(page.locator('[aria-live="polite"] a')).toBeVisible();
+  await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toBeVisible();
   await settle(page);
   const afterSend = await measureContrast(page);
   const link = afterSend.find((r) => r.sample.startsWith('a:'));

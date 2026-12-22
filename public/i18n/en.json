@@ -481,32 +481,47 @@
   },
   "customize": {
     "title": "Customise your piece",
-    "subtitle": "Pick a category and tell us your idea. We will talk it through calmly on WhatsApp.",
+    "subtitle": "Choose the piece, the finish and the colour. We talk it over calmly on WhatsApp.",
     "image_alt": "Round resin pendant with a dried daisy and a gold rim, resting on linen in the sunlight",
-    "craft": {
-      "title": "Handcrafted process",
-      "body": "Every piece is made by hand, with time, from your idea. That is why each one turns out different.",
-      "tags": {
-        "handmade": "Handmade",
-        "unique": "One of a kind"
-      }
-    },
     "steps": {
       "category": "01. Choose a category",
-      "description": "02. Tell us what you need"
+      "piece": "02. Choose the piece",
+      "finish": "03. Choose the findings",
+      "colour": "04. Choose the colour",
+      "details": "05. Your details and idea"
     },
     "categories": {
       "jewellery": "Jewellery",
-      "accessories": "Accessories",
-      "totes": "Tote bags"
+      "accessories": "Accessories"
     },
-    "description": {
-      "placeholder": "Colours, flowers, size, who it is for…",
-      "hint": "The more you tell us, the better we can guide you."
+    "fields": {
+      "name": "Name",
+      "phone": "Phone (optional)",
+      "phoneHint": "So we can call you or message you on WhatsApp if needed.",
+      "idea": "Your idea (optional)",
+      "ideaPlaceholder": "Flowers, size, who it is for…",
+      "ideaHint": "The more you tell us, the better we can guide you."
     },
     "errors": {
-      "descriptionRequired": "Tell us which piece you have in mind.",
+      "nameRequired": "Enter your name.",
+      "phoneInvalid": "Enter a phone number of 9 to 15 digits; spaces and a leading + are fine.",
       "tooLong": "It is too long: the maximum is {{max}} characters."
+    },
+    "colourNotice": "Swatches are only a guide: the final shade may vary with the resin mix and your screen.",
+    "moreColours": "Show {{count}} more colours",
+    "fewerColours": "Show fewer colours",
+    "summary": {
+      "title": "Your order summary",
+      "category": "Category",
+      "piece": "Piece",
+      "finish": "Findings",
+      "colour": "Colour"
+    },
+    "guarantees": {
+      "title": "How we work",
+      "unique": "Every piece is made by hand, one at a time.",
+      "shipping": "Mainland shipping {{fee}}, free on orders from {{threshold}}.",
+      "hand": "Free hand delivery in {{towns}}."
     },
     "legalNotice": "Your order is not formalised until we have spoken in person and everything is confirmed.",
     "form": {
@@ -518,10 +533,69 @@
       "again": "Open WhatsApp again"
     },
     "newTab": "(opens in a new tab)",
+    "totesLink": "Looking for a tote bag? See our tote bags",
     "draft": {
       "greeting": "Hello, I am writing from the Sublime website to customise a piece.",
       "category": "Category",
-      "description": "Description"
+      "piece": "Piece",
+      "finish": "Findings",
+      "colour": "Colour",
+      "name": "Name",
+      "phone": "Phone",
+      "idea": "Idea"
+    },
+    "pieces": {
+      "earrings": "Earrings",
+      "pendants": "Pendants",
+      "choker": "Choker",
+      "bracelets": "Bracelets",
+      "earcuff": "Ear cuff",
+      "headpieces": "Headpieces and tiara",
+      "keyring": "Initial or botanical keyring"
+    },
+    "finishes": {
+      "gold": "Gold-tone",
+      "silver": "Silver-tone"
+    },
+    "families": {
+      "greens": "Greens",
+      "bluesPurples": "Blues and purples",
+      "pinksReds": "Pinks and reds",
+      "yellowsBrowns": "Yellows, oranges and browns",
+      "silversBlacks": "Silvers, greys and blacks"
+    },
+    "colours": {
+      "transparent": "Clear",
+      "paleGreen": "Pale green",
+      "goldenGreen": "Golden green",
+      "appleGreen": "Apple green",
+      "grassGreen": "Green grass",
+      "darkGreen": "Dark green",
+      "pureBlue": "Pure blue",
+      "goldOrchid": "Gold orchid",
+      "brilliantBlue": "Brilliant blue",
+      "deepBlue": "Deep blue",
+      "powderBlue": "Powder blue",
+      "pastelPurple": "Pastel purple",
+      "losPurple": "Los purple",
+      "lightPink": "Light pink",
+      "rosePink": "Rose pink",
+      "tenderPink": "Tender pink",
+      "purpleRed": "Purple red",
+      "redBrown": "Red brown",
+      "flashViolet": "Flash violet",
+      "lemonYellow": "Lemon yellow",
+      "orangeYellow": "Orange yellow",
+      "gold": "Gold",
+      "royalGold": "Royal gold",
+      "orangeRed": "Orange red",
+      "coffee": "Coffee",
+      "brownBlack": "Brown black",
+      "redWine": "Red wine",
+      "zinc": "Zinc",
+      "pansyExtract": "Pansy extract",
+      "silverBlack": "Silver black",
+      "carbonBlack": "Carbon black"
     }
   },
   "workshops": {
@@ -943,7 +1017,7 @@
       "p2": "From there, the message is handled by WhatsApp and whoever answers the conversation. The website does not know whether you send it. The forms ask for this data:",
       "contact": "Contact: name, email, phone, subject and message.",
       "workshops": "Workshops: workshop, format, number of people, name and notes.",
-      "customize": "Customise: category and a free description.",
+      "customize": "Customise: category, piece, findings, colour, name, phone and idea.",
       "cart": "Cart: pieces, amounts and delivery method."
     },
     "storage": {
@@ -1072,7 +1146,7 @@
     },
     "customize": {
       "title": "Customise your piece | Sublime",
-      "description": "Tell us which resin piece you would like: pick a category, describe it and open WhatsApp with your idea already written."
+      "description": "Choose your resin piece, its findings and colour, and open WhatsApp with your order already written."
     },
     "toteBags": {
       "title": "Tote bags | Sublime",

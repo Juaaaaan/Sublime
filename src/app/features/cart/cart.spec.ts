@@ -469,6 +469,21 @@ describe('Cart page', () => {
       );
     });
 
+    it('should keep the empty live region rendered, out of the flow', async () => {
+      await mount({ lines: [line(RING)] });
+
+      const status = q('app-cart-coupon [data-testid="coupon"]');
+      expect(status.getAttribute('role')).toBe('status');
+      expect(clean(status.textContent)).toBe('');
+      expect(getComputedStyle(status).display).not.toBe('none');
+      expect(getComputedStyle(status).position).toBe('absolute');
+
+      await apply('BIENVENIDA');
+
+      expect(q('app-cart-coupon [data-testid="coupon"]')).toBe(status);
+      expect(getComputedStyle(status).position).toBe('static');
+    });
+
     it('should apply from the keyboard, ignoring case and outer spaces', async () => {
       await mount({ lines: [line(product('x', 46))] });
       await write(' bienvenida ');

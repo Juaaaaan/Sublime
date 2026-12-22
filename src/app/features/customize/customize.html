@@ -10,14 +10,15 @@
     </header>
 
     <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
-      <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1">
+      <div class="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-start-1">
         <form
-          class="flex h-full flex-col gap-lg rounded-lg border border-outline-variant bg-surface-container-lowest p-md shadow-ambient md:p-lg"
+          class="flex flex-col gap-lg rounded-lg border border-outline-variant bg-surface-container-lowest p-sm shadow-ambient sm:p-md md:p-lg"
           [formGroup]="form"
           (ngSubmit)="onSubmit()"
         >
           <app-radio-group
             variant="card"
+            [columns]="2"
             [label]="t('customize.steps.category')"
             [options]="categoryOptions()"
             [value]="values().category ?? ''"
@@ -25,7 +26,7 @@
           >
             <ng-template appRadioCardIcon let-option>
               <svg
-                class="size-6"
+                class="mx-auto size-6"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -34,36 +35,96 @@
                 stroke-linejoin="round"
                 focusable="false"
               >
-                @switch (option.value) {
-                  @case ('jewellery') {
-                    <path d="M6 3h12l3 6-9 12L3 9l3-6z" />
-                    <path d="M3 9h18M9 3l3 18M15 3l-3 18" />
-                  }
-                  @case ('accessories') {
-                    <circle cx="12" cy="12" r="6" />
-                    <path d="M12 9v3l2 1M9 6l1-3h4l1 3M9 18l1 3h4l1-3" />
-                  }
-                  @default {
-                    <path d="M5 8h14l1 13H4L5 8z" />
-                    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-                  }
+                @if (option.value === 'jewellery') {
+                  <path d="M6 3h12l3 6-9 12L3 9l3-6z" />
+                  <path d="M3 9h18M9 3l3 18M15 3l-3 18" />
+                } @else {
+                  <circle cx="12" cy="12" r="6" />
+                  <path d="M12 9v3l2 1M9 6l1-3h4l1 3M9 18l1 3h4l1-3" />
                 }
               </svg>
             </ng-template>
           </app-radio-group>
 
-          <app-text-area
-            [id]="descriptionId"
-            [label]="t('customize.steps.description')"
-            [placeholder]="t('customize.description.placeholder')"
-            [hint]="t('customize.description.hint')"
-            [rows]="6"
-            [maxLength]="max"
-            [required]="true"
-            [value]="values().description ?? ''"
-            [error]="descriptionError() && t(descriptionError(), { max })"
-            (valueChange)="setDescription($event)"
+          <app-radio-group
+            variant="card"
+            columns="compact"
+            [label]="t('customize.steps.piece')"
+            [options]="pieceOptions()"
+            [value]="values().piece ?? ''"
+            (valueChange)="setPiece($event)"
           />
+
+          <app-radio-group
+            variant="swatch"
+            [label]="t('customize.steps.finish')"
+            [options]="finishOptions()"
+            [value]="values().finish ?? ''"
+            (valueChange)="setFinish($event)"
+          />
+
+          <div class="flex flex-col gap-sm">
+            <app-radio-group
+              variant="swatch"
+              [label]="t('customize.steps.colour')"
+              [hint]="t('customize.colourNotice')"
+              [options]="colourOptions()"
+              [value]="values().colour ?? ''"
+              (valueChange)="setColour($event)"
+            />
+            <!-- `scroll-mt-24`: los 80px de la cabecera fija mas el anillo de foco. -->
+            <button
+              #coloursToggle
+              type="button"
+              class="scroll-mt-24 scroll-mb-xs min-h-11 self-start rounded-field border border-deep-moss px-sm py-xs text-cta tracking-cta uppercase text-on-surface transition-all duration-300 hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              [attr.aria-expanded]="expanded()"
+              (click)="toggleColours(coloursToggle)"
+            >
+              {{
+                expanded()
+                  ? t('customize.fewerColours')
+                  : t('customize.moreColours', { count: foldedCount })
+              }}
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-md border-t border-outline-variant pt-md">
+            <h2
+              class="text-label-sm font-semibold uppercase tracking-label text-on-surface-variant"
+            >
+              {{ t('customize.steps.details') }}
+            </h2>
+            <app-input
+              [id]="ids.name"
+              [label]="t('customize.fields.name')"
+              autocomplete="name"
+              [required]="true"
+              [value]="values().name ?? ''"
+              [error]="errors().name && t(errors().name, { max: nameMax })"
+              (valueChange)="setField('name', $event)"
+            />
+            <app-input
+              [id]="ids.phone"
+              type="tel"
+              [label]="t('customize.fields.phone')"
+              [hint]="t('customize.fields.phoneHint')"
+              autocomplete="tel"
+              [value]="values().phone ?? ''"
+              [error]="errors().phone && t(errors().phone)"
+              (valueChange)="setField('phone', $event)"
+            />
+            <app-text-area
+              [id]="ids.idea"
+              [label]="t('customize.fields.idea')"
+              [placeholder]="t('customize.fields.ideaPlaceholder')"
+              [hint]="t('customize.fields.ideaHint')"
+              [rows]="5"
+              [maxLength]="max"
+              [value]="values().idea ?? ''"
+              [error]="errors().idea && t(errors().idea, { max })"
+              (valueChange)="setField('idea', $event)"
+            />
+          </div>
 
           <div class="flex flex-col gap-md border-t border-outline-variant pt-md">
             <app-callout>{{ t('customize.legalNotice') }}</app-callout>
@@ -100,6 +161,12 @@
                 </div>
               }
             </div>
+
+            <a
+              routerLink="/tote-bags"
+              class="inline-flex min-h-11 items-center self-start text-body-sm font-semibold text-secondary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >{{ t('customize.totesLink') }}</a
+            >
           </div>
         </form>
       </div>
@@ -107,12 +174,14 @@
       <!--
         El aside va DESPUES del formulario en el DOM para que en movil el formulario quede
         arriba. En escritorio `lg:col-start-*` y `lg:row-start-1` lo devuelven a la izquierda:
-        el orden visual cambia, pero el aside no tiene ningun control enfocable (foto, titulo,
-        parrafo y dos chips no interactivos), asi que el orden de tabulacion no se altera.
+        el orden visual cambia, pero el aside no tiene ningun control enfocable, asi que el orden
+        de tabulacion no se altera. El resumen no es region viva: cada radio ya se anuncia.
       -->
-      <aside class="flex flex-col gap-md lg:col-span-5 lg:col-start-1 lg:row-start-1">
+      <aside
+        class="flex flex-col gap-md lg:sticky lg:top-header lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-start"
+      >
         <div
-          class="aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md relative"
+          class="relative aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md lg:aspect-4/3"
         >
           <img
             ngSrc="images/home/rc-hero-background.png"
@@ -124,13 +193,57 @@
           />
         </div>
 
-        <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-md">
-          <h2 class="mb-xs text-h3 text-on-surface">{{ t('customize.craft.title') }}</h2>
-          <p class="mb-sm text-body-md text-on-surface-variant">{{ t('customize.craft.body') }}</p>
-          <div class="flex flex-wrap gap-xs">
-            <app-chip>{{ t('customize.craft.tags.handmade') }}</app-chip>
-            <app-chip>{{ t('customize.craft.tags.unique') }}</app-chip>
-          </div>
+        <section
+          data-section="summary"
+          class="rounded-lg border border-outline-variant bg-surface-container-lowest p-md"
+        >
+          <h2 class="mb-sm text-h3 text-on-surface">{{ t('customize.summary.title') }}</h2>
+          <dl class="flex flex-col gap-xs text-body-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="text-on-surface-variant">{{ t('customize.summary.category') }}</dt>
+              <dd class="text-right font-semibold text-on-surface">{{ summary().category }}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="text-on-surface-variant">{{ t('customize.summary.piece') }}</dt>
+              <dd class="text-right font-semibold text-on-surface">{{ summary().piece }}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="text-on-surface-variant">{{ t('customize.summary.finish') }}</dt>
+              <dd class="flex items-center gap-xs text-right font-semibold text-on-surface">
+                <span
+                  aria-hidden="true"
+                  [class]="
+                    'size-4 shrink-0 rounded-full border border-outline ' + summary().finishSwatch
+                  "
+                ></span>
+                {{ summary().finish }}
+              </dd>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="text-on-surface-variant">{{ t('customize.summary.colour') }}</dt>
+              <dd class="flex items-center gap-xs text-right font-semibold text-on-surface">
+                <span
+                  aria-hidden="true"
+                  [class]="
+                    'size-4 shrink-0 rounded-full border border-outline ' + summary().colourSwatch
+                  "
+                ></span>
+                {{ summary().colour }}
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section
+          data-section="guarantees"
+          class="rounded-lg border border-outline-variant bg-surface-container-lowest p-md"
+        >
+          <h2 class="mb-sm text-h3 text-on-surface">{{ t('customize.guarantees.title') }}</h2>
+          <ul class="flex list-disc flex-col gap-xs pl-md text-body-sm text-on-surface-variant">
+            <li>{{ t('customize.guarantees.unique') }}</li>
+            <li>{{ t('customize.guarantees.shipping', shipping()) }}</li>
+            <li>{{ t('customize.guarantees.hand', shipping()) }}</li>
+          </ul>
         </section>
       </aside>
     </div>

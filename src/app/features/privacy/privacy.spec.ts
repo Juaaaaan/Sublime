@@ -114,6 +114,21 @@ describe('Privacy', () => {
     expect(el.textContent).not.toContain('Quién');
   });
 
+  it('should name every datum the customise form asks for, in es and en', () => {
+    const line = (el: HTMLElement) =>
+      Array.from(el.querySelectorAll('li'))
+        .map((li) => li.textContent?.trim() ?? '')
+        .find((text) => /^(Personaliza|Customise):/.test(text));
+
+    expect(line(mount('es'))).toBe(
+      'Personaliza: categoría, pieza, fornitura, color, nombre, teléfono e idea.',
+    );
+    TestBed.resetTestingModule();
+    expect(line(mount('en'))).toBe(
+      'Customise: category, piece, findings, colour, name, phone and idea.',
+    );
+  });
+
   it('should list exactly the storage keys the code really uses', () => {
     expect(PRIVACY_STORAGE_KEYS).toEqual([LANG_STORAGE_KEY, CART_STORAGE_KEY]);
     expect(PRIVACY_STORAGE_KEYS).toEqual(['sublime.lang', 'sublime.cart.v1']);

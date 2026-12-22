@@ -1,52 +1,95 @@
 import { buildWhatsAppUrl } from '../../../shared/utils/whatsapp/whatsapp-url';
-import { composeCustomizeMessage, CustomizeMessageLabels } from './customize-message';
+import { CUSTOMIZE_MAX_LENGTH, CUSTOMIZE_NAME_MAX_LENGTH } from '../consts/customize-form.const';
+import {
+  composeCustomizeMessage,
+  CustomizeChoices,
+  CustomizeFormValue,
+  CustomizeMessageLabels,
+} from './customize-message';
 
 const LABELS: CustomizeMessageLabels = {
   greeting: 'Hola',
   category: 'Categoría',
-  description: 'Descripción',
+  piece: 'Pieza',
+  finish: 'Fornitura',
+  colour: 'Color',
+  name: 'Nombre',
+  phone: 'Teléfono',
+  idea: 'Idea',
 };
+
+const CHOICES: CustomizeChoices = {
+  category: 'Joyería',
+  piece: 'Pendientes',
+  finish: 'Dorada',
+  colour: 'Verde pálido (Pale Green)',
+};
+
+const VALUE: CustomizeFormValue = { name: 'Ana', phone: '', idea: '' };
 
 function decodeText(url: string): string {
   return decodeURIComponent(url.slice(url.indexOf('?text=') + '?text='.length));
 }
 
 describe('composeCustomizeMessage', () => {
-  const descriptions = [
-    'Un colgante & un anillo',
-    'Pieza #2 con inicial',
-    'Algo más sutil: línea uno\nlínea dos',
-    'Con flores secas ✨ 🌿 y oro',
-  ];
+  it('should write every choice on its own line, with the name', () => {
+    expect(composeCustomizeMessage(VALUE, CHOICES, LABELS)).toBe(
+      'Hola\n\nCategoría: Joyería\nPieza: Pendientes\nFornitura: Dorada\n' +
+        'Color: Verde pálido (Pale Green)\n\nNombre: Ana',
+    );
+  });
 
-  it('should round-trip every awkward description through the WhatsApp URL unchanged', () => {
-    for (const description of descriptions) {
-      const text = composeCustomizeMessage({ category: 'totes', description }, 'Tote bags', LABELS);
+  it('should add the phone and the idea only when they are written, trimmed', () => {
+    const text = composeCustomizeMessage(
+      { name: '  Ana ', phone: ' 612345678 ', idea: '   flores  ' },
+      CHOICES,
+      LABELS,
+    );
+
+    expect(text).toContain('Nombre: Ana\nTeléfono: 612345678\n\nIdea:\nflores');
+    expect(text.endsWith('flores')).toBeTrue();
+  });
+
+  it('should leave no empty phone or idea line when they are only blanks', () => {
+    const text = composeCustomizeMessage(
+      { name: 'Ana', phone: '  ', idea: ' \n ' },
+      CHOICES,
+      LABELS,
+    );
+
+    expect(text).not.toContain('Teléfono');
+    expect(text).not.toContain('Idea');
+    expect(text.endsWith('Nombre: Ana')).toBeTrue();
+  });
+
+  it('should round-trip every awkward idea through the WhatsApp URL unchanged', () => {
+    const ideas = [
+      'Un colgante & un anillo',
+      'Pieza #2 con inicial',
+      'Algo más sutil: línea uno\nlínea dos',
+      'Con flores secas ✨ 🌿 y oro',
+    ];
+
+    for (const idea of ideas) {
+      const text = composeCustomizeMessage({ ...VALUE, idea }, CHOICES, LABELS);
       const decoded = decodeText(buildWhatsAppUrl('34600000000', text));
 
-      expect(decoded).withContext(description).toBe(text);
-      expect(decoded).withContext(description).toContain(description);
+      expect(decoded).withContext(idea).toBe(text);
+      expect(decoded).withContext(idea).toContain(idea);
     }
   });
 
-  it('should write the translated category label, never the internal key', () => {
-    const text = composeCustomizeMessage(
-      { category: 'jewellery', description: 'x' },
-      'Joyería',
-      LABELS,
-    );
+  it('should build the whole link with every field at its maximum, within 8000 characters', () => {
+    // Tres bytes en UTF-8 (nueve caracteres codificados): el peor caso por unidad de longitud.
+    const value: CustomizeFormValue = {
+      name: '€'.repeat(CUSTOMIZE_NAME_MAX_LENGTH),
+      phone: '+123456789012345',
+      idea: '€'.repeat(CUSTOMIZE_MAX_LENGTH),
+    };
+    const text = composeCustomizeMessage(value, CHOICES, LABELS);
+    const url = buildWhatsAppUrl('34600000000', text);
 
-    expect(text).toContain('Categoría: Joyería');
-    expect(text).not.toContain('jewellery');
-  });
-
-  it('should trim the description', () => {
-    const text = composeCustomizeMessage(
-      { category: 'totes', description: '   hola   ' },
-      'Tote bags',
-      LABELS,
-    );
-
-    expect(text.endsWith('Descripción:\nhola')).toBeTrue();
+    expect(decodeText(url)).toBe(text);
+    expect(url.length).toBeLessThan(8000);
   });
 });

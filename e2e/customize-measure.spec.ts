@@ -1,19 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Tarea 5.2 del change `customize-piece`: `/personaliza` **medida** en el navegador contra
- * `design.md`. Tres cosas que Karma no puede ver con un navegador de verdad y un servidor real:
+ * Medidas de `customize-redesign`: `/personaliza` **medida** en el navegador. Cosas
+ * que Karma no puede ver sin un navegador de verdad y un servidor real:
  *
- * - el orden de foco con Tab (grupo, descripcion, boton y, tras enviar, el enlace del panel);
  * - el contraste **calculado** (SC 1.4.3 para el texto, SC 1.4.11 para el borde de los controles
  *   y el anillo de foco) sobre los colores que el navegador computa, no sobre los que dice el
  *   CSS: el fondo de cada texto se compone subiendo por los ancestros hasta uno opaco;
- * - la maquetacion a 1280px y 390px: rejilla, altos, y los huecos 24/48/16/8 del frame.
- *
- * Una fila con `deviation` es una diferencia **conocida y aceptada** respecto a `design.md`:
- * `want` es lo que pide el documento y `got` lo que hay; la fila afirma `got`, de modo que si
- * alguien la arregla el caso avisa de que la nota ya no hace falta (mismo criterio que
- * `layout.spec.ts`).
+ * - la maquetacion a 1280px y 390px: rejilla, columna lateral y objetivos tactiles.
  *
  * Playwright navega con `Accept-Language: en-US`, asi que la pagina sale en ingles.
  */
@@ -144,28 +138,22 @@ async function measureContrast(page: Page): Promise<Omit<ContrastRow, 'viewport'
       4.5,
     );
 
-    // 3. Limite de los controles (SC 1.4.11): contra el fondo del que se separan.
-    const card = root.querySelector('input[type="radio"]:not(:checked) + span')!;
-    const cs = getComputedStyle(card);
-    const outside = backdrop(card.parentElement);
-    push(
-      'control-border',
-      'tarjeta sin marcar: borde',
-      flat(cs.borderTopColor, outside),
-      outside,
-      0,
-      0,
-      3,
-    );
-    push(
-      'control-border',
-      'area de texto: borde',
-      flat(as.borderTopColor, backdrop(area.parentElement)),
-      backdrop(area.parentElement),
-      0,
-      0,
-      3,
-    );
+    // 3. Limite de los controles (SC 1.4.11): contra el fondo del que se separan. Las opciones sin
+    //    marcar y, en las muestras, tambien el circulo de color (el claro y el transparente).
+    const borderOf = (name: string, el: Element): void => {
+      const outside = backdrop(el.parentElement);
+      const color = flat(getComputedStyle(el).borderTopColor, outside);
+      push('control-border', name, color, outside, 0, 0, 3);
+    };
+    const unmarked = Array.from(root.querySelectorAll('input[type="radio"]:not(:checked) + span'));
+    for (const card of unmarked) {
+      borderOf(`opcion sin marcar: ${card.textContent?.trim().slice(0, 20)}`, card);
+      const dot = card.querySelector('span[aria-hidden="true"].rounded-full');
+      if (dot) borderOf(`muestra: ${card.textContent?.trim().slice(0, 20)}`, dot);
+    }
+    borderOf('campo nombre: borde', root.querySelector('#customize-name')!);
+    borderOf('campo telefono: borde', root.querySelector('#customize-phone')!);
+    borderOf('area de texto: borde', area);
     return rows;
   });
 }
@@ -228,76 +216,6 @@ function printTable(title: string, rows: object[]): void {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Orden de foco
-// ---------------------------------------------------------------------------------------------
-
-test('focus order: category group, description, button, then the fallback link after sending', async ({
-  page,
-  context,
-}) => {
-  await context.route('https://wa.me/**', (route) =>
-    route.fulfill({ status: 200, contentType: 'text/html', body: '<p>wa.me</p>' }),
-  );
-  await openCustomize(page, 1280);
-  await startAtTheTop(page);
-
-  // El grupo es UN solo punto de tabulacion (roving, como un grupo de radios nativo).
-  await page.keyboard.press('Tab');
-  expect(await focused(page)).toBe('input:radio:jewellery');
-  await page.keyboard.press('Tab');
-  expect(await focused(page)).toBe('textarea:customize-description');
-  await page.locator('#customize-description').fill('Un colgante');
-  await page.keyboard.press('Tab');
-  expect(await focused(page)).toBe('button:submit');
-
-  const popupOpened = context.waitForEvent('page');
-  await page.keyboard.press('Enter');
-  await popupOpened;
-  await page.bringToFront();
-  // Tras enviar el foco sigue en el boton, y el siguiente Tab es el enlace de reserva.
-  await expect(page.locator('button[type="submit"]')).toBeFocused();
-  // Primero el enlace a la politica de privacidad, que va tras la frase de datos.
-  await page.keyboard.press('Tab');
-  await expect(
-    page.locator('[aria-live="polite"] a[href="/politica-de-privacidad"]'),
-  ).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toBeFocused();
-
-  // El anillo de foco del enlace es visible (contorno de 2px, no solo color).
-  const ring = await page.locator('[aria-live="polite"] a[href^="https://wa.me"]').evaluate((a) => {
-    const s = getComputedStyle(a);
-    return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
-  });
-  expect(ring.style).not.toBe('none');
-  expect(ring.width).toBeGreaterThanOrEqual(2);
-});
-
-test('the three category radios and the description are reachable in visual order', async ({
-  page,
-}) => {
-  await openCustomize(page, 1280);
-  const order = await page.evaluate(() => {
-    const tabbable = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        'app-customize input, app-customize textarea, app-customize button, app-customize a[href]',
-      ),
-    ).filter((e) => !(e as HTMLInputElement).disabled);
-    return tabbable.map((e) => ({
-      id: e.getAttribute('value') ?? e.id ?? e.tagName,
-      top: Math.round(e.getBoundingClientRect().top + window.scrollY),
-      left: Math.round(e.getBoundingClientRect().left),
-    }));
-  });
-  // El orden del DOM (el de Tab) no se contradice con el visual: los radios de la fila, de
-  // izquierda a derecha, y luego descripcion y boton, hacia abajo.
-  const radios = order.filter((o) => ['jewellery', 'accessories', 'totes'].includes(o.id));
-  expect(radios.map((r) => r.id)).toEqual(['jewellery', 'accessories', 'totes']);
-  expect(radios[0].left).toBeLessThan(radios[1].left);
-  expect(radios[1].left).toBeLessThan(radios[2].left);
-});
-
-// ---------------------------------------------------------------------------------------------
 // Contraste
 // ---------------------------------------------------------------------------------------------
 
@@ -306,6 +224,8 @@ for (const width of [1280, 390]) {
     page,
   }) => {
     await openCustomize(page, width);
+    await page.locator('app-customize button[aria-expanded]').click(); // los 31 colores a la vista
+    await settle(page);
     const rows = await measureContrast(page);
     printTable(
       `Contraste a ${width}px (${rows.length} filas): clase | muestra | fg | bg | px | peso | pide | hay`,
@@ -349,14 +269,15 @@ test('the check bites: sage-leaf on the data line breaks the contrast', async ({
 
 test('the check bites: outline-variant on the card border breaks the 3:1', async ({ page }) => {
   await openCustomize(page, 1280);
-  // 1.6:1 (design.md): el borde del frame original. Con el, la tarjeta sin marcar no es un limite.
+  // 1.6:1: con `outline-variant`, la tarjeta sin marcar deja de ser un limite.
   await page.evaluate(() => {
     const span = document.querySelector<HTMLElement>('input[type="radio"]:not(:checked) + span')!;
     span.style.borderColor = 'var(--color-outline-variant)';
   });
   await settle(page);
   const broken = (await measureContrast(page)).filter((r) => r.ratio < r.required);
-  expect(broken.map((r) => r.sample)).toEqual(['tarjeta sin marcar: borde']);
+  expect(broken).toHaveLength(1);
+  expect(broken[0].sample).toContain('opcion sin marcar');
   expect(broken[0].ratio).toBeLessThan(2);
 });
 
@@ -405,18 +326,24 @@ test('focus ring: 2px solid, offset, and 3:1 against what it sits on, on every c
       };
     }, selector);
 
-  await page.keyboard.press('Tab');
-  await settle(page);
-  rings.push({
-    control: 'tarjeta de categoria (span del radio enfocado)',
-    ...(await ringOf('input[type="radio"]:focus + span')),
-  });
-  await page.keyboard.press('Tab');
-  await settle(page);
-  rings.push({ control: 'area de texto', ...(await ringOf('textarea:focus')) });
-  await page.keyboard.press('Tab');
-  await settle(page);
-  rings.push({ control: 'boton', ...(await ringOf('button[type="submit"]:focus')) });
+  const stops = [
+    ['categoria', 'input[type="radio"]:focus + span'],
+    ['pieza', 'input[type="radio"]:focus + span'],
+    ['fornitura', 'input[type="radio"]:focus + span'],
+    ['color', 'input[type="radio"]:focus + span'],
+    ['ver mas colores', 'app-customize button[aria-expanded]:focus'],
+    ['nombre', '#customize-name:focus'],
+    ['telefono', '#customize-phone:focus'],
+    ['idea', '#customize-idea:focus'],
+    ['boton', 'button[type="submit"]:focus'],
+    ['privacidad', '[aria-live="polite"] a:focus'],
+    ['tote bags', 'form a[href="/tote-bags"]:focus'],
+  ];
+  for (const [control, selector] of stops) {
+    await page.keyboard.press('Tab');
+    await settle(page);
+    rings.push({ control, ...(await ringOf(selector)) });
+  }
 
   printTable('Anillo de foco: control | estilo | ancho | offset | contraste', rings);
   for (const r of rings) {
@@ -461,11 +388,11 @@ test('marked vs unmarked: border, fill and ring differ, and not by colour alone'
   });
   console.log(`  relleno marcado contra blanco: ${fillVsWhite}:1 (design.md: ~1.2, solo apoyo)`);
   expect(fillVsWhite).toBeLessThan(1.5); // el relleno solo no distingue: lo hacen el borde y el anillo
-  const uncheckedBorder = rowsContrast.find((r) => r.sample === 'tarjeta sin marcar: borde')!;
+  const uncheckedBorder = rowsContrast.find((r) => r.sample.startsWith('opcion sin marcar'))!;
   expect(uncheckedBorder.ratio).toBeGreaterThanOrEqual(3);
 
   // Y el estado se mueve: elegir otra deja exactamente una marcada y la anterior vuelve a gris.
-  await page.locator('input[type="radio"][value="totes"]').check({ force: true });
+  await page.locator('input[type="radio"][value="accessories"]').check({ force: true });
   await settle(page);
   const after = await page.evaluate(() => ({
     checked: document.querySelectorAll('input[type="radio"]:checked').length,
@@ -473,7 +400,7 @@ test('marked vs unmarked: border, fill and ring differ, and not by colour alone'
       document.querySelector('input[type="radio"][value="jewellery"] + span')!,
     ).borderTopColor,
   }));
-  expect(after.checked).toBe(1);
+  expect(after.checked, 'una marcada por cada uno de los cuatro grupos').toBe(4);
   expect(after.first).toBe(unchecked.border);
 });
 
@@ -481,190 +408,64 @@ test('marked vs unmarked: border, fill and ring differ, and not by colour alone'
 // Maquetacion
 // ---------------------------------------------------------------------------------------------
 
-interface Measure {
-  what: string;
-  want: number | string;
-  got: number | string;
-  /** Diferencia conocida: lo que hay de verdad (`accepted`) y por que no es `want`. */
-  deviation?: { accepted: number; why: string };
-}
-
-async function measureLayout(page: Page, width: number) {
-  return page.evaluate((w) => {
-    const q = (s: string) => document.querySelector<HTMLElement>(s)!;
+async function measureLayout(page: Page) {
+  return page.evaluate(() => {
+    const root = document.querySelector('app-customize')!;
     const box = (el: Element) => el.getBoundingClientRect();
-    const px = (v: string) => parseFloat(v);
-    const root = q('app-customize');
-    const header = root.querySelector('header')!;
-    const h1 = root.querySelector('h1')!;
     const grid = root.querySelector('header + div')!;
     const aside = root.querySelector('aside')!;
     const form = root.querySelector('form')!;
-    const photo = aside.firstElementChild as HTMLElement;
-    const craft = aside.querySelector('section')!;
-    const radioGroup = root.querySelector('[role="radiogroup"]')!;
-    const cards = Array.from(radioGroup.querySelectorAll('input + span'));
-    const groupLabel = radioGroup.previousElementSibling!;
-    const area = root.querySelector('textarea')!;
-    const submit = root.querySelector('button[type="submit"]')!;
-    const callout = root.querySelector('app-callout')!;
-    const bottom = submit.closest('div.border-t')!;
-    const live = root.querySelector('[aria-live="polite"]')!;
-    const gs = getComputedStyle(grid);
-    const fs = getComputedStyle(form);
-    const gap = (a: Element, b: Element) => Math.round((box(b).top - box(a).bottom) * 100) / 100;
-    const r2 = (n: number) => Math.round(n * 100) / 100;
-    const sections = Array.from(form.children) as HTMLElement[];
     return {
-      cols: gs.gridTemplateColumns.split(' ').length,
-      columnGap: px(gs.columnGap),
-      contentWidth: r2(box(grid).width),
-      asideW: r2(box(aside).width),
-      formTop: r2(box(form).top + window.scrollY),
-      formLeft: r2(box(form).left),
-      asideTop: r2(box(aside).top + window.scrollY),
-      asideLeft: r2(box(aside).left),
-      formColW: r2(box(form.parentElement!).width),
-      asideH: r2(box(aside).height),
-      formH: r2(box(form).height),
-      photoRatio: r2(box(photo).width / box(photo).height),
-      h1Size: px(getComputedStyle(h1).fontSize),
-      h1Top: r2(box(h1).top - box(root.firstElementChild!).top),
-      topPad: px(getComputedStyle(root.firstElementChild!).paddingTop),
-      headerToGrid: gap(header, grid),
-      photoToCraft: gap(photo, craft),
-      cardW: cards.map((c) => r2(box(c).width)),
-      cardH: cards.map((c) => r2(box(c).height)),
-      cardGap: r2(box(cards[1]).left - box(cards[0]).right),
-      labelToCards: gap(groupLabel, cards[0].closest('[role="radiogroup"]')!),
-      formPadX: px(fs.paddingLeft),
-      formPadY: px(fs.paddingTop),
-      formGap: px(fs.rowGap),
-      radioToArea: gap(radioGroup.parentElement!, area.closest('app-text-area')!),
-      areaToBottom: gap(area.closest('app-text-area')!, bottom),
-      bottomPadTop: px(getComputedStyle(bottom).paddingTop),
-      bottomBorderTop: px(getComputedStyle(bottom).borderTopWidth),
-      calloutToButton: gap(callout, submit),
-      buttonH: r2(box(submit).height),
-      buttonW: r2(box(submit).width),
-      formInnerW: r2(box(form).width - px(fs.paddingLeft) - px(fs.paddingRight) - 2),
-      buttonToNote: gap(submit, live.firstElementChild!),
-      bottomToFormEnd: r2(box(form).bottom - px(fs.paddingBottom) - 1 - box(bottom).bottom),
-      areaRows: (area as HTMLTextAreaElement).rows,
-      areaH: r2(box(area).height),
+      cols: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+      columnGap: parseFloat(getComputedStyle(grid).columnGap),
+      asideW: box(aside).width,
+      formW: box(form).width,
+      asideTop: box(aside).top + window.scrollY,
+      asideLeft: box(aside).left,
+      formTop: box(form).top + window.scrollY,
+      formLeft: box(form).left,
+      photoRatio: box(aside.firstElementChild!).width / box(aside.firstElementChild!).height,
+      h1Size: parseFloat(getComputedStyle(root.querySelector('h1')!).fontSize),
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      sections: sections.length,
-      viewport: w,
+      targets: Array.from(
+        root.querySelectorAll('input[type="radio"] + span, button, input:not([type="radio"])'),
+      ).map((el) => Math.min(box(el).width, box(el).height)),
     };
-  }, width);
+  });
 }
 
-test('layout at 1280px matches design.md, deviations listed', async ({ page }) => {
+test('layout at 1280px: 5/7 columns from the same row, side column sticky below the header', async ({
+  page,
+}) => {
   await openCustomize(page, 1280);
-  const m = await measureLayout(page, 1280);
-  const rows: Measure[] = [
-    { what: 'rejilla: pistas', want: 12, got: m.cols },
-    { what: 'rejilla: gap (gutter)', want: 24, got: m.columnGap },
-    { what: 'contenedor: ancho de la rejilla (1200 - 2x32)', want: 1136, got: m.contentWidth },
-    {
-      what: 'columna izquierda: 5 de 12',
-      want: 5 * ((1136 - 11 * 24) / 12) + 4 * 24,
-      got: m.asideW,
-    },
-    {
-      what: 'columna derecha: 7 de 12',
-      want: 7 * ((1136 - 11 * 24) / 12) + 6 * 24,
-      got: m.formColW,
-    },
-    { what: 'foto: proporcion 4/5', want: 0.8, got: m.photoRatio },
-    { what: 'h1: tamano', want: 48, got: m.h1Size },
-    { what: 'main: padding superior (pt-lg)', want: 48, got: m.topPad },
-    { what: 'hueco cabecera / rejilla (mb-lg)', want: 48, got: m.headerToGrid },
-    { what: 'hueco foto / tarjeta (gap-md)', want: 24, got: m.photoToCraft },
-    { what: 'hueco entre tarjetas de categoria (gap-sm)', want: 16, got: m.cardGap },
-    {
-      what: 'hueco etiqueta / tarjetas (frame 24)',
-      want: 24,
-      got: m.labelToCards,
-      deviation: { accepted: 16, why: 'gap-xs + mb-xs del primitivo (design.md D-3 lo anota)' },
-    },
-    {
-      what: 'tarjeta de categoria: alto (design.md ~104)',
-      want: 104,
-      got: m.cardH[0],
-      deviation: {
-        accepted: 107.59,
-        why: 'borde 2px + linea de text-body-md de 25,6px (no 24): 48 + 24 + 8 + 25,59 + 2. No es el svg: su caja ya mide 24px',
-      },
-    },
-    { what: 'formulario: relleno lateral (md:p-lg)', want: 48, got: m.formPadX },
-    { what: 'formulario: relleno superior', want: 48, got: m.formPadY },
-    { what: 'formulario: hueco entre bloques (gap-lg)', want: 48, got: m.formGap },
-    { what: 'bloque inferior: padding superior (pt-md)', want: 24, got: m.bottomPadTop },
-    { what: 'hueco aviso / boton (gap-md)', want: 24, got: m.calloutToButton },
-    { what: 'boton: alto (calculo design.md)', want: 64, got: m.buttonH },
-    { what: 'boton: ocupa todo el ancho interior', want: m.formInnerW, got: m.buttonW },
-    { what: 'area de texto: filas', want: 6, got: m.areaRows },
-    { what: 'sin desbordamiento horizontal', want: 0, got: m.overflow },
-  ];
-  const stretch = m.asideH - m.formH;
-  printTable(
-    'Maquetacion a 1280px: medida | pide | hay',
-    rows.map((r) => ({
-      w: r.what,
-      want: r.want,
-      got: r.got,
-      dev: r.deviation ? `DESVIACION (hay ${r.deviation.accepted}): ${r.deviation.why}` : '',
-    })),
-  );
-  console.log(
-    `  alto aside ${m.asideH} / alto formulario ${m.formH} (la rejilla estira: diferencia ${stretch})`,
-  );
-  console.log(
-    `  hueco boton / linea de datos: ${m.buttonToNote}; resto bajo el bloque inferior: ${m.bottomToFormEnd}; alto del area: ${m.areaH}`,
-  );
+  const m = await measureLayout(page);
 
-  for (const r of rows) {
-    const expected = r.deviation ? r.deviation.accepted : Number(r.want);
-    expect(r.got, r.what).toBeCloseTo(expected, 0);
-  }
-  // Orden visual de escritorio intacto: el aside a la izquierda, el formulario a la derecha,
-  // los dos en la misma fila aunque el DOM lleve primero el formulario.
+  expect(m.cols).toBe(12);
+  expect(m.columnGap).toBe(24);
+  expect(m.asideW).toBeCloseTo(5 * ((1136 - 11 * 24) / 12) + 4 * 24, 0);
+  expect(m.formW).toBeCloseTo(7 * ((1136 - 11 * 24) / 12) + 6 * 24, 0);
   expect(m.asideLeft).toBeLessThan(m.formLeft);
   expect(m.asideTop).toBeCloseTo(m.formTop, 0);
-  // Las dos columnas se estiran a la misma altura (sin `items-start`): la tarjeta del formulario
-  // llena la fila entera, como el frame.
-  expect(Math.abs(m.formH - m.asideH)).toBeLessThan(1);
+  expect(m.photoRatio).toBeCloseTo(4 / 3, 1);
+  expect(m.overflow).toBe(0);
+
+  // El resumen acompana mientras se eligen los colores.
+  await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+  await expect(page.locator('[data-section="summary"]')).toBeInViewport({ ratio: 1 });
+  expect((await page.locator('app-customize aside').boundingBox())!.y).toBeCloseTo(80, 0);
 });
 
 test('layout at 390px stacks, keeps 44px targets and does not overflow', async ({ page }) => {
   await openCustomize(page, 390);
-  const m = await measureLayout(page, 390);
-  printTable(
-    'Maquetacion a 390px: medida | valor',
-    Object.entries(m).map(([k, v]) => ({ k, v: JSON.stringify(v) })),
-  );
+  const m = await measureLayout(page);
 
   expect(m.cols, 'una sola columna').toBe(1);
-  // El formulario va antes que la foto y la tarjeta de proceso (orden del DOM, no `order-*`).
-  console.log(
-    `  y del formulario a 390px: ${m.formTop} (viewport 844); y del aside: ${m.asideTop}`,
-  );
   expect(m.formTop, 'el formulario queda en la primera pantalla').toBeLessThan(844);
   expect(m.formTop).toBeLessThan(m.asideTop);
+  expect(m.photoRatio).toBeCloseTo(4 / 5, 1);
   expect(m.overflow, 'desbordamiento horizontal').toBeLessThanOrEqual(0);
-  expect(m.h1Size, 'text-h2 (32px), la bajada movil de design.md D-5').toBe(32);
-  expect(m.formPadX, 'relleno movil (p-md)').toBe(24);
-  expect(m.formGap).toBe(48);
-  expect(m.calloutToButton).toBe(24);
-  expect(m.photoToCraft).toBe(24);
-  expect(m.headerToGrid).toBe(48);
-  expect(m.topPad).toBe(48);
-  for (const w of m.cardW) expect(w).toBeGreaterThanOrEqual(44);
-  for (const h of m.cardH) expect(h).toBeGreaterThanOrEqual(44);
-  expect(m.buttonH).toBeGreaterThanOrEqual(44);
-  // Una columna: las tarjetas de categoria van apiladas con 16px entre ellas.
-  expect(m.cardGap).toBeLessThan(0); // misma columna: el hueco horizontal no existe (negativo)
+  expect(m.h1Size).toBe(32);
+  for (const side of m.targets) expect(side).toBeGreaterThanOrEqual(44);
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -679,22 +480,22 @@ test('contrast of the error message and of the panel after sending', async ({ pa
 
   // Envio vacio: aparece el error junto al campo y el campo cambia de borde.
   await page.locator('button[type="submit"]').click();
-  await expect(page.locator('#customize-description')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#customize-name')).toHaveAttribute('aria-invalid', 'true');
   await settle(page);
   const withError = await measureContrast(page);
   printTable(
     'Contraste con el error visible: muestra | fg | bg | pide | hay',
     withError
-      .filter(
-        (r) => /error|required|obligat|describe|needed|tell/i.test(r.sample) || r.kind !== 'text',
-      )
+      .filter((r) => /name|phone/i.test(r.sample) || r.kind !== 'text')
       .map((r) => ({ s: r.sample, fg: r.fg, bg: r.bg, need: r.required, ratio: r.ratio })),
   );
-  expect(withError.some((r) => r.sample.includes('Describe') || r.fg === '#ba1a1a')).toBeTruthy();
+  expect(
+    withError.some((r) => r.sample.includes('Enter your name') || r.fg === '#ba1a1a'),
+  ).toBeTruthy();
   expect(withError.filter((r) => r.ratio < r.required)).toEqual([]);
 
   // Envio valido: aparece el panel con el enlace de reserva.
-  await page.locator('#customize-description').fill('Un colgante');
+  await page.locator('#customize-name').fill('Ana');
   const popup = context.waitForEvent('page');
   await page.locator('button[type="submit"]').click();
   await popup;
@@ -720,11 +521,13 @@ test('two arrow presses without a pause move two options, not one', async ({ pag
   await startAtTheTop(page);
   await page.keyboard.press('Tab');
   await expect(page.locator('input[type="radio"][value="jewellery"]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('input[type="radio"][value="earrings"]')).toBeFocused();
 
   // Sin `expect` entre las dos pulsaciones: es lo que hace una persona que mantiene la tecla.
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
 
-  await expect(page.locator('input[type="radio"][value="totes"]')).toBeChecked();
-  await expect(page.locator('input[type="radio"][value="totes"]')).toBeFocused();
+  await expect(page.locator('input[type="radio"][value="choker"]')).toBeChecked();
+  await expect(page.locator('input[type="radio"][value="choker"]')).toBeFocused();
 });

@@ -19,3 +19,8 @@
 ## 5. Integración
 
 - [x] 5.1 `test:coverage`, `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e`, hidratación y capturas a 320 y 1280 px. Evidencia: 1485 unitarios (líneas 99,87 %), lint, lint:tokens, build, test:ssr, e2e 459/459, hidratación 9/9 y capturas a 320 y 1280 px sin desbordamiento.
+
+## 6. Correcciones de la revisión
+
+- [x] 6.1 La foto de la tarjeta de Tote Bags no corta cabezas bajo `lg` (caja 4:3; WebP de 1600x1200, menos de 200 kB, sin metadatos). Evidencia: capturas a 390, 768, 1023 y 1280 px y `e2e/photos.spec.ts`.
+- [x] 6.2 Las tres primeras tarjetas de `/tote-bags` cargan su foto con `priority` (NG02955). Evidencia: 1487 unitarios, e2e 471/471 e hidratación 12/12 (`e2e/image-ratio.spec.ts`), lint, lint:tokens, build y test:ssr.

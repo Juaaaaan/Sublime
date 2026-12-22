@@ -106,7 +106,7 @@ test('every published photo is a small WebP without metadata', async ({ request 
 });
 
 for (const [path, pattern, frames] of [
-  ['/talleres', '**/images/talleres/rc-*', 'app-workshop-card:has(img) .h-72'],
+  ['/talleres', '**/images/talleres/rc-*', 'app-workshop-card:has(img) div:has(> img)'],
   ['/tote-bags', '**/images/tote/rc-*', 'app-tote-bag-card:has(img) app-card-media'],
 ] as const) {
   for (const width of [320, 1280]) {
@@ -132,6 +132,22 @@ for (const [path, pattern, frames] of [
       expect(await boxes(page, frames)).toEqual(before);
     });
   }
+}
+
+// Bajo `lg` la tarjeta ocupa todo el ancho: con 288px fijos se cortaba la cabeza.
+for (const width of [390, 768, 1023, 1024, 1280]) {
+  test(`the tote bags workshop photo keeps the head in frame at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/talleres', { waitUntil: 'networkidle' });
+    const [frame] = await boxes(page, 'app-workshop-card div:has(> img)');
+    if (width < 1024) {
+      expect(frame[0] / frame[1]).toBeCloseTo(4 / 3, 1);
+    } else {
+      // Mas estrecha que la foto: `object-cover` recorta los lados, nunca por arriba.
+      expect(frame[1]).toBe(288);
+      expect(frame[0] / frame[1]).toBeLessThanOrEqual(4 / 3);
+    }
+  });
 }
 
 // Requirement «A failure looks like a failure»: sin foto queda el texto alternativo, no un hueco.

@@ -14,7 +14,7 @@
     </div>
     <div class="grid grid-cols-1 gap-md md:grid-cols-2 lg:grid-cols-3">
       @for (bag of bags; track bag.id) {
-        <app-tote-bag-card [bag]="bag" />
+        <app-tote-bag-card [bag]="bag" [priority]="$index < priorityCount" />
       }
     </div>
   </section>

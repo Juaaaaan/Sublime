@@ -51,7 +51,8 @@ describe('ToteBags', () => {
 
     expect(images().length).toBe(2);
     expect(missing()).toBe(9);
-    expect(images().every((img) => img.getAttribute('loading') === 'lazy')).toBeTrue();
+    // Las dos estan en la primera fila, que carga con prioridad.
+    expect(images().map((img) => img.getAttribute('loading'))).toEqual(['eager', 'eager']);
     expect(alts()).toEqual(['Tote bag «Ho-Ho-Hogwarts»', 'Tote bag «Tarde, pero yendo»']);
 
     TestBed.inject(TranslocoService).setActiveLang('en');

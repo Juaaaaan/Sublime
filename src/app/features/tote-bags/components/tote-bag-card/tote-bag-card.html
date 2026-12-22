@@ -4,6 +4,7 @@
   <app-card-media
     class="mb-4 rounded bg-surface-container-low"
     aspect="square"
+    [priority]="priority()"
     [src]="bag().image?.src"
     [width]="bag().image?.width"
     [height]="bag().image?.height"

@@ -1,3 +1,6 @@
 {
-  "redirects": [{ "source": "/colecciones", "destination": "/joyeria", "permanent": true }]
+  "redirects": [
+    { "source": "/colecciones", "destination": "/joyeria", "permanent": true },
+    { "source": "/colecciones/", "destination": "/joyeria", "permanent": true }
+  ]
 }

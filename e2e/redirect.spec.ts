@@ -56,5 +56,8 @@ test('no page links to the old collections address', async ({ page }) => {
 test('Vercel answers the old address with a permanent redirect', () => {
   const { redirects } = JSON.parse(readFileSync('vercel.json', 'utf8'));
 
-  expect(redirects).toEqual([{ source: OLD, destination: '/joyeria', permanent: true }]);
+  expect(redirects).toEqual([
+    { source: OLD, destination: '/joyeria', permanent: true },
+    { source: `${OLD}/`, destination: '/joyeria', permanent: true },
+  ]);
 });

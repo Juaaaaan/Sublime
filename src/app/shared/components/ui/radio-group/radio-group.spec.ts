@@ -502,6 +502,7 @@ describe('RadioGroup card variant', () => {
     expect(card.classList).toContain('peer-checked:border-primary');
     expect(card.classList).toContain('peer-checked:ring-1');
     expect(card.classList).toContain('peer-checked:ring-primary');
+    expect(card.classList).toContain('forced-colors:peer-checked:border-4');
   });
 
   it('should lay the cards out in a grid and ignore orientation', () => {
@@ -627,6 +628,8 @@ describe('RadioGroup swatch variant', () => {
       expect(sample.classList).toContain('border-outline');
       expect(tile.classList).toContain('border-outline');
       expect(tile.classList).toContain('peer-checked:ring-1');
+      expect(tile.classList).toContain('forced-colors:peer-checked:border-4');
+      expect(sample.classList).toContain('forced-color-adjust-none');
     }
     expect(clear.querySelector('[aria-hidden="true"]')!.classList).toContain(
       'bg-surface-container-lowest',

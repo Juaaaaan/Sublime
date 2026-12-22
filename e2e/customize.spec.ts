@@ -264,3 +264,62 @@ test('at 320px nothing overflows, not even with every colour shown', async ({ pa
 
   expect(found).toEqual({ page: 0, options: [], small: 0 });
 });
+
+for (const viewport of [
+  { width: 375, height: 667 },
+  { width: 1280, height: 720 },
+]) {
+  test(`at ${viewport.width}px the colour toggle stays visible below the header`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await openCustomize(page);
+    const toggle = page.locator('app-customize button[aria-expanded]');
+    await toggle.focus();
+
+    // Desplegar lo empuja hacia abajo; plegar, por encima de la pantalla.
+    for (const expanded of ['true', 'false', 'true', 'false']) {
+      await page.keyboard.press('Enter');
+      await expect(toggle).toHaveAttribute('aria-expanded', expanded);
+      await expect(toggle).toBeFocused();
+      // 4px del anillo de foco (2px de grosor y 2px de separacion) a cada lado.
+      await expect
+        .poll(() =>
+          toggle.evaluate((button) => {
+            const box = button.getBoundingClientRect();
+            const header = document.querySelector('header')!.getBoundingClientRect().bottom;
+            return box.top - 4 >= header && box.bottom + 4 <= window.innerHeight;
+          }),
+        )
+        .toBe(true);
+    }
+  });
+}
+
+test('in forced colours the checked option has a thicker border and the dots keep their fill', async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await openCustomize(page);
+  const box = (value: string) => page.locator(`input[value="${value}"] + span`);
+
+  // Una tarjeta (categoria) y una muestra (fornitura), marcadas y sin marcar.
+  for (const [checked, other] of [
+    ['jewellery', 'accessories'],
+    ['gold', 'silver'],
+  ]) {
+    await expect(box(checked)).toHaveCSS('border-top-width', '4px');
+    await expect(box(other)).toHaveCSS('border-top-width', '1px');
+  }
+
+  const dot = box('gold').locator('[aria-hidden="true"]');
+  await expect(dot).toHaveCSS('forced-color-adjust', 'none');
+  expect(await dot.evaluate((d) => getComputedStyle(d).backgroundColor)).not.toBe(
+    await box('gold').evaluate((b) => getComputedStyle(b).backgroundColor),
+  );
+
+  // El foco sigue siendo un contorno aparte del borde.
+  await radio(page, 'jewellery').focus();
+  await expect(box('jewellery')).toHaveCSS('outline-style', 'solid');
+  await expect(box('jewellery')).toHaveCSS('outline-width', '2px');
+});

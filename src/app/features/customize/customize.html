@@ -72,11 +72,13 @@
               [value]="values().colour ?? ''"
               (valueChange)="setColour($event)"
             />
+            <!-- `scroll-mt-24`: los 80px de la cabecera fija mas el anillo de foco. -->
             <button
+              #coloursToggle
               type="button"
-              class="min-h-11 self-start rounded-field border border-deep-moss px-sm py-xs text-cta tracking-cta uppercase text-on-surface transition-all duration-300 hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              class="scroll-mt-24 scroll-mb-xs min-h-11 self-start rounded-field border border-deep-moss px-sm py-xs text-cta tracking-cta uppercase text-on-surface transition-all duration-300 hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               [attr.aria-expanded]="expanded()"
-              (click)="toggleColours()"
+              (click)="toggleColours(coloursToggle)"
             >
               {{
                 expanded()

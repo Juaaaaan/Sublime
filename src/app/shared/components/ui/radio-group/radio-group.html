@@ -50,13 +50,13 @@
                   (keydown)="onKeydown($event)"
                 />
                 <span
-                  class="flex h-full min-h-11 min-w-11 flex-col items-center gap-xs rounded border border-outline bg-surface-container-lowest p-xs text-center transition-all duration-300 group-hover:border-primary peer-checked:border-primary peer-checked:bg-surface-container-high peer-checked:ring-1 peer-checked:ring-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
+                  class="flex h-full min-h-11 min-w-11 flex-col items-center gap-xs rounded border border-outline bg-surface-container-lowest p-xs text-center transition-all duration-300 group-hover:border-primary peer-checked:border-primary peer-checked:bg-surface-container-high peer-checked:ring-1 peer-checked:ring-primary forced-colors:peer-checked:border-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
                 >
                   <!-- La muestra es decorativa: el color se identifica por su nombre. -->
                   <span
                     aria-hidden="true"
                     [class]="
-                      'size-7 shrink-0 rounded-full border border-outline ' +
+                      'size-7 shrink-0 rounded-full border border-outline forced-color-adjust-none ' +
                       (entry.option.swatchClass ?? '')
                     "
                   ></span>
@@ -93,9 +93,10 @@
               (keydown)="onKeydown($event)"
             />
 
-            <!-- La tarjeta: el estado marcado y el foco salen de `peer-*`, no de `[class]` -->
+            <!-- La tarjeta: el estado marcado y el foco salen de `peer-*`, no de `[class]`. En colores
+                 forzados el fondo y el anillo se pierden: lo marcado se ve por el borde grueso -->
             <span
-              class="flex h-full flex-col items-center p-md text-center rounded border border-outline bg-surface-container-lowest transition-all duration-300 group-hover:border-primary peer-checked:border-primary peer-checked:bg-surface-container-high peer-checked:ring-1 peer-checked:ring-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
+              class="flex h-full flex-col items-center p-md text-center rounded border border-outline bg-surface-container-lowest transition-all duration-300 group-hover:border-primary peer-checked:border-primary peer-checked:bg-surface-container-high peer-checked:ring-1 peer-checked:ring-primary forced-colors:peer-checked:border-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
             >
               @if (iconTemplate(); as icon) {
                 <span aria-hidden="true" class="block mb-xs text-deep-moss">

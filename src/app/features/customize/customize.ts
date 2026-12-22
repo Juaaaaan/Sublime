@@ -277,8 +277,14 @@ export class Customize {
     this.form.controls.colour.setValue(value as CustomizeColour);
   }
 
-  toggleColours(): void {
+  /**
+   * Plegar o desplegar mueve el boton cientos de pixeles: se sigue con la vista, sin mover el foco
+   * y sin animacion. El orden de tabulacion no cambia: los colores nuevos son del mismo grupo de
+   * radios, que es una sola parada justo antes del boton, y se recorren con las flechas.
+   */
+  toggleColours(button: HTMLElement): void {
     this.expanded.update((expanded) => !expanded);
+    this.keepInView(() => button);
   }
 
   onSubmit(): void {
@@ -318,21 +324,17 @@ export class Customize {
     // De ahi el panel con el enlace de reserva. En el servidor `defaultView` es `null`.
     this.doc.defaultView?.open(url, '_blank', 'noopener,noreferrer');
     this.draftUrl.set(url);
-    this.revealPanel();
+    // En movil el panel nace bajo el borde de la pantalla.
+    this.keepInView(() => this.doc.getElementById(SENT_PANEL_ID));
   }
 
   /**
-   * En movil el panel nace bajo el borde de la pantalla. Se trae a la vista sin mover el foco y
-   * sin animacion (`instant`), asi que `prefers-reduced-motion` se respeta siempre. `afterNextRender`
-   * no corre en el servidor.
+   * Trae un elemento a la vista, una vez pintado, sin mover el foco y sin animacion (`instant`),
+   * asi que `prefers-reduced-motion` se respeta siempre. `afterNextRender` no corre en el servidor.
    */
-  private revealPanel(): void {
-    afterNextRender(
-      () =>
-        this.doc
-          .getElementById(SENT_PANEL_ID)
-          ?.scrollIntoView({ block: 'nearest', behavior: 'instant' }),
-      { injector: this.injector },
-    );
+  private keepInView(element: () => HTMLElement | null): void {
+    afterNextRender(() => element()?.scrollIntoView({ block: 'nearest', behavior: 'instant' }), {
+      injector: this.injector,
+    });
   }
 }

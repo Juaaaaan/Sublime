@@ -312,6 +312,18 @@ describe('Customize', () => {
       expect(values(3).length).toBe(31);
     });
 
+    it('should scroll the toggle into view, without animation, after unfolding and folding', async () => {
+      const scroll = spyOn(toggle(), 'scrollIntoView');
+
+      await click(toggle());
+      await click(toggle());
+
+      expect(scroll.calls.allArgs()).toEqual([
+        [{ block: 'nearest', behavior: 'instant' }],
+        [{ block: 'nearest', behavior: 'instant' }],
+      ]);
+    });
+
     it('should keep a folded colour in the list, checked, in the summary and in the message', async () => {
       await click(toggle());
       await choose(3, 'coffee');

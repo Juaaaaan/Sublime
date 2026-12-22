@@ -144,7 +144,7 @@ test('the header does not wrap or overflow at 1280 and 1440 with the Talleres li
     });
     console.log(`Cabecera a ${width}px: ${JSON.stringify(r)}`);
     expect(r.overflow).toBeLessThanOrEqual(0);
-    expect(r.linkCount, 'la barra se queda en siete enlaces').toBe(7);
+    expect(r.linkCount, 'la barra lleva seis enlaces').toBe(6);
     // 12px de caja mas 1px de relleno: una sola linea.
     expect(Math.max(...r.linkHeights), 'un enlace se parte en dos lineas').toBeLessThanOrEqual(13);
     expect(r.navRight, 'enlaces solapan las acciones').toBeLessThanOrEqual(r.actionsLeft);

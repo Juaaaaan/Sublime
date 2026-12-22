@@ -11,4 +11,4 @@
 
 ## 3. Integración
 
-- [ ] 3.1 `test:coverage`, `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` e hidratación; menú a 1280 px.
+- [x] 3.1 `test:coverage`, `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e` e hidratación; menú a 1280 px.

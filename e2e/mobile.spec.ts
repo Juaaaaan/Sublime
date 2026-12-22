@@ -214,11 +214,11 @@ for (const width of [320, 390, 768, 1024, 1279]) {
     await page.locator('app-navbar button[aria-expanded]').click();
     const anchors = page.locator('#navbar-mobile-menu nav a');
     // El menu se pinta despues del clic: `evaluateAll` no espera y podia medir cero enlaces.
-    await expect(anchors).toHaveCount(9);
+    await expect(anchors).toHaveCount(8);
 
     const links = await heights(anchors);
 
-    expect(links.length).toBe(9);
+    expect(links.length).toBe(8);
     for (const link of links) expect(link.height, link.name).toBeGreaterThanOrEqual(44);
     expectNoOverlap(links);
   });

@@ -14,7 +14,7 @@
 
 ## 4. Tote bags
 
-- [ ] 4.1 Dos entradas reales con mockup. Actualizar specs y e2e. Verificar: 2 imágenes y 9 recuadros.
+- [x] 4.1 Dos entradas reales con mockup. Actualizar specs y e2e. Verificar: 2 imágenes y 9 recuadros. Evidencia: specs de `features/tote-bags` y `e2e/photos.spec.ts` en verde (2 imágenes, 9 recuadros).
 
 ## 5. Integración
 

@@ -53,3 +53,21 @@ for (const width of [320, 1280]) {
     expect(await boxes(page, `${GALLERY} img`)).toEqual(before);
   });
 }
+
+test('the tote bags workshop card is the only one with a photo', async ({ page }) => {
+  await page.goto('/talleres', { waitUntil: 'networkidle' });
+  const cards = page.locator('app-workshop-card');
+  await expect(cards.locator('img')).toHaveCount(1);
+  await expect(cards.nth(2).locator('img')).toHaveCount(1);
+  await loaded(page, 'app-workshop-card img');
+});
+
+test('two tote bags show their mockup and nine say the photo is coming', async ({ page }) => {
+  await page.goto('/tote-bags', { waitUntil: 'networkidle' });
+  const images = page.locator('app-tote-bag-card img');
+  await expect(images).toHaveCount(2);
+  await loaded(page, 'app-tote-bag-card img');
+  await expect(
+    page.locator('app-tote-bag-card').getByText(/Foto próxima|Photo coming soon/),
+  ).toHaveCount(9);
+});

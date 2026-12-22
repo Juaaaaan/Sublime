@@ -113,3 +113,11 @@ Con el enlace «Tote bags» añadido, la cabecera SHALL seguir cabiendo en una s
 #### Scenario: Header at 1280px
 - **WHEN** la ventana mide 1280px, en español o en inglés
 - **THEN** el nombre de la marca y los 7 enlaces ocupan una sola línea cada uno, y el último enlace queda al menos 16px antes del selector de idioma
+
+### Requirement: Real designs are shown with their mockup
+
+Los diseños que tienen mockup SHALL figurar con su nombre real, escrito igual en los dos idiomas y marcado como español, y su propia imagen. El resto SHALL seguir mostrándose sin foto.
+
+#### Scenario: Two designs with image
+- **WHEN** se carga `/tote-bags`
+- **THEN** dos tarjetas muestran su mockup con alternativo «Tote bag» y su nombre, y las demás «Foto próxima»

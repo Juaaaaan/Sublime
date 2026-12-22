@@ -45,7 +45,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | ~~18~~ | ~~`legal-pages`~~ | **HECHO 2026-12-09.** Rama `feat/legal-pages`. Aviso legal, política de privacidad y términos (`/aviso-legal`, `/politica-de-privacidad`, `/terminos-y-condiciones`), `app-legal-page`, `app-seller-details`, `LEGAL_DATA`, fila legal en el pie y enlace a la política en `/contacto`, `/personaliza` y `/talleres`; guardia `e2e/legal-facts.spec.ts`. Spec en `openspec/specs/legal-pages/`. 1393 unitarios (99,62 %), 442 e2e, hidratación 8/8, 14 rutas SSR, paquete inicial 453,88 kB. **Texto escrito por una máquina, sin revisión legal; los datos del titular siguen en «Pendiente de rellenar».** | — (sin frames; patrón de `/envios-y-devoluciones`) | no |
 | 19 | `discounts-and-notices` | **Implementada, verificada, archivada como `2026-12-22-discounts-and-notices` y pendiente de fusión (PR del usuario).** Rama `feat/discounts-and-notices`. Specs `promotions`, `cart-page` y `legal-pages`. **Publicar antes del 27 de enero de 2027** (D16-D18) | Stitch: «Home con Pop-up Descuento», «Banners de Descuento», «Recursos & Avisos de Tienda» | no |
 | 20 | `customize-redesign` | **Implementada, verificada, archivada como `2026-12-22-customize-redesign` y pendiente de fusión (PR del usuario).** Rama `feat/customize-redesign`. Spec `customize-page`. Sin plazos ni propiedades del metal sin confirmar | Stitch: «WEB Personaliza tu Pieza» | no |
-| 21 | `real-photos` | Fotos del taller (Drive, carpeta HOME) en la portada y `/talleres`; mockups en `/tote-bags` (D19, D20) | Drive «SUBLIME» | no |
+| 21 | `real-photos` | **Implementada, verificada, archivada como `2026-12-22-real-photos` y pendiente de fusión (PR del usuario).** Rama `feat/real-photos`. Fotos del taller en la portada y en la tarjeta de Tote Bags de `/talleres`; dos mockups en `/tote-bags` | Drive «SUBLIME» | no |
 
 ## Últimas modificaciones (2026-12-22): changes 19-21
 
@@ -95,7 +95,7 @@ Comparadas con el diseño anterior: cambia Personaliza y son nuevos los descuent
 | D17 | **`BIENVENIDA` (10 %, primera compra).** Sin cuentas de usuario la web no puede comprobar la primera compra: propuesta, el código va en el mensaje de WhatsApp y Ester lo valida |
 | D18 | **Viernes de Taller.** Decidido 2026-12-22: hay taller todos los viernes. Confirmado 2026-12-22: cada pedido del viernes lleva un marcapáginas prensado. No publicar «18 unidades restantes» ni urgencia que no sea real |
 | D19 | **Fotos del taller. Resuelta el 2026-12-22:** el usuario confirma que las asistentes han dado permiso para salir en la web |
-| D20 | **Mockups de tote bags:** entregados en `public/images/tote/` a 1280×1280 (se publican reducidos). La bolsa dice «HO-HO-HOGWARTS», marca de un tercero: decidir si se publica. La carpeta STOCK del Drive no tiene archivos visibles |
+| D20 | **Mockups de tote bags:** entregados en `public/images/tote/` a 1280×1280 (se publican reducidos). La bolsa dice «HO-HO-HOGWARTS», marca de un tercero; **el 2026-12-22 el usuario decide publicarla**, avisado del riesgo. La carpeta STOCK del Drive no tiene archivos visibles |
 
 ## Hallazgos abiertos fuera de alcance
 

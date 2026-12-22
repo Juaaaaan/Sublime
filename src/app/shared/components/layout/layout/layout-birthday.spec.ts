@@ -178,4 +178,84 @@ describe('LayoutComponent birthday notices', () => {
     await settle();
     expect(dialog()).not.toBeNull();
   });
+
+  /** Cambia el reloj con la pagina abierta, como al pasar la medianoche o al pedir. */
+  const clockTo = async (instant: string, settle: () => Promise<void>) => {
+    const promotions = TestBed.inject(PromotionsService);
+    Object.assign(promotions, { clock: () => new Date(instant) });
+    promotions.refresh();
+    await settle();
+  };
+
+  it('should write every pop-up text in English', async () => {
+    const { dialog } = await mount(BIRTHDAY, '/', 'en');
+    const text = dialog()!.textContent!.replace(/\s+/g, ' ');
+
+    for (const phrase of [
+      '27 January · Birthday special',
+      'Celebrate with me with 7% off',
+      'Copy CUMPLESUBLIME',
+      'Apply in the cart',
+      'Keep browsing',
+    ]) {
+      expect(text).toContain(phrase);
+    }
+    expect(dialog()!.querySelector('[data-testid="close"]')!.getAttribute('aria-label')).toBe(
+      'Close',
+    );
+  });
+
+  it('should give the focus and the typed text back to a field it interrupted', async () => {
+    const { el, dialog, settle } = await mount(ORDINARY_DAY);
+    const input = document.createElement('input');
+    el.querySelector('main')!.appendChild(input);
+    input.focus();
+    input.value = 'a medias';
+
+    await clockTo(BIRTHDAY, settle);
+    expect(dialog()!.contains(document.activeElement)).toBeTrue();
+
+    dialog()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await settle();
+
+    expect(document.activeElement).toBe(input);
+    expect(input.value).toBe('a medias');
+  });
+
+  it('should go away, with the bar, when the day ends while it is open', async () => {
+    const { bar, dialog, settle } = await mount();
+
+    await clockTo(ORDINARY_DAY, settle);
+
+    expect(dialog()).toBeNull();
+    expect(bar()).toBeNull();
+    expect(getComputedStyle(document.documentElement).overflow).not.toBe('hidden');
+  });
+
+  it('should leave the cart alone on Back, and return if it was never closed', async () => {
+    const { dialog, go } = await mount(BIRTHDAY, '/contacto');
+
+    await go('/carrito');
+    expect(dialog()).toBeNull();
+    expect(getComputedStyle(document.documentElement).overflow).not.toBe('hidden');
+
+    await go('/contacto');
+    expect(dialog()!.open).toBeTrue();
+  });
+
+  it('should open after leaving the cart from the menu, without keeping its scroll lock', async () => {
+    const { fixture, dialog, go, settle } = await mount(BIRTHDAY, '/carrito');
+    const navbar = fixture.debugElement.query(By.directive(NavbarComponent))
+      .componentInstance as NavbarComponent;
+    navbar.toggleMenu();
+    await settle();
+
+    await go('/contacto');
+    expect(dialog()!.open).toBeTrue();
+    expect(navbar.menuOpen()).toBeFalse();
+
+    dialog()!.querySelector<HTMLElement>('[data-testid="close"]')!.click();
+    await settle();
+    expect(getComputedStyle(document.documentElement).overflow).not.toBe('hidden');
+  });
 });

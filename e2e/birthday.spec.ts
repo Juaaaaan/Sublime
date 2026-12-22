@@ -11,13 +11,22 @@ const ORDINARY_DAY = new Date('2027-01-28T11:00:00Z');
 
 test.use({ locale: 'es-ES' });
 
-async function open(page: Page, instant: Date, path = '/'): Promise<string[]> {
+async function open(
+  page: Page,
+  instant: Date,
+  path = '/',
+  catalogue: unknown[] = [],
+): Promise<string[]> {
   const errors: string[] = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (error) => errors.push(error.message));
   await stubVercelInsights(page);
   await page.route('**/rest/v1/**', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(route.request().url().includes('/products') ? catalogue : []),
+    }),
   );
   await page.clock.setFixedTime(instant);
   await page.goto(path, { waitUntil: 'networkidle' });
@@ -56,7 +65,9 @@ for (const [name, viewport] of [
     expect(await overflowsSideways(page)).toBe(false);
     await shot(page, info, `popup-${name}`);
 
-    await popup(page).getByRole('button', { name: /Copiar/ }).click();
+    await popup(page)
+      .getByRole('button', { name: /Copiar/ })
+      .click();
     await expect(popup(page).getByRole('status')).toHaveText('Código CUMPLESUBLIME copiado.');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('CUMPLESUBLIME');
 
@@ -111,3 +122,68 @@ test('@dev hydration on 27 January runs without mismatch warnings', async ({ pag
   );
   expect(messages.filter((text) => /NG0?50\d/.test(text))).toEqual([]);
 });
+
+const PIECE = {
+  id: 'test-piece',
+  name: 'Colgante de prueba con un nombre bastante largo',
+  slug: 'test-piece',
+  description: '',
+  price: 46,
+  is_customizable: false,
+  badge: null,
+  category: null,
+  collection: null,
+  images: [],
+};
+
+async function seedCart(page: Page): Promise<void> {
+  await page.addInitScript(
+    (data) => localStorage.setItem('sublime.cart.v1', data),
+    JSON.stringify({
+      lines: [{ product: PIECE, quantity: 1, max: 10, source: 'catalogue' }],
+      shipping: 'mainland',
+    }),
+  );
+}
+
+test('a direct visit to the cart never opens the pop-up, not even for a moment', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelector('dialog[data-birthday-popup]')) {
+        sessionStorage.setItem('popup-seen', '1');
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+
+  await open(page, BIRTHDAY, '/carrito');
+
+  await expect(bar(page)).toBeVisible();
+  expect(await page.evaluate(() => sessionStorage.getItem('popup-seen'))).toBeNull();
+});
+
+for (const [locale, apply, total] of [
+  ['es-ES', 'Aplicar cupón', /42,78/],
+  ['en-GB', 'Apply coupon', /€42\.78/],
+] as const) {
+  test.describe(locale, () => {
+    test.use({ locale });
+
+    test(`the birthday coupon fits and totals at 320px (${locale})`, async ({ page }, info) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await seedCart(page);
+      const errors = await open(page, BIRTHDAY, '/carrito', [PIECE]);
+
+      await page.locator('app-cart-coupon input').fill('cumplesublime');
+      await page.getByRole('button', { name: apply }).click();
+
+      // 46 con el 7 % son 42,78, y el envio sigue gratis.
+      await expect(page.getByTestId('total')).toHaveText(total);
+      await expect(page.getByTestId('message-preview')).toContainText('CUMPLESUBLIME');
+      expect(await overflowsSideways(page)).toBe(false);
+      await shot(page, info, `cart-${locale}`);
+      expect(errors).toEqual([]);
+    });
+  });
+}

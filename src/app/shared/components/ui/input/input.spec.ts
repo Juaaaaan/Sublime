@@ -176,6 +176,17 @@ describe('InputComponent', () => {
       expect(inputEl.placeholder).toBe('Enter your email');
     });
 
+    it('should bind autocomplete only when it is given', () => {
+      fixture.detectChanges();
+      const inputEl: HTMLInputElement = fixture.nativeElement.querySelector('input');
+      expect(inputEl.hasAttribute('autocomplete')).toBeFalse();
+
+      fixture.componentRef.setInput('autocomplete', 'tel');
+      fixture.detectChanges();
+
+      expect(inputEl.getAttribute('autocomplete')).toBe('tel');
+    });
+
     it('should bind disabled attribute', () => {
       fixture.componentRef.setInput('disabled', true);
       fixture.detectChanges();

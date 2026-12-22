@@ -19,13 +19,13 @@ import { Select } from '../../shared/components/ui/select/select';
 import { TextArea } from '../../shared/components/ui/text-area/text-area';
 import { SelectOption } from '../../shared/models/ui/select.model';
 import { buildWhatsAppUrl } from '../../shared/utils/whatsapp/whatsapp-url';
+import { phoneValidator } from '../../shared/validators/phone';
 import { requiredTrimmed } from '../../shared/validators/required-trimmed';
 import {
   CONTACT_MAX_LENGTH,
   CONTACT_SUBJECT_KEYS,
   ContactSubjectKey,
   isValidEmail,
-  isValidPhone,
 } from './consts/contact-form.const';
 import { composeContactMessage } from './utils/contact-message';
 import { PRIVACY_LINK_CLASS } from '../legal/consts/legal.const';
@@ -46,9 +46,6 @@ const FIELD_IDS: Record<ContactField, string> = {
 
 const emailValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
   !control.value || isValidEmail(control.value) ? null : { email: true };
-
-const phoneValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
-  !control.value || isValidPhone(control.value) ? null : { phone: true };
 
 const subjectValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
   !control.value || (CONTACT_SUBJECT_KEYS as readonly string[]).includes(control.value)

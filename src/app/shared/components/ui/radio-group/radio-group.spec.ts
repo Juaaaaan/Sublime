@@ -512,6 +512,21 @@ describe('RadioGroup card variant', () => {
     expect(group.className).not.toContain('flex-col');
   });
 
+  it('should lay the cards out in the number of columns asked for', () => {
+    const cards = TestBed.createComponent(RadioGroup);
+    cards.componentRef.setInput('variant', 'card');
+    const classes = (columns: 2 | 3 | 'compact') => {
+      cards.componentRef.setInput('columns', columns);
+      cards.detectChanges();
+      const group = cards.nativeElement.querySelector('[role="radiogroup"]') as HTMLElement;
+      return Array.from(group.classList).sort();
+    };
+
+    expect(classes(2)).toEqual(['gap-sm', 'grid', 'grid-cols-2']);
+    expect(classes(3)).toEqual(['gap-sm', 'grid', 'grid-cols-1', 'md:grid-cols-3']);
+    expect(classes('compact')).toEqual(['gap-sm', 'grid', 'grid-cols-2', 'sm:grid-cols-3']);
+  });
+
   it('should measure at least 44px both ways in a 390px viewport', async () => {
     const iframe = document.createElement('iframe');
     iframe.style.width = '390px';
@@ -543,5 +558,122 @@ describe('RadioGroup card variant', () => {
     } finally {
       iframe.remove();
     }
+  });
+});
+
+@Component({
+  selector: 'app-radio-swatch-host',
+  imports: [RadioGroup],
+  template: `
+    <app-radio-group
+      label="Color"
+      variant="swatch"
+      [options]="options"
+      [value]="value"
+      (valueChange)="value = $event"
+    />
+  `,
+})
+class SwatchHost {
+  options: RadioOption[] = [
+    { value: 'clear', label: 'Transparente', swatchClass: 'bg-surface-container-lowest' },
+    { value: 'a', label: 'Alfa', description: 'Alpha', group: 'Verdes', swatchClass: 'bg-primary' },
+    { value: 'b', label: 'Beta', group: 'Verdes', swatchClass: 'bg-secondary' },
+    { value: 'c', label: 'Gamma', group: 'Rosas' },
+  ];
+  value = 'clear';
+}
+
+describe('RadioGroup swatch variant', () => {
+  let fixture: ComponentFixture<SwatchHost>;
+  const el = () => fixture.nativeElement as HTMLElement;
+  const radios = () => Array.from(el().querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+  const tiles = () => Array.from(el().querySelectorAll<HTMLElement>('label > span'));
+  const press = (key: string) => {
+    (document.activeElement as HTMLElement).dispatchEvent(
+      new KeyboardEvent('keydown', { key, bubbles: true }),
+    );
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [SwatchHost] }).compileComponents();
+    fixture = TestBed.createComponent(SwatchHost);
+    fixture.detectChanges();
+  });
+
+  it('should be one radio group, with named blocks for the consecutive group names', () => {
+    expect(el().querySelectorAll('[role="radiogroup"]').length).toBe(1);
+    expect(new Set(radios().map((r) => r.name)).size).toBe(1);
+
+    const blocks = Array.from(el().querySelectorAll('[role="group"]'));
+    const names = blocks.map((block) =>
+      el()
+        .querySelector(`#${block.getAttribute('aria-labelledby')}`)!
+        .textContent!.trim(),
+    );
+    expect(names).toEqual(['Verdes', 'Rosas']);
+    expect(blocks.map((block) => block.querySelectorAll('input').length)).toEqual([2, 1]);
+  });
+
+  it('should name each option in text and keep the sample decorative, with a 3:1 border', () => {
+    const [clear, alfa] = tiles();
+    expect(alfa.textContent).toContain('Alfa');
+    expect(alfa.textContent).toContain('Alpha');
+
+    for (const tile of tiles()) {
+      const sample = tile.querySelector('[aria-hidden="true"]')!;
+      expect(sample.textContent).toBe('');
+      expect(sample.classList).toContain('border-outline');
+      expect(tile.classList).toContain('border-outline');
+      expect(tile.classList).toContain('peer-checked:ring-1');
+    }
+    expect(clear.querySelector('[aria-hidden="true"]')!.classList).toContain(
+      'bg-surface-container-lowest',
+    );
+    expect(alfa.querySelector('[aria-hidden="true"]')!.classList).toContain('bg-primary');
+  });
+
+  it('should keep every radio focusable and make each tile at least 44px both ways', () => {
+    radios().forEach((radio) => expect(getComputedStyle(radio).display).not.toBe('none'));
+    for (const tile of tiles()) {
+      const rect = tile.getBoundingClientRect();
+      expect(rect.width).toBeGreaterThanOrEqual(44);
+      expect(rect.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  it('should move through the blocks with the arrows and wrap around', () => {
+    radios()[0].focus();
+    press('ArrowRight');
+    press('ArrowDown');
+    press('ArrowRight');
+    expect(fixture.componentInstance.value).toBe('c');
+    expect(document.activeElement).toBe(radios()[3]);
+
+    press('ArrowRight');
+    expect(fixture.componentInstance.value).toBe('clear');
+    expect(document.activeElement).toBe(radios()[0]);
+  });
+
+  it('should select when the tile is clicked', () => {
+    tiles()[2].click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.value).toBe('b');
+    expect(radios()[2].checked).toBeTrue();
+  });
+
+  it('should disable every tile with the group', () => {
+    const swatches = TestBed.createComponent(RadioGroup);
+    swatches.componentRef.setInput('variant', 'swatch');
+    swatches.componentRef.setInput('options', fixture.componentInstance.options);
+    swatches.componentRef.setInput('disabled', true);
+    swatches.detectChanges();
+
+    const inputs = Array.from<HTMLInputElement>(
+      swatches.nativeElement.querySelectorAll('input[type="radio"]'),
+    );
+    expect(inputs.every((input) => input.disabled)).toBeTrue();
   });
 });

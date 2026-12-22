@@ -23,6 +23,8 @@ export class InputComponent {
   hint = input<string>('');
   disabled = input<boolean>(false);
   required = input<boolean>(false);
+  /** Token de `autocomplete` (`name`, `tel`...). Vacio: no se escribe el atributo. */
+  autocomplete = input<string>('');
   /** Etiqueta de 44px de alto, para pantallas que miden sus objetivos tactiles. */
   touch = input<boolean>(false);
 

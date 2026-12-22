@@ -13,12 +13,21 @@ import { NgTemplateOutlet } from '@angular/common';
 import { UiIdService } from '../../../../core/services/ui-id/ui-id.service';
 import { RadioOption } from '../../../models/ui/radio-group.model';
 import {
+  RADIO_GROUP_CARD_COLUMNS,
   RADIO_GROUP_NEXT_KEYS,
   RADIO_GROUP_PREVIOUS_KEYS,
+  RadioGroupColumns,
   RadioGroupOrientation,
   RadioGroupVariant,
 } from '../../../consts/components/radio-group/radio-group.const';
 import { RadioCardIcon } from './radio-card-icon';
+
+/** Opcion resuelta para la plantilla. */
+interface RenderOption {
+  option: RadioOption;
+  disabled: boolean;
+  selected: boolean;
+}
 
 @Component({
   selector: 'app-radio-group',
@@ -45,10 +54,12 @@ export class RadioGroup {
   disabled = input<boolean>(false);
   required = input<boolean>(false);
   name = input<string>(this.uid);
-  /** `card` ignora `orientation`: la rejilla la pone la propia variante. */
+  /** `card` y `swatch` ignoran `orientation`: la rejilla la pone la propia variante. */
   variant = input<RadioGroupVariant>('list');
   /** Variante `list`: cada opcion mide al menos 44px (objetivo tactil). */
   touch = input<boolean>(false);
+  /** Variante `card`: columnas de la rejilla. */
+  columns = input<RadioGroupColumns>(3);
 
   /** Plantilla de icono proyectada por quien usa el grupo (solo la variante `card` la pinta). */
   readonly iconTemplate = contentChild(RadioCardIcon);
@@ -63,7 +74,8 @@ export class RadioGroup {
   private readonly radioInputs = viewChildren<ElementRef<HTMLInputElement>>('radioInput');
 
   readonly groupClasses = computed(() => {
-    if (this.variant() === 'card') return 'grid grid-cols-1 md:grid-cols-3 gap-sm';
+    if (this.variant() === 'card') return `grid ${RADIO_GROUP_CARD_COLUMNS[this.columns()]} gap-sm`;
+    if (this.variant() === 'swatch') return 'flex flex-col gap-md';
     return this.orientation() === 'horizontal' ? 'flex flex-wrap gap-md' : 'flex flex-col gap-sm';
   });
 
@@ -72,13 +84,25 @@ export class RadioGroup {
    * con `computed()` y no con metodos llamados desde el marcado, que se reevaluarian en
    * cada ciclo de deteccion.
    */
-  readonly renderOptions = computed(() =>
+  readonly renderOptions = computed<RenderOption[]>(() =>
     this.options().map((option) => ({
       option,
       disabled: this.disabled() || (option.disabled ?? false),
       selected: this.value() === option.value,
     })),
   );
+
+  /** Variante `swatch`: las opciones en bloques consecutivos con el mismo `group`. */
+  readonly sections = computed(() => {
+    const sections: { group: string; entries: RenderOption[] }[] = [];
+    for (const entry of this.renderOptions()) {
+      const group = entry.option.group ?? '';
+      const last = sections.at(-1);
+      if (last?.group === group) last.entries.push(entry);
+      else sections.push({ group, entries: [entry] });
+    }
+    return sections;
+  });
 
   /** Opciones navegables por teclado: las deshabilitadas se saltan, como un grupo nativo. */
   private readonly enabledOptions = computed(() =>

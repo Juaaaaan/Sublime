@@ -19,6 +19,7 @@
     [type]="type()"
     [value]="value()"
     [placeholder]="placeholder()"
+    [attr.autocomplete]="autocomplete() || null"
     [disabled]="disabled()"
     [required]="required()"
     [attr.aria-required]="required() ? 'true' : null"

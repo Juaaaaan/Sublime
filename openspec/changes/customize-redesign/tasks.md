@@ -6,8 +6,8 @@
 
 ## 2. Primitivos
 
-- [ ] 2.1 `app-radio-group`: columnas configurables en `card` y variante `swatch` con nombre visible, borde 3:1 y 44px. Verificar: specs de teclado, marcado y columnas.
-- [ ] 2.2 `app-input`: `autocomplete`. Teléfono (patrón y normalización) a `shared`, usado por contacto. Verificar: specs de ambos.
+- [x] 2.1 `app-radio-group`: columnas configurables en `card` y variante `swatch` con nombre visible, borde 3:1 y 44px. Verificar: specs de teclado, marcado y columnas.
+- [x] 2.2 `app-input`: `autocomplete`. Teléfono (patrón y normalización) a `shared`, usado por contacto. Verificar: specs de ambos.
 
 ## 3. Datos
 

@@ -1017,7 +1017,7 @@
       "p2": "A partir de ahí, el mensaje lo trata WhatsApp y quien atiende la conversación. La web no sabe si lo envías o no. Los formularios piden estos datos:",
       "contact": "Contacto: nombre, correo, teléfono, asunto y mensaje.",
       "workshops": "Talleres: taller, modalidad, número de personas, nombre y notas.",
-      "customize": "Personaliza: categoría y una descripción libre.",
+      "customize": "Personaliza: categoría, pieza, fornitura, color, nombre, teléfono e idea.",
       "cart": "Cesta: piezas, importes y modalidad de entrega."
     },
     "storage": {
@@ -1146,7 +1146,7 @@
     },
     "customize": {
       "title": "Personaliza tu pieza | Sublime",
-      "description": "Cuéntanos qué pieza de resina quieres: elige una categoría, descríbela y abre WhatsApp con tu idea ya escrita."
+      "description": "Elige tu pieza de resina, la fornitura y el color, y abre WhatsApp con tu encargo ya escrito."
     },
     "toteBags": {
       "title": "Tote bags | Sublime",

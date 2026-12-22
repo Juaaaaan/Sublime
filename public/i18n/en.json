@@ -1017,7 +1017,7 @@
       "p2": "From there, the message is handled by WhatsApp and whoever answers the conversation. The website does not know whether you send it. The forms ask for this data:",
       "contact": "Contact: name, email, phone, subject and message.",
       "workshops": "Workshops: workshop, format, number of people, name and notes.",
-      "customize": "Customise: category and a free description.",
+      "customize": "Customise: category, piece, findings, colour, name, phone and idea.",
       "cart": "Cart: pieces, amounts and delivery method."
     },
     "storage": {
@@ -1146,7 +1146,7 @@
     },
     "customize": {
       "title": "Customise your piece | Sublime",
-      "description": "Tell us which resin piece you would like: pick a category, describe it and open WhatsApp with your idea already written."
+      "description": "Choose your resin piece, its findings and colour, and open WhatsApp with your order already written."
     },
     "toteBags": {
       "title": "Tote bags | Sublime",

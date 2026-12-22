@@ -715,7 +715,8 @@ describe('Customize', () => {
     it('should carry the SEO, navigation and footer keys in both languages', () => {
       for (const dict of [es, en]) {
         expect(dict.seo.customize.title.length).toBeGreaterThan(0);
-        expect(dict.seo.customize.description.length).toBeGreaterThan(0);
+        expect(dict.seo.customize.description).toMatch(/color|colour/);
+        expect(dict.seo.customize.description.length).toBeLessThanOrEqual(160);
         expect(dict.nav.customize.length).toBeGreaterThan(0);
         expect(dict.footer.links.customize.length).toBeGreaterThan(0);
       }

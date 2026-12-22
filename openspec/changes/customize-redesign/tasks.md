@@ -21,8 +21,8 @@
 
 ## 5. Privacidad y SEO
 
-- [ ] 5.1 `privacy.forms.customize` y `seo.customize.description` es/en. Verificar: specs de privacidad y SEO.
+- [x] 5.1 `privacy.forms.customize` y `seo.customize.description` es/en. Verificar: specs de privacidad y SEO.
 
 ## 6. Integración
 
-- [ ] 6.1 `test:coverage` (80 % por fichero), `lint`, `lint:tokens`, `build` sin avisos y `test:ssr`.
+- [x] 6.1 `test:coverage` (80 % por fichero), `lint`, `lint:tokens`, `build` sin avisos y `test:ssr`.

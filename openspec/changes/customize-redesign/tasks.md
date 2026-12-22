@@ -2,7 +2,7 @@
 
 ## 1. Arreglo pendiente en la cesta
 
-- [ ] 1.1 Región viva de `cart-coupon` siempre renderizada y sin hueco visible. Verificar: test de la región vacía presente y e2e de la cesta.
+- [x] 1.1 Región viva de `cart-coupon` siempre renderizada y sin hueco visible. Verificar: test de la región vacía presente y e2e de la cesta.
 
 ## 2. Primitivos
 

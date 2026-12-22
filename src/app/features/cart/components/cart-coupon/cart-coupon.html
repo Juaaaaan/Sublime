@@ -12,9 +12,13 @@
   </app-button>
 </form>
 
-<!-- Region viva persistente. -->
+<!--
+  Region viva persistente: no se oculta con `display:none`, porque un lector de pantalla no anuncia
+  lo que aparece en una region que no estaba en el arbol. Vacia sale del flujo (`empty:absolute`),
+  asi que tampoco deja el hueco del `gap`.
+-->
 <p
-  class="text-body-sm font-semibold text-deep-moss empty:hidden"
+  class="text-body-sm font-semibold text-deep-moss empty:absolute"
   role="status"
   data-testid="coupon"
 >

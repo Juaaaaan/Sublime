@@ -208,6 +208,12 @@ test('a coupon on a Friday: the preview is what WhatsApp receives, at 320px', as
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('/carrito', { waitUntil: 'networkidle' });
 
+  // La region viva del cupon existe vacia (si no, no se anuncia) y no deja hueco bajo el campo.
+  const status = page.getByTestId('coupon');
+  await expect(status).toHaveText('');
+  await expect(status).not.toHaveCSS('display', 'none');
+  await expect(status).toHaveCSS('position', 'absolute');
+
   const field = page.getByRole('textbox', { name: '¿Tienes un cupón?' });
   await field.fill('nada');
   await field.press('Enter');

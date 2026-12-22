@@ -42,11 +42,42 @@ describe('WorkshopCard', () => {
     }
   });
 
-  it('should keep the colour frame decorative and photo-less', () => {
-    for (const card of cards()) {
+  it('should keep the colour frame decorative on the workshops without a photo', () => {
+    for (const card of cards().slice(0, 2)) {
       expect(card.querySelector('img')).toBeNull();
-      expect(card.querySelector('[aria-hidden="true"]:not(app-workshop-icon)')).toBeTruthy();
+      expect(card.querySelector('div[aria-hidden="true"]')).toBeTruthy();
     }
+  });
+
+  it('should fill the tote bags frame with a lazy local photo with a translated alt', async () => {
+    const card = cards()[2];
+    const img = card.querySelector('img')!;
+    expect(img.getAttribute('src')).toBe('images/talleres/rc-taller-tote-bags.webp');
+    expect(img.getAttribute('loading')).toBe('lazy');
+    expect(getComputedStyle(img).position).toBe('absolute');
+    expect(img.closest('[aria-hidden="true"]')).toBeNull();
+    expect(card.querySelector('div[aria-hidden="true"]')).toBeNull();
+    expect(img.getAttribute('alt')).toBe(
+      'Varias mujeres preparan bolsas de tela en torno a una mesa',
+    );
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    await fixture.whenStable();
+    expect(card.querySelector('img')!.getAttribute('alt')).toBe(
+      'Several women preparing canvas bags around a table',
+    );
+  });
+
+  it('should frame the photo at its own ratio below lg, and keep a fixed height otherwise', () => {
+    const frames = cards().map((card) => card.querySelector('.relative')!.classList);
+    for (const frame of [frames[0], frames[1]]) {
+      expect(frame.contains('h-72')).toBeTrue();
+      expect(frame.contains('aspect-4/3')).toBeFalse();
+    }
+    expect(frames[2].contains('aspect-4/3')).toBeTrue();
+    expect(frames[2].contains('lg:aspect-auto')).toBeTrue();
+    expect(frames[2].contains('lg:h-72')).toBeTrue();
+    expect(frames[2].contains('h-72')).toBeFalse();
   });
 
   it('should name each button with its visible text first and its workshop after', () => {

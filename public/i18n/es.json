@@ -55,6 +55,12 @@
     "eyebrow": "El taller",
     "title": "En el taller",
     "lead": "Un vistazo al lugar donde las flores se secan, se funden en resina y se pulen a mano.",
+    "gallery": {
+      "room": "Varias mujeres decoran bolsas de tela alrededor de una mesa, junto a un cuadro y una planta",
+      "hands": "Una mujer coloca dibujos de colores sobre una bolsa de tela",
+      "stickers": "Bandeja de madera con compartimentos llenos de dibujos de colores",
+      "table": "Varias mujeres sonríen mientras trabajan con bolsas de tela en una mesa"
+    },
     "cta": {
       "contact": "Escríbenos",
       "pieces": "Ver las piezas disponibles"
@@ -650,6 +656,7 @@
         "takeaway": "Un colgante artesanal y pendientes encapsulados, listos para lucir"
       },
       "totes": {
+        "photo_alt": "Varias mujeres preparan bolsas de tela en torno a una mesa",
         "title": "Tote bags DTF",
         "description": "Incluye una tote bag para cada uno, un montón de diseños y stickers DTF para personalizarla, todos los materiales y herramientas necesarios. Posibilidad de elegir temática para personalizar.",
         "duration": "1,5-2 h aprox.",

@@ -65,6 +65,20 @@ describe('ToteBagCard', () => {
     expect(el().textContent).not.toContain('Foto próxima');
   });
 
+  it('should load the photo lazily unless the card has priority', () => {
+    const image = { src: 'images/tote-bags/a.png', width: 800, height: 800 };
+    render({ ...BAG, image });
+    expect(el().querySelector('img')!.getAttribute('loading')).toBe('lazy');
+
+    fixture = TestBed.createComponent(ToteBagCard);
+    fixture.componentRef.setInput('bag', { ...BAG, image });
+    fixture.componentRef.setInput('priority', true);
+    fixture.detectChanges();
+    const img = el().querySelector('img')!;
+    expect(img.getAttribute('loading')).toBe('eager');
+    expect(img.getAttribute('fetchpriority')).toBe('high');
+  });
+
   it('should not be focusable or look clickable', () => {
     render(BAG);
     const article = el().querySelector('article')!;

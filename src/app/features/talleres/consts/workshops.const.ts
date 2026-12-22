@@ -4,8 +4,10 @@ export interface Workshop {
   readonly id: 'wire' | 'uv-resin' | 'totes';
   /** Prefijo de claves: `workshops.items.<id>.title|description|duration|level|includes|takeaway`. */
   readonly i18nKey: string;
-  /** Marcador de color hasta que haya fotos de taller (D8); por ahora no hay foto. */
+  /** Color del marco: es lo que se ve cuando no hay foto, y mientras la foto carga. */
   readonly mediaClass: string;
+  /** Foto propia de ese taller. Sin ella, el marco queda como relleno decorativo. */
+  readonly image?: { readonly src: string; readonly altKey: string };
 }
 
 /**
@@ -16,5 +18,13 @@ export interface Workshop {
 export const WORKSHOPS: readonly Workshop[] = [
   { id: 'wire', i18nKey: 'workshops.items.wire', mediaClass: 'bg-forest-mist' },
   { id: 'uv-resin', i18nKey: 'workshops.items.uv-resin', mediaClass: 'bg-secondary-container' },
-  { id: 'totes', i18nKey: 'workshops.items.totes', mediaClass: 'bg-surface-container-high' },
+  {
+    id: 'totes',
+    i18nKey: 'workshops.items.totes',
+    mediaClass: 'bg-surface-container-high',
+    image: {
+      src: 'images/talleres/rc-taller-tote-bags.webp',
+      altKey: 'workshops.items.totes.photo_alt',
+    },
+  },
 ];

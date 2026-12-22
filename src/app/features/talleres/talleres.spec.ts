@@ -182,6 +182,7 @@ describe('Talleres', () => {
       'booking.draft.people',
       'booking.draft.name',
       'booking.draft.notes',
+      'items.totes.photo_alt',
     ].map((key) => `workshops.${key}`);
 
     it('should carry exactly the same workshops keys in Spanish and English', () => {

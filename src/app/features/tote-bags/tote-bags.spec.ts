@@ -43,6 +43,25 @@ describe('ToteBags', () => {
     expect(grid.className).toContain('lg:grid-cols-3');
   });
 
+  // Requirement: Real designs are shown with their mockup
+  it('should show two mockups with translated alt and keep nine missing-photo boxes', async () => {
+    const images = () => Array.from(el().querySelectorAll('img'));
+    const alts = () => images().map((img) => img.getAttribute('alt'));
+    const missing = () => el().textContent!.match(/Foto próxima|Photo coming soon/g)?.length;
+
+    expect(images().length).toBe(2);
+    expect(missing()).toBe(9);
+    // Las dos estan en la primera fila, que carga con prioridad.
+    expect(images().map((img) => img.getAttribute('loading'))).toEqual(['eager', 'eager']);
+    expect(alts()).toEqual(['Tote bag «Ho-Ho-Hogwarts»', 'Tote bag «Tarde, pero yendo»']);
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(alts()).toEqual(['Tote bag "Ho-Ho-Hogwarts"', 'Tote bag "Tarde, pero yendo"']);
+    expect(missing()).toBe(9);
+  });
+
   // Requirement: The page does not promise what it cannot do
   it('should not claim availability or certification', () => {
     expect(el().textContent!.toLowerCase()).not.toMatch(

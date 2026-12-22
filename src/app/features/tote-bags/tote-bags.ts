@@ -15,4 +15,6 @@ import { TOTE_BAGS } from './consts/tote-bags.const';
 })
 export class ToteBags {
   readonly bags = TOTE_BAGS;
+  /** La primera fila en `lg`; `priority` no cambia tras crear la imagen (NG02953). */
+  readonly priorityCount = 3;
 }

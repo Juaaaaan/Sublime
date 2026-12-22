@@ -33,7 +33,7 @@ Sin datos. Revertir es revertir la PR.
 ## Open Questions
 
 Valores por defecto a confirmar al aprobar:
-1. Sin plazos ni las propiedades del metal no confirmadas; sí «acero inoxidable hipoalergénico», que ya publica Joyería.
+1. Sin plazos ni las propiedades del metal no confirmadas; tampoco «acero inoxidable hipoalergénico»: la web no lo publica en ningún sitio y los tests de `/cuidados` lo prohíben.
 2. Se incluye «Tocados y diadema» (revisa D11 solo en este formulario).
 3. No se copia «Las tote bags no se personalizan»: contradice `/cuidados` y la respuesta del usuario de que las personalizadas siguen existiendo. Solo se enlaza a `/tote-bags`.
 4. Nombre obligatorio; teléfono e idea opcionales.

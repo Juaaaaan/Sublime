@@ -78,7 +78,7 @@ const ROUTES = [
   // Dos apartados de los terminos, de i18n: como se hace un pedido y el pago.
   {
     path: '/terminos-y-condiciones',
-    markers: ['Cómo se hace un pedido', 'Cambios en las condiciones'],
+    markers: ['Cómo se hace un pedido', 'Promociones', 'Cambios en las condiciones'],
   },
 ];
 

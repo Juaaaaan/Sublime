@@ -170,7 +170,8 @@
       "text": "Mira las piezas disponibles o las de joyería y añade las que te gusten.",
       "stock": "Ver el stock",
       "jewelry": "Ver joyería",
-      "cleared": "Has vaciado la cesta."
+      "cleared": "Has vaciado la cesta.",
+      "coupon": "Cupón {{code}} guardado: se aplicará cuando añadas una pieza."
     },
     "lines": {
       "title": "Piezas seleccionadas ({{count}})",
@@ -243,7 +244,22 @@
       "delivery": "Entrega",
       "shipping": "Envío",
       "total": "Total estimado",
-      "closing": "¿Me confirmáis disponibilidad, tiempos y forma de pago? Gracias."
+      "closing": "¿Me confirmáis disponibilidad, tiempos y forma de pago? Gracias.",
+      "coupon": "Cupón",
+      "gift": "Viernes de Taller: el pedido lleva un marcapáginas de regalo."
+    },
+    "coupon": {
+      "label": "¿Tienes un cupón?",
+      "apply": "Aplicar cupón",
+      "hint": "{{code}}: {{percent}} % en tu primera compra. Lo comprobamos al confirmar el pedido.",
+      "error": "Ese código no existe o no vale hoy.",
+      "applied": "Cupón {{code}} aplicado: {{percent}} % sobre las piezas.",
+      "removed": "Cupón quitado.",
+      "remove": "Quitar cupón",
+      "line": "Cupón {{code}}"
+    },
+    "gift": {
+      "notice": "Viernes de Taller: tu pedido lleva un marcapáginas de regalo."
     }
   },
   "shipping": {
@@ -655,6 +671,25 @@
       }
     }
   },
+  "birthday": {
+    "bar": {
+      "label": "Aviso de cumpleaños",
+      "message": "27 de enero · Celebra mi cumpleaños con un {{percent}} % de descuento",
+      "cartLink": "Ir a la cesta"
+    },
+    "popup": {
+      "eyebrow": "27 de enero · Especial cumpleaños",
+      "title": "Celebra conmigo con un {{percent}} % de descuento",
+      "text": "Solo hoy, 27 de enero. Se aplica a las piezas, no al envío.",
+      "apply": "Aplicar en la cesta",
+      "continue": "Continuar navegando"
+    },
+    "code": {
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "announce": "Código {{code}} copiado."
+    }
+  },
   "common": {
     "close": "Cerrar"
   },
@@ -968,6 +1003,13 @@
       "title": "Pago",
       "p1": "Con todo acordado, abonas el pedido por Bizum, Revolut o transferencia bancaria.",
       "p2": "Empezamos a preparar el pedido cuando el pago está confirmado."
+    },
+    "promotions": {
+      "title": "Promociones",
+      "welcome": "{{code}}: {{percent}} % de descuento en tu primera compra. Que sea la primera se comprueba al confirmar el pedido.",
+      "birthday": "{{code}}: {{percent}} % de descuento, válido solo el 27 de enero según la hora peninsular española.",
+      "rules": "Los cupones no se acumulan: uno por pedido. El descuento se aplica a los productos, no al envío.",
+      "friday": "Los pedidos hechos en viernes llevan un marcapáginas de regalo."
     },
     "delivery": {
       "title": "Envío y entrega en mano",

@@ -170,7 +170,8 @@
       "text": "Browse the pieces in stock or the jewellery and add the ones you like.",
       "stock": "See the stock",
       "jewelry": "See the jewellery",
-      "cleared": "You have emptied your cart."
+      "cleared": "You have emptied your cart.",
+      "coupon": "Coupon {{code}} saved: it will be applied when you add a piece."
     },
     "lines": {
       "title": "Selected pieces ({{count}})",
@@ -243,7 +244,22 @@
       "delivery": "Delivery",
       "shipping": "Shipping",
       "total": "Estimated total",
-      "closing": "Could you confirm availability, timing and payment? Thank you."
+      "closing": "Could you confirm availability, timing and payment? Thank you.",
+      "coupon": "Coupon",
+      "gift": "Workshop Friday: this order comes with a free bookmark."
+    },
+    "coupon": {
+      "label": "Have a coupon?",
+      "apply": "Apply coupon",
+      "hint": "{{code}}: {{percent}}% off your first purchase. We check it when we confirm the order.",
+      "error": "That code does not exist or is not valid today.",
+      "applied": "Coupon {{code}} applied: {{percent}}% off the pieces.",
+      "removed": "Coupon removed.",
+      "remove": "Remove coupon",
+      "line": "Coupon {{code}}"
+    },
+    "gift": {
+      "notice": "Workshop Friday: your order comes with a free bookmark."
     }
   },
   "shipping": {
@@ -655,6 +671,25 @@
       }
     }
   },
+  "birthday": {
+    "bar": {
+      "label": "Birthday notice",
+      "message": "27 January · Celebrate my birthday with {{percent}}% off",
+      "cartLink": "Go to the cart"
+    },
+    "popup": {
+      "eyebrow": "27 January · Birthday special",
+      "title": "Celebrate with me with {{percent}}% off",
+      "text": "Today only, 27 January. It applies to the pieces, not to shipping.",
+      "apply": "Apply in the cart",
+      "continue": "Keep browsing"
+    },
+    "code": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "announce": "Code {{code}} copied."
+    }
+  },
   "common": {
     "close": "Close"
   },
@@ -968,6 +1003,13 @@
       "title": "Payment",
       "p1": "Once everything is agreed, you pay for the order by Bizum, Revolut or bank transfer.",
       "p2": "We start preparing the order when the payment is confirmed."
+    },
+    "promotions": {
+      "title": "Promotions",
+      "welcome": "{{code}}: {{percent}}% off your first purchase. We check that it is your first one when the order is confirmed.",
+      "birthday": "{{code}}: {{percent}}% off, valid only on 27 January, mainland Spain time.",
+      "rules": "Coupons cannot be combined: one per order. The discount applies to the products, not to shipping.",
+      "friday": "Orders placed on a Friday include a free bookmark."
     },
     "delivery": {
       "title": "Shipping and hand delivery",

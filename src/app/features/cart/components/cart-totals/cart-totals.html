@@ -14,11 +14,23 @@
   (valueChange)="select($event)"
 />
 
+<app-cart-coupon />
+
 <dl class="flex flex-col gap-xs border-t border-outline-variant pt-sm">
   <div class="flex justify-between gap-sm text-body-md text-on-surface-variant">
     <dt>{{ 'cart.subtotal' | transloco }}</dt>
     <dd class="font-semibold text-deep-moss" data-testid="subtotal">{{ subtotalLabel() }}</dd>
   </div>
+  @if (couponCode()) {
+    <div class="flex justify-between gap-sm text-body-md text-on-surface-variant">
+      <dt class="min-w-0 break-words">
+        {{ 'cartPage.coupon.line' | transloco: { code: couponCode() } }}
+      </dt>
+      <dd class="shrink-0 font-semibold text-deep-moss" data-testid="discount">
+        {{ discountLabel() }}
+      </dd>
+    </div>
+  }
   <div class="flex justify-between gap-sm text-body-md text-on-surface-variant">
     <dt>{{ 'cart.shipping' | transloco }}</dt>
     <dd class="font-semibold text-deep-moss" data-testid="shipping-cost">

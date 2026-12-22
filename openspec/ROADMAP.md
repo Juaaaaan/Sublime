@@ -46,6 +46,7 @@ Sistema de diseño: `docs/DESIGN.md`. Convenciones: `CLAUDE.md`.
 | 19 | `discounts-and-notices` | **Implementada, verificada, archivada como `2026-12-22-discounts-and-notices` y pendiente de fusión (PR del usuario).** Rama `feat/discounts-and-notices`. Specs `promotions`, `cart-page` y `legal-pages`. **Publicar antes del 27 de enero de 2027** (D16-D18) | Stitch: «Home con Pop-up Descuento», «Banners de Descuento», «Recursos & Avisos de Tienda» | no |
 | 20 | `customize-redesign` | **Implementada, verificada, archivada como `2026-12-22-customize-redesign` y pendiente de fusión (PR del usuario).** Rama `feat/customize-redesign`. Spec `customize-page`. Sin plazos ni propiedades del metal sin confirmar | Stitch: «WEB Personaliza tu Pieza» | no |
 | 21 | `real-photos` | **Implementada, verificada, archivada como `2026-12-22-real-photos` y pendiente de fusión (PR del usuario).** Rama `feat/real-photos`. Fotos del taller en la portada y en la tarjeta de Tote Bags de `/talleres`; dos mockups en `/tote-bags` | Drive «SUBLIME» | no |
+| 22 | `remove-collections` | **Implementada, verificada, archivada como `2026-12-22-remove-collections` y pendiente de fusión (PR del usuario).** Rama `feat/remove-collections`. Retirada `/colecciones`; redirige a `/joyeria` | — | no |
 
 ## Últimas modificaciones (2026-12-22): changes 19-21
 

@@ -3,7 +3,6 @@
     "primary": "Main navigation",
     "studioTagline": "Handmade resin jewellery",
     "home": "Home",
-    "collections": "Collections",
     "care": "Care & times",
     "stock": "Stock",
     "customize": "Customise",
@@ -31,7 +30,7 @@
     "image_alt": "Round resin pendant with a dried daisy and a gold rim, on linen crossed by sunlight",
     "plate_label": "One of a kind",
     "plate_text": "Handmade in the studio, one at a time.",
-    "cta_collections": "View collections",
+    "cta_jewelry": "See jewellery",
     "cta_story": "Write to us",
     "stats": {
       "flowers": {
@@ -271,35 +270,6 @@
   "shipping": {
     "mainland": "Mainland shipping",
     "hand": "Hand delivery"
-  },
-  "collections": {
-    "title_section": {
-      "series": "The 2026 Series",
-      "title": "Selected Collections",
-      "subtitle": "A celebration of suspended moments, where organic forms merge with the fluid transparency of resin."
-    },
-    "chapter": {
-      "number": "Chapter {{number}}",
-      "show": "Show the pieces in {{name}}",
-      "hide": "Hide the pieces in {{name}}"
-    },
-    "photo": {
-      "alt": "Photo of the piece \"{{piece}}\", from the {{name}} collection",
-      "missing": "Photo coming soon"
-    },
-    "states": {
-      "loading": "Loading the collections…",
-      "empty": "There are no collections available right now.",
-      "error": "We could not load the collections. Please try again in a few minutes."
-    },
-    "items": {
-      "ethereal-petals": {
-        "description": "A collection inspired by the fleeting beauty of spring."
-      },
-      "oceanic-depths": {
-        "description": "Deep cerulean pigments swirl with translucent layers to mimic the rhythmic movement of the tide."
-      }
-    }
   },
   "care": {
     "hero": {
@@ -790,7 +760,7 @@
     "manifesto": "A celebration of botanical art and the slow pace of making by hand. Pieces shaped with care from organic textures, fine metals and natural textiles, in honour of stillness and of beauty that does not date.",
     "studio": "Studio & workshop · One-of-a-kind pieces",
     "sections": {
-      "collections": "Collections & services",
+      "services": "Services",
       "connection": "Connection",
       "legal": "Legal information"
     },
@@ -799,7 +769,6 @@
       "instagram": "Instagram: {{handle}} (opens in a new tab)"
     },
     "links": {
-      "collections": "Collections",
       "workshops": "Workshops",
       "care": "Care & times",
       "stock": "Stock",
@@ -1134,10 +1103,6 @@
     "home": {
       "title": "Sublime | Handmade resin jewelry",
       "description": "Handcrafted jewelry in UV resin, epoxy resin and stainless steel. Ready-made or made-to-order pieces."
-    },
-    "collections": {
-      "title": "Collections | Sublime",
-      "description": "Discover Sublime jewelry collections, handmade in resin."
     },
     "care": {
       "title": "Care & times | Sublime",

@@ -1,7 +1,7 @@
 import { NavLink } from '../../models/nav/nav.model';
 
 /**
- * Enlaces de la columna «Colecciones & Servicios» del pie (nodo `3:285`).
+ * Enlaces de la columna «Servicios» del pie (nodo `3:285`).
  *
  * Misma regla que `LINKS_NAVBAR` (decision D-1 del change `layout-navbar-footer`): el
  * texto no vive aqui, sino en `labelKey`, y **solo entran secciones con pagina**; enlazar una
@@ -12,7 +12,6 @@ import { NavLink } from '../../models/nav/nav.model';
  * envios y devoluciones (change `policy-returns-page`) vive solo aqui.
  */
 export const LINKS_FOOTER: NavLink[] = [
-  { labelKey: 'footer.links.collections', route: '/colecciones' },
   { labelKey: 'footer.links.care', route: '/cuidados' },
   { labelKey: 'footer.links.workshops', route: '/talleres' },
   { labelKey: 'footer.links.stock', route: '/stock' },

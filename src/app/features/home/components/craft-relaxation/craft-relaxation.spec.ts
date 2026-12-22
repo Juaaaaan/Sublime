@@ -12,7 +12,7 @@ class StubPage {}
 /** La ruta a la que apunta el enlace de la seccion, mas la de arranque. */
 const testRoutes: Routes = [
   { path: '', component: StubPage },
-  { path: 'colecciones', component: StubPage },
+  { path: 'joyeria', component: StubPage },
 ];
 
 /** Punto de ruptura `lg` de Tailwind: por debajo, las clases `lg:` no se aplican. */
@@ -352,8 +352,8 @@ describe('CraftRelaxation', () => {
     it('should be a real anchor pointing at a route the app declares', () => {
       expect(el().querySelectorAll('a').length).toBe(1);
       expect(link().tagName).toBe('A');
-      // D-3: la pagina de proceso del frame no existe; `/colecciones` si.
-      expect(link().getAttribute('href')).toBe('/colecciones');
+      // D-3: la pagina de proceso del frame no existe; `/joyeria` si.
+      expect(link().getAttribute('href')).toBe('/joyeria');
     });
 
     it('should give the link a 44px target below xl', () => {
@@ -369,7 +369,7 @@ describe('CraftRelaxation', () => {
       link().click();
       await fixture.whenStable();
 
-      expect(router.url).toBe('/colecciones');
+      expect(router.url).toBe('/joyeria');
     });
 
     it('should not fall back to a non-anchor element carrying routerLink', () => {

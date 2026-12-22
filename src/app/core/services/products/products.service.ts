@@ -2,7 +2,6 @@ import { inject, Injectable } from '@angular/core';
 import { SupabaseService } from '../supabase/supabase.service';
 import {
   Category,
-  CollectionWithProducts,
   Product,
   ProductImage,
   StockItem,
@@ -15,8 +14,7 @@ import { MAGIC_NUMBERS } from '../../../shared/consts/numbers/numbers.const';
 export class ProductsService {
   private supabase = inject(SupabaseService).client;
 
-  private readonly PRODUCT_COLUMNS =
-    'id, name, slug, description, price, is_customizable, badge';
+  private readonly PRODUCT_COLUMNS = 'id, name, slug, description, price, is_customizable, badge';
 
   private readonly PRODUCT_RELATIONS = `
     collection:collections(name, slug),
@@ -98,34 +96,6 @@ export class ProductsService {
       throw new Error(error.message);
     }
     return (data as unknown as Product[]).map(this.normalizeProduct);
-  }
-
-  /**
-   * Colecciones activas con sus piezas activas, para `/colecciones`. Las colecciones salen por
-   * fecha de creacion y, a igualdad, por nombre; sus piezas, de la mas reciente a la mas antigua.
-   * Una coleccion sin piezas se descarta; un fallo de Supabase **lanza**.
-   */
-  async getCollectionsWithProducts(): Promise<CollectionWithProducts[]> {
-    const { data, error } = await this.supabase
-      .from('collections')
-      .select(`id, name, slug, description, products(${this.PRODUCT_QUERY})`)
-      .eq('is_active', true)
-      .eq('products.is_active', true)
-      .order('created_at', { ascending: true })
-      .order('name', { ascending: true })
-      .order('created_at', { referencedTable: 'products', ascending: false })
-      .order('name', { referencedTable: 'products', ascending: true });
-
-    if (error) {
-      throw new Error(error.message);
-    }
-    return (data as unknown as CollectionWithProducts[])
-      .filter((collection) => collection.products.length > MAGIC_NUMBERS.ZERO)
-      .map((collection) => ({
-        ...collection,
-        description: collection.description ?? '',
-        products: collection.products.map(this.normalizeProduct),
-      }));
   }
 
   /** Categorias en su orden de presentacion (`sort_order`), no en el de insercion. */

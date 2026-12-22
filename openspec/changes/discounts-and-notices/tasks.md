@@ -2,7 +2,7 @@
 
 ## 1. Instagram
 
-- [ ] 1.1 Cambiar handle y URL a `@sublime.craftart` en `footer.const.ts`; actualizar los tests y comentarios que nombran la cuenta antigua. Verificar: `npm test` y ningún `@sublimecraftart` ni `instagram.com/sublimecraftart` en `src/`.
+- [x] 1.1 Cambiar handle y URL a `@sublime.craftart` en `footer.const.ts`; actualizar los tests y comentarios que nombran la cuenta antigua. Verificar: `npm test` y ningún `@sublimecraftart` ni `instagram.com/sublimecraftart` en `src/`. Evidencia (2026-12-22): 1394/1394 tests; la búsqueda en `src/` no encuentra la cuenta antigua (las únicas coincidencias de `@sublimecraftart` son correos del dominio, que no se toca).
 
 ## 2. Reglas de promoción
 

@@ -321,14 +321,14 @@ describe('Workshop', () => {
     });
 
     /**
-     * La cuenta `@sublimecraftart` la inventó la IA del frame y nadie la ha confirmado: la
-     * seccion no lleva ningun enlace externo ni la menciona.
+     * El frame trae un enlace a Instagram con una cuenta que inventó su IA. La seccion no lleva
+     * ningun enlace externo: la cuenta de la tienda vive solo en el pie.
      */
-    it('should publish no external link and no unconfirmed account', () => {
+    it('should publish no external link and no account', () => {
       expect(el().querySelectorAll('a[href^="http"], a[href^="//"], a[target]').length).toBe(0);
       expect(el().textContent!.toLowerCase()).not.toContain('instagram');
       expect(el().textContent).not.toContain('@');
-      expect(el().innerHTML.toLowerCase()).not.toContain('sublimecraftart');
+      expect(el().innerHTML.toLowerCase()).not.toMatch(/sublime\.?craftart/);
     });
 
     it('should not promise a workshop service nobody has confirmed', () => {

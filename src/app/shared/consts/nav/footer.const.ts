@@ -45,6 +45,6 @@ export const LINK_FOOTER_CONTACT: NavLink = {
  * para no repetirlo en el marcado ni en los ficheros de idioma.
  */
 export const INSTAGRAM_SUBLIME = {
-  handle: '@sublimecraftart',
-  url: 'https://www.instagram.com/sublimecraftart/',
+  handle: '@sublime.craftart',
+  url: 'https://www.instagram.com/sublime.craftart/',
 } as const;

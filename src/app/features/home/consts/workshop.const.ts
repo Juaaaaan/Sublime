@@ -13,9 +13,8 @@
  *
  * Lo que **no** se implementa, y por que (decisiones D-3 y D-6):
  *
- * - **El enlace a Instagram** de la cabecera. La cuenta `@sublimecraftart` la escribio la IA
- *   del frame y nadie la ha confirmado; no se publica un enlace externo a una cuenta que
- *   puede no ser de la tienda.
+ * - **El enlace a Instagram** de la cabecera. La cuenta del frame la escribio su IA y no es la
+ *   de la tienda; la real (`INSTAGRAM_SUBLIME`) solo se enlaza desde el pie.
  * - **Los CTA del frame**, que van a `talleres` (el change 12, que no existe) y a Instagram.
  *   Los dos de aqui llevan a paginas que si existen: `/contacto` y `/stock`.
  * - **El texto**: «talleres en Madrid», participantes, mesas con tazas de te. Es una

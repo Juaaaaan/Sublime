@@ -2,6 +2,38 @@
 
 ## MODIFIED Requirements
 
+### Requirement: The page has one heading and one language
+
+`/personaliza` SHALL tener exactamente un encabezado de primer nivel, y todo su texto SHALL estar en el idioma activo del sitio. NO SHALL dejar ningún texto visible escrito en el marcado sin pasar por la traducción. Única excepción: el nombre original en inglés de cada pigmento, que acompaña al traducido como referencia, también en el mensaje.
+
+#### Scenario: A single top-level heading
+- **WHEN** se carga la página
+- **THEN** contiene un único encabezado de primer nivel, que nombra la página
+
+#### Scenario: The page follows the language
+- **WHEN** la visitante cambia de idioma
+- **THEN** cada texto visible, incluidos las etiquetas, las categorías, los errores, el texto alternativo de la foto y las frases del borrador de WhatsApp, pasa al nuevo idioma
+
+### Requirement: The page never claims a message was sent
+
+Tras el envío la página SHALL decir que **ha intentado** abrir WhatsApp, dar un enlace por si no se abrió, y decir que **la consulta llega cuando se pulsa enviar allí**. NO SHALL afirmar en ningún momento que el mensaje o el encargo se ha enviado, recibido, entregado o iniciado, porque la página no puede saberlo. El formulario NO SHALL vaciarse.
+
+#### Scenario: After submitting
+- **WHEN** se ha intentado abrir WhatsApp tras el envío
+- **THEN** la página muestra un aviso que dice que lo ha intentado, ofrece el enlace para abrirlo de nuevo y explica el siguiente paso, el aviso se anuncia a tecnologías de asistencia, y el formulario conserva lo escrito
+
+#### Scenario: No false confirmation
+- **WHEN** se inspecciona cualquier texto que la página muestra tras el envío, incluida la etiqueta del botón y el aviso previo
+- **THEN** ninguno afirma que el mensaje ya ha sido enviado, recibido, entregado o que el diseño ya ha comenzado
+
+#### Scenario: Changing the form after sending
+- **WHEN** tras el envío la persona cambia cualquier campo o elección
+- **THEN** el aviso de envío y el enlace para abrir WhatsApp de nuevo desaparecen, de modo que ese enlace nunca reabre un borrador distinto de lo que muestra el formulario
+
+#### Scenario: The panel is brought into view after sending
+- **WHEN** se ha intentado abrir WhatsApp y el aviso de envío queda fuera de la pantalla
+- **THEN** la página lo desplaza a la vista sin animación, respetando la preferencia de movimiento reducido, y el foco no se mueve del control que lo tenía
+
 ### Requirement: The visitor chooses a category
 
 La página SHALL ofrecer dos categorías, joyería y accesorios, como grupo de opciones excluyentes con etiqueta visible y una marcada de entrada, elegible con ratón, táctil y flechas. NO SHALL ofrecer tote bags, y SHALL enlazar a `/tote-bags` para quien las busque.

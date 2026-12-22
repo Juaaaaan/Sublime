@@ -18,4 +18,4 @@
 
 ## 5. Integración
 
-- [ ] 5.1 `test:coverage`, `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e`, hidratación y capturas a 320 y 1280 px.
+- [x] 5.1 `test:coverage`, `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e`, hidratación y capturas a 320 y 1280 px. Evidencia: 1485 unitarios (líneas 99,87 %), lint, lint:tokens, build, test:ssr, e2e 459/459, hidratación 9/9 y capturas a 320 y 1280 px sin desbordamiento.

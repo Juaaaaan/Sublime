@@ -36,6 +36,14 @@
     }
   </div>
 
+  <div role="status" data-testid="coupon-saved">
+    @if (savedCoupon(); as code) {
+      <p class="mb-md text-center text-body-md text-deep-moss">
+        {{ 'cartPage.empty.coupon' | transloco: { code } }}
+      </p>
+    }
+  </div>
+
   @switch (state()) {
     @case ('loading') {
       <p class="py-lg text-center text-body-md text-on-surface-variant">

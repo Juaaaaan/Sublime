@@ -170,7 +170,8 @@
       "text": "Browse the pieces in stock or the jewellery and add the ones you like.",
       "stock": "See the stock",
       "jewelry": "See the jewellery",
-      "cleared": "You have emptied your cart."
+      "cleared": "You have emptied your cart.",
+      "coupon": "Coupon {{code}} saved: it will be applied when you add a piece."
     },
     "lines": {
       "title": "Selected pieces ({{count}})",
@@ -679,6 +680,7 @@
     "popup": {
       "eyebrow": "27 January · Birthday special",
       "title": "Celebrate with me with {{percent}}% off",
+      "text": "Today only, 27 January. It applies to the pieces, not to shipping.",
       "apply": "Apply in the cart",
       "continue": "Keep browsing"
     },

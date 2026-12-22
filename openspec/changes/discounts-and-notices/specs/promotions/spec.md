@@ -19,7 +19,7 @@ Las promociones con fecha SHALL decidirse con la fecha de Europe/Madrid en el na
 - **THEN** no contiene ningún aviso con fecha
 
 ### Requirement: The birthday is announced
-El 27 de enero la web SHALL mostrar una barra bajo la cabecera y un pop-up con el código, un botón para copiarlo y un enlace a la cesta. El pop-up SHALL cerrarse con su botón, con Escape y pulsando fuera, SHALL devolver el foco y NO SHALL reaparecer en la misma visita. NO SHALL haber contadores ni urgencia.
+El 27 de enero la web SHALL mostrar una barra bajo la cabecera y un pop-up con el código, un botón para copiarlo y un enlace a la cesta. El pop-up SHALL decir, entre el título y el código, que vale solo ese día y que se aplica a las piezas, no al envío, y ese texto SHALL ser la descripción accesible del diálogo. El pop-up SHALL cerrarse con su botón, con Escape y pulsando fuera, SHALL devolver el foco y NO SHALL reaparecer en la misma visita. NO SHALL haber contadores ni urgencia.
 
 #### Scenario: Dismiss
 - **WHEN** la visitante cierra el pop-up y navega a otra página

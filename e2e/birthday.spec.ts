@@ -94,7 +94,11 @@ test('applying from the pop-up opens the cart with the coupon on', async ({ page
 
   await expect(page).toHaveURL(/\/carrito$/);
   await expect(popup(page)).toHaveCount(0);
-  // Con la cesta vacia no hay totales: se comprueba al volver, sin reaparecer.
+  // Con la cesta vacia no hay totales: la pagina dice que el cupon queda guardado.
+  await expect(page.getByTestId('coupon-saved')).toHaveText(
+    'Cupón CUMPLESUBLIME guardado: se aplicará cuando añadas una pieza.',
+  );
+  // Y al volver, el pop-up no reaparece.
   await page.goBack();
   await expect(bar(page)).toBeVisible();
   await expect(popup(page)).toHaveCount(0);

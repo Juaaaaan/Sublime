@@ -28,6 +28,10 @@ La página SHALL ofrecer un campo de cupón operable por teclado. El código SHA
 - **THEN** aparece la línea de descuento y el total baja
 - **AND** al quitarlo el total vuelve al anterior
 
+#### Scenario: Applied to an empty cart
+- **WHEN** hay un cupón aplicado y la cesta está vacía
+- **THEN** el estado vacío muestra y anuncia que el código queda guardado y se aplicará al añadir una pieza
+
 #### Scenario: Expired while applied
 - **WHEN** `CUMPLESUBLIME` está aplicado y deja de ser 27 de enero antes de pedir
 - **THEN** ni el total ni el mensaje llevan el descuento

@@ -6,6 +6,7 @@
   class="m-auto max-h-[calc(100dvh-2rem)] w-112 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-lg border border-outline-variant bg-surface-container-lowest p-0 text-on-surface shadow-ambient"
   aria-modal="true"
   aria-labelledby="birthday-popup-title"
+  aria-describedby="birthday-popup-text"
   (click)="onClick($event, dialog)"
   (keydown.escape)="onEscape($event, dialog)"
   (cancel)="onEscape($event, dialog)"
@@ -37,6 +38,9 @@
     <h2 id="birthday-popup-title" class="text-h3 text-on-surface">
       {{ 'birthday.popup.title' | transloco: { percent: coupon.percent } }}
     </h2>
+    <p id="birthday-popup-text" class="text-body-md text-on-surface-variant">
+      {{ 'birthday.popup.text' | transloco }}
+    </p>
     <app-promo-code [code]="coupon.code" />
     <a
       appButton

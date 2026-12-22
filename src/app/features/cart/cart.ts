@@ -86,6 +86,13 @@ export class Cart {
   );
   readonly discount = computed(() => this.promotions.discountFor(this.cart.total()));
   readonly couponCode = computed(() => this.promotions.coupon()?.code ?? '');
+  /** La region viva tiene que estar pintada, y vacia, antes de recibir su texto. */
+  private readonly rendered = signal(false);
+
+  /** El cupon puesto con la cesta vacia: sin totales, nada mas lo dice. */
+  readonly savedCoupon = computed(() =>
+    this.rendered() && this.state() === 'empty' ? this.couponCode() : '',
+  );
   readonly total = computed(() => cartTotal(this.cart.total(), this.discount(), this.cost()));
 
   /** Ultimo cambio hecho a mano, para la region viva. */
@@ -130,6 +137,7 @@ export class Cart {
     afterNextRender(() => {
       // El servicio pudo leer el reloj hace horas, en otra pagina.
       this.promotions.refresh();
+      this.rendered.set(true);
       void this.revalidate();
     });
   }

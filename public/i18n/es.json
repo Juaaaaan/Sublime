@@ -170,7 +170,8 @@
       "text": "Mira las piezas disponibles o las de joyería y añade las que te gusten.",
       "stock": "Ver el stock",
       "jewelry": "Ver joyería",
-      "cleared": "Has vaciado la cesta."
+      "cleared": "Has vaciado la cesta.",
+      "coupon": "Cupón {{code}} guardado: se aplicará cuando añadas una pieza."
     },
     "lines": {
       "title": "Piezas seleccionadas ({{count}})",
@@ -679,6 +680,7 @@
     "popup": {
       "eyebrow": "27 de enero · Especial cumpleaños",
       "title": "Celebra conmigo con un {{percent}} % de descuento",
+      "text": "Solo hoy, 27 de enero. Se aplica a las piezas, no al envío.",
       "apply": "Aplicar en la cesta",
       "continue": "Continuar navegando"
     },

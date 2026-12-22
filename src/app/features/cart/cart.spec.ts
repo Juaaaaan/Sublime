@@ -8,6 +8,7 @@ import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { routes } from '../../app.routes';
 import { CartService } from '../../core/services/cart/cart.service';
 import { ProductsService } from '../../core/services/products/products.service';
+import { PromotionsService } from '../../core/services/promotions/promotions.service';
 import { CART_STORAGE_KEY } from '../../shared/consts/cart/cart.const';
 import { CLOCK } from '../../shared/consts/promotions/promotions.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
@@ -563,6 +564,31 @@ describe('Cart page', () => {
         expect(el().querySelector('[data-testid="discount"]')).toBeNull();
       });
     }
+
+    it('should say a coupon applied to an empty cart is saved, in both languages', async () => {
+      await mount({ now: BIRTHDAY });
+      const status = q('[data-testid="coupon-saved"]');
+      expect(status.getAttribute('role')).toBe('status');
+      expect(clean(status.textContent)).toBe('');
+
+      TestBed.inject(PromotionsService).apply('CUMPLESUBLIME');
+      await settle();
+
+      expect(q('[data-testid="coupon-saved"]')).toBe(status);
+      expect(clean(status.textContent)).toBe(
+        'Cupón CUMPLESUBLIME guardado: se aplicará cuando añadas una pieza.',
+      );
+
+      await english();
+      expect(clean(status.textContent)).toBe(
+        'Coupon CUMPLESUBLIME saved: it will be applied when you add a piece.',
+      );
+
+      TestBed.inject(CartService).addItem(RING);
+      await settle();
+      expect(clean(status.textContent)).toBe('');
+      expect(amount('discount')).toBe('-€1.40');
+    });
 
     it('should announce the Friday gift and write it in the message with the coupon', async () => {
       await mount({ lines: [line(RING)], now: FRIDAY });

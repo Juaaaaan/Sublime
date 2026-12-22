@@ -75,6 +75,10 @@ describe('LayoutComponent birthday notices', () => {
     expect(dialog()!.matches(':modal')).toBeTrue();
     expect(getComputedStyle(document.documentElement).overflow).toBe('hidden');
     expect(dialog()!.textContent).toContain('Celebra conmigo con un 7 % de descuento');
+    const described = dialog()!.querySelector(`#${dialog()!.getAttribute('aria-describedby')}`)!;
+    expect(described.textContent!.trim()).toBe(
+      'Solo hoy, 27 de enero. Se aplica a las piezas, no al envío.',
+    );
   });
 
   it('should be written in English', async () => {
@@ -194,6 +198,7 @@ describe('LayoutComponent birthday notices', () => {
     for (const phrase of [
       '27 January · Birthday special',
       'Celebrate with me with 7% off',
+      'Today only, 27 January. It applies to the pieces, not to shipping.',
       'Copy CUMPLESUBLIME',
       'Apply in the cart',
       'Keep browsing',

@@ -15,9 +15,9 @@
 
 ## 4. Página
 
-- [ ] 4.1 Formulario nuevo (categoría, pieza, fornitura, color plegable, nombre, teléfono, idea), errores y foco, mensaje de WhatsApp. Reescribir `customize.spec.ts` y el spec del mensaje. Verificar: escenarios del delta y longitud máxima de URL.
-- [ ] 4.2 Columna lateral con foto, resumen en vivo y garantías (envío y entrega en mano desde las constantes), sin controles. Verificar: tests de resumen y de columna sin foco.
-- [ ] 4.3 e2e y SSR: actualizar `customize*.spec.ts`, `mobile.spec.ts` y marcadores; teclado, 320px, contraste. Verificar: `test:e2e`, `test:e2e:hydration` y `test:ssr`.
+- [x] 4.1 Formulario nuevo (categoría, pieza, fornitura, color plegable, nombre, teléfono, idea), errores y foco, mensaje de WhatsApp. Reescribir `customize.spec.ts` y el spec del mensaje. Verificar: escenarios del delta y longitud máxima de URL.
+- [x] 4.2 Columna lateral con foto, resumen en vivo y garantías (envío y entrega en mano desde las constantes), sin controles. Verificar: tests de resumen y de columna sin foco.
+- [x] 4.3 e2e y SSR: actualizar `customize*.spec.ts`, `mobile.spec.ts` y marcadores; teclado, 320px, contraste. Verificar: `test:e2e`, `test:e2e:hydration` y `test:ssr`.
 
 ## 5. Privacidad y SEO
 

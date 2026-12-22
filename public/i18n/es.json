@@ -481,32 +481,47 @@
   },
   "customize": {
     "title": "Personaliza tu pieza",
-    "subtitle": "Elige una categoría y cuéntanos tu idea. Lo hablamos con calma por WhatsApp.",
+    "subtitle": "Elige la pieza, el acabado y el color. Lo hablamos con calma por WhatsApp.",
     "image_alt": "Colgante redondo de resina con una margarita seca y un borde dorado, sobre lino a la luz del sol",
-    "craft": {
-      "title": "Proceso artesanal",
-      "body": "Cada pieza se hace a mano, con tiempo y a partir de tu idea. Por eso cada una sale distinta.",
-      "tags": {
-        "handmade": "Hecho a mano",
-        "unique": "Pieza única"
-      }
-    },
     "steps": {
       "category": "01. Elige una categoría",
-      "description": "02. Cuéntanos lo que necesitas"
+      "piece": "02. Elige la pieza",
+      "finish": "03. Elige la fornitura",
+      "colour": "04. Elige el color",
+      "details": "05. Tus datos y tu idea"
     },
     "categories": {
       "jewellery": "Joyería",
-      "accessories": "Accesorios",
-      "totes": "Tote bags"
+      "accessories": "Accesorios"
     },
-    "description": {
-      "placeholder": "Colores, flores, tamaño, para quién es…",
-      "hint": "Cuanto más nos cuentes, mejor podremos orientarte."
+    "fields": {
+      "name": "Nombre",
+      "phone": "Teléfono (opcional)",
+      "phoneHint": "Para poder llamarte o escribirte por WhatsApp si hace falta.",
+      "idea": "Tu idea (opcional)",
+      "ideaPlaceholder": "Flores, tamaño, para quién es…",
+      "ideaHint": "Cuanto más nos cuentes, mejor podremos orientarte."
     },
     "errors": {
-      "descriptionRequired": "Cuéntanos qué pieza tienes en mente.",
+      "nameRequired": "Escribe tu nombre.",
+      "phoneInvalid": "Escribe un teléfono de 9 a 15 cifras; puede llevar espacios y un + al principio.",
       "tooLong": "Es demasiado largo: el máximo son {{max}} caracteres."
+    },
+    "colourNotice": "Las muestras son orientativas: el tono final puede variar por la mezcla con la resina y por tu pantalla.",
+    "moreColours": "Ver {{count}} colores más",
+    "fewerColours": "Ver menos colores",
+    "summary": {
+      "title": "Resumen de tu encargo",
+      "category": "Categoría",
+      "piece": "Pieza",
+      "finish": "Fornitura",
+      "colour": "Color"
+    },
+    "guarantees": {
+      "title": "Cómo trabajamos",
+      "unique": "Cada pieza se hace a mano, una a una.",
+      "shipping": "Envío peninsular {{fee}}, gratis en pedidos desde {{threshold}}.",
+      "hand": "Entrega en mano gratuita en {{towns}}."
     },
     "legalNotice": "Tu encargo no queda formalizado hasta que hablemos personalmente y se confirme todo.",
     "form": {
@@ -518,10 +533,16 @@
       "again": "Abrir WhatsApp de nuevo"
     },
     "newTab": "(se abre en una pestaña nueva)",
+    "totesLink": "¿Buscas una tote bag? Mira nuestras tote bags",
     "draft": {
       "greeting": "Hola, os escribo desde la web de Sublime para personalizar una pieza.",
       "category": "Categoría",
-      "description": "Descripción"
+      "piece": "Pieza",
+      "finish": "Fornitura",
+      "colour": "Color",
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "idea": "Idea"
     },
     "pieces": {
       "earrings": "Pendientes",

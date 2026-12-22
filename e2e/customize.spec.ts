@@ -1,16 +1,15 @@
 import { expect, Page, test } from '@playwright/test';
 
 /**
- * Pruebas de navegador de `/personaliza`: lo que Karma no puede ver. La principal es el envio
- * con el teclado de verdad: en un `<textarea>` Intro escribe un salto de linea y NO envia, asi
- * que el formulario solo se envia con el foco en el boton (Tab hasta el y Intro). Un
- * `KeyboardEvent` sintetico no es de confianza y no dispara el envio implicito del navegador.
+ * Pruebas de navegador de `/personaliza`: lo que Karma no puede ver. La principal es el
+ * recorrido con el teclado de verdad: cada grupo de opciones es una sola parada, se elige con
+ * las flechas y el formulario se envia con Intro sobre el boton.
  *
  * Playwright navega con `Accept-Language: en-US`, asi que la pagina sale en ingles: por eso se
  * localiza por `id` y por rol, no por el rotulo.
  */
 
-const DESCRIPTION = 'Un colgante & dos pendientes #1\nGracias, ¿cuánto tarda?';
+const IDEA = 'Un colgante & dos pendientes #1\nGracias, ¿cuánto tarda?';
 
 /** `wa.me` no se visita de verdad: se responde con una pagina vacia y se anota la URL. */
 async function stubWhatsApp(page: Page): Promise<string[]> {
@@ -26,28 +25,19 @@ async function openCustomize(page: Page): Promise<void> {
   await page.goto('/personaliza', { waitUntil: 'networkidle' });
 }
 
-/** Un clic en el titulo (no enfocable) fija el punto de partida: el siguiente Tab cae en el grupo. */
-async function startAtTheTop(page: Page): Promise<void> {
-  await page.locator('h1').click();
-}
+const radio = (page: Page, value: string) => page.locator(`input[type="radio"][value="${value}"]`);
 
-/** Elige «Tote bags» con las flechas, desde el radio marcado de entrada. */
-async function chooseTotesWithArrows(page: Page): Promise<void> {
-  await page.keyboard.press('Tab');
-  await expect(page.locator('input[type="radio"][value="jewellery"]')).toBeFocused();
-  // Cada flecha se espera: el valor vuelve al grupo por una senal y se pinta en el siguiente
-  // ciclo de deteccion, asi que dos pulsaciones sin pausa parten las dos del mismo radio.
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('input[type="radio"][value="accessories"]')).toBeChecked();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('input[type="radio"][value="totes"]')).toBeChecked();
-  await expect(page.locator('input[type="radio"][value="totes"]')).toBeFocused();
+/** Pulsa la flecha y espera a que la seleccion y el foco lleguen al radio esperado. */
+async function arrowTo(page: Page, key: string, value: string): Promise<void> {
+  await page.keyboard.press(key);
+  await expect(radio(page, value)).toBeChecked();
+  await expect(radio(page, value)).toBeFocused();
 }
 
 test('the privacy link under the data line is a 44px target and opens the privacy policy', async ({
   page,
 }) => {
-  await page.goto('/personaliza', { waitUntil: 'networkidle' });
+  await openCustomize(page);
 
   const link = page.locator('[aria-live="polite"] a[href="/politica-de-privacidad"]');
   await expect(link).toBeVisible();
@@ -55,23 +45,39 @@ test('the privacy link under the data line is a 44px target and opens the privac
 
   await link.click();
   await expect(page).toHaveURL(/\/politica-de-privacidad$/);
-  await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveText(/privacy policy/i);
 });
 
-test('Tab to the button and Enter opens WhatsApp with the category and the description', async ({
+test('keyboard only: one stop per group, in order, and Enter on the button opens WhatsApp', async ({
   page,
   context,
 }) => {
   const requested = await stubWhatsApp(page);
   await openCustomize(page);
-  await startAtTheTop(page);
+  await page.locator('h1').click();
 
-  await chooseTotesWithArrows(page);
   await page.keyboard.press('Tab');
-  await expect(page.locator('#customize-description')).toBeFocused();
-  await page.locator('#customize-description').fill(DESCRIPTION);
-
+  await expect(radio(page, 'jewellery')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(radio(page, 'earrings')).toBeFocused();
+  await arrowTo(page, 'ArrowRight', 'pendants');
+  await page.keyboard.press('Tab');
+  await expect(radio(page, 'gold')).toBeFocused();
+  await arrowTo(page, 'ArrowRight', 'silver');
+  await page.keyboard.press('Tab');
+  await expect(radio(page, 'transparent')).toBeFocused();
+  await arrowTo(page, 'ArrowRight', 'paleGreen');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('app-customize button[aria-expanded]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#customize-name')).toBeFocused();
+  await page.keyboard.type('Ana');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#customize-phone')).toBeFocused();
+  await page.keyboard.type('612 345 678');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#customize-idea')).toBeFocused();
+  await page.locator('#customize-idea').fill(IDEA);
   await page.keyboard.press('Tab');
   await expect(page.locator('button[type="submit"]')).toBeFocused();
 
@@ -83,36 +89,61 @@ test('Tab to the button and Enter opens WhatsApp with the category and the descr
   const url = new URL(popup.url());
   const text = url.searchParams.get('text') ?? '';
   expect(url.pathname, 'el numero no sale de la configuracion').toMatch(/^\/\d{9,15}$/);
-  // La categoria sale como etiqueta traducida, no como clave.
-  expect(text).toContain('Category: Tote bags');
-  expect(text).not.toContain('totes');
-  // El `&`, la `#`, el acento y el salto de linea sobreviven al viaje por la URL.
-  expect(text).toContain(DESCRIPTION);
-  expect(requested, 'la ventana abierta no pidio la URL de WhatsApp').toHaveLength(1);
-  // No se vacia el formulario y aparece el enlace de reserva.
-  await expect(page.locator('#customize-description')).toHaveValue(DESCRIPTION);
-  await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toHaveAttribute(
-    'href',
-    popup.url(),
+  expect(text).toContain(
+    'Category: Jewellery\nPiece: Pendants\nFindings: Silver-tone\nColour: Pale green',
   );
+  expect(text).toContain('Name: Ana\nPhone: 612345678');
+  expect(text).toContain(IDEA);
+  expect(requested, 'la ventana abierta no pidio la URL de WhatsApp').toHaveLength(1);
+
+  // No se vacia el formulario, y tras el boton van la politica, el enlace de reserva y las totes.
+  await page.bringToFront();
+  await expect(page.locator('#customize-idea')).toHaveValue(IDEA);
+  const fallback = page.locator('[aria-live="polite"] a[href^="https://wa.me"]');
+  await expect(fallback).toHaveAttribute('href', popup.url());
+  await page.keyboard.press('Tab');
+  await expect(
+    page.locator('[aria-live="polite"] a[href="/politica-de-privacidad"]'),
+  ).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(fallback).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('app-customize form a[href="/tote-bags"]')).toBeFocused();
 });
 
-test('an empty description opens nothing and leaves the focus on the description', async ({
+test('a folded colour stays checked, in the summary and reachable after folding', async ({
   page,
-  context,
 }) => {
+  await openCustomize(page);
+  const toggle = page.locator('app-customize button[aria-expanded]');
+  const colours = page.locator('[role="radiogroup"]').nth(3).locator('input');
+  await expect(colours).toHaveCount(13);
+
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(colours).toHaveCount(31);
+  await radio(page, 'coffee').check({ force: true });
+  await toggle.press('Enter');
+
+  await expect(colours).toHaveCount(14);
+  await expect(radio(page, 'coffee')).toBeChecked();
+  await expect(page.locator('[data-section="summary"]')).toContainText('Coffee');
+
+  // Es la unica parada del grupo, y las flechas siguen funcionando desde el.
+  await toggle.press('Shift+Tab');
+  await expect(radio(page, 'coffee')).toBeFocused();
+  await arrowTo(page, 'ArrowRight', 'transparent');
+  await expect(colours).toHaveCount(13);
+});
+
+test('a missing name opens nothing and takes the focus to the name', async ({ page, context }) => {
   const requested = await stubWhatsApp(page);
   await openCustomize(page);
-  await startAtTheTop(page);
 
-  await chooseTotesWithArrows(page);
-  await page.keyboard.press('Tab'); // descripcion, vacia
-  await page.keyboard.press('Tab'); // boton
-  await expect(page.locator('button[type="submit"]')).toBeFocused();
-  await page.keyboard.press('Enter');
+  await page.locator('button[type="submit"]').press('Enter');
 
-  await expect(page.locator('#customize-description')).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.locator('#customize-description')).toBeFocused();
+  await expect(page.locator('#customize-name')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#customize-name')).toBeFocused();
   // Se deja pasar un margen para que una ventana, si se fuera a abrir, llegara a abrirse.
   await page.waitForTimeout(500);
   expect(context.pages(), 'se abrio una ventana con el formulario invalido').toHaveLength(1);
@@ -126,16 +157,38 @@ test('Enter inside the text area writes a line break and opens nothing', async (
   const requested = await stubWhatsApp(page);
   await openCustomize(page);
 
-  await page.locator('#customize-description').click();
+  await page.locator('#customize-idea').click();
   await page.keyboard.type('primera');
   await page.keyboard.press('Enter');
   await page.keyboard.type('segunda');
 
-  await expect(page.locator('#customize-description')).toHaveValue('primera\nsegunda');
+  await expect(page.locator('#customize-idea')).toHaveValue('primera\nsegunda');
   await page.waitForTimeout(500);
   expect(context.pages(), 'Intro en el area de texto abrio una ventana').toHaveLength(1);
   expect(requested).toHaveLength(0);
-  await expect(page.locator('[aria-live="polite"] a[href^="https://wa.me"]')).toHaveCount(0);
+});
+
+test('sending requests nothing but WhatsApp and writes nothing to the browser', async ({
+  page,
+  context,
+}) => {
+  await stubWhatsApp(page);
+  await openCustomize(page);
+  await page.locator('#customize-name').fill('Ana');
+  const stored = () =>
+    page.evaluate(() =>
+      JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.cookie]),
+    );
+  const before = await stored();
+  const requests: string[] = [];
+  context.on('request', (request) => requests.push(new URL(request.url()).hostname));
+
+  const popupOpened = context.waitForEvent('page');
+  await page.locator('button[type="submit"]').click();
+  await (await popupOpened).waitForURL(/^https:\/\/wa\.me\//);
+
+  expect(requests).toEqual(['wa.me']);
+  expect(await stored()).toBe(before);
 });
 
 test('on a phone the panel scrolls into view after sending and the focus stays on the button', async ({
@@ -145,7 +198,7 @@ test('on a phone the panel scrolls into view after sending and the focus stays o
   await page.setViewportSize({ width: 390, height: 844 });
   await openCustomize(page);
 
-  await page.locator('#customize-description').fill(DESCRIPTION);
+  await page.locator('#customize-name').fill('Ana');
   await page.locator('button[type="submit"]').focus();
   // El boton queda pegado al borde inferior: lo que se inserte debajo nace fuera de pantalla.
   await page.locator('button[type="submit"]').evaluate((b) => b.scrollIntoView({ block: 'end' }));
@@ -155,4 +208,33 @@ test('on a phone the panel scrolls into view after sending and the focus stays o
   await expect(panel).toBeVisible();
   await expect(panel).toBeInViewport();
   await expect(page.locator('button[type="submit"]')).toBeFocused();
+});
+
+test('at 320px nothing overflows, not even with every colour shown', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await openCustomize(page);
+  await page.locator('app-customize button[aria-expanded]').click();
+  await expect(page.locator('input[value="carbonBlack"]')).toHaveCount(1);
+
+  const found = await page.evaluate(() => ({
+    page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    // Textos que se salen de la caja de su opcion.
+    options: Array.from(document.querySelectorAll('app-customize input[type="radio"] + span'))
+      .filter((box) => {
+        const outer = box.getBoundingClientRect();
+        return Array.from(box.querySelectorAll('span')).some((child) => {
+          const inner = child.getBoundingClientRect();
+          return inner.left < outer.left - 0.5 || inner.right > outer.right + 0.5;
+        });
+      })
+      .map((box) => box.textContent?.trim()),
+    small: Array.from(document.querySelectorAll('app-customize input[type="radio"] + span')).filter(
+      (box) => {
+        const { width, height } = box.getBoundingClientRect();
+        return width < 44 || height < 44;
+      },
+    ).length,
+  }));
+
+  expect(found).toEqual({ page: 0, options: [], small: 0 });
 });

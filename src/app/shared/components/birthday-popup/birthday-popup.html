@@ -1,0 +1,61 @@
+<dialog
+  #dialog
+  appModalDialog
+  tabindex="-1"
+  data-birthday-popup
+  class="m-auto max-h-[calc(100dvh-2rem)] w-112 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-lg border border-outline-variant bg-surface-container-lowest p-0 text-on-surface shadow-ambient"
+  aria-modal="true"
+  aria-labelledby="birthday-popup-title"
+  (click)="onClick($event, dialog)"
+  (keydown.escape)="onEscape($event, dialog)"
+  (cancel)="onEscape($event, dialog)"
+>
+  <div class="flex flex-col items-center gap-sm px-sm pb-md text-center md:px-lg md:pb-lg">
+    <button
+      type="button"
+      class="-mr-xs mt-xs flex min-h-11 min-w-11 cursor-pointer items-center justify-center self-end text-on-surface-variant transition-colors duration-300 hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:-mr-md"
+      data-testid="close"
+      [attr.aria-label]="'common.close' | transloco"
+      (click)="close(dialog)"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <p class="text-label-sm font-semibold uppercase tracking-eyebrow text-secondary">
+      {{ 'birthday.popup.eyebrow' | transloco }}
+    </p>
+    <h2 id="birthday-popup-title" class="text-h3 text-on-surface">
+      {{ 'birthday.popup.title' | transloco: { percent: coupon.percent } }}
+    </h2>
+    <app-promo-code [code]="coupon.code" />
+    <a
+      appButton
+      [fullWidth]="true"
+      class="min-h-11 text-center"
+      data-testid="apply"
+      routerLink="/carrito"
+      (click)="applyInCart(dialog)"
+    >
+      {{ 'birthday.popup.apply' | transloco }}
+    </a>
+    <app-button
+      variant="ghost"
+      size="sm"
+      class="[&>button]:min-h-11"
+      data-testid="continue"
+      (clicked)="close(dialog)"
+    >
+      {{ 'birthday.popup.continue' | transloco }}
+    </app-button>
+  </div>
+</dialog>

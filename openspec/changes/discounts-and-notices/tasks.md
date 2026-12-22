@@ -17,14 +17,14 @@
 
 ## 4. Avisos
 
-- [ ] 4.1 Barra de cumpleaños diferida al principio de `<main>`, con copiar y enlace a la cesta, es y en. Verificar: tests de fecha y de copia fallida.
-- [ ] 4.2 Pop-up diferido con cierre por botón, Escape y fondo, devolución de foco y sin reaparecer; no abre en `/carrito` ni con panel o menú abiertos. Verificar: tests unitarios.
-- [ ] 4.3 e2e con reloj simulado: 27 de enero (barra, pop-up, cupón, 320 px, sin errores de consola) y día normal (nada). Verificar: `npm run test:e2e` y `test:e2e:hydration`.
+- [x] 4.1 Barra de cumpleaños diferida al principio de `<main>`, con copiar y enlace a la cesta, es y en. Verificar: tests de fecha y de copia fallida. — Evidencia: layout-birthday, promo-code specs y e2e/birthday.spec.ts.
+- [x] 4.2 Pop-up diferido con cierre por botón, Escape y fondo, devolución de foco y sin reaparecer; no abre en `/carrito` ni con panel o menú abiertos. Verificar: tests unitarios. — Evidencia: specs de layout-birthday y e2e (Escape, sin reaparecer).
+- [x] 4.3 e2e con reloj simulado: 27 de enero (barra, pop-up, cupón, 320 px, sin errores de consola) y día normal (nada). Verificar: `npm run test:e2e` y `test:e2e:hydration`. — Evidencia: e2e/birthday.spec.ts 4/4, test:e2e y test:e2e:hydration en verde, capturas a 1280 y 320.
 
 ## 5. Términos
 
-- [ ] 5.1 Apartado de promociones es/en, `LEGAL_LAST_UPDATED` y marcadores de SSR. Verificar: `terms.spec.ts`, `npm run build` y `npm run test:ssr`.
+- [x] 5.1 Apartado de promociones es/en, `LEGAL_LAST_UPDATED` y marcadores de SSR. Verificar: `terms.spec.ts`, `npm run build` y `npm run test:ssr`. — Evidencia: terms.spec.ts, build y test:ssr en verde.
 
 ## 6. Integración
 
-- [ ] 6.1 Verificar `npm run test:coverage` (80 % por fichero), `npm run lint`, `npm run lint:tokens`, `npm run build` sin avisos de presupuesto y `npm run test:ssr`.
+- [x] 6.1 Verificar `npm run test:coverage` (80 % por fichero), `npm run lint`, `npm run lint:tokens`, `npm run build` sin avisos de presupuesto y `npm run test:ssr`. — Evidencia: 1453 tests, 99,86 % de líneas, lint, lint:tokens, build (456,89 kB, sin avisos) y test:ssr en verde.

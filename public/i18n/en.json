@@ -670,6 +670,24 @@
       }
     }
   },
+  "birthday": {
+    "bar": {
+      "label": "Birthday notice",
+      "message": "27 January · Celebrate my birthday with {{percent}}% off",
+      "cartLink": "Go to the cart"
+    },
+    "popup": {
+      "eyebrow": "27 January · Birthday special",
+      "title": "Celebrate with me with {{percent}}% off",
+      "apply": "Apply in the cart",
+      "continue": "Keep browsing"
+    },
+    "code": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "announce": "Code {{code}} copied."
+    }
+  },
   "common": {
     "close": "Close"
   },
@@ -983,6 +1001,13 @@
       "title": "Payment",
       "p1": "Once everything is agreed, you pay for the order by Bizum, Revolut or bank transfer.",
       "p2": "We start preparing the order when the payment is confirmed."
+    },
+    "promotions": {
+      "title": "Promotions",
+      "welcome": "{{code}}: {{percent}}% off your first purchase. We check that it is your first one when the order is confirmed.",
+      "birthday": "{{code}}: {{percent}}% off, valid only on 27 January, mainland Spain time.",
+      "rules": "Coupons cannot be combined: one per order. The discount applies to the products, not to shipping.",
+      "friday": "Orders placed on a Friday include a free bookmark."
     },
     "delivery": {
       "title": "Shipping and hand delivery",

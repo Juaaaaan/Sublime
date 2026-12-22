@@ -2,6 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import {
+  BIRTHDAY_COUPON,
+  WELCOME_COUPON,
+} from '../../shared/consts/promotions/promotions.const';
 import { LegalPage } from '../../shared/components/legal-page/legal-page';
 import { SellerDetails } from '../../shared/components/seller-details/seller-details';
 import { LEGAL_LAST_UPDATED } from '../legal/consts/legal.const';
@@ -21,6 +25,8 @@ import { LEGAL_LAST_UPDATED } from '../legal/consts/legal.const';
 })
 export class Terms {
   protected readonly lastUpdated = LEGAL_LAST_UPDATED;
+  protected readonly welcome = WELCOME_COUPON;
+  protected readonly birthday = BIRTHDAY_COUPON;
 
   protected readonly linkClass =
     'inline-flex min-h-11 items-center text-deep-moss underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';

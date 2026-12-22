@@ -27,7 +27,7 @@ export const LEGAL_DATA = new InjectionToken<LegalData>('LEGAL_DATA', {
 });
 
 /** Fecha ISO de la ultima revision del texto de las tres paginas legales. */
-export const LEGAL_LAST_UPDATED = '2026-12-07';
+export const LEGAL_LAST_UPDATED = '2026-12-22';
 
 /**
  * Clases del enlace a la politica de privacidad que va tras la frase de datos de los formularios:

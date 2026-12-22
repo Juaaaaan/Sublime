@@ -11,9 +11,13 @@ import { LayoutComponent } from './layout';
 import { NavbarComponent } from '../navbar/navbar';
 import { CartDrawerComponent } from '../../cart-drawer/cart-drawer';
 import { TranslocoTestingModule, TranslocoTestingOptions } from '@jsverse/transloco';
+import { CLOCK } from '../../../consts/promotions/promotions.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../../consts/translations/transloco.const';
 
 const translocoOptions: TranslocoTestingOptions = TRANSLOCO_CONST_CONFIG;
+
+/** Un dia sin promociones, para que el reloj real no abra el pop-up del cumpleanos. */
+const ordinaryDay = { provide: CLOCK, useValue: () => new Date('2027-03-10T11:00:00Z') };
 
 describe('LayoutComponent', () => {
   let component: LayoutComponent;
@@ -22,7 +26,7 @@ describe('LayoutComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LayoutComponent, TranslocoTestingModule.forRoot(translocoOptions)],
-      providers: [provideZonelessChangeDetection(), provideRouter([])],
+      providers: [provideZonelessChangeDetection(), provideRouter([]), ordinaryDay],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LayoutComponent);
@@ -128,13 +132,14 @@ describe('LayoutComponent', () => {
       TestBed.resetTestingModule();
       TestBed.configureTestingModule({
         imports: [LayoutComponent, TranslocoTestingModule.forRoot(translocoOptions)],
-        providers: [provideZonelessChangeDetection(), provideRouter([])],
+        providers: [provideZonelessChangeDetection(), provideRouter([]), ordinaryDay],
         deferBlockBehavior: DeferBlockBehavior.Manual,
       });
       const other = TestBed.createComponent(LayoutComponent);
       await other.whenStable();
       other.componentInstance.openCart();
-      const [block] = await other.getDeferBlocks();
+      // En plantilla: la barra del cumpleanos, el panel de la cesta y el pop-up.
+      const [, block] = await other.getDeferBlocks();
       await block.render(state);
       await other.whenStable();
       return { other, el: other.nativeElement as HTMLElement };

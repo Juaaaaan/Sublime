@@ -1,0 +1,9 @@
+// El fondo de la pagina no se desplaza mientras el dialogo esta abierto. Es una regla y no una
+// escritura en `style` para no soltar el bloqueo del menu ni el del panel de la cesta.
+::ng-deep :root:has(dialog[data-birthday-popup][open]) {
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background-color: color-mix(in srgb, var(--color-on-surface) 30%, transparent);
+}

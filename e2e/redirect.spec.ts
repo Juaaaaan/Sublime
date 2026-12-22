@@ -21,6 +21,31 @@ test('the old collections address ends on jewellery, with its content', async ({
   await expect(page.locator('app-jewelry h1')).toBeVisible();
 });
 
+for (const [url, ending] of [
+  [`${OLD}/`, /\/joyeria$/],
+  [`${OLD}?utm_source=ig`, /\/joyeria\?utm_source=ig$/],
+  [`${OLD}/?utm_source=ig`, /\/joyeria\?utm_source=ig$/],
+] as const) {
+  test(`${url} also ends on jewellery and keeps its query`, async ({ page }) => {
+    await page.goto(url, { waitUntil: 'networkidle' });
+
+    await expect(page).toHaveURL(ending);
+    await expect(page.locator('app-jewelry h1')).toBeVisible();
+  });
+}
+
+test('the router also redirects the old address without reloading', async ({ page }) => {
+  await page.goto('/cuidados', { waitUntil: 'networkidle' });
+
+  await page.evaluate((old) => {
+    history.pushState(null, '', old);
+    dispatchEvent(new PopStateEvent('popstate'));
+  }, OLD);
+
+  await expect(page).toHaveURL(/\/joyeria$/);
+  await expect(page.locator('app-jewelry h1')).toBeVisible();
+});
+
 test('no page links to the old collections address', async ({ page }) => {
   for (const { path } of ROUTES) {
     await page.goto(path, { waitUntil: 'networkidle' });

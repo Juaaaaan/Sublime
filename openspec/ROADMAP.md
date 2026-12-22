@@ -94,8 +94,8 @@ Comparadas con el diseño anterior: cambia Personaliza y son nuevos los descuent
 | D16 | **Cupón de cumpleaños.** Decidido 2026-12-22: `CUMPLESUBLIME` (7 %) vale solo el día 27 de enero. **Confirmado 2026-12-22:** pop-up y barra solo ese día, con hora de España, y se repite cada año; no se suma a `BIENVENIDA` (un cupón por pedido). La fecha se evalúa en el navegador, no en el prerender |
 | D17 | **`BIENVENIDA` (10 %, primera compra).** Sin cuentas de usuario la web no puede comprobar la primera compra: propuesta, el código va en el mensaje de WhatsApp y Ester lo valida |
 | D18 | **Viernes de Taller.** Decidido 2026-12-22: hay taller todos los viernes. Confirmado 2026-12-22: cada pedido del viernes lleva un marcapáginas prensado. No publicar «18 unidades restantes» ni urgencia que no sea real |
-| D19 | **Fotos del taller.** Se reconoce a las asistentes: confirmar su permiso antes de publicar |
-| D20 | **Mockups de tote bags** (`tote_harrypotter`, `tote_tardeperoyendo`): ya en `public/images/` (3375×3375, 14-16 MB sin comprimir: **reducir antes de commitear**). «Harry Potter» es marca de un tercero: decidir si se publica. La carpeta STOCK del Drive no tiene archivos visibles |
+| D19 | **Fotos del taller. Resuelta el 2026-12-22:** el usuario confirma que las asistentes han dado permiso para salir en la web |
+| D20 | **Mockups de tote bags:** entregados en `public/images/tote/` a 1280×1280 (se publican reducidos). La bolsa dice «HO-HO-HOGWARTS», marca de un tercero: decidir si se publica. La carpeta STOCK del Drive no tiene archivos visibles |
 
 ## Hallazgos abiertos fuera de alcance
 

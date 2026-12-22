@@ -1,0 +1,21 @@
+# Tasks
+
+## 1. Imágenes
+
+- [ ] 1.1 Generar los WebP de las 5 fotos y los 2 mockups con nombres `rc-*`; quitar los JPEG sin usar. Verificar: tamaño menor de 200 kB, sin metadatos, revisados a la vista.
+
+## 2. Portada
+
+- [ ] 2.1 Galería con las cuatro fotos y alternativos es/en. Actualizar specs y e2e. Verificar: escenarios del delta y sin desplazamiento de maquetación.
+
+## 3. Talleres
+
+- [ ] 3.1 Foto opcional en la tarjeta de taller; usarla en Tote Bags. Actualizar specs. Verificar: tarjeta con foto y sin foto.
+
+## 4. Tote bags
+
+- [ ] 4.1 Dos entradas reales con mockup. Actualizar specs y e2e. Verificar: 2 imágenes y 9 recuadros.
+
+## 5. Integración
+
+- [ ] 5.1 `test:coverage`, `lint`, `lint:tokens`, `build`, `test:ssr`, `test:e2e`, hidratación y capturas a 320 y 1280 px.

@@ -6,8 +6,8 @@
 
 ## 2. Reglas de promoción
 
-- [ ] 2.1 Constante `PROMOTIONS` y `PromotionsService` (fecha de Madrid, reloj inyectable, nada antes del primer render). Verificar: tests de los bordes 26/27/28 de enero, viernes y zona horaria distinta.
-- [ ] 2.2 Cupón en memoria: aplicar, normalizar, sustituir, quitar, caducar; importe redondeado. Verificar: tests unitarios.
+- [x] 2.1 Constante `PROMOTIONS` y `PromotionsService` (fecha de Madrid, reloj inyectable, nada antes del primer render). Verificar: tests de los bordes 26/27/28 de enero, viernes y zona horaria distinta. Evidencia (2026-12-22): `promotions.service.spec.ts`, 27/27 con `TZ=America/Los_Angeles` y con `TZ=Pacific/Kiritimati`.
+- [x] 2.2 Cupón en memoria: aplicar, normalizar, sustituir, quitar, caducar; importe redondeado. Verificar: tests unitarios. Evidencia (2026-12-22): bloque `coupon` del mismo spec, en verde.
 
 ## 3. Cesta
 

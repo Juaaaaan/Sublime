@@ -2,7 +2,7 @@
 
 ## 1. Imágenes
 
-- [ ] 1.1 Generar los WebP de las 5 fotos y los 2 mockups con nombres `rc-*`; quitar los JPEG sin usar. Verificar: tamaño menor de 200 kB, sin metadatos, revisados a la vista.
+- [x] 1.1 Generar los WebP de las 5 fotos y los 2 mockups con nombres `rc-*`; quitar los JPEG sin usar. Verificar: tamaño menor de 200 kB, sin metadatos, revisados a la vista. Evidencia: 56-137 kB, `webpmux -info` sin EXIF/XMP/ICC, revisados a la vista.
 
 ## 2. Portada
 

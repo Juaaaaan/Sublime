@@ -1,25 +1,28 @@
 import { ToteBag } from '../models/tote-bag.model';
 
 /**
- * Marcadores de las tote bags. **No son catalogo.**
+ * Las tote bags. **No son el catalogo definitivo.**
+ *
+ * Dos entradas son disenos reales de la tienda, con su mockup (change `real-photos`); su
+ * precio es el del frame, sin confirmar por Ester. El resto son marcadores.
  *
  * TODO(D6): Ester no ha confirmado que bolsas existen, con que nombre, descripcion, precio,
- * insignia o foto. Cada entrada es relleno: los nombres son genericos a proposito (decision
- * del usuario, 2026-12-01: los del frame de Stitch pueden ser obras o marcas ajenas y no se
+ * insignia o foto. Los nombres de los marcadores son genericos a proposito (decision del
+ * usuario, 2026-12-01: los del frame de Stitch pueden ser obras o marcas ajenas y no se
  * copian) y los precios son los del frame (9,95 a 15,95 €) solo para que la rejilla tenga
- * cifras que formatear. Cuatro entradas no llevan insignia para ejercitar ese caso. Ninguna
- * lleva foto: la tarjeta pinta el recuadro «Foto proxima».
+ * cifras que formatear. Los marcadores no llevan foto: la tarjeta pinta «Foto proxima».
  *
  * Cuando se cierre D6 y llegue el change 4 (`catalog-data-model`), esta constante se
  * sustituye por la tabla `products` (design D-1); la tarjeta no cambia.
  */
 export const TOTE_BAGS: readonly ToteBag[] = [
   {
-    id: 'placeholder-01',
-    name: 'Diseño de ejemplo 01',
-    description: 'Bolsa de algodón con estampado de ejemplo.',
+    id: 'ho-ho-hogwarts',
+    name: 'Ho-Ho-Hogwarts',
+    description: 'Bolsa de tela con un castillo y el texto «Ho-Ho-Hogwarts».',
     price: 13.95,
     badge: 'dtf',
+    image: { src: 'images/tote/rc-tote-harry-potter.webp', width: 800, height: 800 },
   },
   {
     id: 'placeholder-02',
@@ -29,10 +32,11 @@ export const TOTE_BAGS: readonly ToteBag[] = [
     badge: 'dtf',
   },
   {
-    id: 'placeholder-03',
-    name: 'Diseño de ejemplo 03',
-    description: 'Bolsa de algodón con estampado de ejemplo.',
+    id: 'tarde-pero-yendo',
+    name: 'Tarde, pero yendo',
+    description: 'Bolsa de tela con un perro salchicha sobre un monopatín.',
     price: 13.95,
+    image: { src: 'images/tote/rc-tote-tarde-pero-yendo.webp', width: 800, height: 800 },
   },
   {
     id: 'placeholder-04',

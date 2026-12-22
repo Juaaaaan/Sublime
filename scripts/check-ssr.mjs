@@ -40,7 +40,7 @@ const ROUTES = [
   // entonces en rojo sin que el SSR tuviera nada roto. Son los dos de secciones que la
   // portada WEB sí tiene.
   { path: '/', markers: ['Intención hecha a mano', 'El oficio como calma'] },
-  { path: '/personaliza', markers: ['Personaliza tu pieza', 'Proceso artesanal'] },
+  { path: '/personaliza', markers: ['Personaliza tu pieza', 'Resumen de tu encargo'] },
   { path: '/tote-bags', markers: ['Nuestras tote bags', 'Foto próxima'] },
   { path: '/talleres', markers: ['Experiencias y talleres creativos', 'Sin experiencia previa'] },
   // El <h1> y la entradilla (`collections.title_section.*`): los capitulos vienen de la base y se
@@ -78,7 +78,7 @@ const ROUTES = [
   // Dos apartados de los terminos, de i18n: como se hace un pedido y el pago.
   {
     path: '/terminos-y-condiciones',
-    markers: ['Cómo se hace un pedido', 'Cambios en las condiciones'],
+    markers: ['Cómo se hace un pedido', 'Promociones', 'Cambios en las condiciones'],
   },
 ];
 

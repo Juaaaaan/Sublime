@@ -8,6 +8,8 @@ const LABELS: CartMessageLabels = {
   delivery: 'Entrega',
   shipping: 'Envío',
   total: 'Total estimado',
+  coupon: 'Cupón',
+  gift: 'El pedido lleva un marcapáginas de regalo.',
   closing: '¿Me confirmáis disponibilidad? Gracias.',
 };
 
@@ -41,6 +43,17 @@ describe('composeCartMessage', () => {
     );
   });
 
+  it('should add the coupon after the subtotal and the gift before the closing', () => {
+    const lines = composeCartMessage(LABELS, {
+      ...ORDER,
+      coupon: { code: 'BIENVENIDA', discountLabel: '-4,50 €' },
+      fridayGift: true,
+    }).split('\n');
+
+    expect(lines[lines.indexOf('Subtotal: 44,99 €') + 1]).toBe('Cupón BIENVENIDA: -4,50 €');
+    expect(lines.slice(-3)).toEqual([LABELS.gift, '', LABELS.closing]);
+  });
+
   it('should keep accents and symbols intact through the WhatsApp URL', () => {
     const message = composeCartMessage(LABELS, ORDER);
     const url = new URL(buildWhatsAppUrl('34000000000', message));
@@ -66,7 +79,15 @@ describe('composeCartMessage', () => {
       amountLabel: '1.234,56 €',
     }));
 
-    const url = buildWhatsAppUrl('34000000000', composeCartMessage(LABELS, { ...ORDER, lines }));
+    const url = buildWhatsAppUrl(
+      '34000000000',
+      composeCartMessage(LABELS, {
+        ...ORDER,
+        lines,
+        coupon: { code: 'CUMPLESUBLIME', discountLabel: '-864,20 €' },
+        fridayGift: true,
+      }),
+    );
 
     // 8000: margen conservador; WhatsApp no documenta un maximo y la prueba real es manual.
     expect(url.length).toBeLessThan(8000);

@@ -177,6 +177,11 @@ describe('FooterComponent', () => {
   });
 
   describe('Instagram link', () => {
+    it('should declare the confirmed studio account', () => {
+      expect(INSTAGRAM_SUBLIME.handle).toBe('@sublime.craftart');
+      expect(INSTAGRAM_SUBLIME.url).toBe('https://www.instagram.com/sublime.craftart/');
+    });
+
     it('should point to the studio account in a new tab, without leaking the referrer', () => {
       const link = el().querySelector<HTMLAnchorElement>(`a[href="${INSTAGRAM_SUBLIME.url}"]`);
 

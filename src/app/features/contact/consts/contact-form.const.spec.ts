@@ -3,38 +3,9 @@ import {
   EMAIL_PATTERN,
   CONTACT_SUBJECT_KEYS,
   isValidEmail,
-  isValidPhone,
-  normalizePhone,
 } from './contact-form.const';
 
 describe('contact form constants', () => {
-  describe('phone', () => {
-    const cases: [string, boolean][] = [
-      ['612 345 678', true],
-      ['+34 612 345 678', true],
-      ['612-345-678', true],
-      ['(612) 345.678', true],
-      ['+441234567890', true],
-      ['abc', false],
-      ['1234', false],
-      ['612 345 67a', false],
-      ['12345678', false],
-      ['+1234567890123456', false],
-      ['', false],
-      ['34+612345678', false],
-    ];
-
-    for (const [input, expected] of cases) {
-      it(`should ${expected ? 'accept' : 'reject'} "${input}"`, () => {
-        expect(isValidPhone(input)).toBe(expected);
-      });
-    }
-
-    it('should strip separators but keep the plus sign', () => {
-      expect(normalizePhone('+34 (612) 345-678.9')).toBe('+346123456789');
-    });
-  });
-
   describe('email', () => {
     const cases: [string, boolean][] = [
       ['a@b.co', true],

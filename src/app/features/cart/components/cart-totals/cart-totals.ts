@@ -10,11 +10,12 @@ import { formatEuro } from '../../../../shared/consts/shipping/shipping.const';
 import { ShippingMethod } from '../../../../shared/models/shipping/shipping.model';
 import { RadioOption } from '../../../../shared/models/ui/radio-group.model';
 import { shippingParams } from '../../utils/shipping-params';
+import { CartCoupon } from '../cart-coupon/cart-coupon';
 
-/** Aviso de envio gratis, eleccion de modalidad y resumen de importes de `/carrito`. */
+/** Aviso de envio gratis, eleccion de modalidad, cupon y resumen de importes de `/carrito`. */
 @Component({
   selector: 'app-cart-totals',
-  imports: [Callout, RadioGroup, TranslocoPipe],
+  imports: [Callout, CartCoupon, RadioGroup, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-md' },
   templateUrl: './cart-totals.html',
@@ -28,6 +29,9 @@ export class CartTotals {
   readonly subtotal = input.required<number>();
   readonly cost = input.required<number>();
   readonly total = input.required<number>();
+  /** Lo que descuenta el cupon `couponCode`; sin cupon no hay linea. */
+  readonly discount = input(0);
+  readonly couponCode = input('');
 
   readonly methodChange = output<ShippingMethod>();
 
@@ -63,6 +67,7 @@ export class CartTotals {
   });
 
   protected readonly subtotalLabel = computed(() => formatEuro(this.subtotal(), this.lang()));
+  protected readonly discountLabel = computed(() => formatEuro(-this.discount(), this.lang()));
   protected readonly costLabel = computed(() =>
     this.cost() > 0 ? formatEuro(this.cost(), this.lang()) : '',
   );

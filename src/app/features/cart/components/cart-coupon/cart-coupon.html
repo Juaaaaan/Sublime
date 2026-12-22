@@ -1,0 +1,40 @@
+<form class="flex flex-col items-start gap-xs" novalidate (submit)="apply($event)">
+  <app-input
+    [touch]="true"
+    [label]="label()"
+    [value]="code()"
+    [hint]="hint()"
+    [error]="error()"
+    (valueChange)="type($event)"
+  />
+  <app-button type="submit" variant="secondary" size="narrow">
+    {{ 'cartPage.coupon.apply' | transloco }}
+  </app-button>
+</form>
+
+<!--
+  Region viva persistente: no se oculta con `display:none`, porque un lector de pantalla no anuncia
+  lo que aparece en una region que no estaba en el arbol. Vacia sale del flujo (`empty:absolute`),
+  asi que tampoco deja el hueco del `gap`.
+-->
+<p
+  class="text-body-sm font-semibold text-deep-moss empty:absolute"
+  role="status"
+  data-testid="coupon"
+>
+  @if (coupon(); as applied) {
+    {{ 'cartPage.coupon.applied' | transloco: { code: applied.code, percent: applied.percent } }}
+  } @else if (removed()) {
+    {{ 'cartPage.coupon.removed' | transloco }}
+  }
+</p>
+@if (coupon()) {
+  <button
+    type="button"
+    class="min-h-11 cursor-pointer self-start text-body-sm text-on-surface-variant underline underline-offset-4 transition-colors duration-300 hover:text-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    data-testid="coupon-remove"
+    (click)="remove()"
+  >
+    {{ 'cartPage.coupon.remove' | transloco }}
+  </button>
+}

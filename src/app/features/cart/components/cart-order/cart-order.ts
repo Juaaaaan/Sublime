@@ -4,8 +4,10 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { environment } from '../../../../../environments/environment';
+import { PromotionsService } from '../../../../core/services/promotions/promotions.service';
 import { LangDetectorService } from '../../../../core/services/transloco/lang-detector.service';
 import { ButtonLinkDirective } from '../../../../shared/components/ui/button/button-link';
+import { Callout } from '../../../../shared/components/ui/callout/callout';
 import { Chip } from '../../../../shared/components/ui/chip/chip';
 import { formatEuro, roundToCents } from '../../../../shared/consts/shipping/shipping.const';
 import { CartItem } from '../../../../shared/models/cart/cart.model';
@@ -13,6 +15,7 @@ import { ShippingMethod } from '../../../../shared/models/shipping/shipping.mode
 import { buildWhatsAppUrl } from '../../../../shared/utils/whatsapp/whatsapp-url';
 import { CART_PAYMENT_METHODS, CART_PROCESS_STEPS } from '../../consts/cart-page.const';
 import { CartMessageLabels, composeCartMessage } from '../../utils/cart-message';
+import { cartTotal } from '../../utils/cart-total';
 import { shippingParams } from '../../utils/shipping-params';
 
 /**
@@ -22,7 +25,7 @@ import { shippingParams } from '../../utils/shipping-params';
  */
 @Component({
   selector: 'app-cart-order',
-  imports: [ButtonLinkDirective, Chip, RouterLink, TranslocoPipe],
+  imports: [ButtonLinkDirective, Callout, Chip, RouterLink, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-md' },
   templateUrl: './cart-order.html',
@@ -30,12 +33,14 @@ import { shippingParams } from '../../utils/shipping-params';
 export class CartOrder {
   private readonly transloco = inject(TranslocoService);
   private readonly lang = inject(LangDetectorService).activeLang;
+  private readonly promotions = inject(PromotionsService);
+
+  protected readonly isFriday = this.promotions.isFriday;
 
   readonly items = input.required<readonly CartItem[]>();
   readonly method = input.required<ShippingMethod>();
   readonly subtotal = input.required<number>();
   readonly cost = input.required<number>();
-  readonly total = input.required<number>();
   /** La cesta aun se esta contrastando con el catalogo. El pedido sigue disponible. */
   readonly checking = input(false);
 
@@ -54,6 +59,9 @@ export class CartOrder {
 
     const lang = this.lang();
     const money = (value: number) => formatEuro(value, lang);
+    // Sale del servicio y no de un `input`, que no cambiaria hasta el siguiente renderizado.
+    const coupon = this.promotions.coupon();
+    const discount = this.promotions.discountFor(this.subtotal());
     return composeCartMessage(labels, {
       lines: this.items().map((line) => ({
         name: line.product.name,
@@ -63,11 +71,22 @@ export class CartOrder {
       subtotalLabel: money(this.subtotal()),
       methodLabel: this.transloco.translate(`shipping.${this.method()}`),
       shippingLabel: this.cost() > 0 ? money(this.cost()) : this.transloco.translate('cart.free'),
-      totalLabel: money(this.total()),
+      totalLabel: money(cartTotal(this.subtotal(), discount, this.cost())),
+      coupon: coupon ? { code: coupon.code, discountLabel: money(-discount) } : null,
+      fridayGift: this.isFriday(),
     });
   });
 
   protected readonly orderUrl = computed(() =>
     buildWhatsAppUrl(environment.contact.whatsappNumber, this.message()),
   );
+
+  /**
+   * Vuelve a mirar la fecha al pedir y reescribe el enlace antes de que el navegador lo siga:
+   * un cupon caducado con la pagina abierta no sale en el mensaje.
+   */
+  protected composeOrder(event: Event): void {
+    this.promotions.refresh();
+    (event.currentTarget as HTMLAnchorElement).href = this.orderUrl();
+  }
 }

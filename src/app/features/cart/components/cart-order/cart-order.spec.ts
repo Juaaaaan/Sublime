@@ -48,7 +48,6 @@ describe('CartOrder when the language file arrives late', () => {
     fixture.componentRef.setInput('method', 'hand');
     fixture.componentRef.setInput('subtotal', 20);
     fixture.componentRef.setInput('cost', 0);
-    fixture.componentRef.setInput('total', 20);
     fixture.detectChanges();
 
     expect(preview()).toBe('');
@@ -81,7 +80,6 @@ describe('CartOrder returns summary', () => {
     fixture.componentRef.setInput('method', 'hand');
     fixture.componentRef.setInput('subtotal', 20);
     fixture.componentRef.setInput('cost', 0);
-    fixture.componentRef.setInput('total', 20);
     await fixture.whenStable();
   });
 

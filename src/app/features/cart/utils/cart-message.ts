@@ -7,6 +7,8 @@ export interface CartMessageLabels {
   delivery: string;
   shipping: string;
   total: string;
+  coupon: string;
+  gift: string;
   closing: string;
 }
 
@@ -17,6 +19,9 @@ export interface CartMessageData {
   methodLabel: string;
   shippingLabel: string;
   totalLabel: string;
+  coupon?: { code: string; discountLabel: string } | null;
+  /** El pedido se compone en viernes: lleva un marcapaginas de regalo. */
+  fridayGift?: boolean;
 }
 
 /** Recorta por caracteres, no por unidades UTF-16: un emoji partido romperia la codificacion. */
@@ -29,7 +34,7 @@ function shorten(name: string): string {
 
 /**
  * Compone el mensaje del pedido (D-6 de `cart-whatsapp-checkout`): saludo, una linea por pieza,
- * importes y modalidad. La vista previa y la URL salen de esta misma cadena. Pura: sin `window`
+ * importes, modalidad, cupon y regalo del viernes. La vista previa y la URL salen de esta misma cadena. Pura: sin `window`
  * ni red; la URL se arma aparte con `buildWhatsAppUrl`.
  */
 export function composeCartMessage(labels: CartMessageLabels, order: CartMessageData): string {
@@ -39,10 +44,14 @@ export function composeCartMessage(labels: CartMessageLabels, order: CartMessage
     ...order.lines.map((l) => `• ${l.quantity} × ${shorten(l.name)}: ${l.amountLabel}`),
     '',
     `${labels.subtotal}: ${order.subtotalLabel}`,
+    ...(order.coupon
+      ? [`${labels.coupon} ${order.coupon.code}: ${order.coupon.discountLabel}`]
+      : []),
     `${labels.delivery}: ${order.methodLabel}`,
     `${labels.shipping}: ${order.shippingLabel}`,
     `${labels.total}: ${order.totalLabel}`,
     '',
+    ...(order.fridayGift ? [labels.gift, ''] : []),
     labels.closing,
   ].join('\n');
 }

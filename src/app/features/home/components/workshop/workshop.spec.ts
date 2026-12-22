@@ -288,13 +288,43 @@ describe('Workshop', () => {
     });
   });
 
-  describe('frames are honest placeholders', () => {
-    it('should carry no image, no text and be hidden from assistive technology', () => {
-      expect(el().querySelectorAll('img').length).toBe(0);
-      for (const frame of frames()) {
-        expect(frame.getAttribute('aria-hidden')).toBe('true');
-        expect(frame.textContent!.trim()).toBe('');
-        expect(frame.children.length).toBe(0);
+  describe('gallery photos', () => {
+    const images = () => Array.from(gallery().querySelectorAll('img'));
+    const alts = () => images().map((img) => img.getAttribute('alt')!);
+
+    it('should fill each frame with its own lazy local photo, none of them focusable', () => {
+      expect(images().map((img) => img.getAttribute('src'))).toEqual([
+        'images/home/rc-taller-sala.webp',
+        'images/home/rc-taller-manos.webp',
+        'images/home/rc-taller-pegatinas.webp',
+        'images/home/rc-taller-grupo.webp',
+      ]);
+      for (const [i, img] of images().entries()) {
+        expect(img.parentElement).toBe(frames()[i]);
+        expect(img.getAttribute('loading')).toBe('lazy');
+        expect(getComputedStyle(img).position).toBe('absolute');
+        expect(getComputedStyle(frames()[i]).position).toBe('relative');
+        expect(frames()[i].hasAttribute('aria-hidden')).toBeFalse();
+      }
+      expect(gallery().querySelectorAll('a, button, [tabindex]').length).toBe(0);
+    });
+
+    it('should translate every alternative text and state no city, date or group size', async () => {
+      const spanish = alts();
+      expect(new Set(spanish).size).toBe(4);
+      const transloco = TestBed.inject(TranslocoService);
+      transloco.setActiveLang('en');
+      await fixture.whenStable();
+      const english = alts();
+      transloco.setActiveLang('es');
+      await fixture.whenStable();
+
+      for (const [i, alt] of english.entries()) {
+        expect(alt).not.toBe(spanish[i]);
+        expect(alt).not.toContain('workshop.gallery');
+      }
+      for (const alt of [...spanish, ...english]) {
+        expect(alt).not.toMatch(/madrid|\d|plazas|seis|siete|six|seven/i);
       }
     });
   });
@@ -321,14 +351,14 @@ describe('Workshop', () => {
     });
 
     /**
-     * La cuenta `@sublimecraftart` la inventó la IA del frame y nadie la ha confirmado: la
-     * seccion no lleva ningun enlace externo ni la menciona.
+     * El frame trae un enlace a Instagram con una cuenta que inventó su IA. La seccion no lleva
+     * ningun enlace externo: la cuenta de la tienda vive solo en el pie.
      */
-    it('should publish no external link and no unconfirmed account', () => {
+    it('should publish no external link and no account', () => {
       expect(el().querySelectorAll('a[href^="http"], a[href^="//"], a[target]').length).toBe(0);
       expect(el().textContent!.toLowerCase()).not.toContain('instagram');
       expect(el().textContent).not.toContain('@');
-      expect(el().innerHTML.toLowerCase()).not.toContain('sublimecraftart');
+      expect(el().innerHTML.toLowerCase()).not.toMatch(/sublime\.?craftart/);
     });
 
     it('should not promise a workshop service nobody has confirmed', () => {

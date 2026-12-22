@@ -16,4 +16,6 @@ import { ToteBag } from '../../models/tote-bag.model';
 })
 export class ToteBagCard {
   readonly bag = input.required<ToteBag>();
+  /** Primera fila de la rejilla: su foto puede ser el LCP. */
+  readonly priority = input(false);
 }

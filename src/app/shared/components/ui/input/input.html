@@ -3,6 +3,9 @@
     <label
       [for]="fieldId()"
       class="text-label-sm font-semibold tracking-label uppercase text-deep-moss"
+      [class.flex]="touch()"
+      [class.min-h-11]="touch()"
+      [class.items-end]="touch()"
     >
       {{ label() }}
       @if (required()) {
@@ -16,6 +19,7 @@
     [type]="type()"
     [value]="value()"
     [placeholder]="placeholder()"
+    [attr.autocomplete]="autocomplete() || null"
     [disabled]="disabled()"
     [required]="required()"
     [attr.aria-required]="required() ? 'true' : null"

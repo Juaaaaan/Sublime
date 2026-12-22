@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { UiIdService } from '../../../../core/services/ui-id/ui-id.service';
 import {
   FIELD_BASE_CLASSES,
@@ -30,6 +23,10 @@ export class InputComponent {
   hint = input<string>('');
   disabled = input<boolean>(false);
   required = input<boolean>(false);
+  /** Token de `autocomplete` (`name`, `tel`...). Vacio: no se escribe el atributo. */
+  autocomplete = input<string>('');
+  /** Etiqueta de 44px de alto, para pantallas que miden sus objetivos tactiles. */
+  touch = input<boolean>(false);
 
   valueChange = output<string>();
 
@@ -52,6 +49,7 @@ export class InputComponent {
 
   /** Nodo `3:1550` del frame «WEB Contacto»: ver `field.const.ts`. */
   readonly inputClasses = computed(
-    () => `${FIELD_BASE_CLASSES} text-on-surface ${FIELD_BORDER_CLASSES[this.error() ? 'error' : 'default']}`,
+    () =>
+      `${FIELD_BASE_CLASSES} text-on-surface ${FIELD_BORDER_CLASSES[this.error() ? 'error' : 'default']}`,
   );
 }

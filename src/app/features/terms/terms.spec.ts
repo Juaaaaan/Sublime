@@ -49,7 +49,7 @@ describe('Terms', () => {
     const el = mount();
     expect(el.querySelectorAll('h1').length).toBe(1);
     const sections = el.querySelectorAll('section[data-section]');
-    expect(sections.length).toBe(8);
+    expect(sections.length).toBe(9);
     for (const section of Array.from(sections)) {
       expect(section.querySelectorAll('h2').length).toBe(1);
     }
@@ -71,6 +71,37 @@ describe('Terms', () => {
       expect(
         el.querySelector(`[data-section="${section}"] a[href="/envios-y-devoluciones"]`),
       ).not.toBeNull();
+    }
+  });
+
+  it('should state the conditions of the promotions, in Spanish', () => {
+    const text = mount().querySelector('[data-section="promotions"]')!.textContent!;
+    for (const condition of [
+      'BIENVENIDA: 10 %',
+      'primera compra',
+      'al confirmar el pedido',
+      'CUMPLESUBLIME: 7 %',
+      'solo el 27 de enero',
+      'no se acumulan',
+      'no al envío',
+      'viernes llevan un marcapáginas de regalo',
+    ]) {
+      expect(text).toContain(condition);
+    }
+  });
+
+  it('should state the conditions of the promotions, in English', () => {
+    const text = mount('en').querySelector('[data-section="promotions"]')!.textContent!;
+    for (const condition of [
+      'BIENVENIDA: 10%',
+      'first purchase',
+      'CUMPLESUBLIME: 7%',
+      'only on 27 January',
+      'cannot be combined',
+      'not to shipping',
+      'on a Friday include a free bookmark',
+    ]) {
+      expect(text).toContain(condition);
     }
   });
 

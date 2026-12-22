@@ -1,5 +1,11 @@
 <app-navbar (cartClick)="openCart()" />
 <main class="pt-header">
+  <!-- Los avisos del cumpleanos solo se descargan su dia; el HTML prerenderizado no los lleva. -->
+  @defer (when isBirthday()) {
+    @if (isBirthday()) {
+      <app-birthday-bar />
+    }
+  }
   <router-outlet />
 </main>
 <app-footer />
@@ -31,5 +37,10 @@
         {{ 'cart.panel.link' | transloco }}
       </a>
     </p>
+  }
+}
+@defer (when showPopup()) {
+  @if (showPopup()) {
+    <app-birthday-popup (dismissed)="popupDismissed.set(true)" />
   }
 }

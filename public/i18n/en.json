@@ -55,6 +55,12 @@
     "eyebrow": "The workshop",
     "title": "In the workshop",
     "lead": "A glimpse of the place where flowers are dried, set in resin and polished by hand.",
+    "gallery": {
+      "room": "Several women decorating canvas bags around a table, next to a painting and a plant",
+      "hands": "A woman arranging colourful designs on a canvas bag",
+      "stickers": "Wooden tray with compartments full of colourful designs",
+      "table": "Several women smiling as they work with canvas bags at a table"
+    },
     "cta": {
       "contact": "Write to us",
       "pieces": "See the available pieces"

@@ -55,6 +55,12 @@
     "eyebrow": "El taller",
     "title": "En el taller",
     "lead": "Un vistazo al lugar donde las flores se secan, se funden en resina y se pulen a mano.",
+    "gallery": {
+      "room": "Varias mujeres decoran bolsas de tela alrededor de una mesa, junto a un cuadro y una planta",
+      "hands": "Una mujer coloca dibujos de colores sobre una bolsa de tela",
+      "stickers": "Bandeja de madera con compartimentos llenos de dibujos de colores",
+      "table": "Varias mujeres sonríen mientras trabajan con bolsas de tela en una mesa"
+    },
     "cta": {
       "contact": "Escríbenos",
       "pieces": "Ver las piezas disponibles"

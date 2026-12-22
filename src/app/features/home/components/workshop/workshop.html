@@ -3,8 +3,8 @@
   `px-margin-safe` y 64px (96px en `lg`) de padding vertical; cabecera a 48px de la galeria;
   rejilla de 12 columnas con gap de 24px y cuatro marcos 7/5/5/7; CTA a 48px, centrados, gap 16px.
 
-  Antecabeza y entradilla en `text-secondary`, no `sage-leaf` (2,77:1). Los marcos son
-  marcadores `aria-hidden` sin texto: no hay fotos de taller (ver workshop.const.ts).
+  Antecabeza y entradilla en `text-secondary`, no `sage-leaf` (2,77:1). Cada marco reserva su
+  proporcion y la foto lo rellena (`fill`), asi que al llegar no desplaza nada.
 -->
 <section class="mx-auto max-w-content px-sm md:px-margin-safe py-16 lg:py-24">
   <!--
@@ -26,7 +26,9 @@
 
   <div class="grid grid-cols-1 gap-md lg:grid-cols-12" data-testid="workshop-gallery">
     @for (frame of frames; track frame.id) {
-      <div [class]="frameBase + ' ' + frame.classes" aria-hidden="true"></div>
+      <div [class]="frameBase + ' ' + frame.classes">
+        <img [ngSrc]="frame.src" [alt]="frame.altKey | transloco" class="object-cover" fill />
+      </div>
     }
   </div>
 

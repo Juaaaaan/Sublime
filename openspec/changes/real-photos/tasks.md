@@ -6,7 +6,7 @@
 
 ## 2. Portada
 
-- [ ] 2.1 Galería con las cuatro fotos y alternativos es/en. Actualizar specs y e2e. Verificar: escenarios del delta y sin desplazamiento de maquetación.
+- [x] 2.1 Galería con las cuatro fotos y alternativos es/en. Actualizar specs y e2e. Verificar: escenarios del delta y sin desplazamiento de maquetación. Evidencia: specs de portada 134/134 y `e2e/photos.spec.ts` (320 y 1280 px) en verde.
 
 ## 3. Talleres
 

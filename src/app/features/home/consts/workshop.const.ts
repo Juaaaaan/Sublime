@@ -24,31 +24,53 @@
 
 import { ButtonVariant } from '../../../shared/consts/components/button/button.const';
 
-/** Un marco de la galeria: cuantas columnas ocupa y con que proporcion. */
+/** Un marco de la galeria: cuantas columnas ocupa, con que proporcion y que foto lleva. */
 export interface WorkshopFrame {
   /** Clave estable para `track`. */
   readonly id: string;
   /** Clases de columna y proporcion, escritas **sin corchetes**: Tailwind v4 las emite tal cual. */
   readonly classes: string;
+  /** Foto propia de un taller, ya recortada a la proporcion del marco. */
+  readonly src: string;
+  /** Clave del texto alternativo: describe solo lo que se ve. */
+  readonly altKey: string;
 }
 
 /**
  * Los cuatro marcos del frame, 7 / 5 / 5 / 7 columnas con proporciones distintas.
  *
- * **Ninguno lleva foto.** Las cuatro imagenes del repositorio son fotos de producto o ya
- * estan en uso en la misma pantalla (decision del grupo 5, ver informe): un marco con una
- * foto que no es de un taller y un alt que dice que lo es seria inventar. Son marcadores
- * hasta D8 (fotos reales), `aria-hidden` y sin texto.
+ * Las fotos son de un taller de la tienda (change `real-photos`), con permiso de las asistentes
+ * confirmado el 2026-12-22. Si alguien lo retira, hay que cambiar la foto.
  */
 export const WORKSHOP_FRAMES: readonly WorkshopFrame[] = [
-  { id: 'wide-a', classes: 'lg:col-span-7 aspect-16/10' },
-  { id: 'standard', classes: 'lg:col-span-5 aspect-4/3' },
-  { id: 'square', classes: 'lg:col-span-5 aspect-square' },
-  { id: 'wide-b', classes: 'lg:col-span-7 aspect-16/10' },
+  {
+    id: 'wide-a',
+    classes: 'lg:col-span-7 aspect-16/10',
+    src: 'images/home/rc-taller-sala.webp',
+    altKey: 'workshop.gallery.room',
+  },
+  {
+    id: 'standard',
+    classes: 'lg:col-span-5 aspect-4/3',
+    src: 'images/home/rc-taller-manos.webp',
+    altKey: 'workshop.gallery.hands',
+  },
+  {
+    id: 'square',
+    classes: 'lg:col-span-5 aspect-square',
+    src: 'images/home/rc-taller-pegatinas.webp',
+    altKey: 'workshop.gallery.stickers',
+  },
+  {
+    id: 'wide-b',
+    classes: 'lg:col-span-7 aspect-16/10',
+    src: 'images/home/rc-taller-grupo.webp',
+    altKey: 'workshop.gallery.table',
+  },
 ];
 
-/** Clases comunes de los marcos: fondo tenue y radio de 8px (`rounded-lg` de nuestra escala). */
-export const WORKSHOP_FRAME_BASE_CLASSES = 'rounded-lg bg-surface-container-low';
+/** Clases comunes de los marcos: fondo tenue mientras carga la foto y radio de 8px. */
+export const WORKSHOP_FRAME_BASE_CLASSES = 'relative overflow-hidden rounded-lg bg-surface-container-low';
 
 /** Un CTA al pie: ruta que existe y clave de texto. */
 export interface WorkshopCta {

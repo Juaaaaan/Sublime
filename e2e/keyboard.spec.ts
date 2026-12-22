@@ -209,7 +209,7 @@ test.describe('home keyboard tour', () => {
   test('the static pieces of the home offer nothing to focus', async ({ page }) => {
     // Las cinco pildoras de «The Botanical Elements» son estaticas a proposito: `/stock` no
     // lee ningun parametro de categoria y una pildora accionable prometeria un filtro que
-    // no existe, y los marcos de «En el taller» son marcadores `aria-hidden` sin foto. La
+    // no existe, y las fotos de «En el taller» no se amplian ni llevan a ningun sitio. La
     // tarjeta de tote bags **ya tiene pagina** (change `tote-bags-page`) y es un enlace: se
     // afirma mas abajo y en el recorrido de `/tote-bags`.
     const chips = page.locator('app-category-tabs ul li');

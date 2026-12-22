@@ -9,12 +9,11 @@ import { NavLink } from '../../models/nav/nav.model';
  * (change `customize-piece`) va tras `stock` y `/tote-bags` (change `tote-bags-page`, contenido de
  * marcador hasta D6) detras de ella, antes de contacto.
  *
- * La barra se queda en estas siete: con mas no caben en una linea a 1280px. `/joyeria` y
+ * La barra lleva estas seis: con ocho no caben en una linea a 1280px. `/joyeria` y
  * `/talleres` solo entran en el menu (`LINKS_MENU`) y en el pie.
  */
 export const LINKS_NAVBAR: NavLink[] = [
   { labelKey: 'nav.home', route: '/', exact: true },
-  { labelKey: 'nav.collections', route: '/colecciones' },
   { labelKey: 'nav.care', route: '/cuidados' },
   { labelKey: 'nav.stock', route: '/stock' },
   { labelKey: 'nav.customize', route: '/personaliza' },

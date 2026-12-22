@@ -41,7 +41,7 @@ test('every header and footer control is reachable with Tab', async ({ page }) =
       a.getAttribute('href'),
     ),
   );
-  for (const route of ['/', '/colecciones', '/cuidados', '/stock', '/contacto']) {
+  for (const route of ['/', '/cuidados', '/stock', '/contacto']) {
     expect(hrefs, `la cabecera no enlaza a ${route}`).toContain(route);
   }
 
@@ -69,7 +69,7 @@ test('below the desktop width the pages are reached with Tab through the menu', 
   // Sin esperar al panel, el Tab siguiente saldria de la cabecera antes de que exista.
   await expect(page.locator('#navbar-mobile-menu')).toBeVisible();
 
-  for (const route of ['/', '/colecciones', '/cuidados', '/stock', '/personaliza', '/tote-bags']) {
+  for (const route of ['/', '/cuidados', '/stock', '/personaliza', '/tote-bags']) {
     await page.keyboard.press('Tab');
     await expect(page.locator(`#navbar-mobile-menu a[href="${route}"]`)).toBeFocused();
   }
@@ -178,14 +178,14 @@ test.describe('home keyboard tour', () => {
     // enlace de «El oficio».
     // Las piezas de «Latest Release» no son enlaces: no hay ficha de producto todavia.
     expect(home.map((s) => s.href)).toEqual([
-      '/colecciones',
+      '/joyeria',
       '/contacto',
       '/joyeria',
       '/tote-bags',
       '/stock',
       '/contacto',
       '/stock',
-      '/colecciones',
+      '/joyeria',
     ]);
 
     // El orden del foco es el visual: arriba abajo y, en la misma fila, izquierda a derecha.
@@ -379,7 +379,6 @@ test.describe('/tote-bags keyboard tour', () => {
       .locator('a')
       .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')));
     const order = [
-      '/colecciones',
       '/cuidados',
       '/stock',
       '/personaliza',

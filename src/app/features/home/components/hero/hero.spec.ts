@@ -12,7 +12,7 @@ class StubPage {}
 /** Las dos rutas a las que apuntan los CTA, mas la de arranque. */
 const testRoutes: Routes = [
   { path: '', component: StubPage },
-  { path: 'colecciones', component: StubPage },
+  { path: 'joyeria', component: StubPage },
   { path: 'contacto', component: StubPage },
 ];
 
@@ -197,22 +197,22 @@ describe('Hero', () => {
    */
   describe('CTAs that actually navigate (task 2.2)', () => {
     it('should render both CTAs as real anchors with an href', () => {
-      const [collections, story] = ctas();
+      const [jewelry, story] = ctas();
 
       expect(ctas().length).toBe(2);
-      expect(collections.tagName).toBe('A');
-      expect(collections.getAttribute('href')).toBe('/colecciones');
+      expect(jewelry.tagName).toBe('A');
+      expect(jewelry.getAttribute('href')).toBe('/joyeria');
       expect(story.tagName).toBe('A');
       expect(story.getAttribute('href')).toBe('/contacto');
     });
 
-    it('should navigate to the collections page when the primary CTA is clicked', async () => {
+    it('should navigate to the jewellery page when the primary CTA is clicked', async () => {
       // `click()` es lo que el navegador sintetiza al pulsar Intro sobre un ancla; un
       // `KeyboardEvent` fabricado no es de confianza y no dispara la accion por defecto.
       ctas()[0].click();
       await fixture.whenStable();
 
-      expect(router.url).toBe('/colecciones');
+      expect(router.url).toBe('/joyeria');
     });
 
     it('should navigate to the contact page when the secondary CTA is clicked', async () => {
@@ -547,7 +547,7 @@ describe('Hero', () => {
     it('should render the hero texts in the active language', () => {
       expect(el().querySelector('h1')!.textContent).toContain('Belleza');
       expect(el().querySelector('h1 em')!.textContent).toBe('etérea');
-      expect(el().textContent).toContain('Ver colecciones');
+      expect(el().textContent).toContain('Ver joyería');
       expect(el().textContent).toContain('Escríbenos');
       expect(el().textContent).toContain('Pieza única');
     });
@@ -573,7 +573,7 @@ describe('Hero', () => {
       );
       expect(el().textContent).toContain('Real flowers preserved in resin');
       expect(el().textContent).toContain('One of a kind');
-      expect(el().textContent).toContain('View collections');
+      expect(el().textContent).toContain('See jewellery');
       expect(el().textContent).toContain('Write to us');
       expect(el().textContent).toContain('Real flowers');
 
@@ -582,7 +582,7 @@ describe('Hero', () => {
 
       expect(el().querySelector('h1')!.textContent).toContain('Belleza');
       expect(el().querySelector('img')!.getAttribute('alt')).toContain('margarita seca');
-      expect(el().textContent).toContain('Ver colecciones');
+      expect(el().textContent).toContain('Ver joyería');
       expect(el().textContent).toContain('Escríbenos');
       expect(el().textContent).toContain('Flores reales');
     });

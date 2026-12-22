@@ -15,7 +15,6 @@ const testRoutes: Routes = [
   { path: 'stock', component: StubPage },
   { path: 'joyeria', component: StubPage },
   { path: 'tote-bags', component: StubPage },
-  { path: 'colecciones', component: StubPage },
 ];
 
 /** Punto de ruptura `lg` de Tailwind: por debajo, las clases `lg:` no se aplican. */

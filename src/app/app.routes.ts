@@ -13,11 +13,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/home/home').then((m) => m.Home),
       },
       {
+        // La pagina se retiro (change `remove-collections`). En Vercel responde antes `vercel.json`.
         path: 'colecciones',
         pathMatch: 'full',
-        data: { seo: 'collections' },
-        loadComponent: () =>
-          import('./features/collections/collections').then((m) => m.Collections),
+        redirectTo: 'joyeria',
       },
 
       {

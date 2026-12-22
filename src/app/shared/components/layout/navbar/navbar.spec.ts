@@ -153,8 +153,8 @@ describe('NavbarComponent', () => {
 
   // Requirement: The menu carries every page
   // Scenario: Extra pages
-  it('should keep the desktop bar at seven links, without /joyeria nor /talleres', () => {
-    expect(LINKS_NAVBAR.length).toBe(7);
+  it('should keep the desktop bar at six links, without /joyeria nor /talleres', () => {
+    expect(LINKS_NAVBAR.length).toBe(6);
     const bar = Array.from(el().querySelectorAll<HTMLAnchorElement>('header > div > nav a')).map(
       (a) => a.getAttribute('href'),
     );
@@ -273,13 +273,13 @@ describe('NavbarComponent', () => {
   it('should render link labels from i18n and follow the active language', async () => {
     const labels = () => navLinks().map((a) => a.textContent!.trim());
 
-    expect(labels()).toContain('Colecciones');
+    expect(labels()).toContain('Cuidados y tiempos');
 
     transloco.setActiveLang('en');
     await settle();
 
-    expect(labels()).toContain('Collections');
-    expect(labels()).not.toContain('Colecciones');
+    expect(labels()).toContain('Care & times');
+    expect(labels()).not.toContain('Cuidados y tiempos');
   });
 
   // Requirement: Navigation carries no hardcoded copy

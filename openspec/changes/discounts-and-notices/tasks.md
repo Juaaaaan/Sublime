@@ -1,0 +1,30 @@
+# Tasks
+
+## 1. Instagram
+
+- [ ] 1.1 Cambiar handle y URL a `@sublime.craftart` en `footer.const.ts`; actualizar los tests y comentarios que nombran la cuenta antigua. Verificar: `npm test` y ningún `@sublimecraftart` ni `instagram.com/sublimecraftart` en `src/`.
+
+## 2. Reglas de promoción
+
+- [ ] 2.1 Constante `PROMOTIONS` y `PromotionsService` (fecha de Madrid, reloj inyectable, nada antes del primer render). Verificar: tests de los bordes 26/27/28 de enero, viernes y zona horaria distinta.
+- [ ] 2.2 Cupón en memoria: aplicar, normalizar, sustituir, quitar, caducar; importe redondeado. Verificar: tests unitarios.
+
+## 3. Cesta
+
+- [ ] 3.1 Campo de cupón en `/carrito` con error anunciado y pista de `BIENVENIDA`, es y en. Verificar: tests de teclado, error y quitar.
+- [ ] 3.2 Línea de descuento en los totales; envío gratis con el subtotal sin descontar. Verificar: escenario de 46,00 € y bordes de 45 €.
+- [ ] 3.3 Cupón, descuento y regalo del viernes en el mensaje; reevaluar la fecha al pedir; aviso del viernes en la página. Verificar: tests de mensaje, longitud de URL y e2e de vista previa igual a la URL.
+
+## 4. Avisos
+
+- [ ] 4.1 Barra de cumpleaños diferida al principio de `<main>`, con copiar y enlace a la cesta, es y en. Verificar: tests de fecha y de copia fallida.
+- [ ] 4.2 Pop-up diferido con cierre por botón, Escape y fondo, devolución de foco y sin reaparecer; no abre en `/carrito` ni con panel o menú abiertos. Verificar: tests unitarios.
+- [ ] 4.3 e2e con reloj simulado: 27 de enero (barra, pop-up, cupón, 320 px, sin errores de consola) y día normal (nada). Verificar: `npm run test:e2e` y `test:e2e:hydration`.
+
+## 5. Términos
+
+- [ ] 5.1 Apartado de promociones es/en, `LEGAL_LAST_UPDATED` y marcadores de SSR. Verificar: `terms.spec.ts`, `npm run build` y `npm run test:ssr`.
+
+## 6. Integración
+
+- [ ] 6.1 Verificar `npm run test:coverage` (80 % por fichero), `npm run lint`, `npm run lint:tokens`, `npm run build` sin avisos de presupuesto y `npm run test:ssr`.

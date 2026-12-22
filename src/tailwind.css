@@ -82,6 +82,41 @@
      el borde de campo pasa a usar el token `outline` de la paleta, que ya cumple. */
   --color-placeholder: #6b7a64; /* 4.57:1 sobre blanco */
 
+  /* Carta de mica y fornituras de /personaliza. Valores de la pantalla de Stitch; las muestras
+     son orientativas. Las clases se escriben literales en `customize-options.const.ts`. */
+  --color-mica-pale-green: #b8dbba;
+  --color-mica-golden-green: #97c25d;
+  --color-mica-apple-green: #50d68d;
+  --color-mica-grass-green: #4bb543;
+  --color-mica-dark-green: #2c6e3b;
+  --color-mica-pure-blue: #1e70bf;
+  --color-mica-gold-orchid: #3ec5e8;
+  --color-mica-brilliant-blue: #1da1f2;
+  --color-mica-deep-blue: #1a4d99;
+  --color-mica-powder-blue: #7da8d6;
+  --color-mica-pastel-purple: #9b5de5;
+  --color-mica-los-purple: #7b2cbf;
+  --color-mica-light-pink: #fbcfe8;
+  --color-mica-rose-pink: #e05297;
+  --color-mica-tender-pink: #ea638c;
+  --color-mica-purple-red: #8b1e42;
+  --color-mica-red-brown: #7c2d2d;
+  --color-mica-flash-violet: #9d4edd;
+  --color-mica-lemon-yellow: #ffe600;
+  --color-mica-orange-yellow: #fca311;
+  --color-mica-gold: #e0a927;
+  --color-mica-royal-gold: #c9931b;
+  --color-mica-orange-red: #f25c05;
+  --color-mica-coffee: #58311d;
+  --color-mica-brown-black: #3a2618;
+  --color-mica-red-wine: #6b1426;
+  --color-mica-zinc: #a1a8b0;
+  --color-mica-pansy-extract: #687b99;
+  --color-mica-silver-black: #404040;
+  --color-mica-carbon-black: #1a1a1a;
+  --color-finish-gold: #d4af37;
+  --color-finish-silver: #9e9e9e;
+
   /* ── Typography ── */
 
   --font-sans: 'Nunito Sans', sans-serif;

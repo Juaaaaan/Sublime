@@ -4,6 +4,12 @@ import { provideRouter } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { Customize } from './customize';
+import {
+  CUSTOMIZE_CLEAR_COLOUR,
+  CUSTOMIZE_COLOUR_FAMILIES,
+  CUSTOMIZE_FINISHES,
+  CUSTOMIZE_PIECES,
+} from './consts/customize-options.const';
 import { CUSTOMIZE_CATEGORY_KEYS, CUSTOMIZE_MAX_LENGTH } from './consts/customize-form.const';
 import { environment } from '../../../environments/environment';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
@@ -597,6 +603,17 @@ describe('Customize', () => {
       'draft.greeting',
       'draft.category',
       'draft.description',
+      // Textos de las opciones, derivados de las constantes. El formulario que los pinta llega con
+      // la tarea 4.1 de `customize-redesign`.
+      ...Object.values(CUSTOMIZE_PIECES)
+        .flat()
+        .map((key) => `pieces.${key}`),
+      ...CUSTOMIZE_FINISHES.map(({ key }) => `finishes.${key}`),
+      ...CUSTOMIZE_COLOUR_FAMILIES.flatMap((family) => [
+        `families.${family.key}`,
+        ...family.colours.map(({ key }) => `colours.${key}`),
+      ]),
+      `colours.${CUSTOMIZE_CLEAR_COLOUR.key}`,
     ].map((key) => `customize.${key}`);
 
     it('should carry exactly the same customize keys in Spanish and English', () => {
@@ -611,7 +628,7 @@ describe('Customize', () => {
 
     it('should translate every used key in both languages, with no empty text', () => {
       const transloco = TestBed.inject(TranslocoService);
-      const same = new Set(['customize.categories.totes']);
+      const same = new Set(['customize.categories.totes', 'customize.pieces.choker']);
 
       for (const key of USED) {
         const spanish = transloco.translate(key, {}, 'es');

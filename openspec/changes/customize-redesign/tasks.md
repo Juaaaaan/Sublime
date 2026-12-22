@@ -11,7 +11,7 @@
 
 ## 3. Datos
 
-- [ ] 3.1 Tokens de color en `tailwind.css` y constantes de categorías, piezas, fornituras y 30 pigmentos, con textos es/en. Verificar: test de 30 claves únicas en ambos idiomas y `lint:tokens`.
+- [x] 3.1 Tokens de color en `tailwind.css` y constantes de categorías, piezas, fornituras y 30 pigmentos, con textos es/en. Verificar: test de 30 claves únicas en ambos idiomas y `lint:tokens`.
 
 ## 4. Página
 

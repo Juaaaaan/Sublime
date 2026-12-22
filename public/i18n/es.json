@@ -522,6 +522,59 @@
       "greeting": "Hola, os escribo desde la web de Sublime para personalizar una pieza.",
       "category": "Categoría",
       "description": "Descripción"
+    },
+    "pieces": {
+      "earrings": "Pendientes",
+      "pendants": "Colgantes",
+      "choker": "Choker",
+      "bracelets": "Pulseras",
+      "earcuff": "Earcuff",
+      "headpieces": "Tocados y diadema",
+      "keyring": "Llavero con inicial o botánico"
+    },
+    "finishes": {
+      "gold": "Dorada",
+      "silver": "Plateada"
+    },
+    "families": {
+      "greens": "Verdes",
+      "bluesPurples": "Azules y morados",
+      "pinksReds": "Rosas y rojos",
+      "yellowsBrowns": "Amarillos, naranjas y marrones",
+      "silversBlacks": "Platas, grises y negros"
+    },
+    "colours": {
+      "transparent": "Transparente",
+      "paleGreen": "Verde pálido",
+      "goldenGreen": "Verde dorado",
+      "appleGreen": "Verde manzana",
+      "grassGreen": "Verde hierba",
+      "darkGreen": "Verde bosque",
+      "pureBlue": "Azul puro",
+      "goldOrchid": "Orquídea dorada",
+      "brilliantBlue": "Azul brillante",
+      "deepBlue": "Azul profundo",
+      "powderBlue": "Azul polvo",
+      "pastelPurple": "Púrpura pastel",
+      "losPurple": "Púrpura intenso",
+      "lightPink": "Rosa claro",
+      "rosePink": "Rosa clásico",
+      "tenderPink": "Rosa tierno",
+      "purpleRed": "Rojo purpúreo",
+      "redBrown": "Marrón rojizo",
+      "flashViolet": "Violeta flash",
+      "lemonYellow": "Amarillo limón",
+      "orangeYellow": "Amarillo naranja",
+      "gold": "Dorado clásico",
+      "royalGold": "Oro real",
+      "orangeRed": "Rojo anaranjado",
+      "coffee": "Café castaño",
+      "brownBlack": "Marrón ébano",
+      "redWine": "Vino tinto",
+      "zinc": "Gris zinc",
+      "pansyExtract": "Pensamiento",
+      "silverBlack": "Negro plateado",
+      "carbonBlack": "Negro carbón"
     }
   },
   "workshops": {

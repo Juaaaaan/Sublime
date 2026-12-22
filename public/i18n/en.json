@@ -522,6 +522,59 @@
       "greeting": "Hello, I am writing from the Sublime website to customise a piece.",
       "category": "Category",
       "description": "Description"
+    },
+    "pieces": {
+      "earrings": "Earrings",
+      "pendants": "Pendants",
+      "choker": "Choker",
+      "bracelets": "Bracelets",
+      "earcuff": "Ear cuff",
+      "headpieces": "Headpieces and tiara",
+      "keyring": "Initial or botanical keyring"
+    },
+    "finishes": {
+      "gold": "Gold-tone",
+      "silver": "Silver-tone"
+    },
+    "families": {
+      "greens": "Greens",
+      "bluesPurples": "Blues and purples",
+      "pinksReds": "Pinks and reds",
+      "yellowsBrowns": "Yellows, oranges and browns",
+      "silversBlacks": "Silvers, greys and blacks"
+    },
+    "colours": {
+      "transparent": "Clear",
+      "paleGreen": "Pale green",
+      "goldenGreen": "Golden green",
+      "appleGreen": "Apple green",
+      "grassGreen": "Green grass",
+      "darkGreen": "Dark green",
+      "pureBlue": "Pure blue",
+      "goldOrchid": "Gold orchid",
+      "brilliantBlue": "Brilliant blue",
+      "deepBlue": "Deep blue",
+      "powderBlue": "Powder blue",
+      "pastelPurple": "Pastel purple",
+      "losPurple": "Los purple",
+      "lightPink": "Light pink",
+      "rosePink": "Rose pink",
+      "tenderPink": "Tender pink",
+      "purpleRed": "Purple red",
+      "redBrown": "Red brown",
+      "flashViolet": "Flash violet",
+      "lemonYellow": "Lemon yellow",
+      "orangeYellow": "Orange yellow",
+      "gold": "Gold",
+      "royalGold": "Royal gold",
+      "orangeRed": "Orange red",
+      "coffee": "Coffee",
+      "brownBlack": "Brown black",
+      "redWine": "Red wine",
+      "zinc": "Zinc",
+      "pansyExtract": "Pansy extract",
+      "silverBlack": "Silver black",
+      "carbonBlack": "Carbon black"
     }
   },
   "workshops": {

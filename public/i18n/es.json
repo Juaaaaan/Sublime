@@ -243,7 +243,22 @@
       "delivery": "Entrega",
       "shipping": "Envío",
       "total": "Total estimado",
-      "closing": "¿Me confirmáis disponibilidad, tiempos y forma de pago? Gracias."
+      "closing": "¿Me confirmáis disponibilidad, tiempos y forma de pago? Gracias.",
+      "coupon": "Cupón",
+      "gift": "Viernes de Taller: el pedido lleva un marcapáginas de regalo."
+    },
+    "coupon": {
+      "label": "¿Tienes un cupón?",
+      "apply": "Aplicar cupón",
+      "hint": "{{code}}: {{percent}} % en tu primera compra. Lo comprobamos al confirmar el pedido.",
+      "error": "Ese código no existe o no vale hoy.",
+      "applied": "Cupón {{code}} aplicado: {{percent}} % sobre las piezas.",
+      "removed": "Cupón quitado.",
+      "remove": "Quitar cupón",
+      "line": "Cupón {{code}}"
+    },
+    "gift": {
+      "notice": "Viernes de Taller: tu pedido lleva un marcapáginas de regalo."
     }
   },
   "shipping": {

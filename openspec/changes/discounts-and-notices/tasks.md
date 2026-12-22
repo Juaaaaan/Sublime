@@ -11,9 +11,9 @@
 
 ## 3. Cesta
 
-- [ ] 3.1 Campo de cupón en `/carrito` con error anunciado y pista de `BIENVENIDA`, es y en. Verificar: tests de teclado, error y quitar.
-- [ ] 3.2 Línea de descuento en los totales; envío gratis con el subtotal sin descontar. Verificar: escenario de 46,00 € y bordes de 45 €.
-- [ ] 3.3 Cupón, descuento y regalo del viernes en el mensaje; reevaluar la fecha al pedir; aviso del viernes en la página. Verificar: tests de mensaje, longitud de URL y e2e de vista previa igual a la URL.
+- [x] 3.1 Campo de cupón en `/carrito` con error anunciado y pista de `BIENVENIDA`, es y en. Verificar: tests de teclado, error y quitar. Evidencia (2026-12-22): bloque `coupon` de `cart.spec.ts` (envio del formulario, error anunciado, sustituir, quitar con foco, es y en) y e2e con Enter a 320 px.
+- [x] 3.2 Línea de descuento en los totales; envío gratis con el subtotal sin descontar. Verificar: escenario de 46,00 € y bordes de 45 €. Evidencia (2026-12-22): `cart.spec.ts` en verde con 46,00 € -> 41,40 € y envio gratis, 44,99 € con envio de 3,99 € y 45 € con envio gratis.
+- [x] 3.3 Cupón, descuento y regalo del viernes en el mensaje; reevaluar la fecha al pedir; aviso del viernes en la página. Verificar: tests de mensaje, longitud de URL y e2e de vista previa igual a la URL. Evidencia (2026-12-22): tests de mensaje, caducidad con la pagina abierta y longitud de URL; `e2e/cart.spec.ts` 16/16 (vista previa igual a la URL con cupon en viernes) e hidratacion @dev en verde; `npm run test:coverage` 1435/1435.
 
 ## 4. Avisos
 

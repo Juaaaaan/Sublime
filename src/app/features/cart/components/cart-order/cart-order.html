@@ -28,6 +28,12 @@
     {{ 'cartPage.order.title' | transloco }}
   </h2>
 
+  @if (isFriday()) {
+    <app-callout class="block" data-testid="gift-notice">
+      {{ 'cartPage.gift.notice' | transloco }}
+    </app-callout>
+  }
+
   @if (message()) {
     <a
       appButton
@@ -38,6 +44,9 @@
       target="_blank"
       rel="noopener noreferrer"
       aria-describedby="cart-order-hint"
+      (click)="composeOrder($event)"
+      (auxclick)="composeOrder($event)"
+      (contextmenu)="composeOrder($event)"
     >
       {{ 'cartPage.order.button' | transloco
       }}<span class="sr-only"> {{ 'jewelry.newTab' | transloco }}</span>

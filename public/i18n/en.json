@@ -243,7 +243,22 @@
       "delivery": "Delivery",
       "shipping": "Shipping",
       "total": "Estimated total",
-      "closing": "Could you confirm availability, timing and payment? Thank you."
+      "closing": "Could you confirm availability, timing and payment? Thank you.",
+      "coupon": "Coupon",
+      "gift": "Workshop Friday: this order comes with a free bookmark."
+    },
+    "coupon": {
+      "label": "Have a coupon?",
+      "apply": "Apply coupon",
+      "hint": "{{code}}: {{percent}}% off your first purchase. We check it when we confirm the order.",
+      "error": "That code does not exist or is not valid today.",
+      "applied": "Coupon {{code}} applied: {{percent}}% off the pieces.",
+      "removed": "Coupon removed.",
+      "remove": "Remove coupon",
+      "line": "Coupon {{code}}"
+    },
+    "gift": {
+      "notice": "Workshop Friday: your order comes with a free bookmark."
     }
   },
   "shipping": {

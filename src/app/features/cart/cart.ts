@@ -15,16 +15,18 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { CartRevalidationService } from '../../core/services/cart/cart-revalidation.service';
 import { CartService } from '../../core/services/cart/cart.service';
 import { ProductsService } from '../../core/services/products/products.service';
+import { PromotionsService } from '../../core/services/promotions/promotions.service';
 import { ShippingService } from '../../core/services/shipping/shipping.service';
 import { LangDetectorService } from '../../core/services/transloco/lang-detector.service';
 import { ButtonLinkDirective } from '../../shared/components/ui/button/button-link';
 import { ButtonComponent } from '../../shared/components/ui/button/button';
 import { Callout } from '../../shared/components/ui/callout/callout';
-import { formatEuro, roundToCents } from '../../shared/consts/shipping/shipping.const';
+import { formatEuro } from '../../shared/consts/shipping/shipping.const';
 import { CartItem, CartRevalidation } from '../../shared/models/cart/cart.model';
 import { CartLine } from './components/cart-line/cart-line';
 import { CartOrder } from './components/cart-order/cart-order';
 import { CartTotals } from './components/cart-totals/cart-totals';
+import { cartTotal } from './utils/cart-total';
 
 /** `loading` hasta que se ha leido lo guardado: antes no se puede afirmar que este vacia. */
 export type CartPageState = 'loading' | 'empty' | 'ready';
@@ -60,6 +62,7 @@ export class Cart {
   private readonly revalidation = inject(CartRevalidationService);
   private readonly products = inject(ProductsService);
   private readonly shipping = inject(ShippingService);
+  private readonly promotions = inject(PromotionsService);
   private readonly lang = inject(LangDetectorService).activeLang;
   private readonly injector = inject(Injector);
 
@@ -81,7 +84,9 @@ export class Cart {
   readonly cost = computed(() =>
     this.shipping.calculateCost(this.cart.shipping(), this.cart.total()),
   );
-  readonly total = computed(() => roundToCents(this.cart.total() + this.cost()));
+  readonly discount = computed(() => this.promotions.discountFor(this.cart.total()));
+  readonly couponCode = computed(() => this.promotions.coupon()?.code ?? '');
+  readonly total = computed(() => cartTotal(this.cart.total(), this.discount(), this.cost()));
 
   /** Ultimo cambio hecho a mano, para la region viva. */
   readonly announcement = signal<Message | null>(null);
@@ -122,7 +127,11 @@ export class Cart {
   });
 
   constructor() {
-    afterNextRender(() => void this.revalidate());
+    afterNextRender(() => {
+      // El servicio pudo leer el reloj hace horas, en otra pagina.
+      this.promotions.refresh();
+      void this.revalidate();
+    });
   }
 
   async revalidate(): Promise<void> {

@@ -118,6 +118,8 @@
               [method]="cart.shipping()"
               [subtotal]="cart.total()"
               [cost]="cost()"
+              [discount]="discount()"
+              [couponCode]="couponCode()"
               [total]="total()"
               (methodChange)="cart.setShipping($event)"
             />
@@ -130,7 +132,6 @@
           [method]="cart.shipping()"
           [subtotal]="cart.total()"
           [cost]="cost()"
-          [total]="total()"
           [checking]="checking()"
         />
       </div>

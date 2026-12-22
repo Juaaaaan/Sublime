@@ -158,7 +158,8 @@ test('/carrito is operable with the keyboard, with visible focus', async ({ page
       const style = getComputedStyle(ringed);
       const name =
         el.getAttribute('data-testid') ??
-        (el.matches('input') ? `radio:${(el as HTMLInputElement).value}` : null) ??
+        (el.matches('input[type=radio]') ? `radio:${(el as HTMLInputElement).value}` : null) ??
+        (el.matches('input') ? 'coupon-field' : null) ??
         el.getAttribute('href') ??
         el.textContent!.trim();
       return { name, style: style.outlineStyle, width: parseFloat(style.outlineWidth) };
@@ -177,6 +178,8 @@ test('/carrito is operable with the keyboard, with visible focus', async ({ page
     'remove',
     'clear',
     'radio:mainland',
+    'coupon-field',
+    'Aplicar cupón',
     'order-link',
     '/envios-y-devoluciones',
     '/contacto',
@@ -194,6 +197,47 @@ test('/carrito is operable with the keyboard, with visible focus', async ({ page
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('radio', { name: /Entrega en mano/ })).toBeChecked();
   await expect(page.getByTestId('shipping-cost')).toHaveText('Gratis');
+});
+
+test('a coupon on a Friday: the preview is what WhatsApp receives, at 320px', async ({ page }) => {
+  await serve(page);
+  await seed(page);
+  const errors = watch(page);
+  // Viernes 29 de enero de 2027, mediodia en Madrid.
+  await page.clock.setFixedTime(new Date('2027-01-29T11:00:00Z'));
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/carrito', { waitUntil: 'networkidle' });
+
+  const field = page.getByRole('textbox', { name: '¿Tienes un cupón?' });
+  await field.fill('nada');
+  await field.press('Enter');
+  await expect(page.getByRole('alert')).toHaveText('Ese código no existe o no vale hoy.');
+  await field.fill(' bienvenida ');
+  await field.press('Enter');
+  await expect(page.getByTestId('discount')).toContainText('4,50');
+  await expect(page.getByTestId('gift-notice')).toContainText('marcapáginas');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(0);
+  const short = await page.evaluate(() =>
+    Array.from(document.querySelectorAll<HTMLElement>('app-cart-coupon :is(button, label, input)'))
+      .filter((el) => el.getBoundingClientRect().height < 40)
+      .map((el) => el.tagName),
+  );
+  expect(short).toEqual([]);
+  await page.locator('app-cart-totals').screenshot({ path: 'e2e-results/cart-coupon-320.png' });
+
+  const preview = await page.getByTestId('message-preview').textContent();
+  const [popup] = await Promise.all([
+    page.waitForEvent('popup'),
+    page.getByTestId('order-link').click(),
+  ]);
+  await popup.waitForLoadState();
+  expect(new URL(popup.url()).searchParams.get('text')).toBe(preview);
+  expect(spaced(preview)).toContain('Cupón BIENVENIDA: -4,50 €');
+  expect(spaced(preview)).toContain('marcapáginas de regalo');
+  await popup.close();
+  expect(errors).toEqual([]);
 });
 
 for (const width of [1440, 390, 320]) {

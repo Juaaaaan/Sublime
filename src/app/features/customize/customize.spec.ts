@@ -620,6 +620,66 @@ describe('Customize', () => {
     });
   });
 
+  describe('gaps between choices, language and limits', () => {
+    it('should keep a folded colour, and only it, through repeated folds and a category change', async () => {
+      await click(toggle());
+      await choose(3, 'zinc');
+
+      for (let i = 0; i < 3; i++) {
+        await click(toggle());
+        expect(checked(3)).toEqual(['zinc']);
+      }
+      expect(toggle().getAttribute('aria-expanded')).toBe('false');
+      await choose(0, 'accessories');
+
+      expect(values(3).length).toBe(14);
+      expect(checked(3)).toEqual(['zinc']);
+      expect(summary()).toEqual([
+        'Accesorios',
+        'Llavero con inicial o botánico',
+        'Dorada',
+        'Gris zinc',
+      ]);
+    });
+
+    it('should keep what was chosen and typed when the language changes mid-form, and translate errors and draft', async () => {
+      await click(toggle());
+      await choose(3, 'coffee');
+      await click(toggle());
+      await type('name', 'Ana');
+      await type('phone', '12');
+      await submit();
+
+      await toEnglish();
+
+      expect(field('name').value).toBe('Ana');
+      expect(field('phone').value).toBe('12');
+      expect(checked(3)).toEqual(['coffee']);
+      expect(errorText('phone')).toContain('9 to 15 digits');
+      await type('phone', '');
+      await submit();
+      expect(text()).toContain('Category: Jewellery');
+      expect(text()).toContain('Colour: Coffee\n\nName: Ana');
+      expect(text()).not.toMatch(/Categoría|Joyería|Café/);
+    });
+
+    it('should build a complete link with every field typed to its maximum, with emojis, & and #', async () => {
+      const name = '🌿'.repeat(CUSTOMIZE_NAME_MAX_LENGTH / 2);
+      const idea = '&#%+?=\n' + '€'.repeat(CUSTOMIZE_MAX_LENGTH - 7);
+      expect(idea.length).toBe(CUSTOMIZE_MAX_LENGTH);
+
+      await type('name', name);
+      await type('phone', '+123456789012345');
+      await type('idea', idea);
+      await submit();
+
+      expect(openSpy).toHaveBeenCalledTimes(1);
+      expect(text()).toContain(`Nombre: ${name}\nTeléfono: +123456789012345`);
+      expect(text().endsWith(idea)).toBeTrue();
+      expect((openSpy.calls.mostRecent().args[0] as string).length).toBeLessThan(8000);
+    });
+  });
+
   describe('translations', () => {
     const flatten = (node: object, prefix: string): string[] =>
       Object.entries(node).flatMap(([key, value]) =>

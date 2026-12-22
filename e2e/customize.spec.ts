@@ -136,6 +136,32 @@ test('a folded colour stays checked, in the summary and reachable after folding'
   await expect(colours).toHaveCount(13);
 });
 
+test('the arrows walk all 31 colours and wrap, checking and focusing each one', async ({
+  page,
+}) => {
+  await openCustomize(page);
+  await page.locator('app-customize button[aria-expanded]').click();
+  const colours = page.locator('[role="radiogroup"]').nth(3).locator('input');
+  await expect(colours).toHaveCount(31);
+  const values = await colours.evaluateAll((inputs) =>
+    inputs.map((input) => (input as HTMLInputElement).value),
+  );
+  await radio(page, 'transparent').focus();
+
+  // `gold` es tambien una fornitura: se localiza dentro del grupo del color.
+  const press = async (key: string, value: string) => {
+    await page.keyboard.press(key);
+    const colour = colours.and(page.locator(`[value="${value}"]`));
+    await expect(colour).toBeChecked();
+    await expect(colour).toBeFocused();
+  };
+  for (const value of [...values.slice(1), values[0]]) {
+    await press('ArrowRight', value);
+  }
+  await press('ArrowLeft', values[30]);
+  await expect(page.locator('[data-section="summary"]')).toContainText('Carbon black');
+});
+
 test('a missing name opens nothing and takes the focus to the name', async ({ page, context }) => {
   const requested = await stubWhatsApp(page);
   await openCustomize(page);

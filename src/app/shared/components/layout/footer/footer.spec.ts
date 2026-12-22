@@ -59,7 +59,7 @@ describe('FooterComponent', () => {
 
     it('should render the three column blocks with their translated titles', () => {
       const text = el().textContent!;
-      expect(text).toContain('Colecciones & Servicios');
+      expect(text).toContain('Servicios');
       expect(text).toContain('Conexión');
       expect(text).toContain('Estudio & Taller · Piezas únicas');
     });
@@ -203,7 +203,6 @@ describe('FooterComponent', () => {
   describe('no hardcoded copy', () => {
     it('should render the link labels in the active language, Spanish by default', () => {
       expect(transloco.getActiveLang()).toBe('es');
-      expect(labels()).toContain('Colecciones');
       expect(labels()).toContain('Cuidados y tiempos');
       expect(labels()).toContain('Contacto de Estudio');
     });
@@ -219,7 +218,7 @@ describe('FooterComponent', () => {
       // durante un tiempo llevaron el texto espanol como provisional.
       const text = el().textContent!;
       expect(text).toContain('All rights reserved.');
-      expect(text).toContain('Collections & services');
+      expect(text).toContain('Services');
       expect(text).toContain('A celebration of botanical art');
       expect(text).not.toContain('Celebración del arte botánico');
       expect(text).not.toContain('Todos los derechos reservados.');

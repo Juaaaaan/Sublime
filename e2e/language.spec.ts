@@ -10,13 +10,13 @@ test('the chosen language survives a reload', async ({ page }) => {
   // Se parte de español para que el cambio sea observable: Playwright navega con
   // `Accept-Language: en-US`, asi que sin esto la pagina ya vendria en ingles.
   await page.getByRole('button', { name: /switch to spanish|cambiar a espa/i }).click();
-  const headerLink = page.locator('nav').first().getByRole('link', { name: /^colecciones$/i });
+  const headerLink = page.locator('nav').first().getByRole('link', { name: /^cuidados y tiempos$/i });
   await expect(headerLink).toBeVisible();
 
   await page.reload({ waitUntil: 'networkidle' });
 
   await expect(
-    page.locator('nav').first().getByRole('link', { name: /^colecciones$/i }),
+    page.locator('nav').first().getByRole('link', { name: /^cuidados y tiempos$/i }),
     'el idioma elegido no sobrevivio a la recarga',
   ).toBeVisible();
 });
@@ -33,7 +33,7 @@ test('the language chosen in the phone menu survives a reload', async ({ page })
   await control.click();
 
   await expect(
-    page.locator('#navbar-mobile-menu').getByRole('link', { name: /^colecciones$/i }),
+    page.locator('#navbar-mobile-menu').getByRole('link', { name: /^cuidados y tiempos$/i }),
     'el idioma elegido no sobrevivio a la recarga',
   ).toBeVisible();
 });

@@ -16,7 +16,6 @@ const LANGS = [
 
 const MENU_ROUTES = [
   '/',
-  '/colecciones',
   '/cuidados',
   '/stock',
   '/personaliza',
@@ -129,7 +128,7 @@ for (const { locale, menu } of LANGS) {
         await expect(visibleSwitchers(page)).toHaveCount(width >= 640 ? 1 : 0);
 
         if (desktop) {
-          expect(m.links).toHaveLength(7);
+          expect(m.links).toHaveLength(6);
           expect(m.links.filter((l) => l.lines > 1)).toEqual([]);
           expect(new Set(m.links.map((l) => l.font))).toEqual(new Set(['12px']));
           const before = m.links[0].left - m.brand.right;

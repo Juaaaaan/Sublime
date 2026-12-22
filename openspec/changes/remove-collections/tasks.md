@@ -2,8 +2,8 @@
 
 ## 1. Enlaces y redirección
 
-- [ ] 1.1 Menú, pie (título «Servicios»), botón de portada y enlace de «El oficio como calma», con textos es/en. Verificar: specs de navegación y portada.
-- [ ] 1.2 Redirección en rutas y en `vercel.json`. Verificar: e2e de `/colecciones` a `/joyeria`.
+- [x] 1.1 Menú, pie (título «Servicios»), botón de portada y enlace de «El oficio como calma», con textos es/en. Verificar: specs de navegación y portada.
+- [x] 1.2 Redirección en rutas y en `vercel.json`. Verificar: e2e de `/colecciones` a `/joyeria`.
 
 ## 2. Borrado
 

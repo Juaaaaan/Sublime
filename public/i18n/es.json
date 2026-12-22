@@ -3,7 +3,6 @@
     "primary": "Navegación principal",
     "studioTagline": "Joyería artesanal en resina",
     "home": "Inicio",
-    "collections": "Colecciones",
     "care": "Cuidados y tiempos",
     "stock": "Stock",
     "customize": "Personaliza",
@@ -31,7 +30,7 @@
     "image_alt": "Colgante redondo de resina con una margarita seca y borde dorado, sobre un lino atravesado por la luz del sol",
     "plate_label": "Pieza única",
     "plate_text": "Hecha a mano en el taller, de una en una.",
-    "cta_collections": "Ver colecciones",
+    "cta_jewelry": "Ver joyería",
     "cta_story": "Escríbenos",
     "stats": {
       "flowers": {
@@ -790,7 +789,7 @@
     "manifesto": "Celebración del arte botánico y los procesos artesanales lentos. Piezas elaboradas cuidadosamente a mano con texturas orgánicas, metales nobles y textiles naturales que honran la serenidad y la belleza atemporal.",
     "studio": "Estudio & Taller · Piezas únicas",
     "sections": {
-      "collections": "Colecciones & Servicios",
+      "services": "Servicios",
       "connection": "Conexión",
       "legal": "Información legal"
     },
@@ -799,7 +798,6 @@
       "instagram": "Instagram: {{handle}} (se abre en una pestaña nueva)"
     },
     "links": {
-      "collections": "Colecciones",
       "workshops": "Talleres",
       "care": "Cuidados y tiempos",
       "stock": "Stock",

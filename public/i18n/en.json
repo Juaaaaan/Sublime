@@ -3,7 +3,6 @@
     "primary": "Main navigation",
     "studioTagline": "Handmade resin jewellery",
     "home": "Home",
-    "collections": "Collections",
     "care": "Care & times",
     "stock": "Stock",
     "customize": "Customise",
@@ -31,7 +30,7 @@
     "image_alt": "Round resin pendant with a dried daisy and a gold rim, on linen crossed by sunlight",
     "plate_label": "One of a kind",
     "plate_text": "Handmade in the studio, one at a time.",
-    "cta_collections": "View collections",
+    "cta_jewelry": "See jewellery",
     "cta_story": "Write to us",
     "stats": {
       "flowers": {
@@ -790,7 +789,7 @@
     "manifesto": "A celebration of botanical art and the slow pace of making by hand. Pieces shaped with care from organic textures, fine metals and natural textiles, in honour of stillness and of beauty that does not date.",
     "studio": "Studio & workshop · One-of-a-kind pieces",
     "sections": {
-      "collections": "Collections & services",
+      "services": "Services",
       "connection": "Connection",
       "legal": "Legal information"
     },
@@ -799,7 +798,6 @@
       "instagram": "Instagram: {{handle}} (opens in a new tab)"
     },
     "links": {
-      "collections": "Collections",
       "workshops": "Workshops",
       "care": "Care & times",
       "stock": "Stock",

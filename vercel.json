@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/colecciones", "destination": "/joyeria", "permanent": true }]
+}

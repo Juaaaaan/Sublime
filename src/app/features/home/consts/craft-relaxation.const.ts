@@ -55,7 +55,7 @@ export const CRAFT_STEPS: readonly CraftStep[] = [
  * Enlace al pie de la columna de texto.
  *
  * El frame lo manda a una pagina de proceso que **no existe** en la aplicacion, asi que
- * apunta a `/colecciones`, que si existe (decision D-3: no se enlaza a lo que no hay). Es un
+ * apunta a `/joyeria`, que si existe (decision D-3: no se enlaza a lo que no hay). Es un
  * ancla de verdad con `routerLink`, no un `<div>`: el fallo de `category-tabs` —enfocable,
  * sin rol de enlace y sin activarse con Intro— no se repite aqui.
  */

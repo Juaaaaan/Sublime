@@ -30,7 +30,7 @@ export class FooterComponent {
   public readonly instagram = INSTAGRAM_SUBLIME;
 
   /** Id del titulo de cada columna, para que su `nav` pueda nombrarse con el. */
-  public readonly collectionsTitleId = 'footer-collections-title';
+  public readonly servicesTitleId = 'footer-services-title';
   public readonly connectionTitleId = 'footer-connection-title';
   public readonly legalLabelKey = 'footer.sections.legal';
 

@@ -57,11 +57,11 @@ const CHECKS: Check[] = [
   C('1 Hero', 'subtitulo: estilo', 'app-hero h1 + p', 'fontStyle', 'italic'),
   C('1 Hero', 'entradilla: tamano', 'app-hero h1 + p + p', 'fontSize', 18),
   C('1 Hero', 'entradilla: ancho maximo (max-w-lead)', 'app-hero h1 + p + p', 'w', 448),
-  C('1 Hero', 'CTA: padding horizontal', 'app-hero a[href="/colecciones"]', 'paddingLeft', 32),
-  C('1 Hero', 'CTA: padding vertical', 'app-hero a[href="/colecciones"]', 'paddingTop', 14),
-  C('1 Hero', 'CTA: radio', 'app-hero a[href="/colecciones"]', 'borderTopLeftRadius', 4),
-  C('1 Hero', 'CTA: gap entre los dos', 'app-hero a[href="/colecciones"] + a', 'left', 16, {
-    rel: 'app-hero a[href="/colecciones"]',
+  C('1 Hero', 'CTA: padding horizontal', 'app-hero a[href="/joyeria"]', 'paddingLeft', 32),
+  C('1 Hero', 'CTA: padding vertical', 'app-hero a[href="/joyeria"]', 'paddingTop', 14),
+  C('1 Hero', 'CTA: radio', 'app-hero a[href="/joyeria"]', 'borderTopLeftRadius', 4),
+  C('1 Hero', 'CTA: gap entre los dos', 'app-hero a[href="/joyeria"] + a', 'left', 16, {
+    rel: 'app-hero a[href="/joyeria"]',
     get: 'gapRight',
   }),
   C('1 Hero', 'separacion titular / antecabeza', 'app-hero h1', 'gapAbove', 24),
@@ -961,7 +961,7 @@ test('/tote-bags at 390px has no horizontal overflow', async ({ page }) => {
 });
 
 /**
- * Hallazgo de QA del change `tote-bags-page` (tarea 4.4), ya corregido: con el septimo enlace
+ * Hallazgo de QA del change `tote-bags-page` (tarea 4.4), ya corregido: con un septimo enlace
  * («Tote bags») la cabecera de **1280px en español** dejaba de caber en una linea: la marca
  * pasaba a dos lineas, «Cuidados y tiempos» y «Tote bags» se partian y «Contacto» quedaba pegado
  * al selector de idioma. Con la marca en 18px y `gap-4.5` (18px) todo cabe, y marca y enlaces son
@@ -981,7 +981,7 @@ for (const lang of ['es', 'en'] as const) {
         page
           .locator('nav')
           .first()
-          .getByRole('link', { name: /^colecciones$/i }),
+          .getByRole('link', { name: /^cuidados y tiempos$/i }),
       ).toBeVisible();
     }
 
@@ -1005,7 +1005,7 @@ for (const lang of ['es', 'en'] as const) {
         gapToSwitch: Math.round(firstButton.left - last.right),
       };
     });
-    expect(header.links, 'no se midieron los siete enlaces').toBe(7);
+    expect(header.links, 'no se midieron los seis enlaces').toBe(6);
     expect(header.fonts, 'la barra va a 12px').toEqual(['12px']);
     expect(header.brandLines, 'el nombre de la marca ocupa mas de una linea').toBe(1);
     expect(header.wrapped, 'enlaces partidos en dos lineas').toEqual([]);

@@ -32,28 +32,16 @@ const PRODUCTS = CATEGORIES.map((category, i) => ({
   images: [],
 }));
 
-const COLLECTIONS = [
-  {
-    id: 'col-1',
-    name: 'Serie de prueba',
-    slug: 'serie-prueba',
-    description: '',
-    products: PRODUCTS,
-  },
-];
-
 async function serve(page: Page): Promise<void> {
   await stubVercelInsights(page);
   await page.route('**/rest/v1/**', (route) => {
     const url = route.request().url();
     if (route.request().method() !== 'GET') return route.abort();
-    const body = url.includes('/collections')
-      ? COLLECTIONS
-      : url.includes('/categories')
-        ? CATEGORIES
-        : url.includes('/products')
-          ? PRODUCTS
-          : [];
+    const body = url.includes('/categories')
+      ? CATEGORIES
+      : url.includes('/products')
+        ? PRODUCTS
+        : [];
     return route.fulfill({
       status: 200,
       contentType: 'application/json',

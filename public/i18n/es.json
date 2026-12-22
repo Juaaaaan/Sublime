@@ -271,35 +271,6 @@
     "mainland": "Envío peninsular",
     "hand": "Entrega en mano"
   },
-  "collections": {
-    "title_section": {
-      "series": "Series de 2026",
-      "title": "Colecciones seleccionadas",
-      "subtitle": "Una celebración de momentos suspendidos, en la que las formas orgánicas se funden con la transparencia fluida de la resina."
-    },
-    "chapter": {
-      "number": "Capítulo {{number}}",
-      "show": "Ver las piezas de {{name}}",
-      "hide": "Ocultar las piezas de {{name}}"
-    },
-    "photo": {
-      "alt": "Foto de la pieza «{{piece}}», de la colección «{{name}}»",
-      "missing": "Foto próxima"
-    },
-    "states": {
-      "loading": "Cargando las colecciones…",
-      "empty": "No hay colecciones disponibles en este momento.",
-      "error": "No hemos podido cargar las colecciones. Inténtalo de nuevo en unos minutos."
-    },
-    "items": {
-      "ethereal-petals": {
-        "description": "Una colección inspirada en la belleza efímera de la primavera."
-      },
-      "oceanic-depths": {
-        "description": "Pigmentos de un azul cerúleo profundo se arremolinan con capas translúcidas para imitar el movimiento rítmico de la marea."
-      }
-    }
-  },
   "care": {
     "hero": {
       "eyebrow": "Hecho con calma y dedicación",
@@ -1132,10 +1103,6 @@
     "home": {
       "title": "Sublime | Joyas hechas a mano en resina",
       "description": "Joyas artesanales en resina UV, resina epoxi y acero inoxidable. Piezas hechas a mano, en stock o por encargo."
-    },
-    "collections": {
-      "title": "Colecciones | Sublime",
-      "description": "Descubre las colecciones de joyas de Sublime, hechas a mano en resina."
     },
     "care": {
       "title": "Cuidados y tiempos | Sublime",

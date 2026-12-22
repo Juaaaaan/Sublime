@@ -7,7 +7,7 @@
 
 ## 2. Borrado
 
-- [ ] 2.1 Página, componentes, método del servicio, textos, SEO, sitemap, `check-ssr` y pruebas. Verificar: ninguna referencia suelta y `build` en verde.
+- [x] 2.1 Página, componentes, método del servicio, textos, SEO, sitemap, `check-ssr` y pruebas. Verificar: ninguna referencia suelta y `build` en verde.
 
 ## 3. Integración
 

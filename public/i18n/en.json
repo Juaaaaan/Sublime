@@ -271,35 +271,6 @@
     "mainland": "Mainland shipping",
     "hand": "Hand delivery"
   },
-  "collections": {
-    "title_section": {
-      "series": "The 2026 Series",
-      "title": "Selected Collections",
-      "subtitle": "A celebration of suspended moments, where organic forms merge with the fluid transparency of resin."
-    },
-    "chapter": {
-      "number": "Chapter {{number}}",
-      "show": "Show the pieces in {{name}}",
-      "hide": "Hide the pieces in {{name}}"
-    },
-    "photo": {
-      "alt": "Photo of the piece \"{{piece}}\", from the {{name}} collection",
-      "missing": "Photo coming soon"
-    },
-    "states": {
-      "loading": "Loading the collections…",
-      "empty": "There are no collections available right now.",
-      "error": "We could not load the collections. Please try again in a few minutes."
-    },
-    "items": {
-      "ethereal-petals": {
-        "description": "A collection inspired by the fleeting beauty of spring."
-      },
-      "oceanic-depths": {
-        "description": "Deep cerulean pigments swirl with translucent layers to mimic the rhythmic movement of the tide."
-      }
-    }
-  },
   "care": {
     "hero": {
       "eyebrow": "Made with calm and care",
@@ -1132,10 +1103,6 @@
     "home": {
       "title": "Sublime | Handmade resin jewelry",
       "description": "Handcrafted jewelry in UV resin, epoxy resin and stainless steel. Ready-made or made-to-order pieces."
-    },
-    "collections": {
-      "title": "Collections | Sublime",
-      "description": "Discover Sublime jewelry collections, handmade in resin."
     },
     "care": {
       "title": "Care & times | Sublime",

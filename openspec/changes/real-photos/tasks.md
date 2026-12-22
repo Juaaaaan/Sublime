@@ -10,7 +10,7 @@
 
 ## 3. Talleres
 
-- [ ] 3.1 Foto opcional en la tarjeta de taller; usarla en Tote Bags. Actualizar specs. Verificar: tarjeta con foto y sin foto.
+- [x] 3.1 Foto opcional en la tarjeta de taller; usarla en Tote Bags. Actualizar specs. Verificar: tarjeta con foto y sin foto. Evidencia: specs de `features/talleres` en verde (foto en Tote Bags, marco oculto en las otras dos).
 
 ## 4. Tote bags
 

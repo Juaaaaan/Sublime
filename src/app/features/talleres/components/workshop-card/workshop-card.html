@@ -5,11 +5,21 @@
   >
     <div>
       <div class="relative h-72 w-full overflow-hidden bg-forest-mist">
-        <div
-          class="size-full transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
-          [class]="w.mediaClass"
-          aria-hidden="true"
-        ></div>
+        @if (w.image; as image) {
+          <img
+            [ngSrc]="image.src"
+            [alt]="t(image.altKey)"
+            class="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+            [class]="w.mediaClass"
+            fill
+          />
+        } @else {
+          <div
+            class="size-full transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+            [class]="w.mediaClass"
+            aria-hidden="true"
+          ></div>
+        }
         <span
           class="absolute top-sm left-sm rounded-chip bg-surface-container-lowest/95 px-sm py-1 text-label-sm font-semibold tracking-label uppercase text-deep-moss backdrop-blur-sm"
         >

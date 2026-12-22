@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button';
@@ -6,7 +7,7 @@ import { WorkshopIcon } from '../workshop-icon/workshop-icon';
 
 @Component({
   selector: 'app-workshop-card',
-  imports: [TranslocoDirective, ButtonComponent, WorkshopIcon],
+  imports: [NgOptimizedImage, TranslocoDirective, ButtonComponent, WorkshopIcon],
   templateUrl: './workshop-card.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },

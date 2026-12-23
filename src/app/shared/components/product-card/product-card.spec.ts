@@ -128,8 +128,9 @@ describe('ProductCard', () => {
       expect(price.classList).toContain('pt-sm');
     });
 
-    it('should not be interactive: no button, link, tabindex or pointer cursor', () => {
-      expect(el().querySelector('button, a, [tabindex]')).toBeNull();
+    it('should offer only the viewer: no other button, link, tabindex or pointer cursor', () => {
+      expect(el().querySelectorAll('button, a, [tabindex]').length).toBe(1);
+      expect(el().querySelector('[data-testid="piece-view"]')).toBeTruthy();
       expect(el().innerHTML).not.toContain('cursor-pointer');
     });
 
@@ -139,7 +140,7 @@ describe('ProductCard', () => {
       fixture.componentInstance.addToCart.subscribe(added);
       await fixture.whenStable();
 
-      const buttons = el().querySelectorAll<HTMLButtonElement>('button');
+      const buttons = el().querySelectorAll<HTMLButtonElement>('app-button button');
       expect(buttons.length).toBe(1);
       expect(el().querySelector('a')).toBeNull();
       expect(buttons[0].textContent!.replace(/\s+/g, ' ').trim()).toBe(

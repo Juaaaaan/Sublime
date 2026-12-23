@@ -1,0 +1,107 @@
+<!--
+  `m-auto` y los topes de alto y ancho: el dialogo se centra y nunca pasa de la ventana. El
+  tamano de la foto se limita tambien por alto (`55dvh`) para que las miniaturas sigan a la vista.
+-->
+<dialog
+  #dialog
+  appModalDialog
+  tabindex="-1"
+  class="m-auto max-h-[95dvh] w-[min(95vw,42rem)] overflow-y-auto rounded-lg border border-outline-variant bg-surface-container-lowest p-sm text-on-surface backdrop:bg-black/70"
+  [attr.aria-label]="product().name"
+  (click)="onBackdrop($event)"
+  (keydown)="onKeydown($event)"
+  (close)="closed.emit()"
+>
+  <div class="flex items-center justify-between gap-sm">
+    <h2 class="text-h3 text-deep-moss">{{ product().name }}</h2>
+    <button
+      type="button"
+      class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      [attr.aria-label]="'common.close' | transloco"
+      (click)="close()"
+    >
+      <svg
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <button
+    type="button"
+    data-testid="viewer-stage"
+    class="relative mx-auto mt-sm block aspect-square w-[min(100%,55dvh)] overflow-hidden rounded-lg bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    [class.cursor-zoom-in]="!zoomed()"
+    [class.cursor-zoom-out]="zoomed()"
+    [class.touch-none]="zoomed()"
+    [attr.aria-pressed]="zoomed()"
+    [attr.aria-label]="'viewer.zoom' | transloco"
+    (click)="toggleZoom($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerleave)="onPointerLeave()"
+  >
+    <!-- `@for` de un elemento: `ngSrc` no puede cambiar en una imagen ya creada (NG02953). -->
+    @for (url of [current()]; track url) {
+      <img
+        [ngSrc]="url"
+        fill
+        class="object-contain transition-transform duration-300 motion-reduce:transition-none"
+        [style.transform]="transform()"
+        [style.transform-origin]="originStyle()"
+        [alt]="
+          'viewer.image_alt'
+            | transloco: { name: product().name, index: index() + 1, total: images().length }
+        "
+      />
+    }
+  </button>
+
+  <p class="mt-xs text-center text-body-sm text-on-surface-variant">
+    {{ 'viewer.hint' | transloco }}
+  </p>
+
+  @if (images().length > 1) {
+    <div class="mt-sm flex flex-wrap items-center justify-center gap-xs">
+      <button
+        type="button"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-field border border-outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        [attr.aria-label]="'viewer.previous' | transloco"
+        (click)="show(index() - 1)"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+
+      @for (url of images(); track $index) {
+        <button
+          type="button"
+          class="relative size-14 overflow-hidden rounded-md border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          [class.border-primary]="$index === index()"
+          [class.border-transparent]="$index !== index()"
+          [attr.aria-current]="$index === index() ? 'true' : null"
+          [attr.aria-label]="'viewer.thumbnail' | transloco: { index: $index + 1 }"
+          (click)="show($index)"
+        >
+          <img [ngSrc]="url" fill class="object-cover" alt="" />
+        </button>
+      }
+
+      <button
+        type="button"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-field border border-outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        [attr.aria-label]="'viewer.next' | transloco"
+        (click)="show(index() + 1)"
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <p class="sr-only" role="status">
+      {{ 'viewer.position' | transloco: { index: index() + 1, total: images().length } }}
+    </p>
+  }
+</dialog>

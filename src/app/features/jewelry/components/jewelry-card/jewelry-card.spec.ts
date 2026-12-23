@@ -266,7 +266,7 @@ describe('JewelryCard', () => {
       render(PIECE);
       const added = jasmine.createSpy('addToCart');
       fixture.componentInstance.addToCart.subscribe(added);
-      const buttons = el().querySelectorAll<HTMLButtonElement>('button');
+      const buttons = el().querySelectorAll<HTMLButtonElement>('app-button button');
 
       expect(buttons.length).toBe(1);
       expect(buttons[0].textContent!.replace(/\s+/g, ' ').trim()).toBe(

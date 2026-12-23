@@ -18,12 +18,13 @@ SSR con prerender, zoneless, sin dependencias nuevas, `prefers-reduced-motion`, 
 - [x] 1. Modo oscuro — sigue al sistema, el icono a la izquierda de ES/EN lo cambia y se recuerda,
   sin fogonazo al cargar, contraste AA calculado en las 13 rutas.
 - [x] 2. Parallax — la foto de la portada se mueve dentro de su marco; quieta con movimiento reducido.
-- [ ] 3. Visor — desde joyería y stock: foto grande, galería, zoom, inclinación al mover el ratón,
+- [x] 3. Visor — desde joyería y stock: foto grande, galería, zoom, inclinación al mover el ratón,
   teclado y foco correctos; no entra en el paquete inicial.
 
 ## Evidencia
 - 1: 1457 unitarios (99,86 % líneas), lint, lint:tokens, `e2e/dark-mode.spec.ts` 14/14, capturas revisadas.
 - 2: `e2e/hero-parallax.spec.ts` 2/2 (se mueve; quieta con movimiento reducido).
+- 3: visor en `app-product-viewer`, chunk diferido de 7,3 kB; 1465 unitarios (99,87 % líneas), 473 e2e, hidratación 11/11, SSR; capturas en 1280 y 360.
 
 ## Siguiente paso
-Tarea 3.
+PR a `develop` (la abre el usuario). Pendiente: prueba en móvil real y fotos reales de las piezas.

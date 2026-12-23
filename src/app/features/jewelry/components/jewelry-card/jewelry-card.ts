@@ -13,6 +13,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { environment } from '../../../../../environments/environment';
 import { LangDetectorService } from '../../../../core/services/transloco/lang-detector.service';
 import { ProductsService } from '../../../../core/services/products/products.service';
+import { PieceView } from '../../../../shared/components/piece-view/piece-view';
 import { Badge } from '../../../../shared/components/ui/badge/badge';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button';
 import { ButtonLinkDirective } from '../../../../shared/components/ui/button/button-link';
@@ -29,7 +30,7 @@ import { composePieceMessage } from '../../utils/piece-message';
  */
 @Component({
   selector: 'app-jewelry-card',
-  imports: [Badge, ButtonComponent, ButtonLinkDirective, CardMedia, TranslocoPipe],
+  imports: [Badge, ButtonComponent, ButtonLinkDirective, CardMedia, PieceView, TranslocoPipe],
   templateUrl: './jewelry-card.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

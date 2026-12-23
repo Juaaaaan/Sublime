@@ -744,6 +744,16 @@
   "common": {
     "close": "Close"
   },
+  "viewer": {
+    "open": "View in detail: {{name}}",
+    "zoom": "Zoom the photo",
+    "hint": "Tap the photo to zoom",
+    "image_alt": "{{name}}, photo {{index}} of {{total}}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "thumbnail": "Show photo {{index}}",
+    "position": "Photo {{index}} of {{total}}"
+  },
   "theme": {
     "dark": "Dark mode"
   },

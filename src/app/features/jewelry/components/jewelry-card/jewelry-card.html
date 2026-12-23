@@ -16,6 +16,7 @@
     sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
     imageClass="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
   >
+    <app-piece-view [product]="piece()" />
     @if (piece().badge; as badge) {
       <span class="absolute left-sm top-sm">
         <app-badge variant="secondary" size="sm">{{ badge }}</app-badge>

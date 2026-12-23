@@ -2,6 +2,9 @@
 @source "../src";
 @source "../public";
 
+/* `dark:` sigue al atributo que ponen `index.html` y `ThemeService`, no a la media query. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
   /* ── Colors (Material Design 3 tonal palette — "Sublime Craft Art", Botanical Minimalism) ── */
 
@@ -116,6 +119,16 @@
   --color-mica-carbon-black: #1a1a1a;
   --color-finish-gold: #d4af37;
   --color-finish-silver: #9e9e9e;
+
+  /* Los mismos colores, separados por utilidad para que el tema oscuro pueda cambiar la tinta
+     sin tocar el relleno y al reves (ver la capa base). En claro valen lo mismo que `--color-*`. */
+  --text-color-deep-moss: #2c3528;
+  --border-color-deep-moss: #2c3528;
+  --background-color-deep-moss: #2c3528;
+  --background-color-forest-mist: #d2dcd0;
+  --background-color-secondary-container: #d4e5c8;
+  --background-color-secondary-fixed: #d7e8cb;
+  --background-color-on-surface: #191d17;
 
   /* ── Typography ── */
 
@@ -241,6 +254,60 @@
   /* Sombra sutil de cabecera y controles (nodo 3:329). NO es shadow-ambient
      (0 12px 32px), que es elevacion de modal: 32 veces mas difusa. */
   --shadow-raised: 0 1px 8px rgba(44, 53, 40, 0.04);
+}
+
+/*
+ * Tema oscuro. Se redefinen las variables, asi que las plantillas no cambian.
+ *
+ * `deep-moss` es a la vez tinta y relleno. Como tinta (texto, borde) pasa a salvia clara con
+ * `--text-color-*` y `--border-color-*`; como relleno sigue oscuro, para que los bloques con
+ * texto marfil no se inviertan. Lo mismo, al reves, con los rellenos claros que llevan tinta
+ * encima (`forest-mist`, `secondary-*`): se oscurecen solo como fondo.
+ */
+@layer base {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-navbar: #12150f;
+    --color-footer: #12150f;
+
+    --color-surface: #171b14;
+    --color-surface-dim: #12150f;
+    --color-surface-bright: #353a30;
+    --color-surface-container-lowest: #12150f;
+    --color-surface-container-low: #1b1f18;
+    --color-surface-container: #20251c;
+    --color-surface-container-high: #2a2f26;
+    --color-surface-container-highest: #353a30;
+    --color-surface-variant: #353a30;
+    --color-background: #12150f;
+    --color-on-background: #e2e4da;
+    --color-on-surface: #e2e4da;
+    --color-on-surface-variant: #c4c8bd;
+    --color-outline: #8e9288;
+    --color-outline-variant: #43483f;
+
+    --color-primary: #dce6d3;
+    --color-secondary: #bbccb0;
+    --color-on-secondary: #121f0d;
+    --color-on-secondary-container: #d4e5c8;
+
+    --color-error: #ffb4ab;
+    --color-on-error: #690005;
+    --color-error-container: #93000a;
+    --color-on-error-container: #ffdad6;
+
+    --color-placeholder: #95a18e;
+
+    --text-color-deep-moss: #d4e5c8;
+    --border-color-deep-moss: #bbccb0;
+
+    --background-color-deep-moss: #34402e;
+    --background-color-forest-mist: #3c4b35;
+    --background-color-secondary-container: #33422d;
+    --background-color-secondary-fixed: #33422d;
+    --background-color-on-surface: #000000;
+  }
 }
 
 /*

@@ -138,7 +138,7 @@ Tailwind v4 tokens are defined in `src/tailwind.css` via `@theme`. The single fo
 
 ### Colors
 
-Material Design 3 tonal palette. Key roles:
+Material Design 3 tonal palette. There is a dark theme: `tailwind.css` redefines the variables under `:root[data-theme='dark']`, so templates need no `dark:` classes. `deep-moss` is split per utility (`--text-color-*`, `--border-color-*`, `--background-color-*`): ink turns light, fills stay dark. A new colour used as ink on a fill (or the reverse) must be checked in both themes (`e2e/dark-mode.spec.ts`). Key roles:
 
 | Role | Token | Use |
 |------|-------|-----|

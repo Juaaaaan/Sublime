@@ -75,16 +75,18 @@
     -->
     <!-- Por debajo de `lg` va sola en su fila: sin tope mediria 880px de alto a 768. -->
     <figure
-      class="group relative aspect-reel overflow-hidden rounded-lg shadow-ambient max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md lg:col-span-6"
+      class="hero-figure group relative aspect-reel overflow-hidden rounded-lg shadow-ambient max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md lg:col-span-6"
     >
-      <img
-        ngSrc="images/home/rc-hero-background.png"
-        fill
-        priority
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        class="object-cover transition-transform duration-500 group-hover:scale-105"
-        [alt]="'hero.image_alt' | transloco"
-      />
+      <div class="hero-parallax">
+        <img
+          ngSrc="images/home/rc-hero-background.png"
+          fill
+          priority
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          class="object-cover transition-transform duration-500 group-hover:scale-105"
+          [alt]="'hero.image_alt' | transloco"
+        />
+      </div>
 
       <!--
         Ficha superpuesta: 24px desde los tres lados, blanco al 90% con desenfoque, 16px de

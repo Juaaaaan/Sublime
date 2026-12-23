@@ -13,8 +13,6 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { ProductsService } from '../../../core/services/products/products.service';
 import { LangDetectorService } from '../../../core/services/transloco/lang-detector.service';
 import { Product } from '../../models/products/products.model';
-import { Tilt } from '../tilt/tilt';
-import { PieceView } from '../piece-view/piece-view';
 import { Badge } from '../ui/badge/badge';
 import { ButtonComponent } from '../ui/button/button';
 import { CardMedia } from '../ui/card-media/card-media';
@@ -28,7 +26,7 @@ import { CardMedia } from '../ui/card-media/card-media';
  */
 @Component({
   selector: 'app-product-card',
-  imports: [Badge, ButtonComponent, CardMedia, PieceView, Tilt, TranslocoPipe],
+  imports: [Badge, ButtonComponent, CardMedia, TranslocoPipe],
   templateUrl: './product-card.html',
   styleUrl: './product-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

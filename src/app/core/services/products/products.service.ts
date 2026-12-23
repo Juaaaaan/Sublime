@@ -139,25 +139,20 @@ export class ProductsService {
     };
   }
 
-  /** Direccion de la imagen principal, o cadena vacia si la pieza no tiene fotos. */
+  /**
+   * Direccion de la imagen principal, sin token. Una URL firmada de Storage deja de valer sin el
+   * suyo, asi que pasa a la publica equivalente (valido mientras el bucket sea publico).
+   */
   getPrimaryImage(product: Product): string {
     const imgProduct =
       product.images.find((i) => i.is_primary)?.url ??
       product.images[MAGIC_NUMBERS.ZERO]?.url ??
       '';
 
-    return this.publicImageUrl(imgProduct);
-  }
-
-  /**
-   * Direccion sin token. Una URL firmada de Storage deja de valer sin el suyo, asi que pasa a la
-   * publica equivalente (valido mientras el bucket sea publico).
-   */
-  publicImageUrl(url: string): string {
-    if (!url.includes('?token')) {
-      return url;
+    if (!imgProduct.includes('?token')) {
+      return imgProduct;
     }
-    const [address] = url.split('?');
+    const [address] = imgProduct.split('?');
     return address.replace('/storage/v1/object/sign/', '/storage/v1/object/public/');
   }
 }

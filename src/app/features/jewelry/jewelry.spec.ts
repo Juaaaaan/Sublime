@@ -395,7 +395,7 @@ describe('Jewelry', () => {
   // Requirement: A piece can be added to the cart
   describe('add to cart', () => {
     const add = () => {
-      cards()[0].querySelector<HTMLButtonElement>('app-button button')!.click();
+      cards()[0].querySelector<HTMLButtonElement>('button')!.click();
       fixture.detectChanges();
     };
     const said = () => el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();

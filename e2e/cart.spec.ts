@@ -84,7 +84,7 @@ test('add, reload, change the delivery and open the order on WhatsApp', async ({
   const errors = watch(page);
 
   await page.goto('/stock', { waitUntil: 'networkidle' });
-  const add = page.locator('app-product-card').first().getByRole('button', { name: /Añadir a la cesta/ });
+  const add = page.locator('app-product-card').first().getByRole('button');
   await add.click();
   await add.click();
   await add.click();
@@ -95,7 +95,7 @@ test('add, reload, change the delivery and open the order on WhatsApp', async ({
   await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta, 2 piezas');
 
   await page.goto('/joyeria', { waitUntil: 'networkidle' });
-  await page.locator('app-jewelry-card').nth(1).getByRole('button', { name: /Añadir a la cesta/ }).click();
+  await page.locator('app-jewelry-card').nth(1).getByRole('button').click();
   await expect(cartButton(page)).toHaveAttribute('aria-label', 'Cesta, 3 piezas');
 
   await page.reload({ waitUntil: 'networkidle' });

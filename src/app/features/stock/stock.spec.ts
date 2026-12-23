@@ -252,7 +252,7 @@ describe('Stock', () => {
     // Dos unidades de la pieza «a» y una de la «b».
     const SHELF = [unit('a'), { ...unit('a'), id: 'unit-a2' }, unit('b')];
     const add = (index: number) => {
-      cards()[index].querySelector<HTMLButtonElement>('app-button button')!.click();
+      cards()[index].querySelector<HTMLButtonElement>('button')!.click();
       fixture.detectChanges();
     };
     const said = () => el().querySelector('[data-testid="cart-feedback"]')!.textContent!.trim();
@@ -280,7 +280,7 @@ describe('Stock', () => {
     it('should show one notice outside the grid, with the way to the cart, keeping the focus', async () => {
       await mount(() => Promise.resolve(SHELF));
       document.body.appendChild(el());
-      const button = cards()[2].querySelector<HTMLButtonElement>('app-button button')!;
+      const button = cards()[2].querySelector<HTMLButtonElement>('button')!;
       button.focus();
 
       add(2);

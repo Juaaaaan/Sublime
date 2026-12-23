@@ -26,6 +26,9 @@ SSR con prerender, zoneless, sin dependencias nuevas, `prefers-reduced-motion`, 
 - [x] 5. Ajustes del usuario: la foto gira siguiendo al ratón (tarjeta y visor) y parallax mucho
   más marcado.
 
+- [x] 6. Retirar el visor y el giro con el raton (pedido del usuario, 2026-12-23): las tarjetas vuelven
+  a como estaban; las tareas 3 y 5 quedan sin efecto salvo el parallax.
+
 ## Evidencia
 - 1: 1457 unitarios (99,86 % líneas), lint, lint:tokens, `e2e/dark-mode.spec.ts` 14/14, capturas revisadas.
 - 2: `e2e/hero-parallax.spec.ts` 2/2 (se mueve; quieta con movimiento reducido).

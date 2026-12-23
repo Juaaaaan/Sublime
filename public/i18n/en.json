@@ -744,6 +744,9 @@
   "common": {
     "close": "Close"
   },
+  "theme": {
+    "dark": "Dark mode"
+  },
   "language": {
     "label": "Language",
     "switchTo": {
@@ -998,9 +1001,10 @@
     },
     "storage": {
       "title": "What is stored in your browser",
-      "p1": "The website uses the local storage of your browser (localStorage) with two keys:",
+      "p1": "The website uses the local storage of your browser (localStorage) with three keys:",
       "lang": "{{key}}: the language you chose, Spanish or English.",
       "cart": "{{key}}: your cart and the delivery method.",
+      "theme": "{{key}}: the theme you chose, light or dark.",
       "p2": "This data does not leave your device and is not sent to any server. You can delete it from your browser settings."
     },
     "thirdParties": {

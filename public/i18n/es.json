@@ -744,6 +744,9 @@
   "common": {
     "close": "Cerrar"
   },
+  "theme": {
+    "dark": "Modo oscuro"
+  },
   "language": {
     "label": "Idioma",
     "switchTo": {
@@ -998,9 +1001,10 @@
     },
     "storage": {
       "title": "Qué se guarda en tu navegador",
-      "p1": "La web usa el almacenamiento local del navegador (localStorage) con dos claves:",
+      "p1": "La web usa el almacenamiento local del navegador (localStorage) con tres claves:",
       "lang": "{{key}}: el idioma que has elegido, español o inglés.",
       "cart": "{{key}}: tu cesta y la modalidad de entrega.",
+      "theme": "{{key}}: el tema que has elegido, claro u oscuro.",
       "p2": "Estos datos no salen de tu dispositivo ni se envían a ningún servidor. Puedes borrarlos desde los ajustes de tu navegador."
     },
     "thirdParties": {

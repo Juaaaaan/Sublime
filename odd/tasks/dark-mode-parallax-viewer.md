@@ -1,0 +1,28 @@
+# Modo oscuro, parallax de portada y visor de producto
+
+## Objetivo
+Modo oscuro automático con conmutador en la cabecera, parallax suave en la foto de la portada y un
+visor de detalle para ver mejor cada pieza. Aprobado por el usuario el 2026-12-23.
+
+## Problema
+El sitio solo tiene tema claro, la portada es estática y las piezas solo se ven en la tarjeta.
+
+## Alcance
+Dentro: las tres mejoras, textos es/en, política de privacidad (clave nueva en localStorage).
+Fuera: galería «En el taller» (propuesta sin aprobar), giro 360°, modelos 3D, ruta de detalle.
+
+## Restricciones
+SSR con prerender, zoneless, sin dependencias nuevas, `prefers-reduced-motion`, WCAG AA.
+
+## Tareas
+- [x] 1. Modo oscuro — sigue al sistema, el icono a la izquierda de ES/EN lo cambia y se recuerda,
+  sin fogonazo al cargar, contraste AA calculado en las 13 rutas.
+- [ ] 2. Parallax — la foto de la portada se mueve dentro de su marco; quieta con movimiento reducido.
+- [ ] 3. Visor — desde joyería y stock: foto grande, galería, zoom, inclinación al mover el ratón,
+  teclado y foco correctos; no entra en el paquete inicial.
+
+## Evidencia
+- 1: 1457 unitarios (99,86 % líneas), lint, lint:tokens, `e2e/dark-mode.spec.ts` 14/14, capturas revisadas.
+
+## Siguiente paso
+Tarea 2.

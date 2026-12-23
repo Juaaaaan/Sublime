@@ -208,15 +208,15 @@ describe('PieceView and ProductViewer', () => {
 
     move('touch', 1, 0.5);
     await settle();
-    expect(photo().style.transform).toContain('rotateY(0deg)');
+    expect(photo().style.transform).toBe('');
 
     move('mouse', 1, 0.5);
     await settle();
-    expect(photo().style.transform).toContain('rotateY(8deg)');
+    expect(photo().style.transform).toContain('rotateY(45deg)');
 
     stage().dispatchEvent(new PointerEvent('pointerleave'));
     await settle();
-    expect(photo().style.transform).toContain('rotateY(0deg)');
+    expect(photo().style.transform).toBe('');
   });
 
   it('does not tilt with reduced motion', async () => {
@@ -227,6 +227,6 @@ describe('PieceView and ProductViewer', () => {
     move('mouse', 1, 0.5);
     await settle();
 
-    expect(photo().style.transform).toContain('rotateY(0deg)');
+    expect(photo().style.transform).toBe('');
   });
 });

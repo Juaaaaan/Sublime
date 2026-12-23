@@ -9,7 +9,7 @@ El sitio solo tiene tema claro, la portada es estática y las piezas solo se ven
 
 ## Alcance
 Dentro: las tres mejoras, textos es/en, política de privacidad (clave nueva en localStorage).
-Fuera: galería «En el taller» (propuesta sin aprobar), giro 360°, modelos 3D, ruta de detalle.
+Fuera: giro 360° con fotos, modelos 3D, ruta de detalle.
 
 ## Restricciones
 SSR con prerender, zoneless, sin dependencias nuevas, `prefers-reduced-motion`, WCAG AA.
@@ -20,6 +20,11 @@ SSR con prerender, zoneless, sin dependencias nuevas, `prefers-reduced-motion`, 
 - [x] 2. Parallax — la foto de la portada se mueve dentro de su marco; quieta con movimiento reducido.
 - [x] 3. Visor — desde joyería y stock: foto grande, galería, zoom, inclinación al mover el ratón,
   teclado y foco correctos; no entra en el paquete inicial.
+
+- [x] 4. Relato con scroll en «En el taller» — foto fija que cambia con cuatro frases; rejilla
+  con movimiento reducido o sin JavaScript. Aprobado el 2026-12-23.
+- [x] 5. Ajustes del usuario: la foto gira siguiendo al ratón (tarjeta y visor) y parallax mucho
+  más marcado.
 
 ## Evidencia
 - 1: 1457 unitarios (99,86 % líneas), lint, lint:tokens, `e2e/dark-mode.spec.ts` 14/14, capturas revisadas.

@@ -2,8 +2,11 @@
 /*
  * Parallax: la foto se desplaza dentro de su marco mientras la pagina baja. Va por animacion
  * ligada al scroll, sin JavaScript, asi que no toca la hidratacion; donde no hay soporte, o con
- * movimiento reducido, la foto queda quieta y sin recorte extra. El sobrante del envoltorio (8 %
- * por arriba y por abajo) cubre el recorrido (6 % de un 116 %, un 7 %).
+ * movimiento reducido, la foto queda quieta y sin recorte extra. El sobrante del envoltorio (30 %
+ * por arriba y por abajo) cubre el recorrido (18 % de un 160 %, un 28,8 %).
+ *
+ * Desde `lg` la foto se ve nada mas entrar, asi que todo el recorrido se gasta en la primera
+ * pantalla de scroll; por debajo esta mas abajo y sigue a su propio marco.
  */
 .hero-parallax {
   position: absolute;
@@ -17,19 +20,26 @@
     }
 
     .hero-parallax {
-      inset: -8% 0;
+      inset: -30% 0;
       animation: hero-parallax linear both;
       animation-timeline: --hero-photo;
+    }
+
+    @media (min-width: 64rem) {
+      .hero-parallax {
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
     }
   }
 }
 
 @keyframes hero-parallax {
   from {
-    translate: 0 -6%;
+    translate: 0 -18%;
   }
 
   to {
-    translate: 0 6%;
+    translate: 0 18%;
   }
 }

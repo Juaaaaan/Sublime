@@ -28,7 +28,7 @@ for (const motion of ['no-preference', 'reduce'] as const) {
       expect(before.shift).toBe(0);
       expect(after.shift).toBe(0);
     } else {
-      expect(after.shift).toBeGreaterThan(before.shift + 5);
+      expect(after.shift).toBeGreaterThan(before.shift + 100);
     }
   });
 }

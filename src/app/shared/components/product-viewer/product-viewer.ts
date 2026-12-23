@@ -16,9 +16,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { ProductsService } from '../../../core/services/products/products.service';
 import { Product } from '../../models/products/products.model';
 import { ModalDialog } from '../cart-drawer/modal-dialog';
+import { tiltTransform, tilts } from '../tilt/tilt';
 
-/** Giro maximo de la foto al seguir el puntero, en grados. */
-const MAX_TILT_DEG = 8;
 /** Paso del encuadre con las flechas, en porcentaje. */
 const PAN_STEP = 10;
 
@@ -49,7 +48,7 @@ export class ProductViewer {
   protected readonly index = signal(0);
   protected readonly zoomed = signal(false);
   private readonly origin = signal<{ x: number; y: number }>(CENTER);
-  private readonly tilt = signal({ x: 0, y: 0 });
+  private readonly tilt = signal('');
 
   protected readonly images = computed(() =>
     this.product().images.map((image) => this.productsService.publicImageUrl(image.url)),
@@ -61,8 +60,7 @@ export class ProductViewer {
     if (this.zoomed()) {
       return 'scale(2.5)';
     }
-    const { x, y } = this.tilt();
-    return `perspective(900px) rotateX(${x}deg) rotateY(${y}deg)`;
+    return this.tilt();
   });
 
   constructor() {
@@ -103,16 +101,13 @@ export class ProductViewer {
     const position = this.pointerPosition(event);
     if (this.zoomed()) {
       this.origin.set(position);
-    } else if (event.pointerType === 'mouse' && !this.reducedMotion()) {
-      this.tilt.set({
-        x: ((50 - position.y) / 50) * MAX_TILT_DEG,
-        y: ((position.x - 50) / 50) * MAX_TILT_DEG,
-      });
+    } else if (tilts(event, this.document)) {
+      this.tilt.set(tiltTransform(position.x / 100, position.y / 100));
     }
   }
 
   protected onPointerLeave(): void {
-    this.tilt.set({ x: 0, y: 0 });
+    this.tilt.set('');
   }
 
   protected onKeydown(event: KeyboardEvent): void {
@@ -133,11 +128,7 @@ export class ProductViewer {
   private reset(): void {
     this.zoomed.set(false);
     this.origin.set(CENTER);
-    this.tilt.set({ x: 0, y: 0 });
-  }
-
-  private reducedMotion(): boolean {
-    return this.document.defaultView!.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.tilt.set('');
   }
 
   private pointerPosition(event: MouseEvent): { x: number; y: number } {

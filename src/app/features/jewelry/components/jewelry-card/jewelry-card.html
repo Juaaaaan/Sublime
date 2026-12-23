@@ -8,13 +8,14 @@
 >
   <!-- `priority` y el respaldo los resuelve `app-card-media` (NG02953 incluido). -->
   <app-card-media
+    appTilt
     class="group rounded-lg bg-surface-container-low"
     [src]="imageUrl()"
     [alt]="'jewelry.image_alt' | transloco: { name: piece().name }"
     [fallback]="'jewelry.image_missing' | transloco"
     [priority]="priority()"
     sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-    imageClass="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+    imageClass="object-cover transition-[transform,scale] duration-300 motion-safe:group-hover:scale-105"
   >
     <app-piece-view [product]="piece()" />
     @if (piece().badge; as badge) {

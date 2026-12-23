@@ -1,5 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
+// Las medidas de «En el taller» son las de la rejilla, que es lo que ve quien pide menos
+// movimiento; el relato con scroll se prueba en `workshop-story.spec.ts`.
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
 /**
  * Tarea 7.2 del change `home-redesign`: la portada a 1280px **medida** contra las tablas de
  * `design.md`, seccion por seccion. No hay acceso al frame, asi que la referencia son esas

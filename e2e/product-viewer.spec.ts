@@ -27,3 +27,17 @@ for (const width of [1280, 360]) {
     await expect(trigger).toBeFocused();
   });
 }
+
+test('the photo of a card turns as the mouse moves over it', async ({ page }) => {
+  await page.goto('/joyeria');
+  const card = page.locator('app-jewelry-card app-card-media').first();
+  const photo = card.locator('img');
+  const box = (await card.boundingBox())!;
+
+  await page.mouse.move(box.x + box.width * 0.95, box.y + box.height / 2);
+  await expect(photo).toHaveAttribute('style', /rotateY\(4\ddeg\)/);
+  await page.mouse.move(box.x + box.width * 0.05, box.y + box.height / 2);
+  await expect(photo).toHaveAttribute('style', /rotateY\(-4\ddeg\)/);
+  await page.mouse.move(0, 0);
+  await expect(photo).not.toHaveAttribute('style', /rotate/);
+});

@@ -119,7 +119,7 @@ describe('Workshop', () => {
   const heading = () => el().querySelector('h2') as HTMLElement;
   const lead = () => el().querySelectorAll('header p')[1] as HTMLElement;
   const gallery = () => el().querySelector('[data-testid="workshop-gallery"]') as HTMLElement;
-  const frames = () => Array.from(gallery().children) as HTMLElement[];
+  const frames = () => Array.from(gallery().querySelectorAll<HTMLElement>('[data-frame]'));
   const ctas = () => Array.from(el().querySelectorAll('a')) as HTMLAnchorElement[];
 
   beforeEach(async () => {
@@ -134,6 +134,9 @@ describe('Workshop', () => {
     document.body.appendChild(el());
     await fixture.whenStable();
     await waitForProjectStyles();
+    // Karma no puede pedir movimiento reducido: la rejilla se mide sin el relato, que tiene
+    // sus pruebas de navegador (`e2e/workshop-story.spec.ts`).
+    gallery().classList.remove('workshop-story');
   });
 
   afterEach(() => el().remove());
@@ -216,7 +219,7 @@ describe('Workshop', () => {
       const { doc, dispose } = await renderAtDesktop(el().innerHTML);
       try {
         const grid = doc.querySelector('[data-testid="workshop-gallery"]') as HTMLElement;
-        const boxes = Array.from(grid.children) as HTMLElement[];
+        const boxes = Array.from(grid.querySelectorAll<HTMLElement>('[data-frame]'));
         expect(boxes.length).toBe(4);
 
         const ratios = boxes.map((b) => {
@@ -243,7 +246,7 @@ describe('Workshop', () => {
       try {
         const grid = doc.querySelector('[data-testid="workshop-gallery"]') as HTMLElement;
         const view = doc.defaultView!;
-        const boxes = Array.from(grid.children).map((b) => b.getBoundingClientRect());
+        const boxes = Array.from(grid.querySelectorAll('[data-frame]'), (b) => b.getBoundingClientRect());
 
         expect(view.getComputedStyle(grid).gridTemplateColumns.split(' ').length).toBe(12);
         expect(view.getComputedStyle(grid).columnGap).toBe('24px');
@@ -285,6 +288,56 @@ describe('Workshop', () => {
       } finally {
         dispose();
       }
+    });
+  });
+
+  describe('scroll story', () => {
+    it('should pair each frame with its translated caption, in order', () => {
+      const captions = Array.from(gallery().querySelectorAll('.workshop-caption'));
+
+      expect(captions.length).toBe(frames().length);
+      for (const [i, caption] of captions.entries()) {
+        expect(caption.getAttribute('data-step')).toBe(String(i));
+        expect(caption.textContent).not.toContain('workshop.story');
+      }
+      expect(frames().map((f) => f.classList.contains('is-active'))).toEqual([
+        true,
+        false,
+        false,
+        false,
+      ]);
+    });
+
+    it('should show the frame of the step that crosses the line, and stop watching after', async () => {
+      // El observador real depende de la ventana de Karma: se sustituye por uno que se dispara a mano.
+      let notify!: IntersectionObserverCallback;
+      const observed: Element[] = [];
+      const disconnect = jasmine.createSpy('disconnect');
+      (spyOn(window, 'IntersectionObserver') as jasmine.Spy).and.callFake(function (
+        callback: IntersectionObserverCallback,
+      ) {
+        notify = callback;
+        return { observe: (el: Element) => observed.push(el), disconnect };
+      });
+      const other = TestBed.createComponent(Workshop);
+      await other.whenStable();
+      const root = other.nativeElement as HTMLElement;
+      const active = () =>
+        Array.from(root.querySelectorAll('[data-frame]'), (f) => f.classList.contains('is-active'));
+
+      expect(observed.length).toBe(4);
+      notify(
+        [
+          { isIntersecting: false, target: observed[1] },
+          { isIntersecting: true, target: observed[2] },
+        ] as unknown as IntersectionObserverEntry[],
+        {} as IntersectionObserver,
+      );
+      await other.whenStable();
+      expect(active()).toEqual([false, false, true, false]);
+
+      other.destroy();
+      expect(disconnect).toHaveBeenCalled();
     });
   });
 
@@ -438,12 +491,13 @@ describe('Workshop', () => {
         const out: string[] = [];
         for (let n = walker.nextNode(); n; n = walker.nextNode()) {
           const t = n.textContent?.trim() ?? '';
-          if (t) out.push(t);
+          // La cuenta «01 / 04» son cifras: es igual en los dos idiomas.
+          if (/\p{L}/u.test(t)) out.push(t);
         }
         return out;
       };
       const spanish = new Set(visible());
-      expect(spanish.size).toBe(5);
+      expect(spanish.size).toBe(9);
 
       transloco.setActiveLang('en');
       await fixture.whenStable();

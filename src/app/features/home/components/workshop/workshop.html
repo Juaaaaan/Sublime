@@ -24,11 +24,31 @@
     </div>
   </header>
 
-  <div class="grid grid-cols-1 gap-md lg:grid-cols-12" data-testid="workshop-gallery">
+  <!--
+    Base: la rejilla del frame. Con movimiento permitido y JavaScript, `workshop.scss` la
+    convierte en relato: la foto queda fija y cambia segun la frase que pasa. Las frases van
+    detras de los marcos, que asi siguen siendo los cuatro primeros hijos.
+  -->
+  <div
+    class="workshop-story grid grid-cols-1 gap-md lg:grid-cols-12"
+    data-testid="workshop-gallery"
+  >
     @for (frame of frames; track frame.id) {
-      <div [class]="frameBase + ' ' + frame.classes">
+      <div
+        data-frame
+        [class]="frameBase + ' ' + frame.classes"
+        [class.is-active]="active() === $index"
+      >
         <img [ngSrc]="frame.src" [alt]="frame.altKey | transloco" class="object-cover" fill />
       </div>
+    }
+    @for (frame of frames; track frame.id) {
+      <p class="workshop-caption hidden" [style.grid-row]="$index + 1" [attr.data-step]="$index">
+        <span class="text-label-sm font-bold tracking-eyebrow text-secondary" aria-hidden="true">
+          0{{ $index + 1 }} / 0{{ frames.length }}
+        </span>
+        <span class="mt-xs text-h3 text-deep-moss">{{ frame.captionKey | transloco }}</span>
+      </p>
     }
   </div>
 

@@ -60,6 +60,12 @@
       "stickers": "Bandeja de madera con compartimentos llenos de dibujos de colores",
       "table": "Varias mujeres sonríen mientras trabajan con bolsas de tela en una mesa"
     },
+    "story": {
+      "room": "Una mesa compartida y bolsas de tela por decorar.",
+      "hands": "Se elige un dibujo y se coloca sobre la tela.",
+      "stickers": "La bandeja está llena de dibujos entre los que elegir.",
+      "table": "Y alrededor de la mesa, manos ocupadas y sonrisas."
+    },
     "cta": {
       "contact": "Escríbenos",
       "pieces": "Ver las piezas disponibles"
@@ -744,6 +750,9 @@
   "common": {
     "close": "Cerrar"
   },
+  "theme": {
+    "dark": "Modo oscuro"
+  },
   "language": {
     "label": "Idioma",
     "switchTo": {
@@ -998,9 +1007,10 @@
     },
     "storage": {
       "title": "Qué se guarda en tu navegador",
-      "p1": "La web usa el almacenamiento local del navegador (localStorage) con dos claves:",
+      "p1": "La web usa el almacenamiento local del navegador (localStorage) con tres claves:",
       "lang": "{{key}}: el idioma que has elegido, español o inglés.",
       "cart": "{{key}}: tu cesta y la modalidad de entrega.",
+      "theme": "{{key}}: el tema que has elegido, claro u oscuro.",
       "p2": "Estos datos no salen de tu dispositivo ni se envían a ningún servidor. Puedes borrarlos desde los ajustes de tu navegador."
     },
     "thirdParties": {

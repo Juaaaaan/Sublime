@@ -113,6 +113,8 @@
     <!-- Acciones -->
     <div class="flex shrink-0 items-center gap-sm">
       <!-- Por debajo de `sm` el selector vive en el menu; nunca se muestran los dos. -->
+      <app-theme-toggle />
+
       <app-language-switcher class="hidden sm:block" (langChange)="closeMenu()" />
 
       <!--

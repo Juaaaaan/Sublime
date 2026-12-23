@@ -22,7 +22,8 @@ export const CHIP_BASE_CLASSES =
  * nodo sin cambiar de tamano entre estados.
  */
 export const CHIP_STATE_CLASSES = {
-  selected: 'bg-deep-moss text-on-primary border-deep-moss',
+  selected:
+    'bg-deep-moss text-on-primary border-deep-moss dark:bg-primary-fixed dark:text-on-primary-fixed',
   unselected: 'bg-surface-container-low text-deep-moss border-outline',
 } as const;
 

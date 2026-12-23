@@ -34,6 +34,8 @@ export interface WorkshopFrame {
   readonly src: string;
   /** Clave del texto alternativo: describe solo lo que se ve. */
   readonly altKey: string;
+  /** Clave de la frase del relato: cuenta lo que se ve, sin plazas, fechas ni lugar. */
+  readonly captionKey: string;
 }
 
 /**
@@ -48,24 +50,28 @@ export const WORKSHOP_FRAMES: readonly WorkshopFrame[] = [
     classes: 'lg:col-span-7 aspect-16/10',
     src: 'images/home/rc-taller-sala.webp',
     altKey: 'workshop.gallery.room',
+    captionKey: 'workshop.story.room',
   },
   {
     id: 'standard',
     classes: 'lg:col-span-5 aspect-4/3',
     src: 'images/home/rc-taller-manos.webp',
     altKey: 'workshop.gallery.hands',
+    captionKey: 'workshop.story.hands',
   },
   {
     id: 'square',
     classes: 'lg:col-span-5 aspect-square',
     src: 'images/home/rc-taller-pegatinas.webp',
     altKey: 'workshop.gallery.stickers',
+    captionKey: 'workshop.story.stickers',
   },
   {
     id: 'wide-b',
     classes: 'lg:col-span-7 aspect-16/10',
     src: 'images/home/rc-taller-grupo.webp',
     altKey: 'workshop.gallery.table',
+    captionKey: 'workshop.story.table',
   },
 ];
 

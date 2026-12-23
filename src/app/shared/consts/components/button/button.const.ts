@@ -24,7 +24,7 @@ const BUTTON_BASE_CLASSES =
  * Nodo `3:1584` del frame «WEB Contacto» para `primary`: fondo `deep-moss`, texto blanco.
  */
 export const BUTTON_VARIANT_CLASSES: Readonly<Record<ButtonVariant, string>> = {
-  primary: 'bg-deep-moss text-on-primary hover:opacity-90 focus-visible:outline-primary',
+  primary: 'bg-deep-moss text-on-primary dark:bg-primary-fixed dark:text-on-primary-fixed hover:opacity-90 focus-visible:outline-primary',
   // Borde `deep-moss` y no `outline-variant`: #c5c7bf da 1.62:1 sobre el fondo de pagina,
   // por debajo del 3:1 que SC 1.4.11 exige al limite de un control. `docs/DESIGN.md`
   // describe este boton con borde Dark Green.
@@ -32,9 +32,9 @@ export const BUTTON_VARIANT_CLASSES: Readonly<Record<ButtonVariant, string>> = {
     'bg-transparent border border-deep-moss text-on-surface hover:bg-surface-container-low focus-visible:outline-primary',
   ghost: 'bg-transparent text-on-surface hover:opacity-70 focus-visible:outline-primary',
   /** Invertida, para bloques Deep Moss: el anillo tambien es marfil, `primary` no se veria. */
-  inverse: 'bg-ivory-surface text-deep-moss hover:opacity-90 focus-visible:outline-ivory-surface',
+  inverse: 'bg-ivory-surface text-deep-moss dark:text-on-primary-fixed hover:opacity-90 focus-visible:outline-ivory-surface',
   /** Solida con texto marfil, como los CTA de la portada (frame WEB). */
-  'primary-ivory': 'bg-deep-moss text-ivory-surface hover:opacity-90 focus-visible:outline-primary',
+  'primary-ivory': 'bg-deep-moss text-ivory-surface dark:bg-primary-fixed dark:text-on-primary-fixed hover:opacity-90 focus-visible:outline-primary',
   /** Borde y texto `deep-moss`: el secundario de la portada (frame WEB). */
   'secondary-moss':
     'bg-transparent border border-deep-moss text-deep-moss hover:bg-surface-container-low focus-visible:outline-primary',

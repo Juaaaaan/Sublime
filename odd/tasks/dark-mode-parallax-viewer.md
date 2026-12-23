@@ -17,12 +17,13 @@ SSR con prerender, zoneless, sin dependencias nuevas, `prefers-reduced-motion`, 
 ## Tareas
 - [x] 1. Modo oscuro — sigue al sistema, el icono a la izquierda de ES/EN lo cambia y se recuerda,
   sin fogonazo al cargar, contraste AA calculado en las 13 rutas.
-- [ ] 2. Parallax — la foto de la portada se mueve dentro de su marco; quieta con movimiento reducido.
+- [x] 2. Parallax — la foto de la portada se mueve dentro de su marco; quieta con movimiento reducido.
 - [ ] 3. Visor — desde joyería y stock: foto grande, galería, zoom, inclinación al mover el ratón,
   teclado y foco correctos; no entra en el paquete inicial.
 
 ## Evidencia
 - 1: 1457 unitarios (99,86 % líneas), lint, lint:tokens, `e2e/dark-mode.spec.ts` 14/14, capturas revisadas.
+- 2: `e2e/hero-parallax.spec.ts` 2/2 (se mueve; quieta con movimiento reducido).
 
 ## Siguiente paso
-Tarea 2.
+Tarea 3.

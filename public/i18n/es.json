@@ -489,6 +489,10 @@
       "phoneInvalid": "Escribe un teléfono de 9 a 15 cifras; puede llevar espacios y un + al principio.",
       "tooLong": "Es demasiado largo: el máximo son {{max}} caracteres."
     },
+    "preview": {
+      "alt": "Imagen orientativa de la pieza con margarita teñida en {{colour}}, con fornitura {{finish}}",
+      "notice": "Imagen orientativa"
+    },
     "colourNotice": "Las muestras son orientativas: el tono final puede variar por la mezcla con la resina y por tu pantalla.",
     "moreColours": "Ver {{count}} colores más",
     "fewerColours": "Ver menos colores",

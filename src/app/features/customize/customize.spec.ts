@@ -736,6 +736,8 @@ describe('Customize', () => {
       'legalNotice',
       'form.submit',
       'dataNote',
+      'preview.alt',
+      'preview.notice',
       'sent.body',
       'sent.again',
       'newTab',

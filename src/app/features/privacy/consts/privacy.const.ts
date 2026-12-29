@@ -1,5 +1,6 @@
 import { CART_STORAGE_KEY } from '../../../shared/consts/cart/cart.const';
 import { LANG_STORAGE_KEY } from '../../../shared/consts/translations/language.const';
+import { THEME_STORAGE_KEY } from '../../../shared/consts/theme/theme.const';
 
 /**
  * Lo que la web guarda en `localStorage`, con la clave **importada de las constantes reales**
@@ -9,6 +10,7 @@ import { LANG_STORAGE_KEY } from '../../../shared/consts/translations/language.c
 export const PRIVACY_STORAGE_ITEMS = [
   { key: LANG_STORAGE_KEY, textKey: 'privacy.storage.lang' },
   { key: CART_STORAGE_KEY, textKey: 'privacy.storage.cart' },
+  { key: THEME_STORAGE_KEY, textKey: 'privacy.storage.theme' },
 ] as const;
 
 export const PRIVACY_STORAGE_KEYS: readonly string[] = PRIVACY_STORAGE_ITEMS.map((i) => i.key);

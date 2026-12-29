@@ -120,11 +120,13 @@ for (const { locale, menu } of LANGS) {
           edge = control.right;
         }
 
-        // Selector de idioma en la fila desde `sm`; cesta siempre; menu solo sin barra.
+        // Selector de idioma en la fila desde `sm`; tema y cesta siempre; menu solo sin barra.
         const names = m.controls.map((c) => c.name);
         expect(names.filter((n) => /^(ES|EN)\b/.test(n))).toHaveLength(width >= 640 ? 2 : 0);
         expect(names.filter((n) => menu.test(n))).toHaveLength(desktop ? 0 : 1);
-        expect(names).toHaveLength((width >= 640 ? 2 : 0) + 1 + (desktop ? 0 : 1));
+        // El tema y la cesta, a cualquier ancho.
+        expect(names.filter((n) => /^(Modo oscuro|Dark mode)$/.test(n))).toHaveLength(1);
+        expect(names).toHaveLength((width >= 640 ? 2 : 0) + 2 + (desktop ? 0 : 1));
         await expect(visibleSwitchers(page)).toHaveCount(width >= 640 ? 1 : 0);
 
         if (desktop) {

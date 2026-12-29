@@ -26,6 +26,7 @@ import { CartService } from '../../../../core/services/cart/cart.service';
 import { DESKTOP_NAV_QUERY, LINKS_MENU, LINKS_NAVBAR } from '../../../consts/nav/navbar.const';
 import { Badge } from '../../ui/badge/badge';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
+import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
 /**
  * Cabecera persistente del sitio (nodo `3:329` del frame `3:2` «WEB Home»).
@@ -40,7 +41,7 @@ import { LanguageSwitcher } from '../language-switcher/language-switcher';
  */
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive, TranslocoPipe, Badge, LanguageSwitcher],
+  imports: [RouterLink, RouterLinkActive, TranslocoPipe, Badge, LanguageSwitcher, ThemeToggle],
   templateUrl: './navbar.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

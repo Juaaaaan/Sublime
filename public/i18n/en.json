@@ -60,6 +60,12 @@
       "stickers": "Wooden tray with compartments full of colourful designs",
       "table": "Several women smiling as they work with canvas bags at a table"
     },
+    "story": {
+      "room": "A shared table and tote bags waiting to be decorated.",
+      "hands": "Pick a design and place it on the fabric.",
+      "stickers": "A tray full of designs to choose from.",
+      "table": "And around the table, busy hands and smiles."
+    },
     "cta": {
       "contact": "Write to us",
       "pieces": "See the available pieces"
@@ -744,6 +750,9 @@
   "common": {
     "close": "Close"
   },
+  "theme": {
+    "dark": "Dark mode"
+  },
   "language": {
     "label": "Language",
     "switchTo": {
@@ -998,9 +1007,10 @@
     },
     "storage": {
       "title": "What is stored in your browser",
-      "p1": "The website uses the local storage of your browser (localStorage) with two keys:",
+      "p1": "The website uses the local storage of your browser (localStorage) with three keys:",
       "lang": "{{key}}: the language you chose, Spanish or English.",
       "cart": "{{key}}: your cart and the delivery method.",
+      "theme": "{{key}}: the theme you chose, light or dark.",
       "p2": "This data does not leave your device and is not sent to any server. You can delete it from your browser settings."
     },
     "thirdParties": {

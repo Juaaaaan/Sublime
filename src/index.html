@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <title>Sublime Craft Art — Joyería artesanal en resina</title>
   <base href="/">
+  <script>
+    // Antes del primer pintado, para que el tema oscuro no llegue tras un fogonazo claro.
+    (function () {
+      var theme;
+      try {
+        theme = localStorage.getItem('sublime.theme');
+      } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">

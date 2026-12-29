@@ -42,13 +42,13 @@ for (const width of [320, 1280]) {
     await page.locator(GALLERY).scrollIntoViewIfNeeded();
     await page.evaluate(() => document.fonts.ready);
 
-    const before = await boxes(page, `${GALLERY} > *`);
+    const before = await boxes(page, `${GALLERY} > [data-frame]`);
     expect(before.length).toBe(4);
     expect(before.every(([w, h]) => w > 0 && h > 0)).toBe(true);
 
     release();
     await loaded(page, `${GALLERY} img`);
-    expect(await boxes(page, `${GALLERY} > *`)).toEqual(before);
+    expect(await boxes(page, `${GALLERY} > [data-frame]`)).toEqual(before);
     // La foto cubre el marco entero.
     expect(await boxes(page, `${GALLERY} img`)).toEqual(before);
   });

@@ -1,0 +1,59 @@
+/*
+ * Relato con scroll. Sin movimiento, o sin JavaScript (nadie cambiaria de foto), no se aplica
+ * nada de esto y queda la rejilla del frame. No toca el scroll: las fotos son `sticky` en la
+ * misma celda y las frases, una fila cada una, pasan a su ritmo.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .workshop-story {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, minmax(90dvh, auto));
+    row-gap: 0;
+
+    > [data-frame] {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      position: sticky;
+      top: var(--spacing-header, 5rem);
+      z-index: 1;
+      align-self: start;
+      width: 100%;
+      max-height: 45dvh;
+      aspect-ratio: 4 / 3;
+      opacity: 0;
+      transition: opacity 500ms;
+    }
+
+    > [data-frame].is-active {
+      opacity: 1;
+    }
+  }
+
+  .workshop-story > .workshop-caption {
+    display: flex;
+    grid-column: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 12dvh;
+  }
+
+  @media (min-width: 64rem) {
+    .workshop-story {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(4, 70dvh);
+
+      > [data-frame] {
+        grid-column: 6 / -1;
+        top: calc(var(--spacing-header, 5rem) + (100dvh - var(--spacing-header, 5rem) - 70dvh) / 2);
+        height: 70dvh;
+        max-height: none;
+        aspect-ratio: auto;
+      }
+    }
+
+    .workshop-story > .workshop-caption {
+      grid-column: 1 / span 4;
+      justify-content: center;
+      padding-bottom: 0;
+    }
+  }
+}

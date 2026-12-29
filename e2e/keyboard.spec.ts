@@ -218,7 +218,7 @@ test.describe('home keyboard tour', () => {
     const mosaic = page.locator('app-category-tabs section > div > *');
     await expect(mosaic).toHaveCount(2);
 
-    const frames = page.locator('[data-testid="workshop-gallery"] > *');
+    const frames = page.locator('[data-testid="workshop-gallery"] > [data-frame]');
     await expect(frames).toHaveCount(4);
 
     const focusable =

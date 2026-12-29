@@ -7,6 +7,7 @@ import es from '../../../../public/i18n/es.json';
 import { routes } from '../../app.routes';
 import { CART_STORAGE_KEY } from '../../shared/consts/cart/cart.const';
 import { LANG_STORAGE_KEY } from '../../shared/consts/translations/language.const';
+import { THEME_STORAGE_KEY } from '../../shared/consts/theme/theme.const';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
 import { LEGAL_DATA, LEGAL_DATA_PENDING, type LegalData } from '../legal/consts/legal.const';
 import { SELLER_DATA, SELLER_DATA_PENDING } from '../returns/consts/seller.const';
@@ -130,8 +131,8 @@ describe('Privacy', () => {
   });
 
   it('should list exactly the storage keys the code really uses', () => {
-    expect(PRIVACY_STORAGE_KEYS).toEqual([LANG_STORAGE_KEY, CART_STORAGE_KEY]);
-    expect(PRIVACY_STORAGE_KEYS).toEqual(['sublime.lang', 'sublime.cart.v1']);
+    expect(PRIVACY_STORAGE_KEYS).toEqual([LANG_STORAGE_KEY, CART_STORAGE_KEY, THEME_STORAGE_KEY]);
+    expect(PRIVACY_STORAGE_KEYS).toEqual(['sublime.lang', 'sublime.cart.v1', 'sublime.theme']);
   });
 
   it('should not state anything the code does not prove, in es and en', () => {

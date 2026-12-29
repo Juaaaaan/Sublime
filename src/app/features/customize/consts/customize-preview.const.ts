@@ -10,14 +10,17 @@ export const CUSTOMIZE_DEFAULT_IMAGE = 'images/home/rc-hero-background.png';
  */
 const PREVIEW_FOLDERS: Partial<Record<`${CustomizePiece}-${CustomizeFinish}`, string>> = {
   'earrings-gold': 'earrings-gold',
+  'earrings-silver': 'earrings-silver',
 };
 
-/** Ruta de la foto tenida, o `null` si se muestra la de siempre (transparente incluido). */
+/** Ruta de la foto retocada, o `null` si se muestra la de siempre (dorada en transparente). */
 export function customizePreviewImage(
   piece: CustomizePiece,
   finish: CustomizeFinish,
   colour: CustomizeColour,
 ): string | null {
   const folder = PREVIEW_FOLDERS[`${piece}-${finish}`];
-  return folder && colour !== 'transparent' ? `images/personaliza/${folder}/${colour}.webp` : null;
+  // La foto base ya es dorada y transparente: solo ese caso no necesita archivo propio.
+  const isBasePhoto = finish === 'gold' && colour === 'transparent';
+  return folder && !isBasePhoto ? `images/personaliza/${folder}/${colour}.webp` : null;
 }

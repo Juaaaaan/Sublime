@@ -191,7 +191,7 @@
             class="object-cover"
             [alt]="
               preview().tinted
-                ? t('customize.preview.alt', { colour: summary().colour })
+                ? t('customize.preview.alt', { colour: summary().colour, finish: summary().finish })
                 : t('customize.image_alt')
             "
           />

@@ -490,7 +490,7 @@
       "tooLong": "It is too long: the maximum is {{max}} characters."
     },
     "preview": {
-      "alt": "Illustrative image of the daisy piece tinted {{colour}}, with a gold rim",
+      "alt": "Illustrative image of the daisy piece tinted {{colour}}, with a {{finish}} rim",
       "notice": "Illustrative image"
     },
     "colourNotice": "Swatches are only a guide: the final shade may vary with the resin mix and your screen.",

@@ -45,6 +45,7 @@ import {
   CustomizeFinish,
   CustomizePiece,
 } from './consts/customize-options.const';
+import { CUSTOMIZE_DEFAULT_IMAGE, customizePreviewImage } from './consts/customize-preview.const';
 import { composeCustomizeMessage, CustomizeMessageLabels } from './utils/customize-message';
 
 /** Ids de los campos de texto, para devolverles el foco tras un envio fallido. */
@@ -212,6 +213,13 @@ export class Customize {
       colourSwatch: pigment?.swatchClass ?? CUSTOMIZE_CLEAR_COLOUR.swatchClass,
       pigment: pigment?.pigment ?? '',
     };
+  });
+
+  /** La foto que acompana a la eleccion; `tinted` marca las que son un retoque de color. */
+  readonly preview = computed(() => {
+    const { piece, finish, colour } = this.current();
+    const tinted = customizePreviewImage(piece, finish, colour);
+    return { src: tinted ?? CUSTOMIZE_DEFAULT_IMAGE, tinted: tinted !== null };
   });
 
   /** Envio y entrega en mano, desde las mismas constantes que la cesta. */

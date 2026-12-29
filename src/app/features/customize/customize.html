@@ -184,13 +184,25 @@
           class="relative aspect-4/5 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high max-lg:mx-auto max-lg:w-full max-lg:max-w-modal-md lg:aspect-4/3"
         >
           <img
-            ngSrc="images/home/rc-hero-background.png"
+            [ngSrc]="preview().src"
             fill
             sizes="(min-width: 1024px) 36vw, 100vw"
             priority
             class="object-cover"
-            [alt]="t('customize.image_alt')"
+            [alt]="
+              preview().tinted
+                ? t('customize.preview.alt', { colour: summary().colour })
+                : t('customize.image_alt')
+            "
           />
+          @if (preview().tinted) {
+            <p
+              data-preview-notice
+              class="absolute bottom-xs left-xs rounded-field bg-surface-container-lowest px-xs py-xs text-label-sm text-on-surface"
+            >
+              {{ t('customize.preview.notice') }}
+            </p>
+          }
         </div>
 
         <section

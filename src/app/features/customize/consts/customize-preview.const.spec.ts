@@ -2,7 +2,10 @@ import { CUSTOMIZE_COLOUR_FAMILIES } from './customize-options.const';
 import { customizePreviewImage } from './customize-preview.const';
 
 describe('customizePreviewImage', () => {
-  it('devuelve la foto del pigmento en colgantes dorados', () => {
+  it('devuelve la foto del pigmento en pendientes y colgantes dorados', () => {
+    expect(customizePreviewImage('earrings', 'gold', 'deepBlue')).toBe(
+      'images/personaliza/pendants-gold/deepBlue.webp',
+    );
     expect(customizePreviewImage('pendants', 'gold', 'deepBlue')).toBe(
       'images/personaliza/pendants-gold/deepBlue.webp',
     );
@@ -11,7 +14,8 @@ describe('customizePreviewImage', () => {
   it('deja la foto de siempre en transparente y en el resto de combinaciones', () => {
     expect(customizePreviewImage('pendants', 'gold', 'transparent')).toBeNull();
     expect(customizePreviewImage('pendants', 'silver', 'deepBlue')).toBeNull();
-    expect(customizePreviewImage('earrings', 'gold', 'deepBlue')).toBeNull();
+    expect(customizePreviewImage('earrings', 'silver', 'deepBlue')).toBeNull();
+    expect(customizePreviewImage('choker', 'gold', 'deepBlue')).toBeNull();
   });
 
   it('tiene un archivo servido para cada pigmento', async () => {

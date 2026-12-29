@@ -9,8 +9,7 @@ export const CUSTOMIZE_DEFAULT_IMAGE = 'images/home/rc-hero-background.png';
  * fotografias de cada pieza: la pantalla las marca como orientativas.
  */
 const PREVIEW_FOLDERS: Partial<Record<`${CustomizePiece}-${CustomizeFinish}`, string>> = {
-  'earrings-gold': 'pendants-gold', // misma foto hasta que haya una de pendientes
-  'pendants-gold': 'pendants-gold',
+  'earrings-gold': 'earrings-gold',
 };
 
 /** Ruta de la foto tenida, o `null` si se muestra la de siempre (transparente incluido). */

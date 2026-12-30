@@ -1,6 +1,17 @@
 {
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/Sublime/browser",
   "redirects": [
-    { "source": "/colecciones", "destination": "/joyeria", "permanent": true },
-    { "source": "/colecciones/", "destination": "/joyeria", "permanent": true }
+    {
+      "source": "/colecciones",
+      "destination": "/joyeria",
+      "permanent": true
+    },
+    {
+      "source": "/colecciones/",
+      "destination": "/joyeria",
+      "permanent": true
+    }
   ]
 }

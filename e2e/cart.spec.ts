@@ -105,7 +105,7 @@ test('add, reload, change the delivery and open the order on WhatsApp', async ({
   await page.getByRole('dialog').getByRole('link', { name: 'Ver la cesta y pedir' }).click();
   await page.waitForURL((url) => url.pathname === '/carrito');
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page).toHaveTitle('Tu cesta | Sublime');
+  await expect(page).toHaveTitle('Tu cesta | Sublime Craft Art');
   await expect(page.locator('app-cart-line')).toHaveCount(2);
   expect(spaced(await page.getByTestId('subtotal').textContent()).trim()).toBe('44,99 €');
   expect(spaced(await page.getByTestId('shipping-cost').textContent()).trim()).toBe('3,99 €');

@@ -10,13 +10,13 @@ const PAGE = '/politica-de-privacidad';
 const LANGS = [
   {
     locale: 'es-ES',
-    title: 'Política de privacidad | Sublime',
+    title: 'Política de privacidad | Sublime Craft Art',
     h1: 'Política de privacidad',
     pending: 'Pendiente de rellenar',
   },
   {
     locale: 'en-US',
-    title: 'Privacy policy | Sublime',
+    title: 'Privacy policy | Sublime Craft Art',
     h1: 'Privacy policy',
     pending: 'To be completed',
   },

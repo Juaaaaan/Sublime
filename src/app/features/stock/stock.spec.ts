@@ -196,7 +196,7 @@ describe('Stock', () => {
     await mount(() => Promise.resolve(UNITS));
     const image = el().querySelector('section img') as HTMLImageElement;
     expect(image.alt.length).toBeGreaterThan(0);
-    expect(image.getAttribute('src')).toContain('images/home/rc-relax.png');
+    expect(image.getAttribute('src')).toContain('images/home/rc-relax.webp');
     expect(image.getAttribute('width')).toBe('512');
     expect(el().innerHTML).not.toContain('shadow-lg');
   });

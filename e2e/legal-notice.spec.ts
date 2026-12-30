@@ -10,13 +10,13 @@ const PAGE = '/aviso-legal';
 const LANGS = [
   {
     locale: 'es-ES',
-    title: 'Aviso legal | Sublime',
+    title: 'Aviso legal | Sublime Craft Art',
     h1: 'Aviso legal',
     pending: 'Pendiente de rellenar',
   },
   {
     locale: 'en-US',
-    title: 'Legal notice | Sublime',
+    title: 'Legal notice | Sublime Craft Art',
     h1: 'Legal notice',
     pending: 'To be completed',
   },

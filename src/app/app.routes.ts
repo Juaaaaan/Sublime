@@ -100,7 +100,18 @@ export const routes: Routes = [
         data: { seo: 'contact' },
         loadComponent: () => import('./features/contact/contact').then((m) => m.Contact),
       },
+
+      // `404` se prerenderiza para escribir `404.html`; `**` cubre la navegacion en cliente.
+      {
+        path: '404',
+        data: { seo: 'notFound', noindex: true, canonical: false },
+        loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
+      },
+      {
+        path: '**',
+        data: { seo: 'notFound', noindex: true, canonical: false },
+        loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
+      },
     ],
   },
-  { path: '**', redirectTo: '' },
 ];

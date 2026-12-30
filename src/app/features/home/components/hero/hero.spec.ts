@@ -449,7 +449,7 @@ describe('Hero', () => {
       expect(images.length).toBe(1);
       // `NgOptimizedImage` es quien copia `ngSrc` a `src` y quien pone `loading`: un
       // `<img src>` escrito a mano no tendria el atributo.
-      expect(images[0].getAttribute('src')).toContain('images/home/rc-hero-background.png');
+      expect(images[0].getAttribute('src')).toContain('images/home/rc-hero-background.webp');
       expect(images[0].getAttribute('loading')).toBe('eager');
       expect(images[0].getAttribute('fetchpriority')).toBe('high');
       expect(images[0].getAttribute('alt')).toBe(

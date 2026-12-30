@@ -1,7 +1,7 @@
 import { CustomizeColour, CustomizeFinish, CustomizePiece } from './customize-options.const';
 
 /** Foto de `/personaliza` cuando no hay una propia para la combinacion elegida. */
-export const CUSTOMIZE_DEFAULT_IMAGE = 'images/home/rc-hero-background.png';
+export const CUSTOMIZE_DEFAULT_IMAGE = 'images/home/rc-hero-background.webp';
 
 /**
  * Combinaciones pieza + fornitura con una foto por pigmento en

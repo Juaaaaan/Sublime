@@ -32,6 +32,11 @@ describe('SeoService', () => {
           { path: 'carrito', component: Page, data: { seo: 'cart', noindex: true } },
           { path: 'cuidados', component: Page, data: { seo: 'care' } },
           { path: 'sin-seo', component: Page },
+          {
+            path: 'no-existe',
+            component: Page,
+            data: { seo: 'notFound', noindex: true, canonical: false },
+          },
         ]),
       ],
     });
@@ -127,10 +132,10 @@ describe('SeoService', () => {
 
   it('should title /cuidados after its section in both languages', async () => {
     await router.navigateByUrl('/cuidados');
-    expect(TestBed.inject(Title).getTitle()).toBe('Cuidados y tiempos | Sublime');
+    expect(TestBed.inject(Title).getTitle()).toBe('Cuidados y tiempos de joyas de resina | Sublime Craft Art');
 
     TestBed.inject(TranslocoService).setActiveLang('en');
-    expect(TestBed.inject(Title).getTitle()).toBe('Care & times | Sublime');
+    expect(TestBed.inject(Title).getTitle()).toBe('Care & times for resin jewellery | Sublime Craft Art');
   });
 
   it('should mirror the Open Graph tags in the Twitter ones and follow the language', async () => {
@@ -155,6 +160,14 @@ describe('SeoService', () => {
 
     await router.navigateByUrl('/stock');
     expect(TestBed.inject(Meta).getTag('name="robots"')).toBeNull();
+  });
+
+  it('should drop the canonical on a route that does not have one', async () => {
+    await router.navigateByUrl('/stock');
+    await router.navigateByUrl('/no-existe');
+
+    expect(canonical()).toBeUndefined();
+    expect(tag('name="robots"')).toBe('noindex');
   });
 
   it('should never duplicate the robots tag', async () => {

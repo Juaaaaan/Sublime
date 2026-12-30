@@ -296,7 +296,7 @@ describe('CraftRelaxation', () => {
 
       expect(images.length).toBe(1);
       // `NgOptimizedImage` es quien copia `ngSrc` a `src`: un `<img src>` a mano no lo tendria.
-      expect(images[0].getAttribute('src')).toContain('images/home/rc-relax.png');
+      expect(images[0].getAttribute('src')).toContain('images/home/rc-relax.webp');
       expect(images[0].getAttribute('loading')).toBe('lazy');
       // El alt describe la foto de verdad, no la seccion.
       expect(images[0].getAttribute('alt')).toBe(

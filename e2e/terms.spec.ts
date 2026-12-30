@@ -11,7 +11,7 @@ const PAGE = '/terminos-y-condiciones';
 const LANGS = [
   {
     locale: 'es-ES',
-    title: 'Términos y condiciones | Sublime',
+    title: 'Términos y condiciones | Sublime Craft Art',
     h1: 'Términos y condiciones',
     pending: 'Pendiente de rellenar',
     notPaid: 'no se paga nada',
@@ -19,7 +19,7 @@ const LANGS = [
   },
   {
     locale: 'en-US',
-    title: 'Terms and conditions | Sublime',
+    title: 'Terms and conditions | Sublime Craft Art',
     h1: 'Terms and conditions',
     pending: 'To be completed',
     notPaid: 'Nothing is paid',

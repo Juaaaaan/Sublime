@@ -224,7 +224,7 @@ describe('Contact', () => {
       const images = Array.from(el.querySelectorAll('img'));
 
       expect(images.length).toBe(1);
-      expect(images[0].getAttribute('src')).toContain('images/home/rc-relax.png');
+      expect(images[0].getAttribute('src')).toContain('images/home/rc-relax.webp');
       expect(images[0].getAttribute('loading')).toBe('lazy');
       expect(images[0].getAttribute('alt')).toBe(
         'Lavanda seca, alicates y un pincel junto a dos piezas de resina con pan de oro, sobre una mesa verde azulada',

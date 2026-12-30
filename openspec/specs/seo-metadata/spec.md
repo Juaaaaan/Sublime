@@ -56,3 +56,18 @@ El título del documento de `/cuidados` SHALL usar el nombre de su sección: «C
 #### Scenario: Robots points to the sitemap
 - **WHEN** se lee `robots.txt`
 - **THEN** permite el rastreo e indica la URL del sitemap
+
+### Requirement: An unknown address is not found
+Una dirección que no existe SHALL responder con estado 404 y una página propia con `noindex` y sin canónica; no SHALL redirigir a la portada.
+
+#### Scenario: Unknown address
+- **WHEN** se pide una dirección que no corresponde a ninguna página
+- **THEN** la respuesta es 404, con `robots` `noindex`, sin canónica y con un enlace a la portada
+
+### Requirement: The brand is described as structured data
+`index.html` SHALL declarar en JSON-LD una `Organization` y un `WebSite` llamados «Sublime Craft Art», con el mismo dominio, correo y teléfono que la web.
+
+#### Scenario: Brand data
+- **WHEN** se lee el HTML de cualquier página
+- **THEN** contiene la organización, con su Instagram en `sameAs`
+

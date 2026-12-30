@@ -1117,56 +1117,65 @@
   "seo": {
     "imageAlt": "Colgante redondo dorado con una margarita seca en resina, sobre tela de lino clara con un rayo de luz.",
     "returns": {
-      "title": "Envíos y devoluciones | Sublime",
+      "title": "Envíos y devoluciones | Sublime Craft Art",
       "description": "Envíos, derecho de desistimiento de 14 días, daños en el transporte y garantía legal en tus pedidos a Sublime."
     },
     "workshops": {
-      "title": "Talleres | Sublime",
-      "description": "Talleres de alambrismo, resina UV y tote bags, en grupo o a domicilio. Consulta disponibilidad y pide una propuesta por WhatsApp."
+      "title": "Talleres de resina y tote bags | Sublime Craft Art",
+      "description": "Talleres de joyería en resina UV, alambrismo y tote bags, para grupos, cumpleaños y despedidas, también a domicilio. Pide tu propuesta."
     },
     "home": {
-      "title": "Sublime | Joyas hechas a mano en resina",
-      "description": "Joyas artesanales en resina UV, resina epoxi y acero inoxidable. Piezas hechas a mano, en stock o por encargo."
+      "title": "Joyería de resina hecha a mano | Sublime Craft Art",
+      "description": "Joyas de resina con flores secas y acero inoxidable, hechas a mano: pendientes, colgantes y piezas a medida. Encárgalas por WhatsApp."
     },
     "care": {
-      "title": "Cuidados y tiempos | Sublime",
+      "title": "Cuidados y tiempos de joyas de resina | Sublime Craft Art",
       "description": "Cómo cuidar tus joyas de resina y acero inoxidable, y tiempos de fabricación y envío."
     },
     "stock": {
-      "title": "Piezas en stock | Sublime",
-      "description": "Piezas de resina hechas a mano, disponibles ahora en la tienda de Sublime."
+      "title": "Joyas de resina en stock | Sublime Craft Art",
+      "description": "Pendientes, colgantes y otras piezas de resina hechas a mano y disponibles ahora. Elige la tuya y pídela por WhatsApp."
     },
     "contact": {
-      "title": "Contacto | Sublime",
+      "title": "Contacto y encargos | Sublime Craft Art",
       "description": "Escríbenos por WhatsApp o correo para consultas y encargos de joyas hechas a mano."
     },
     "customize": {
-      "title": "Personaliza tu pieza | Sublime",
-      "description": "Elige tu pieza de resina, la fornitura y el color, y abre WhatsApp con tu encargo ya escrito."
+      "title": "Joyas de resina personalizadas | Sublime Craft Art",
+      "description": "Diseña tu joya de resina personalizada: elige la pieza, la fornitura y el color, y envía tu encargo por WhatsApp. Ideal para regalar."
     },
     "toteBags": {
-      "title": "Tote bags | Sublime",
-      "description": "Tote bags de algodón con estampado DTF de Sublime."
+      "title": "Tote bags de algodón con diseño | Sublime Craft Art",
+      "description": "Tote bags de algodón con estampado DTF y diseños propios. Elige la tuya y pídela por WhatsApp, con envío o entrega en mano."
     },
     "jewelry": {
-      "title": "Joyería | Sublime",
-      "description": "Joyas de resina hechas a mano: pendientes, colgantes, pulseras, ear cuffs y chokers. Pide tu pieza por WhatsApp."
+      "title": "Pendientes y colgantes de resina | Sublime Craft Art",
+      "description": "Pendientes, colgantes, pulseras, ear cuffs y chokers de resina hechos a mano, uno a uno. Elige tu pieza y pídela por WhatsApp."
     },
     "cart": {
-      "title": "Tu cesta | Sublime",
+      "title": "Tu cesta | Sublime Craft Art",
       "description": "Revisa las piezas de tu cesta y envía tu pedido a Sublime por WhatsApp."
     },
     "legalNotice": {
-      "title": "Aviso legal | Sublime",
+      "title": "Aviso legal | Sublime Craft Art",
       "description": "Titular, contacto, dominio y condiciones básicas de uso de la web de Sublime, tienda y taller de joyería artesanal."
     },
     "privacy": {
-      "title": "Política de privacidad | Sublime",
+      "title": "Política de privacidad | Sublime Craft Art",
       "description": "Qué datos maneja la web de Sublime, qué servicios de terceros intervienen y cómo ejercer tus derechos de protección de datos."
     },
     "terms": {
-      "title": "Términos y condiciones | Sublime",
+      "title": "Términos y condiciones | Sublime Craft Art",
       "description": "Cómo se hace un pedido en Sublime: sin pago en la web, acuerdo por WhatsApp, pago por Bizum, Revolut o transferencia, y dónde ver envíos y devoluciones."
+    },
+    "notFound": {
+      "title": "Página no encontrada | Sublime Craft Art",
+      "description": "Esta página no existe."
     }
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "text": "Puede que la dirección esté mal escrita o que la página se haya movido.",
+    "cta": "Volver al inicio"
   }
 }

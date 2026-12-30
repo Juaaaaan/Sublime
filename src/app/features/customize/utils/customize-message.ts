@@ -10,6 +10,8 @@ export interface CustomizeFormValue {
 export interface CustomizeChoices {
   category: string;
   piece: string;
+  /** Vacio en las piezas sin modelos: la linea no se escribe. */
+  model: string;
   finish: string;
   colour: string;
 }
@@ -19,6 +21,7 @@ export interface CustomizeMessageLabels {
   greeting: string;
   category: string;
   piece: string;
+  model: string;
   finish: string;
   colour: string;
   name: string;
@@ -40,6 +43,7 @@ export function composeCustomizeMessage(
     '',
     `${labels.category}: ${choices.category}`,
     `${labels.piece}: ${choices.piece}`,
+    ...(choices.model ? [`${labels.model}: ${choices.model}`] : []),
     `${labels.finish}: ${choices.finish}`,
     `${labels.colour}: ${choices.colour}`,
     '',

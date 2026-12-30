@@ -55,6 +55,17 @@
             (valueChange)="setPiece($event)"
           />
 
+          @if (modelOptions().length) {
+            <app-radio-group
+              variant="card"
+              columns="compact"
+              [label]="t('customize.steps.model')"
+              [options]="modelOptions()"
+              [value]="values().model ?? ''"
+              (valueChange)="setModel($event)"
+            />
+          }
+
           <app-radio-group
             variant="swatch"
             [label]="t('customize.steps.finish')"
@@ -188,19 +199,28 @@
             fill
             sizes="(min-width: 1024px) 36vw, 100vw"
             priority
-            class="object-cover"
+            [class]="'object-cover ' + preview().imageClass"
             [alt]="
-              preview().tinted
-                ? t('customize.preview.alt', { colour: summary().colour, finish: summary().finish })
-                : t('customize.image_alt')
+              preview().model
+                ? t('customize.models.' + preview().model!.key)
+                : preview().tinted
+                  ? t('customize.preview.alt', {
+                      colour: summary().colour,
+                      finish: summary().finish,
+                    })
+                  : t('customize.image_alt')
             "
           />
-          @if (preview().tinted) {
+          @if (preview().tinted || preview().model) {
             <p
               data-preview-notice
               class="absolute bottom-xs left-xs rounded-field bg-surface-container-lowest px-xs py-xs text-label-sm text-on-surface"
             >
-              {{ t('customize.preview.notice') }}
+              {{
+                preview().model
+                  ? t('customize.preview.modelNotice')
+                  : t('customize.preview.notice')
+              }}
             </p>
           }
         </div>
@@ -219,6 +239,12 @@
               <dt class="text-on-surface-variant">{{ t('customize.summary.piece') }}</dt>
               <dd class="text-right font-semibold text-on-surface">{{ summary().piece }}</dd>
             </div>
+            @if (summary().model) {
+              <div class="flex items-center justify-between gap-sm">
+                <dt class="text-on-surface-variant">{{ t('customize.summary.model') }}</dt>
+                <dd class="text-right font-semibold text-on-surface">{{ summary().model }}</dd>
+              </div>
+            }
             <div class="flex items-center justify-between gap-sm">
               <dt class="text-on-surface-variant">{{ t('customize.summary.finish') }}</dt>
               <dd class="flex items-center gap-xs text-right font-semibold text-on-surface">

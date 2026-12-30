@@ -1,10 +1,6 @@
 import { TOTE_BAGS } from './tote-bags.const';
 
 describe('TOTE_BAGS', () => {
-  it('should hold the 11 entries of the frame', () => {
-    expect(TOTE_BAGS.length).toBe(11);
-  });
-
   it('should have unique ids', () => {
     expect(new Set(TOTE_BAGS.map((bag) => bag.id)).size).toBe(TOTE_BAGS.length);
   });
@@ -13,16 +9,21 @@ describe('TOTE_BAGS', () => {
     expect(TOTE_BAGS.every((bag) => bag.price > 0)).toBeTrue();
   });
 
-  it('should leave four without badge', () => {
-    expect(TOTE_BAGS.filter((bag) => !bag.badge).length).toBe(4);
-  });
-
-  it('should give a photo only to the two real designs, keeping their price', () => {
-    const real = TOTE_BAGS.filter((bag) => bag.image);
-    expect(real.map((bag) => [bag.name, bag.price, bag.image!.src])).toEqual([
+  it('should hold the four real bags, each with its photo and price', () => {
+    expect(TOTE_BAGS.map((bag) => [bag.name, bag.price, bag.image!.src])).toEqual([
       ['Ho-Ho-Hogwarts', 13.95, 'images/tote/rc-tote-harry-potter.webp'],
       ['Tarde, pero yendo', 13.95, 'images/tote/rc-tote-tarde-pero-yendo.webp'],
+      ['More amor por favor', 13.95, 'images/tote/rc-tote-more-amor.webp'],
+      ['Madri-Z', 13.95, 'images/tote/rc-tote-madriz.webp'],
     ]);
+  });
+
+  it('should have a served file for every photo', async () => {
+    for (const { image } of TOTE_BAGS) {
+      expect((await fetch(`/${image!.src}`)).ok)
+        .withContext(image!.src)
+        .toBeTrue();
+    }
   });
 
   it('should not claim certifications or copy third-party names', () => {

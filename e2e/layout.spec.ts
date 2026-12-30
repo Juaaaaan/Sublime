@@ -190,10 +190,23 @@ const CHECKS: Check[] = [
     get: 'parentGap',
   }),
   C('4 Latest', 'tarjeta: radio', 'app-featured-products article', 'borderTopLeftRadius', 8),
-  C('4 Latest', 'imagen: proporcion cuadrada', 'app-featured-products article > app-card-media', 'ratio', 1, {
-    tol: 0.01,
-  }),
-  C('4 Latest', 'imagen: radio', 'app-featured-products article > app-card-media', 'borderTopLeftRadius', 8),
+  C(
+    '4 Latest',
+    'imagen: proporcion cuadrada',
+    'app-featured-products article > app-card-media',
+    'ratio',
+    1,
+    {
+      tol: 0.01,
+    },
+  ),
+  C(
+    '4 Latest',
+    'imagen: radio',
+    'app-featured-products article > app-card-media',
+    'borderTopLeftRadius',
+    8,
+  ),
   C(
     '4 Latest',
     'distintivo: margen izquierdo',
@@ -762,7 +775,8 @@ const TOTE_GRID = 'app-tote-bags section:last-child > div:last-child';
 const TOTE_CARD = 'app-tote-bag-card:first-child article';
 const TOTE_PHOTO = 'app-tote-bag-card:first-child article > app-card-media:first-child';
 const TOTE_BADGE_BOX = 'app-tote-bag-card:first-child article > app-card-media:first-child .left-4';
-const TOTE_BADGE = 'app-tote-bag-card:first-child article > app-card-media:first-child .left-4 > span';
+const TOTE_BADGE =
+  'app-tote-bag-card:first-child article > app-card-media:first-child .left-4 > span';
 
 const CHECKS_TOTES: Check[] = [
   // `main` del frame: 1200 de caja con borde y 24 de relleno desde md
@@ -799,11 +813,11 @@ const CHECKS_TOTES: Check[] = [
     rel: 'app-tote-bags section:last-child',
   }),
   // Rejilla
-  C('rejilla', '3 columnas desde md', TOTE_GRID, 'cols', 3),
+  C('rejilla', '4 columnas desde xl', TOTE_GRID, 'cols', 4),
   C('rejilla', 'gap de 24', TOTE_GRID, 'columnGap', 24),
   C('rejilla', 'ancho de la rejilla (1200 - 2 x 24)', TOTE_GRID, 'w', 1152),
   // Tarjeta
-  C('tarjeta', 'ancho de columna (1152 - 48) / 3', TOTE_CARD, 'w', 368),
+  C('tarjeta', 'ancho de columna (1152 - 72) / 4', TOTE_CARD, 'w', 270),
   C('tarjeta', 'relleno de 12 (p-3)', TOTE_CARD, 'paddingLeft', 12),
   C('tarjeta', 'borde de 1px', TOTE_CARD, 'borderTopWidth', 1),
   C('tarjeta', 'fondo blanco', TOTE_CARD, 'backgroundColor', 'rgb(255, 255, 255)'),
@@ -813,18 +827,11 @@ const CHECKS_TOTES: Check[] = [
       why: 'rounded-lg del sistema (8px, tarjetas de producto); el frame usa lg = 4px de su propia config',
     },
   }),
-  C('tarjeta', 'justify-between', TOTE_CARD, 'justifyContent', 'space-between'),
+  C('tarjeta', 'el texto pegado a la foto', TOTE_CARD, 'justifyContent', 'normal'),
   C('tarjeta', 'sin cursor de enlace', TOTE_CARD, 'cursor', 'auto'),
   // Foto
-  C('foto', 'ancho: design.md dice 344 (368 - 24)', TOTE_PHOTO, 'w', 344, {
-    deviation: {
-      got: 342,
-      why: 'design.md olvida el borde de 1px de la tarjeta: 368 - 2 de borde - 24 de relleno = 342, tambien en el frame (mismo border-box)',
-    },
-  }),
-  C('foto', 'alto: cuadrado como el ancho (aspect-square)', TOTE_PHOTO, 'h', 344, {
-    deviation: { got: 342, why: 'el mismo borde de 1px: cuadrado de 342' },
-  }),
+  C('foto', 'ancho: con cuatro columnas, 270 - 2 - 24', TOTE_PHOTO, 'w', 244),
+  C('foto', 'alto: cuadrado como el ancho (aspect-square)', TOTE_PHOTO, 'h', 244),
   C(
     'foto',
     'fondo surface-container-low #f3f5eb',
@@ -920,7 +927,7 @@ const CHECKS_TOTES_390: Check[] = [
 async function openTotes(page: Page, width: number): Promise<void> {
   await page.setViewportSize({ width, height: 900 });
   await page.goto('/tote-bags', { waitUntil: 'networkidle' });
-  await expect(page.locator('app-tote-bag-card')).toHaveCount(11);
+  await expect(page.locator('app-tote-bag-card')).toHaveCount(4);
 }
 
 test('/tote-bags at 1280px matches the measurements of its design.md', async ({ page }) => {
@@ -946,11 +953,11 @@ test('every tote bag card of a row is as tall as the tallest, and none overflows
     for (const c of cards) byTop.set(c.top, [...(byTop.get(c.top) ?? []), c]);
     return Array.from(byTop.values());
   });
-  // 11 tarjetas en 3 columnas: 3 + 3 + 3 + 2.
-  expect(rows.map((r) => r.length)).toEqual([3, 3, 3, 2]);
+  // Las cuatro en una fila.
+  expect(rows.map((r) => r.length)).toEqual([4]);
   for (const row of rows) {
     expect(new Set(row.map((c) => c.h)).size, 'tarjetas de una fila con alturas distintas').toBe(1);
-    expect(row.every((c) => c.w === 368)).toBe(true);
+    expect(row.every((c) => c.w === 270)).toBe(true);
   }
 });
 

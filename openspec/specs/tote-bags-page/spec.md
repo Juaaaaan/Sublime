@@ -48,7 +48,7 @@ Cada tote bag SHALL mostrarse como una tarjeta con su foto (o el estado sin foto
 
 #### Scenario: Grid columns
 - **WHEN** la ventana mide 1280px
-- **THEN** las tarjetas se disponen en 3 columnas; de `md` a `lg` en 2 y por debajo de `md` se apilan en 1
+- **THEN** las tarjetas se disponen en 4 columnas; de `md` a `xl` en 2 y por debajo de `md` se apilan en 1
 
 ### Requirement: Prices use the Spanish format
 
@@ -72,7 +72,7 @@ Una tarjeta sin foto SHALL mostrar un recuadro con un texto que lo diga, con las
 
 ### Requirement: The page does not promise what it cannot do
 
-Mientras las tote bags no se puedan añadir a la cesta (catálogo de marcador, D6), sus tarjetas SHALL ser contenido estático: sin cursor de enlace, sin efecto de pulsación y sin entrar en el orden de tabulación. La página NO SHALL afirmar disponibilidad inmediata ni certificaciones del material.
+Mientras las tote bags no se puedan añadir a la cesta (catálogo sin confirmar, D6), sus tarjetas SHALL ser contenido estático: sin cursor de enlace, sin efecto de pulsación y sin entrar en el orden de tabulación. La página NO SHALL afirmar disponibilidad inmediata ni certificaciones del material.
 
 #### Scenario: Cards are not interactive
 - **WHEN** se recorre la página con la tecla Tab

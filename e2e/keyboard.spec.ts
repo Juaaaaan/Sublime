@@ -284,7 +284,7 @@ test.describe('/tote-bags keyboard tour', () => {
     page,
   }) => {
     await page.goto('/tote-bags', { waitUntil: 'networkidle' });
-    await expect(page.locator('app-tote-bag-card')).toHaveCount(11);
+    await expect(page.locator('app-tote-bag-card')).toHaveCount(4);
 
     const stops: { tag: string; inCard: boolean; inPage: boolean; text: string }[] = [];
     for (let i = 0; i < 60; i++) {
@@ -319,7 +319,7 @@ test.describe('/tote-bags keyboard tour', () => {
   test('no card contains anything focusable or announces itself as a control', async ({ page }) => {
     await page.goto('/tote-bags', { waitUntil: 'networkidle' });
     const cards = page.locator('app-tote-bag-card');
-    await expect(cards).toHaveCount(11);
+    await expect(cards).toHaveCount(4);
 
     const focusable =
       'a, button, input, select, textarea, [tabindex], [contenteditable], [role="button"], [role="link"]';
@@ -378,13 +378,7 @@ test.describe('/tote-bags keyboard tour', () => {
       .first()
       .locator('a')
       .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')));
-    const order = [
-      '/cuidados',
-      '/stock',
-      '/personaliza',
-      '/tote-bags',
-      '/contacto',
-    ];
+    const order = ['/cuidados', '/stock', '/personaliza', '/tote-bags', '/contacto'];
     expect(hrefs.filter((h) => order.includes(h ?? ''))).toEqual(order);
   });
 

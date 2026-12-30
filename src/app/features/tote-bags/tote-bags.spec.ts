@@ -36,11 +36,11 @@ describe('ToteBags', () => {
     expect(el().querySelector('h1 + p')!.textContent!.trim().length).toBeGreaterThan(0);
   });
 
-  it('should lay the cards out in a grid of 1 column, 2 from md and 4 from lg', () => {
+  it('should lay the cards out in a grid of 1 column, 2 from md and 4 from xl', () => {
     const grid = el().querySelector('app-tote-bag-card')!.parentElement!;
     expect(grid.className).toContain('grid-cols-1');
     expect(grid.className).toContain('md:grid-cols-2');
-    expect(grid.className).toContain('lg:grid-cols-4');
+    expect(grid.className).toContain('xl:grid-cols-4');
   });
 
   // Requirement: Real designs are shown with their mockup

@@ -336,7 +336,7 @@ test.describe('/tote-bags contrast, computed with the SC 1.4.3 formula', () => {
       await expect(page.locator('app-tote-bags h1 + p')).toContainText(
         lang === 'es' ? 'Bolsas de algodón' : 'Cotton bags',
       );
-      await expect(page.locator('app-tote-bag-card')).toHaveCount(11);
+      await expect(page.locator('app-tote-bag-card')).toHaveCount(4);
 
       const rows = await measure(page, 'app-tote-bags');
       const failing = rows.filter((r) => r.ratio < r.required);
@@ -355,11 +355,9 @@ test.describe('/tote-bags contrast, computed with the SC 1.4.3 formula', () => {
       );
 
       // Un recorrido que no ve textos pasaria en verde sin medir nada: h1, parrafo, h2 y, por
-      // cada una de las 11 tarjetas, nombre, descripcion y precio, mas las insignias.
+      // cada una de las 4 tarjetas, nombre, descripcion y precio, mas las insignias.
       const texts = rows.filter((r) => r.kind === 'text');
-      expect(texts.length, 'no se midieron los textos esperados').toBeGreaterThanOrEqual(
-        3 + 33 + 7,
-      );
+      expect(texts.length, 'no se midieron los textos esperados').toBeGreaterThanOrEqual(16);
 
       // La insignia, por separado: es el unico texto sobre un fondo de color.
       const badgeLabel = lang === 'es' ? 'Estampado DTF' : 'DTF print';

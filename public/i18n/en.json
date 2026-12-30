@@ -1117,56 +1117,65 @@
   "seo": {
     "imageAlt": "Round gold pendant with a dried daisy set in resin, resting on light linen fabric in a ray of sunlight.",
     "returns": {
-      "title": "Shipping and returns | Sublime",
+      "title": "Shipping and returns | Sublime Craft Art",
       "description": "Shipping, the 14-day right of withdrawal, transit damage and the legal guarantee on your Sublime orders."
     },
     "workshops": {
-      "title": "Workshops | Sublime",
-      "description": "Wire, UV resin and tote bag workshops, for groups or at your home. Check availability and ask for a proposal on WhatsApp."
+      "title": "Resin and tote bag workshops | Sublime Craft Art",
+      "description": "UV resin jewellery, wire and tote bag workshops for groups, birthdays and hen parties, also at your home. Ask for a proposal."
     },
     "home": {
-      "title": "Sublime | Handmade resin jewelry",
-      "description": "Handcrafted jewelry in UV resin, epoxy resin and stainless steel. Ready-made or made-to-order pieces."
+      "title": "Handmade resin jewellery | Sublime Craft Art",
+      "description": "Handmade jewellery in resin with dried flowers and stainless steel: earrings, pendants and made-to-order pieces. Order on WhatsApp."
     },
     "care": {
-      "title": "Care & times | Sublime",
+      "title": "Care & times for resin jewellery | Sublime Craft Art",
       "description": "How to care for your resin and stainless steel jewelry, plus making and shipping times."
     },
     "stock": {
-      "title": "In stock | Sublime",
-      "description": "Handmade resin pieces available now at the Sublime shop."
+      "title": "Resin jewellery in stock | Sublime Craft Art",
+      "description": "Handmade resin earrings, pendants and more, available now. Choose yours and order it on WhatsApp."
     },
     "contact": {
-      "title": "Contact | Sublime",
+      "title": "Contact and custom orders | Sublime Craft Art",
       "description": "Message us on WhatsApp or by email about handmade jewelry and custom orders."
     },
     "customize": {
-      "title": "Customise your piece | Sublime",
-      "description": "Choose your resin piece, its findings and colour, and open WhatsApp with your order already written."
+      "title": "Personalised resin jewellery | Sublime Craft Art",
+      "description": "Design your personalised resin piece: choose the piece, findings and colour, and send your order on WhatsApp. Made for gifting."
     },
     "toteBags": {
-      "title": "Tote bags | Sublime",
-      "description": "Cotton tote bags with Sublime's DTF print."
+      "title": "Designer cotton tote bags | Sublime Craft Art",
+      "description": "Cotton tote bags with original DTF prints. Pick yours and order on WhatsApp, with shipping or hand delivery."
     },
     "jewelry": {
-      "title": "Jewellery | Sublime",
-      "description": "Handmade resin jewellery: earrings, pendants, bracelets, ear cuffs and chokers. Order your piece on WhatsApp."
+      "title": "Resin earrings and pendants | Sublime Craft Art",
+      "description": "Earrings, pendants, bracelets, ear cuffs and chokers in resin, each one made by hand. Choose your piece and order it on WhatsApp."
     },
     "cart": {
-      "title": "Your cart | Sublime",
+      "title": "Your cart | Sublime Craft Art",
       "description": "Review the pieces in your cart and send your order to Sublime on WhatsApp."
     },
     "legalNotice": {
-      "title": "Legal notice | Sublime",
+      "title": "Legal notice | Sublime Craft Art",
       "description": "Owner, contact, domain and basic terms of use of the Sublime website, a handmade jewellery shop and workshop."
     },
     "privacy": {
-      "title": "Privacy policy | Sublime",
+      "title": "Privacy policy | Sublime Craft Art",
       "description": "What data the Sublime website handles, which third-party services are involved and how to exercise your data protection rights."
     },
     "terms": {
-      "title": "Terms and conditions | Sublime",
+      "title": "Terms and conditions | Sublime Craft Art",
       "description": "How an order works at Sublime: no payment on the website, agreement over WhatsApp, payment by Bizum, Revolut or transfer, and where to see shipping and returns."
+    },
+    "notFound": {
+      "title": "Page not found | Sublime Craft Art",
+      "description": "This page does not exist."
     }
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "The address may be mistyped, or the page may have moved.",
+    "cta": "Back to home"
   }
 }

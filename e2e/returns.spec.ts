@@ -8,8 +8,8 @@ import { stubVercelInsights } from './vercel';
 const POLICY = '/envios-y-devoluciones';
 
 const LANGS = [
-  { locale: 'es-ES', title: 'Envíos y devoluciones | Sublime', h1: 'Envíos y devoluciones' },
-  { locale: 'en-US', title: 'Shipping and returns | Sublime', h1: 'Shipping and returns' },
+  { locale: 'es-ES', title: 'Envíos y devoluciones | Sublime Craft Art', h1: 'Envíos y devoluciones' },
+  { locale: 'en-US', title: 'Shipping and returns | Sublime Craft Art', h1: 'Shipping and returns' },
 ] as const;
 
 /**

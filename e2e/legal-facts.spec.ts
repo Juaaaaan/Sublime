@@ -116,7 +116,11 @@ test.describe('legal facts that the privacy policy states', () => {
   });
 
   test('src/index.html only talks to the hosts the policy names under Google Fonts', () => {
-    const html = readFileSync('src/index.html', 'utf8');
+    // El bloque `ld+json` son datos para buscadores: sus direcciones no generan peticiones.
+    const html = readFileSync('src/index.html', 'utf8').replace(
+      /<script type="application\/ld\+json">[\s\S]*?<\/script>/g,
+      '',
+    );
     const hosts = [
       ...new Set([...html.matchAll(/https:\/\/([^/"'\s>?#]+)/g)].map((m) => m[1])),
     ].sort();

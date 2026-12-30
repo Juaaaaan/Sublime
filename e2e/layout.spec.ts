@@ -771,7 +771,7 @@ test('the home at 390px has no horizontal overflow', async ({ page }) => {
  */
 const TOTE_ROOT = 'app-tote-bags > div';
 const TOTE_HEAD = 'app-tote-bags section:first-child';
-const TOTE_GRID = 'app-tote-bags section:last-child > div:last-child';
+const TOTE_GRID = 'app-tote-bags section:nth-of-type(2) > div:last-child';
 const TOTE_CARD = 'app-tote-bag-card:first-child article';
 const TOTE_PHOTO = 'app-tote-bag-card:first-child article > app-card-media:first-child';
 const TOTE_BADGE_BOX = 'app-tote-bag-card:first-child article > app-card-media:first-child .left-4';
@@ -810,7 +810,7 @@ const CHECKS_TOTES: Check[] = [
     'baseline',
   ),
   C('seccion', '160 hasta el pie (80 de margen + 80 de relleno)', 'footer', 'gapBelowRel', 160, {
-    rel: 'app-tote-bags section:last-child',
+    rel: 'app-tote-bags section:nth-of-type(2)',
   }),
   // Rejilla
   C('rejilla', '4 columnas desde xl', TOTE_GRID, 'cols', 4),
@@ -872,7 +872,7 @@ const CHECKS_TOTES: Check[] = [
   C(
     'texto',
     'fila: el precio empieza a la altura del nombre (items-start)',
-    'app-tote-bag-card:first-child article > div:last-child > span',
+    'app-tote-bag-card:first-child article > div:first-of-type > span',
     'top',
     0,
     { rel: 'app-tote-bag-card:first-child h3' },
@@ -880,7 +880,7 @@ const CHECKS_TOTES: Check[] = [
   C(
     'texto',
     'fila: gap de 16 entre texto y precio (desviacion defendida)',
-    'app-tote-bag-card:first-child article > div:last-child',
+    'app-tote-bag-card:first-child article > div:first-of-type',
     'columnGap',
     16,
   ),
@@ -897,21 +897,21 @@ const CHECKS_TOTES: Check[] = [
   C(
     'texto',
     'precio: tamano 14',
-    'app-tote-bag-card:first-child article > div:last-child > span',
+    'app-tote-bag-card:first-child article > div:first-of-type > span',
     'fontSize',
     14,
   ),
   C(
     'texto',
     'precio: peso 600',
-    'app-tote-bag-card:first-child article > div:last-child > span',
+    'app-tote-bag-card:first-child article > div:first-of-type > span',
     'fontWeight',
     600,
   ),
   C(
     'texto',
     'precio: color Deep Moss #2c3528',
-    'app-tote-bag-card:first-child article > div:last-child > span',
+    'app-tote-bag-card:first-child article > div:first-of-type > span',
     'color',
     'rgb(44, 53, 40)',
   ),

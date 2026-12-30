@@ -1,4 +1,4 @@
-import { TOTE_BAGS } from './tote-bags.const';
+import { TOTE_BAGS, toteCartProduct } from './tote-bags.const';
 
 describe('TOTE_BAGS', () => {
   it('should have unique ids', () => {
@@ -31,5 +31,9 @@ describe('TOTE_BAGS', () => {
       .join(' ')
       .toLowerCase();
     expect(text).not.toMatch(/org[aá]nic|natural|potter/);
+  });
+
+  it('should leave a bag without photo with no images in the cart', () => {
+    expect(toteCartProduct({ ...TOTE_BAGS[0], image: undefined }).images).toEqual([]);
   });
 });

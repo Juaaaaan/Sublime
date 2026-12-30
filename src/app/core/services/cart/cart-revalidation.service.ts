@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { CATALOGUE_LINE_MAX } from '../../../shared/consts/cart/cart.const';
+import { TOTE_BAGS, toteCartProduct } from '../../../shared/consts/totes/tote-bags.const';
 import { CartChange, CartItem, CartRevalidation } from '../../../shared/models/cart/cart.model';
 import { Product, StockItem } from '../../../shared/models/products/products.model';
 import { ProductsService } from '../products/products.service';
@@ -70,7 +71,11 @@ export class CartRevalidationService {
         this.products.getAllProducts(),
         hasStockLines ? this.products.getAvailableStock() : [],
       ]);
-      offers = new Map([...catalogueOffers(products), ...stockOffers(units)]);
+      // Las tote bags no estan en la base: sin sumarlas aqui, `/carrito` las retiraria.
+      offers = new Map([
+        ...catalogueOffers([...products, ...TOTE_BAGS.map(toteCartProduct)]),
+        ...stockOffers(units),
+      ]);
     } catch {
       return { status: 'unavailable', changes: [] };
     }

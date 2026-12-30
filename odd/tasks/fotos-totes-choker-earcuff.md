@@ -6,7 +6,7 @@
 **Restricciones:** precio de las bolsas nuevas = 13,95 € (el de las otras dos, sin confirmar).
 
 - [x] 1. Tote bags: cuatro reales, sin marcadores (tests y spec al día).
-- [ ] 2. Personaliza: modelos de choker (Astral, Caramelo, Ámbar) y earcuff (Nyx), en resumen y borrador de WhatsApp.
+- [x] 2. Personaliza: modelos de choker (Astral, Caramelo, Ámbar) y earcuff (Nyx), en resumen y borrador de WhatsApp.
 
-**Verificación:** pendiente.
-**Siguiente paso:** tarea 1.
+**Verificación (2026-12-30):** `npm test`, `lint`, `lint:tokens`, `build`, `test:ssr` y e2e (con las 10 expectativas de tote bags actualizadas y repetidas) en verde; capturas revisadas a 1280 y 390px.
+**Siguiente paso:** push y PR (el usuario). Pendiente de Ester: precio e insignia de las bolsas.

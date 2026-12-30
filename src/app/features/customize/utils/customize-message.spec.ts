@@ -11,6 +11,7 @@ const LABELS: CustomizeMessageLabels = {
   greeting: 'Hola',
   category: 'Categoría',
   piece: 'Pieza',
+  model: 'Modelo',
   finish: 'Fornitura',
   colour: 'Color',
   name: 'Nombre',
@@ -21,6 +22,7 @@ const LABELS: CustomizeMessageLabels = {
 const CHOICES: CustomizeChoices = {
   category: 'Joyería',
   piece: 'Pendientes',
+  model: '',
   finish: 'Dorada',
   colour: 'Verde pálido (Pale Green)',
 };
@@ -37,6 +39,13 @@ describe('composeCustomizeMessage', () => {
       'Hola\n\nCategoría: Joyería\nPieza: Pendientes\nFornitura: Dorada\n' +
         'Color: Verde pálido (Pale Green)\n\nNombre: Ana',
     );
+  });
+
+  it('should write the model under the piece only when there is one', () => {
+    const text = composeCustomizeMessage(VALUE, { ...CHOICES, model: 'Astral' }, LABELS);
+
+    expect(text).toContain('Pieza: Pendientes\nModelo: Astral\n');
+    expect(composeCustomizeMessage(VALUE, CHOICES, LABELS)).not.toContain('Modelo');
   });
 
   it('should add the phone and the idea only when they are written, trimmed', () => {

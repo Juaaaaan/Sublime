@@ -176,3 +176,19 @@ La página SHALL mostrar un resumen con categoría, pieza, fornitura y color que
 #### Scenario: Live summary
 - **WHEN** se elige plateado y un color
 - **THEN** el resumen los muestra por su nombre en el idioma activo
+
+### Requirement: Pieces with their own models show the model photo
+
+Las piezas con modelos propios (choker: Astral, Caramelo y Ámbar; earcuff: Nyx) SHALL ofrecer un grupo de opciones «modelo», con el primero marcado, y la foto SHALL ser la del modelo marcado, con un aviso de que la fornitura y el color pueden variar. El modelo SHALL aparecer en el resumen y en el borrador de WhatsApp. El resto de piezas NO SHALL mostrar el grupo ni la línea.
+
+#### Scenario: Choosing a choker
+- **WHEN** se elige «Choker»
+- **THEN** se ofrecen los tres modelos, queda marcado Astral y se muestra su foto
+
+#### Scenario: Choosing the earcuff
+- **WHEN** se elige «Earcuff»
+- **THEN** se muestra la foto de Nyx
+
+#### Scenario: Piece without models
+- **WHEN** se vuelve a una pieza sin modelos
+- **THEN** desaparecen el grupo de modelos, la línea del resumen y la del borrador

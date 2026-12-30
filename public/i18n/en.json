@@ -470,7 +470,8 @@
       "piece": "02. Choose the piece",
       "finish": "03. Choose the findings",
       "colour": "04. Choose the colour",
-      "details": "05. Your details and idea"
+      "details": "05. Your details and idea",
+      "model": "Choose the model"
     },
     "categories": {
       "jewellery": "Jewellery",
@@ -491,7 +492,8 @@
     },
     "preview": {
       "alt": "Illustrative image of the daisy piece tinted {{colour}}, with a {{finish}} rim",
-      "notice": "Illustrative image"
+      "notice": "Illustrative image",
+      "modelNotice": "Model photo: finish and colour may vary"
     },
     "colourNotice": "Swatches are only a guide: the final shade may vary with the resin mix and your screen.",
     "moreColours": "Show {{count}} more colours",
@@ -501,7 +503,8 @@
       "category": "Category",
       "piece": "Piece",
       "finish": "Findings",
-      "colour": "Colour"
+      "colour": "Colour",
+      "model": "Model"
     },
     "guarantees": {
       "title": "How we work",
@@ -528,7 +531,8 @@
       "colour": "Colour",
       "name": "Name",
       "phone": "Phone",
-      "idea": "Idea"
+      "idea": "Idea",
+      "model": "Model"
     },
     "pieces": {
       "earrings": "Earrings",
@@ -582,6 +586,12 @@
       "pansyExtract": "Pansy extract",
       "silverBlack": "Silver black",
       "carbonBlack": "Carbon black"
+    },
+    "models": {
+      "astral": "Astral choker: branches of gold thread with blue-grey beads",
+      "caramelo": "Caramelo choker: three strands of gold thread with peach, white and bronze beads",
+      "ambar": "Ámbar choker: copper threads with garnet and olive green beads",
+      "nyx": "Nyx earcuff: gold leaves and black beads around the ear"
     }
   },
   "workshops": {

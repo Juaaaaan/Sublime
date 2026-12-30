@@ -11,6 +11,7 @@ import {
   CUSTOMIZE_FINISHES,
   CUSTOMIZE_PIECES,
 } from './consts/customize-options.const';
+import { CUSTOMIZE_MODELS } from './consts/customize-preview.const';
 import { CUSTOMIZE_MAX_LENGTH, CUSTOMIZE_NAME_MAX_LENGTH } from './consts/customize-form.const';
 import { environment } from '../../../environments/environment';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
@@ -342,6 +343,42 @@ describe('Customize', () => {
     });
   });
 
+  describe('models', () => {
+    const img = () => el.querySelector<HTMLImageElement>('aside img')!;
+
+    it('should offer the three chokers, the first checked, and show its photo', async () => {
+      await choose(1, 'choker');
+
+      expect(values(2)).toEqual(['astral', 'caramelo', 'ambar']);
+      expect(checked(2)).toEqual(['astral']);
+      expect(img().getAttribute('src')).toContain('models/choker-astral.webp');
+      expect(img().alt).toBe(es.customize.models.astral);
+      expect(summary()).toEqual(['Joyería', 'Choker', 'Astral', 'Dorada', 'Transparente']);
+    });
+
+    it('should follow the chosen model, whatever the finish and colour', async () => {
+      await choose(1, 'choker');
+      await choose(2, 'ambar');
+      await choose(3, 'silver');
+
+      expect(img().getAttribute('src')).toContain('models/choker-ambar.webp');
+      expect(el.querySelector('[data-preview-notice]')!.textContent).toContain(
+        es.customize.preview.modelNotice,
+      );
+    });
+
+    it('should show the earcuff model and drop the selector on a piece without models', async () => {
+      await choose(1, 'earcuff');
+      expect(values(2)).toEqual(['nyx']);
+      expect(img().getAttribute('src')).toContain('models/earcuff-nyx.webp');
+
+      await choose(1, 'pendants');
+      expect(groups().length).toBe(4);
+      expect(summary()).toEqual(['Joyería', 'Colgantes', 'Dorada', 'Transparente']);
+      expect(el.querySelector('[data-preview-notice]')).toBeNull();
+    });
+  });
+
   describe('summary', () => {
     it('should follow every choice by its translated name', async () => {
       expect(summary()).toEqual(['Joyería', 'Pendientes', 'Dorada', 'Transparente']);
@@ -436,8 +473,8 @@ describe('Customize', () => {
 
     it('should open WhatsApp in a new tab with the shop number and every choice by name', async () => {
       await choose(1, 'choker');
-      await choose(2, 'silver');
-      await choose(3, 'paleGreen');
+      await choose(3, 'silver');
+      await choose(4, 'paleGreen');
       await type('name', 'Ana');
       await type('phone', '612 345 678');
       await type('idea', IDEA);
@@ -451,7 +488,7 @@ describe('Customize', () => {
         url.startsWith(`https://wa.me/${environment.contact.whatsappNumber}?text=`),
       ).toBeTrue();
       expect(text()).toContain(
-        'Categoría: Joyería\nPieza: Choker\nFornitura: Plateada\nColor: Verde pálido (Pale Green)',
+        'Categoría: Joyería\nPieza: Choker\nModelo: Astral\nFornitura: Plateada\nColor: Verde pálido (Pale Green)',
       );
       expect(text()).toContain('Nombre: Ana\nTeléfono: 612345678');
       expect(text()).toContain(IDEA);
@@ -497,8 +534,9 @@ describe('Customize', () => {
         () => type('phone', '612345678'),
         () => type('idea', 'otra'),
         () => choose(1, 'choker'),
-        () => choose(2, 'silver'),
-        () => choose(3, 'pureBlue'),
+        () => choose(2, 'ambar'),
+        () => choose(3, 'silver'),
+        () => choose(4, 'pureBlue'),
         () => choose(0, 'accessories'),
       ];
 
@@ -710,6 +748,7 @@ describe('Customize', () => {
       'steps.finish',
       'steps.colour',
       'steps.details',
+      'steps.model',
       'categories.jewellery',
       'categories.accessories',
       'fields.name',
@@ -729,6 +768,12 @@ describe('Customize', () => {
       'summary.piece',
       'summary.finish',
       'summary.colour',
+      'summary.model',
+      'preview.modelNotice',
+      'draft.model',
+      ...Object.values(CUSTOMIZE_MODELS)
+        .flat()
+        .map(({ key }) => `models.${key}`),
       'guarantees.title',
       'guarantees.unique',
       'guarantees.shipping',

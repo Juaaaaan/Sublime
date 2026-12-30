@@ -45,7 +45,11 @@ import {
   CustomizeFinish,
   CustomizePiece,
 } from './consts/customize-options.const';
-import { CUSTOMIZE_DEFAULT_IMAGE, customizePreviewImage } from './consts/customize-preview.const';
+import {
+  CUSTOMIZE_DEFAULT_IMAGE,
+  CUSTOMIZE_MODELS,
+  customizePreviewImage,
+} from './consts/customize-preview.const';
 import { composeCustomizeMessage, CustomizeMessageLabels } from './utils/customize-message';
 
 /** Ids de los campos de texto, para devolverles el foco tras un envio fallido. */
@@ -102,6 +106,7 @@ export class Customize {
   readonly form = inject(FormBuilder).nonNullable.group({
     category: [CUSTOMIZE_CATEGORIES[0] as CustomizeCategory],
     piece: [CUSTOMIZE_PIECES.jewellery[0] as CustomizePiece],
+    model: [''],
     finish: [CUSTOMIZE_FINISHES[0].key as CustomizeFinish],
     colour: [CUSTOMIZE_CLEAR_COLOUR.key as CustomizeColour],
     name: ['', [requiredTrimmed, Validators.maxLength(CUSTOMIZE_NAME_MAX_LENGTH)]],
@@ -157,6 +162,19 @@ export class Customize {
     })),
   );
 
+  /** Vacio en las piezas sin modelos: entonces el selector no se pinta. */
+  readonly modelOptions = computed<RadioOption[]>(() =>
+    (CUSTOMIZE_MODELS[this.current().piece] ?? []).map(({ key, name }) => ({
+      value: key,
+      label: name,
+    })),
+  );
+
+  private readonly model = computed(() => {
+    const { piece, model } = this.current();
+    return CUSTOMIZE_MODELS[piece]?.find(({ key }) => key === model);
+  });
+
   readonly finishOptions = computed<RadioOption[]>(() =>
     CUSTOMIZE_FINISHES.map(({ key, swatchClass }) => ({
       value: key,
@@ -207,6 +225,7 @@ export class Customize {
     return {
       category: this.text('categories', category),
       piece: this.text('pieces', piece),
+      model: this.model()?.name ?? '',
       finish: this.text('finishes', finish),
       finishSwatch: CUSTOMIZE_FINISHES.find(({ key }) => key === finish)!.swatchClass,
       colour: this.text('colours', colour),
@@ -215,11 +234,20 @@ export class Customize {
     };
   });
 
-  /** La foto que acompana a la eleccion; `tinted` marca las que son un retoque de color. */
+  /**
+   * La foto que acompana a la eleccion: la del modelo si la pieza los tiene; si no, el retoque
+   * de color (`tinted`) o la de siempre.
+   */
   readonly preview = computed(() => {
     const { piece, finish, colour } = this.current();
-    const tinted = customizePreviewImage(piece, finish, colour);
-    return { src: tinted ?? CUSTOMIZE_DEFAULT_IMAGE, tinted: tinted !== null };
+    const model = this.model();
+    const tinted = model ? null : customizePreviewImage(piece, finish, colour);
+    return {
+      src: model?.src ?? tinted ?? CUSTOMIZE_DEFAULT_IMAGE,
+      imageClass: model?.imageClass ?? 'object-center',
+      model,
+      tinted: tinted !== null,
+    };
   });
 
   /** Envio y entrega en mano, desde las mismas constantes que la cesta. */
@@ -267,12 +295,19 @@ export class Customize {
   setCategory(value: string): void {
     const category = value as CustomizeCategory;
     this.draftUrl.set(null);
-    this.form.patchValue({ category, piece: CUSTOMIZE_PIECES[category][0] });
+    this.form.controls.category.setValue(category);
+    this.setPiece(CUSTOMIZE_PIECES[category][0]);
   }
 
   setPiece(value: string): void {
     this.draftUrl.set(null);
-    this.form.controls.piece.setValue(value as CustomizePiece);
+    const piece = value as CustomizePiece;
+    this.form.patchValue({ piece, model: CUSTOMIZE_MODELS[piece]?.[0].key ?? '' });
+  }
+
+  setModel(value: string): void {
+    this.draftUrl.set(null);
+    this.form.controls.model.setValue(value);
   }
 
   setFinish(value: string): void {
@@ -308,17 +343,18 @@ export class Customize {
     const { name, phone, idea } = this.form.getRawValue();
     const t = (key: keyof CustomizeMessageLabels) =>
       this.transloco.translate<string>(`customize.draft.${key}`);
-    const { category, piece, finish, colour, pigment } = this.summary();
+    const { category, piece, model, finish, colour, pigment } = this.summary();
     const withPigment =
       pigment && pigment.toLowerCase() !== colour.toLowerCase() ? `${colour} (${pigment})` : colour;
 
     const text = composeCustomizeMessage(
       { name, phone: normalizePhone(phone), idea },
-      { category, piece, finish, colour: withPigment },
+      { category, piece, model, finish, colour: withPigment },
       {
         greeting: t('greeting'),
         category: t('category'),
         piece: t('piece'),
+        model: t('model'),
         finish: t('finish'),
         colour: t('colour'),
         name: t('name'),

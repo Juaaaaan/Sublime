@@ -28,7 +28,7 @@ describe('ToteBags', () => {
     expect(el().querySelectorAll('h1').length).toBe(1);
     expect(el().querySelectorAll('h2').length).toBe(1);
     expect(el().querySelectorAll('h3').length).toBe(TOTE_BAGS.length);
-    expect(el().querySelectorAll('h3').length).toBe(11);
+    expect(el().querySelectorAll('h3').length).toBe(4);
   });
 
   it('should render the intro paragraph after the title', () => {
@@ -36,30 +36,44 @@ describe('ToteBags', () => {
     expect(el().querySelector('h1 + p')!.textContent!.trim().length).toBeGreaterThan(0);
   });
 
-  it('should lay the cards out in a grid of 1 column, 2 from md and 3 from lg', () => {
+  it('should lay the cards out in a grid of 1 column, 2 from md and 4 from lg', () => {
     const grid = el().querySelector('app-tote-bag-card')!.parentElement!;
     expect(grid.className).toContain('grid-cols-1');
     expect(grid.className).toContain('md:grid-cols-2');
-    expect(grid.className).toContain('lg:grid-cols-3');
+    expect(grid.className).toContain('lg:grid-cols-4');
   });
 
   // Requirement: Real designs are shown with their mockup
-  it('should show two mockups with translated alt and keep nine missing-photo boxes', async () => {
+  it('should show the four mockups with translated alt and no missing-photo box', async () => {
     const images = () => Array.from(el().querySelectorAll('img'));
     const alts = () => images().map((img) => img.getAttribute('alt'));
     const missing = () => el().textContent!.match(/Foto próxima|Photo coming soon/g)?.length;
 
-    expect(images().length).toBe(2);
-    expect(missing()).toBe(9);
-    // Las dos estan en la primera fila, que carga con prioridad.
-    expect(images().map((img) => img.getAttribute('loading'))).toEqual(['eager', 'eager']);
-    expect(alts()).toEqual(['Tote bag «Ho-Ho-Hogwarts»', 'Tote bag «Tarde, pero yendo»']);
+    expect(images().length).toBe(4);
+    expect(missing()).toBeUndefined();
+    // Las cuatro estan en la primera fila, que carga con prioridad.
+    expect(images().map((img) => img.getAttribute('loading'))).toEqual([
+      'eager',
+      'eager',
+      'eager',
+      'eager',
+    ]);
+    expect(alts()).toEqual([
+      'Tote bag «Ho-Ho-Hogwarts»',
+      'Tote bag «Tarde, pero yendo»',
+      'Tote bag «More amor por favor»',
+      'Tote bag «Madri-Z»',
+    ]);
 
     TestBed.inject(TranslocoService).setActiveLang('en');
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(alts()).toEqual(['Tote bag "Ho-Ho-Hogwarts"', 'Tote bag "Tarde, pero yendo"']);
-    expect(missing()).toBe(9);
+    expect(alts()).toEqual([
+      'Tote bag "Ho-Ho-Hogwarts"',
+      'Tote bag "Tarde, pero yendo"',
+      'Tote bag "More amor por favor"',
+      'Tote bag "Madri-Z"',
+    ]);
   });
 
   // Requirement: The page does not promise what it cannot do

@@ -2,16 +2,9 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist/Sublime/browser",
-  "redirects": [
-    {
-      "source": "/colecciones",
-      "destination": "/joyeria",
-      "permanent": true
-    },
-    {
-      "source": "/colecciones/",
-      "destination": "/joyeria",
-      "permanent": true
-    }
+  "routes": [
+    { "src": "^/colecciones/?$", "status": 308, "headers": { "Location": "/joyeria" } },
+    { "handle": "filesystem" },
+    { "src": "/.*", "status": 404, "dest": "/404.html" }
   ]
 }

@@ -274,70 +274,29 @@ test.describe('home keyboard tour', () => {
 /**
  * Tarea 4.3 del change `tote-bags-page`: teclado en `/tote-bags` y en los dos puntos de entrada.
  *
- * Las tarjetas de tote bags son **contenido estatico** (design D-5): pulsarlas no hace nada, asi
- * que no pueden recibir el foco ni parecer enlaces. Se afirma de las dos maneras que importan:
- * con Tab real (ninguna parada cae dentro de una tarjeta) y por estructura (ninguna tarjeta
- * contiene nada enfocable). Lo contrario era el defecto de la portada original.
+ * Lo unico accionable de cada tarjeta es su boton de anadir: la foto y el texto no reciben el
+ * foco ni parecen enlaces.
  */
 test.describe('/tote-bags keyboard tour', () => {
-  test('Tab never lands on a card, and the page offers only the site chrome to focus', async ({
+  test('Tab stops once on each card, on its add button, and Enter adds the bag', async ({
     page,
   }) => {
     await page.goto('/tote-bags', { waitUntil: 'networkidle' });
-    await expect(page.locator('app-tote-bag-card')).toHaveCount(4);
+    const buttons = page.locator('app-tote-bag-card button');
+    await expect(buttons).toHaveCount(4);
+    // Nada mas en las tarjetas recibe el foco.
+    await expect(page.locator('app-tote-bag-card :is(a, [tabindex])')).toHaveCount(0);
 
-    const stops: { tag: string; inCard: boolean; inPage: boolean; text: string }[] = [];
-    for (let i = 0; i < 60; i++) {
+    await buttons.first().focus();
+    for (let i = 1; i < 4; i++) {
       await page.keyboard.press('Tab');
-      const stop = await page.evaluate(() => {
-        const el = document.activeElement as HTMLElement | null;
-        if (!el || el === document.body) return null;
-        return {
-          tag: el.tagName,
-          inCard: !!el.closest('app-tote-bag-card'),
-          inPage: !!el.closest('app-tote-bags'),
-          text: (el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 30),
-        };
-      });
-      if (!stop) break;
-      stops.push(stop);
+      await expect(buttons.nth(i)).toBeFocused();
     }
-    console.log('Foco en /tote-bags:\n  ' + stops.map((s) => `${s.tag} «${s.text}»`).join('\n  '));
+    await page.keyboard.press('Enter');
+    await expect(page.locator('app-cart-notice [role="status"]')).toContainText('Tote bag Madri-Z');
 
-    // Un recorrido sin paradas no probaria nada: la navegacion y el pie si son enfocables.
-    expect(stops.length, 'el recorrido con Tab no avanza').toBeGreaterThan(5);
-    expect(
-      stops.filter((s) => s.inCard).map((s) => `${s.tag} «${s.text}»`),
-      'una tarjeta recibio el foco',
-    ).toEqual([]);
-    expect(
-      stops.filter((s) => s.inPage).map((s) => `${s.tag} «${s.text}»`),
-      'la pagina de tote bags no ofrece nada enfocable propio',
-    ).toEqual([]);
-  });
-
-  test('no card contains anything focusable or announces itself as a control', async ({ page }) => {
-    await page.goto('/tote-bags', { waitUntil: 'networkidle' });
-    const cards = page.locator('app-tote-bag-card');
-    await expect(cards).toHaveCount(4);
-
-    const focusable =
-      'a, button, input, select, textarea, [tabindex], [contenteditable], [role="button"], [role="link"]';
-    const offenders = await cards.evaluateAll(
-      (nodes, selector) =>
-        nodes.flatMap((n, i) =>
-          n.matches(selector) || n.querySelector(selector) ? [`tarjeta ${i + 1}`] : [],
-        ),
-      focusable,
-    );
-    expect(offenders, 'tarjetas con algo enfocable').toEqual([]);
-
-    const cursors = await cards.evaluateAll((nodes) =>
-      nodes.map((n) => getComputedStyle(n.querySelector('article')!).cursor),
-    );
-    expect(new Set(cursors), 'una tarjeta con cursor de enlace promete una accion').toEqual(
-      new Set(['auto']),
-    );
+    await page.goto('/carrito', { waitUntil: 'networkidle' });
+    await expect(page.locator('app-cart-line')).toContainText('Tote bag Madri-Z');
   });
 
   test('the Tote bags link of the navigation is reached with Tab and opens the page with Enter', async ({

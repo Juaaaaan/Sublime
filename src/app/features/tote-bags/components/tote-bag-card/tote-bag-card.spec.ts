@@ -5,7 +5,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { TRANSLOCO_CONST_CONFIG } from '../../../../shared/consts/translations/transloco.const';
-import { ToteBag } from '../../models/tote-bag.model';
+import { ToteBag } from '../../../../shared/models/totes/tote-bag.model';
 import { ToteBagCard } from './tote-bag-card';
 
 const BAG: ToteBag = {
@@ -79,12 +79,18 @@ describe('ToteBagCard', () => {
     expect(img.getAttribute('fetchpriority')).toBe('high');
   });
 
-  it('should not be focusable or look clickable', () => {
+  it('should offer only the add button, naming the bag, and ask to add it', () => {
     render(BAG);
-    const article = el().querySelector('article')!;
-    expect(article.hasAttribute('tabindex')).toBeFalse();
-    expect(article.className).not.toContain('cursor-pointer');
-    expect(el().querySelectorAll('a, button, [tabindex]').length).toBe(0);
+    let asked = 0;
+    fixture.componentInstance.addToCart.subscribe(() => asked++);
+
+    const controls = el().querySelectorAll<HTMLElement>('a, button, [tabindex]');
+    expect(controls.length).toBe(1);
+    expect(controls[0].textContent).toContain('Añadir a la cesta');
+    expect(controls[0].textContent).toContain(': Nombre');
+    controls[0].click();
+    expect(asked).toBe(1);
+    expect(el().querySelector('article')!.className).not.toContain('cursor-pointer');
   });
 
   it('should mark the placeholder name and description as Spanish, in both interface languages', async () => {

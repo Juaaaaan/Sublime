@@ -323,7 +323,7 @@ test.describe('home contrast, computed with the SC 1.4.3 formula', () => {
  * el precio, el parrafo y los encabezados. El borde de la tarjeta (`outline-variant` al 40 %)
  * es **decorativo**: delimita una tarjeta blanca sobre blanco, no identifica un control, de modo
  * que no cae bajo la SC 1.4.11; se mide y se muestra para que el numero quede a la vista, y se
- * afirma que la tarjeta no contiene ningun control.
+ * afirma que el unico control de la tarjeta es su boton.
  */
 test.describe('/tote-bags contrast, computed with the SC 1.4.3 formula', () => {
   for (const lang of ['es', 'en'] as const) {
@@ -371,7 +371,7 @@ test.describe('/tote-bags contrast, computed with the SC 1.4.3 formula', () => {
         'pares por debajo del umbral',
       ).toEqual([]);
 
-      // Borde de la tarjeta: decorativo. Se muestra el numero y se afirma que no hay controles.
+      // Borde de la tarjeta: decorativo. Se muestra el numero y se afirma que el unico control es el boton.
       const border = await page.evaluate(() => {
         const card = document.querySelector('app-tote-bag-card article')!;
         const ctx = document
@@ -393,7 +393,7 @@ test.describe('/tote-bags contrast, computed with the SC 1.4.3 formula', () => {
         };
       });
       console.log(`Borde de la tarjeta (decorativo): ${border.ratio.toFixed(2)}:1 sobre blanco`);
-      expect(border.controls, 'una tarjeta con controles ya no es decorativa').toBe(0);
+      expect(border.controls, 'el unico control de la tarjeta es su boton').toBe(1);
     });
   }
 });

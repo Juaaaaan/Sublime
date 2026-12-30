@@ -1,6 +1,7 @@
 import { PLATFORM_ID, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
+import { TOTE_BAGS, toteCartProduct } from '../../../shared/consts/totes/tote-bags.const';
 import { CART_STORAGE_KEY } from '../../../shared/consts/cart/cart.const';
 import { Product, StockItem } from '../../../shared/models/products/products.model';
 import { ProductsService } from '../products/products.service';
@@ -70,6 +71,16 @@ describe('CartRevalidationService', () => {
 
     expect(await service.revalidate()).toEqual({ status: 'checked', changes: [] });
     expect(products.getAllProducts).not.toHaveBeenCalled();
+  });
+
+  it('should keep a tote bag, which is not in the database, with its current price', async () => {
+    const bag = toteCartProduct(TOTE_BAGS[0]);
+    cart.addItem({ ...bag, price: 1 });
+
+    const result = await service.revalidate();
+
+    expect(cart.items().map((i) => i.product)).toEqual([bag]);
+    expect(result.changes.map((c) => c.kind)).toEqual(['price']);
   });
 
   it('should read the saved cart first', async () => {

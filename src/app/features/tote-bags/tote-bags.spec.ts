@@ -2,22 +2,27 @@ import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { routes } from '../../app.routes';
+import { CartService } from '../../core/services/cart/cart.service';
 import { TRANSLOCO_CONST_CONFIG } from '../../shared/consts/translations/transloco.const';
-import { TOTE_BAGS } from './consts/tote-bags.const';
+import { TOTE_BAGS } from '../../shared/consts/totes/tote-bags.const';
 import { ToteBags } from './tote-bags';
 
 describe('ToteBags', () => {
   let fixture: ComponentFixture<ToteBags>;
   const el = () => fixture.nativeElement as HTMLElement;
 
+  afterEach(() => localStorage.clear());
+
   beforeEach(async () => {
+    localStorage.clear();
     registerLocaleData(localeEs);
     await TestBed.configureTestingModule({
       imports: [ToteBags, TranslocoTestingModule.forRoot(TRANSLOCO_CONST_CONFIG)],
-      providers: [provideZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
     }).compileComponents();
     fixture = TestBed.createComponent(ToteBags);
     fixture.detectChanges();
@@ -83,8 +88,22 @@ describe('ToteBags', () => {
     );
   });
 
-  it('should not put any card in the tab order nor add a dead "see all" link', () => {
-    expect(el().querySelectorAll('a, button, [tabindex]').length).toBe(0);
+  // Requirement: A tote bag can be added to the cart
+  it('should add the bag to the cart and say so', async () => {
+    const cart = TestBed.inject(CartService);
+    const buttons = el().querySelectorAll<HTMLButtonElement>('app-tote-bag-card button');
+    expect(buttons.length).toBe(4);
+
+    buttons[3].click();
+    buttons[3].click();
+    await fixture.whenStable();
+
+    expect(cart.items().map((i) => [i.product.id, i.product.name, i.quantity])).toEqual([
+      ['tote-madri-z', 'Tote bag Madri-Z', 2],
+    ]);
+    expect(cart.total()).toBe(27.9);
+    expect(el().querySelector('app-cart-notice')!.textContent).toContain('Tote bag Madri-Z');
+    expect(el().querySelector('app-cart-notice a')!.getAttribute('href')).toBe('/carrito');
   });
 
   // Requirement: Text is translated and readable

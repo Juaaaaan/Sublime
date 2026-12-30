@@ -499,7 +499,8 @@ for (const [width, columns] of [
   [767, 1],
   [768, 2],
   [1023, 2],
-  [1024, 3],
+  [1024, 2],
+  [1280, 4],
 ]) {
   test(`tote bags lays ${columns} columns at ${width}px`, async ({ page }) => {
     await open(page, width, '/tote-bags');

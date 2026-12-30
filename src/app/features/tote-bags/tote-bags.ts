@@ -5,7 +5,7 @@ import { TOTE_BAGS } from './consts/tote-bags.const';
 
 /**
  * Pagina `/tote-bags` (frame de Stitch `21872b191e3e4c0cad57ca86ecc11197`). Solo el `<main>`:
- * cabecera y pie los pone el layout. El contenido es marcador hasta cerrar D6.
+ * cabecera y pie los pone el layout. Las cuatro bolsas salen de `TOTE_BAGS`.
  */
 @Component({
   selector: 'app-tote-bags',
@@ -15,6 +15,6 @@ import { TOTE_BAGS } from './consts/tote-bags.const';
 })
 export class ToteBags {
   readonly bags = TOTE_BAGS;
-  /** La primera fila en `lg`; `priority` no cambia tras crear la imagen (NG02953). */
-  readonly priorityCount = 3;
+  /** La primera fila en `xl`; `priority` no cambia tras crear la imagen (NG02953). */
+  readonly priorityCount = 4;
 }

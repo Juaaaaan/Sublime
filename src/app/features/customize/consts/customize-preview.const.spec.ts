@@ -1,5 +1,5 @@
 import { CUSTOMIZE_COLOUR_FAMILIES } from './customize-options.const';
-import { customizePreviewImage } from './customize-preview.const';
+import { CUSTOMIZE_MODELS, customizePreviewImage } from './customize-preview.const';
 
 describe('customizePreviewImage', () => {
   it('devuelve la foto del pigmento en pendientes dorados', () => {
@@ -31,6 +31,19 @@ describe('customizePreviewImage', () => {
 
         expect(response.ok).withContext(url).toBeTrue();
       }
+    }
+  });
+});
+
+describe('CUSTOMIZE_MODELS', () => {
+  it('tiene los tres chokers y el earcuff, cada uno con su archivo servido', async () => {
+    expect(CUSTOMIZE_MODELS.choker!.map((m) => m.name)).toEqual(['Astral', 'Caramelo', 'Ámbar']);
+    expect(CUSTOMIZE_MODELS.earcuff!.map((m) => m.name)).toEqual(['Nyx']);
+
+    for (const { src } of Object.values(CUSTOMIZE_MODELS).flat()) {
+      expect((await fetch(`/${src}`)).ok)
+        .withContext(src)
+        .toBeTrue();
     }
   });
 });

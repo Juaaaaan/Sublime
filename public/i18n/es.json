@@ -470,7 +470,8 @@
       "piece": "02. Elige la pieza",
       "finish": "03. Elige la fornitura",
       "colour": "04. Elige el color",
-      "details": "05. Tus datos y tu idea"
+      "details": "05. Tus datos y tu idea",
+      "model": "Elige el modelo"
     },
     "categories": {
       "jewellery": "Joyería",
@@ -491,7 +492,8 @@
     },
     "preview": {
       "alt": "Imagen orientativa de la pieza con margarita teñida en {{colour}}, con fornitura {{finish}}",
-      "notice": "Imagen orientativa"
+      "notice": "Imagen orientativa",
+      "modelNotice": "Foto del modelo: fornitura y color pueden variar"
     },
     "colourNotice": "Las muestras son orientativas: el tono final puede variar por la mezcla con la resina y por tu pantalla.",
     "moreColours": "Ver {{count}} colores más",
@@ -501,7 +503,8 @@
       "category": "Categoría",
       "piece": "Pieza",
       "finish": "Fornitura",
-      "colour": "Color"
+      "colour": "Color",
+      "model": "Modelo"
     },
     "guarantees": {
       "title": "Cómo trabajamos",
@@ -528,7 +531,8 @@
       "colour": "Color",
       "name": "Nombre",
       "phone": "Teléfono",
-      "idea": "Idea"
+      "idea": "Idea",
+      "model": "Modelo"
     },
     "pieces": {
       "earrings": "Pendientes",
@@ -582,6 +586,12 @@
       "pansyExtract": "Pensamiento",
       "silverBlack": "Negro plateado",
       "carbonBlack": "Negro carbón"
+    },
+    "models": {
+      "astral": "Choker Astral: ramas de hilo dorado con cuentas azul grisáceo",
+      "caramelo": "Choker Caramelo: tres vueltas de hilo dorado con cuentas melocotón, blancas y bronce",
+      "ambar": "Choker Ámbar: hilos cobrizos con cuentas granate y verde oliva",
+      "nyx": "Earcuff Nyx: hojas doradas y cuentas negras alrededor de la oreja"
     }
   },
   "workshops": {

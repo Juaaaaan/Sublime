@@ -24,3 +24,35 @@ export function customizePreviewImage(
   const isBasePhoto = finish === 'gold' && colour === 'transparent';
   return folder && !isBasePhoto ? `images/personaliza/${folder}/${colour}.webp` : null;
 }
+
+/** Modelo concreto de una pieza, con su foto. `name` es un nombre propio y no se traduce. */
+export interface CustomizeModel {
+  readonly key: 'astral' | 'caramelo' | 'ambar' | 'nyx';
+  readonly name: string;
+  readonly src: string;
+  /** Encuadre dentro del marco, cuando centrar recortaria la pieza. */
+  readonly imageClass: string;
+}
+
+const model = (
+  piece: CustomizePiece,
+  key: CustomizeModel['key'],
+  name: string,
+  imageClass = 'object-center',
+): CustomizeModel => ({
+  key,
+  name,
+  imageClass,
+  src: `images/personaliza/models/${piece}-${key}.webp`,
+});
+
+/** Piezas con modelos propios; el primero es el marcado al elegir la pieza. */
+export const CUSTOMIZE_MODELS: Partial<Record<CustomizePiece, readonly CustomizeModel[]>> = {
+  choker: [
+    model('choker', 'astral', 'Astral'),
+    model('choker', 'caramelo', 'Caramelo'),
+    model('choker', 'ambar', 'Ámbar'),
+  ],
+  // La foto es vertical y en escritorio el marco es apaisado: centrada cortaria la pieza.
+  earcuff: [model('earcuff', 'nyx', 'Nyx', 'object-[center_25%]')],
+};

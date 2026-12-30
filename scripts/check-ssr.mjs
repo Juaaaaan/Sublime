@@ -41,7 +41,7 @@ const ROUTES = [
   // portada WEB sí tiene.
   { path: '/', markers: ['Intención hecha a mano', 'El oficio como calma'] },
   { path: '/personaliza', markers: ['Personaliza tu pieza', 'Resumen de tu encargo'] },
-  { path: '/tote-bags', markers: ['Nuestras tote bags', 'Foto próxima'] },
+  { path: '/tote-bags', markers: ['Nuestras tote bags', 'More amor por favor'] },
   { path: '/talleres', markers: ['Experiencias y talleres creativos', 'Sin experiencia previa'] },
   // El <h1> y el párrafo de presentación: los dos de i18n, ninguno de la base de datos.
   { path: '/joyeria', markers: ['Filtrar por categoría', 'escríbenos por WhatsApp para pedirla'] },

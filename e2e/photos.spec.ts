@@ -62,14 +62,14 @@ test('the tote bags workshop card is the only one with a photo', async ({ page }
   await loaded(page, 'app-workshop-card img');
 });
 
-test('two tote bags show their mockup and nine say the photo is coming', async ({ page }) => {
+test('the four tote bags show their mockup', async ({ page }) => {
   await page.goto('/tote-bags', { waitUntil: 'networkidle' });
   const images = page.locator('app-tote-bag-card img');
-  await expect(images).toHaveCount(2);
+  await expect(images).toHaveCount(4);
   await loaded(page, 'app-tote-bag-card img');
   await expect(
     page.locator('app-tote-bag-card').getByText(/Foto próxima|Photo coming soon/),
-  ).toHaveCount(9);
+  ).toHaveCount(0);
 });
 
 const FILES = [
@@ -80,6 +80,12 @@ const FILES = [
   'images/talleres/rc-taller-tote-bags.webp',
   'images/tote/rc-tote-harry-potter.webp',
   'images/tote/rc-tote-tarde-pero-yendo.webp',
+  'images/tote/rc-tote-more-amor.webp',
+  'images/tote/rc-tote-madriz.webp',
+  'images/personaliza/models/choker-astral.webp',
+  'images/personaliza/models/choker-caramelo.webp',
+  'images/personaliza/models/choker-ambar.webp',
+  'images/personaliza/models/earcuff-nyx.webp',
 ];
 
 test('every published photo is a small WebP without metadata', async ({ request }) => {
@@ -180,5 +186,5 @@ test('a mockup that fails to load falls back to the missing photo box', async ({
   await expect(page.locator('app-tote-bag-card img')).toHaveCount(0);
   await expect(
     page.locator('app-tote-bag-card').getByText(/Foto próxima|Photo coming soon/),
-  ).toHaveCount(11);
+  ).toHaveCount(4);
 });

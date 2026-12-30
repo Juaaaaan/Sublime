@@ -70,13 +70,17 @@ Una tarjeta sin foto SHALL mostrar un recuadro con un texto que lo diga, con las
 - **WHEN** una tote bag tiene imagen
 - **THEN** se pinta con `NgOptimizedImage`, con texto alternativo propio
 
-### Requirement: The page does not promise what it cannot do
+### Requirement: A tote bag can be added to the cart
 
-Mientras las tote bags no se puedan añadir a la cesta (catálogo sin confirmar, D6), sus tarjetas SHALL ser contenido estático: sin cursor de enlace, sin efecto de pulsación y sin entrar en el orden de tabulación. La página NO SHALL afirmar disponibilidad inmediata ni certificaciones del material.
+Cada tarjeta SHALL ofrecer un botón «Añadir a la cesta», y ese botón SHALL ser lo único accionable de la tarjeta. La bolsa SHALL entrar en la misma cesta que las demás piezas, con el nombre «Tote bag …», y `/carrito` NO SHALL retirarla al contrastar la cesta con el catálogo. La página NO SHALL afirmar disponibilidad inmediata ni certificaciones del material.
 
-#### Scenario: Cards are not interactive
-- **WHEN** se recorre la página con la tecla Tab
-- **THEN** ninguna tarjeta recibe el foco
+#### Scenario: Adding a bag
+- **WHEN** se activa el botón de una tarjeta, con ratón o con teclado
+- **THEN** la bolsa entra en la cesta y un aviso lo dice, con enlace a `/carrito`
+
+#### Scenario: Opening the cart
+- **WHEN** se abre `/carrito` con una tote bag en la cesta
+- **THEN** la línea se conserva, con su foto y su precio
 
 #### Scenario: No availability or certification claim
 - **WHEN** se lee el texto de la página

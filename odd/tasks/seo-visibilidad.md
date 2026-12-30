@@ -39,3 +39,8 @@ Reglas de `CLAUDE.md`. No inventar ciudad, datos legales ni precios.
 ## Siguiente paso
 `push` y PR a `develop`; comprobar en la vista previa que `/no-existe` responde 404 y que
 `/joyeria` responde 200.
+
+## Corrección tras publicar (2026-12-30)
+En producción `/no-existe` respondía 200 con la portada: Vercel añade el comodín de Angular por las
+dependencias, aunque `framework` sea `null`. `vercel.json` pasa a `routes`. Comprobado con
+`vercel build` 69.10.0 en local: la regla 404 queda delante del comodín. Falta verlo desplegado.

@@ -89,7 +89,7 @@ export const ELEMENT_CARDS: readonly ElementCard[] = [
   {
     id: 'earrings',
     columnClasses: 'md:col-span-7',
-    image: 'images/home/rc-most_earrings.png',
+    image: 'images/home/rc-most_earrings.webp',
     imageAltKey: 'elements.cards.earrings.image_alt',
     eyebrowKey: 'elements.cards.earrings.eyebrow',
     titleKey: 'elements.cards.earrings.title',

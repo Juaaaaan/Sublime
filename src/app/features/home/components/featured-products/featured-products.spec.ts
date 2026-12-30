@@ -31,7 +31,7 @@ function makeProduct(overrides: Partial<Product> = {}): Product {
     badge: null,
     category: null,
     collection: { name: 'Pétalos', slug: 'petalos' },
-    images: [{ url: 'images/home/rc-most_earrings.png', is_primary: true, sort_order: 1 }],
+    images: [{ url: 'images/home/rc-most_earrings.webp', is_primary: true, sort_order: 1 }],
     ...overrides,
   };
 }
@@ -254,7 +254,7 @@ describe('FeaturedProducts — «Latest Release»', () => {
 
       const image = frameBox.querySelector('img') as HTMLImageElement;
       // `NgOptimizedImage` es quien copia `ngSrc` a `src`.
-      expect(image.getAttribute('src')).toContain('rc-most_earrings.png');
+      expect(image.getAttribute('src')).toContain('rc-most_earrings.webp');
       expect(image.getAttribute('alt')).toBe('Colgante de margarita');
     });
 

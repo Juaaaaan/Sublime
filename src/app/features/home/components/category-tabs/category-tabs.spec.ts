@@ -252,7 +252,7 @@ describe('CategoryTabs — «The Botanical Elements»', () => {
       expect(images.length).toBe(1);
 
       // `NgOptimizedImage` es quien copia `ngSrc` a `src`: un `<img src>` a mano no lo tendria.
-      expect(images[0].getAttribute('src')).toContain('images/home/rc-most_earrings.png');
+      expect(images[0].getAttribute('src')).toContain('images/home/rc-most_earrings.webp');
       // El alt describe la foto de verdad, no la seccion.
       expect(images[0].getAttribute('alt')).toContain('pendientes rectangulares de resina');
       expect(cards()[0].contains(images[0])).toBeTrue();

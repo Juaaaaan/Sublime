@@ -1,12 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 import { ROUTES } from './routes';
 import { stubVercelInsights } from './vercel';
 
 /**
  * Change `remove-collections`: la pagina se retiro y su direccion lleva a Joyeria. La
- * redireccion permanente de Vercel solo se ejerce publicada; aqui se comprueba su declaracion
- * y, sobre el servidor construido, la de `app.routes.ts`.
+ * redireccion permanente de Vercel la declara `vercel.json` (`vercel-routes.spec.ts`); aqui se
+ * comprueba, sobre el servidor construido, la de `app.routes.ts`.
  */
 const OLD = '/colecciones';
 
@@ -51,13 +50,4 @@ test('no page links to the old collections address', async ({ page }) => {
     await page.goto(path, { waitUntil: 'networkidle' });
     await expect(page.locator(`a[href="${OLD}"]`), path).toHaveCount(0);
   }
-});
-
-test('Vercel answers the old address with a permanent redirect', () => {
-  const { redirects } = JSON.parse(readFileSync('vercel.json', 'utf8'));
-
-  expect(redirects).toEqual([
-    { source: OLD, destination: '/joyeria', permanent: true },
-    { source: `${OLD}/`, destination: '/joyeria', permanent: true },
-  ]);
 });
